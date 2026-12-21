@@ -1,0 +1,146 @@
+{
+ "candidates": [
+  "WITH t AS (SELECT c.type AS card_type, d.district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp p ON c.disp_id = p.disp_id JOIN client cl ON p.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inh FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inh ORDER BY t.card_type, t.district_id",
+  "WITH t AS (SELECT c.type AS card_type, d.district_id AS district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp dp ON c.disp_id = dp.disp_id JOIN client cl ON dp.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inhabitants FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inhabitants",
+  "WITH t AS (SELECT c.type AS card_type, d.district_id AS district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp p ON c.disp_id = p.disp_id JOIN client cl ON p.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id), m AS (SELECT card_type, MIN(inhabitants) AS min_inhabitants FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inhabitants ORDER BY t.card_type, t.district_id",
+  "WITH t AS (SELECT c.type AS card_type, d.district_id AS district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp dp ON c.disp_id = dp.disp_id JOIN client cl ON dp.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inhabitants FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inhabitants ORDER BY t.card_type, t.district_id",
+  "WITH t AS (SELECT c.type AS card_type, d.district_id AS district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp dp ON c.disp_id = dp.disp_id JOIN client cl ON dp.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inhabitants FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inhabitants"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH t AS (SELECT c.type AS card_type, d.district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp p ON c.disp_id = p.disp_id JOIN client cl ON p.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inh FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inh ORDER BY t.card_type, t.district_id",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH t AS (SELECT c.type AS card_type, d.district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp p ON c.disp_id = p.disp_id JOIN client cl ON p.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inh FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inh ORDER BY t.card_type, t.district_id",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH t AS (SELECT c.type AS card_type, d.district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp p ON c.disp_id = p.disp_id JOIN client cl ON p.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inh FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inh ORDER BY t.card_type, t.district_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"card\".\"type\" IN ('gold', 'classic', 'junior')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 401,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"card\".\"type\" AS \"c1\", \"district\".\"district_id\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"card\".\"type\" IN ('gold', 'classic', 'junior'",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 432,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.9
+ },
+ "pair": {
+  "sql": "WITH t AS (SELECT c.type AS card_type, d.district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp p ON c.disp_id = p.disp_id JOIN client cl ON p.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inh FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inh ORDER BY t.card_type, t.district_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"card\".\"type\" AS \"c1\", \"district\".\"district_id\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"card\".\"type\" IN ('gold', 'classic', 'junior'",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 391,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.4
+ },
+ "no_witness": {
+  "sql": "WITH t AS (SELECT c.type AS card_type, d.district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp p ON c.disp_id = p.disp_id JOIN client cl ON p.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inh FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inh ORDER BY t.card_type, t.district_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"card\".\"type\" IN ('gold', 'classic', 'junior')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"card\".\"type\" AS \"c1\", \"district\".\"district_id\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"card\".\"type\" IN ('gold', 'classic', 'junior') AND \"card\".\"disp_id\" = \"disp\".\"disp_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", MIN(\"cte1\".\"c3\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c1\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c3\" = \"cte2\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"card\".\"type\" AS \"c1\", \"district\".\"district_id\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE (\"card\".\"disp_id\" = \"disp\".\"disp_id\" AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", MIN(\"cte1\".\"c3\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c1\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c3\" = \"cte2\".\"c2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"card\".\"type\" AS \"c1\", \"district\".\"district_id\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"card\".\"type\" IN ('gold', 'classic', 'junior'",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"card\".\"type\" AS \"c1\", \"district\".\"district_id\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"card\".\"type\" IN ('gold', 'classic', 'junior') AND \"card\".\"disp_id\" = \"disp\".\"disp_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", MIN(\"cte1\".\"c3\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c1\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c3\" = \"cte2\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"card\".\"type\" AS \"c1\", \"district\".\"district_id\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE (\"card\".\"disp_id\" = \"disp\".\"disp_id\" AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", MIN(\"cte1\".\"c3\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c1\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c3\" = \"cte2\".\"c2\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 1.9
+ },
+ "no_smt": {
+  "sql": "WITH t AS (SELECT c.type AS card_type, d.district_id, CAST(d.A4 AS INTEGER) AS inhabitants FROM card c JOIN disp p ON c.disp_id = p.disp_id JOIN client cl ON p.client_id = cl.client_id JOIN district d ON cl.district_id = d.district_id WHERE c.type IN ('gold', 'classic', 'junior')), m AS (SELECT card_type, MIN(inhabitants) AS min_inh FROM t GROUP BY card_type) SELECT DISTINCT t.card_type, t.district_id, t.inhabitants FROM t JOIN m ON t.card_type = m.card_type AND t.inhabitants = m.min_inh ORDER BY t.card_type, t.district_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"card\".\"type\" IN ('gold', 'classic', 'junior')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 44,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"card\".\"type\" AS \"c1\", \"district\".\"district_id\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"card\".\"type\" IN ('gold', 'classic', 'junior'",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 35,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

@@ -1,0 +1,205 @@
+{
+ "candidates": [
+  "WITH final_standings AS (SELECT cs.constructorId, r.year, cs.points FROM constructorStandings cs JOIN races r ON cs.raceId = r.raceId WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(f.points), 0.0) AS career_points FROM constructors c LEFT JOIN final_standings f ON f.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "WITH last_rounds AS (SELECT year, MAX(round) AS max_round FROM races GROUP BY year), season_end AS (SELECT cs.constructorId, cs.points FROM constructorStandings cs JOIN races r ON r.raceId = cs.raceId JOIN last_rounds lr ON lr.year = r.year AND lr.max_round = r.round), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(se.points), 0.0) AS career_points FROM constructors c LEFT JOIN season_end se ON se.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "WITH final_round AS (SELECT year, MAX(round) AS max_round FROM races GROUP BY year), final_races AS (SELECT r.raceId FROM races r JOIN final_round f ON r.year = f.year AND r.round = f.max_round), season_points AS (SELECT cs.constructorId, cs.points FROM constructorStandings cs JOIN final_races fr ON cs.raceId = fr.raceId), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(sp.points), 0.0) AS career_points FROM constructors c LEFT JOIN season_points sp ON sp.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name",
+  "WITH final_races AS (SELECT r.raceId, r.year FROM races r WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), career AS (SELECT c.constructorId, c.name, c.url, COALESCE((SELECT SUM(cs.points) FROM constructorStandings cs JOIN final_races f ON cs.raceId = f.raceId WHERE cs.constructorId = c.constructorId), 0.0) AS career_points FROM constructors c WHERE c.nationality = 'Italian'), ranked AS (SELECT a.name, a.career_points, a.url, (SELECT COUNT(*) + 1 FROM career b WHERE b.career_points > a.career_points) AS rnk FROM career a) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "WITH season_end AS (SELECT r.raceId, r.year FROM races r WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), season_points AS (SELECT cs.constructorId, SUM(cs.points) AS pts FROM constructorStandings cs JOIN season_end se ON cs.raceId = se.raceId GROUP BY cs.constructorId), italian AS (SELECT c.constructorId, c.name, c.url, COALESCE(sp.pts, 0.0) AS career_points FROM constructors c LEFT JOIN season_points sp ON sp.constructorId = c.constructorId WHERE c.nationality = 'Italian'), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM italian) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH final_standings AS (SELECT cs.constructorId, r.year, cs.points FROM constructorStandings cs JOIN races r ON cs.raceId = r.raceId WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(f.points), 0.0) AS career_points FROM constructors c LEFT JOIN final_standings f ON f.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH final_standings AS (SELECT cs.constructorId, r.year, cs.points FROM constructorStandings cs JOIN races r ON cs.raceId = r.raceId WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(f.points), 0.0) AS career_points FROM constructors c LEFT JOIN final_standings f ON f.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH final_standings AS (SELECT cs.constructorId, r.year, cs.points FROM constructorStandings cs JOIN races r ON cs.raceId = r.raceId WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(f.points), 0.0) AS career_points FROM constructors c LEFT JOIN final_standings f ON f.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 474,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 437,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 908,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.5
+ },
+ "pair": {
+  "sql": "WITH final_standings AS (SELECT cs.constructorId, r.year, cs.points FROM constructorStandings cs JOIN races r ON cs.raceId = r.raceId WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(f.points), 0.0) AS career_points FROM constructors c LEFT JOIN final_standings f ON f.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 480,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 434,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 707,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.2
+ },
+ "no_witness": {
+  "sql": "WITH final_standings AS (SELECT cs.constructorId, r.year, cs.points FROM constructorStandings cs JOIN races r ON cs.raceId = r.raceId WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(f.points), 0.0) AS career_points FROM constructors c LEFT JOIN final_standings f ON f.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"races\" AS \"races_2\" WHERE \"races\".\"year\" = \"races_2\".\"year\") AND \"constructorstandings\".\"raceid\" = \"races\".\"raceid\"), \"cte2\" AS (SELECT \"constructors\".\"constructorid\" AS \"c1\", \"constructors\".\"name\" AS \"c2\", \"constructors\".\"url\" AS \"c3\", COALESCE(SUM(\"cte1\".\"c3\"), 0.0) AS \"c4\" FROM \"constructors\" AS \"constructors\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"constructors\".\"constructorid\" = \"cte1\".\"c1\" WHERE \"constructors\".\"nationality\" = 'Italian' GROUP BY \"constructors\".\"constructorid\", \"constructors\".\"name\", \"constructors\".\"url\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", \"cte2\".\"c4\" AS \"c2\", \"cte2\".\"c3\" AS \"c3\", RANK() OVER (ORDER BY \"cte2\".\"c4\" DESC) AS \"c4\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c4\" <= 3",
+    "new": "WITH \"cte1\" AS (SELECT \"races\".\"year\" AS \"c1\", MAX(\"races\".\"round\") AS \"c2\" FROM \"races\" AS \"races\" GROUP BY \"races\".\"year\"), \"cte2\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"constructorstandings\".\"points\" AS \"c2\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (\"constructorstandings\".\"raceid\" = \"races\".\"raceid\" AND \"cte1\".\"c1\" = \"races\".\"year\") AND \"cte1\".\"c2\" = \"races\".\"round\"), \"cte3\" AS (SELECT \"constructors\".\"constructorid\" AS \"c1\", \"constructors\".\"name\" AS \"c2\", \"constructors\".\"url\" AS \"c3\", COALESCE(SUM(\"cte2\".\"c2\"), 0.0) AS \"c4\" FROM \"constructors\" AS \"constructors\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"constructors\".\"constructorid\" = \"cte2\".\"c1\" WHERE \"constructors\".\"nationality\" = 'Italian' GROUP BY \"constructors\".\"constructorid\", \"constructors\".\"name\", \"constructors\".\"url\"), \"cte4\" AS (SELECT \"cte3\".\"c2\" AS \"c1\", \"cte3\".\"c4\" AS \"c2\", \"cte3\".\"c3\" AS \"c3\", RANK() OVER (ORDER BY \"cte3\".\"c4\" DESC) AS \"c4\" FROM \"cte3\" AS \"cte3\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\" FROM \"cte4\" AS \"cte4\" WHERE \"cte4\".\"c4\" <= 3",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"races\" AS \"races_2\" WHERE \"races\".\"year\" = \"races_2\".\"year\") AND \"constructorstandings\".\"raceid\" = \"races\".\"raceid\"), \"cte2\" AS (SELECT \"constructors\".\"constructorid\" AS \"c1\", \"constructors\".\"name\" AS \"c2\", \"constructors\".\"url\" AS \"c3\", COALESCE(SUM(\"cte1\".\"c3\"), 0.0) AS \"c4\" FROM \"constructors\" AS \"constructors\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"constructors\".\"constructorid\" = \"cte1\".\"c1\" WHERE \"constructors\".\"nationality\" = 'Italian' GROUP BY \"constructors\".\"constructorid\", \"constructors\".\"name\", \"constructors\".\"url\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", \"cte2\".\"c4\" AS \"c2\", \"cte2\".\"c3\" AS \"c3\", RANK() OVER (ORDER BY \"cte2\".\"c4\" DESC) AS \"c4\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c4\" <= 3",
+    "new": "WITH \"cte1\" AS (SELECT \"races\".\"year\" AS \"c1\", MAX(\"races\".\"round\") AS \"c2\" FROM \"races\" AS \"races\" GROUP BY \"races\".\"year\"), \"cte2\" AS (SELECT \"races\".\"raceid\" AS \"c1\" FROM \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"races\".\"year\" AND \"cte1\".\"c2\" = \"races\".\"round\"), \"cte3\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"constructorstandings\".\"points\" AS \"c2\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"constructorstandings\".\"raceid\" = \"cte2\".\"c1\"), \"cte4\" AS (SELECT \"constructors\".\"constructorid\" AS \"c1\", \"constructors\".\"name\" AS \"c2\", \"constructors\".\"url\" AS \"c3\", COALESCE(SUM(\"cte3\".\"c2\"), 0.0) AS \"c4\" FROM \"constructors\" AS \"constructors\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"constructors\".\"constructorid\" = \"cte3\".\"c1\" WHERE \"constructors\".\"nationality\" = 'Italian' GROUP BY \"constructors\".\"constructorid\", \"constructors\".\"name\", \"constructors\".\"url\"), \"cte5\" AS (SELECT \"cte4\".\"c2\" AS \"c1\", \"cte4\".\"c4\" AS \"c2\", \"cte4\".\"c3\" AS \"c3\", RANK() OVER (ORDER BY \"cte4\".\"c4\" DESC) AS \"c4\" FROM \"cte4\" AS \"cte4\") SELECT \"cte5\".\"c1\", \"cte5\".\"c2\", \"cte5\".\"c3\" FROM \"cte5\" AS \"cte5\" WHERE \"cte5\".\"c4\" <= 3",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"races\" AS \"races_2\" WHERE \"races\".\"year\" = \"races_2\".\"year\") AND \"constructorstandings\".\"raceid\" = \"races\".\"raceid\"), \"cte2\" AS (SELECT \"constructors\".\"constructorid\" AS \"c1\", \"constructors\".\"name\" AS \"c2\", \"constructors\".\"url\" AS \"c3\", COALESCE(SUM(\"cte1\".\"c3\"), 0.0) AS \"c4\" FROM \"constructors\" AS \"constructors\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"constructors\".\"constructorid\" = \"cte1\".\"c1\" WHERE \"constructors\".\"nationality\" = 'Italian' GROUP BY \"constructors\".\"constructorid\", \"constructors\".\"name\", \"constructors\".\"url\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", \"cte2\".\"c4\" AS \"c2\", \"cte2\".\"c3\" AS \"c3\", RANK() OVER (ORDER BY \"cte2\".\"c4\" DESC) AS \"c4\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c4\" <= 3",
+    "new": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"races\" AS \"races_2\" WHERE \"races\".\"year\" = \"races_2\".\"year\")), \"cte2\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", SUM(\"constructorstandings\".\"points\") AS \"c2\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"constructorstandings\".\"raceid\" = \"cte1\".\"c1\" GROUP BY \"constructorstandings\".\"constructorid\"), \"cte3\" AS (SELECT \"constructors\".\"constructorid\" AS \"c1\", \"constructors\".\"name\" AS \"c2\", \"constructors\".\"url\" AS \"c3\", COALESCE(\"cte2\".\"c2\", 0.0) AS \"c4\" FROM \"constructors\" AS \"constructors\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"constructors\".\"constructorid\" = \"cte2\".\"c1\" WHERE \"constructors\".\"nationality\" = 'Italian'), \"cte4\" AS (SELECT \"cte3\".\"c2\" AS \"c1\", \"cte3\".\"c4\" AS \"c2\", \"cte3\".\"c3\" AS \"c3\", RANK() OVER (ORDER BY \"cte3\".\"c4\" DESC) AS \"c4\" FROM \"cte3\" AS \"cte3\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\" FROM \"cte4\" AS \"cte4\" WHERE \"cte4\".\"c4\" <= 3",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 11.5
+ },
+ "no_smt": {
+  "sql": "WITH final_standings AS (SELECT cs.constructorId, r.year, cs.points FROM constructorStandings cs JOIN races r ON cs.raceId = r.raceId WHERE r.round = (SELECT MAX(r2.round) FROM races r2 WHERE r2.year = r.year)), career AS (SELECT c.constructorId, c.name, c.url, COALESCE(SUM(f.points), 0.0) AS career_points FROM constructors c LEFT JOIN final_standings f ON f.constructorId = c.constructorId WHERE c.nationality = 'Italian' GROUP BY c.constructorId, c.name, c.url), ranked AS (SELECT name, career_points, url, RANK() OVER (ORDER BY career_points DESC) AS rnk FROM career) SELECT name, career_points, url FROM ranked WHERE rnk <= 3 ORDER BY rnk, name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 478,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 491,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"constructorstandings\".\"constructorid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"constructorstandings\".\"points\" AS \"c3\" FROM \"constructorstandings\" AS \"constructorstandings\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"round\" = (SELECT MAX(\"races_2\".\"round\") AS \"_col_0\" FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 776,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.4
+ }
+}

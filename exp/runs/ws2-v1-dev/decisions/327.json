@@ -1,0 +1,614 @@
+{
+ "candidates": [
+  "SELECT e.expense_description AS item, b.category AS category, SUM(e.cost) AS total_cost FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' GROUP BY b.category, e.expense_description ORDER BY b.category, e.expense_description",
+  "SELECT e.expense_description AS item_name, b.category AS category, SUM(e.cost) AS total_cost FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name LIKE 'October Meeting' AND LOWER(e.approved) = 'true' GROUP BY e.expense_description, b.category ORDER BY b.category, e.expense_description",
+  "SELECT e.expense_description AS item_name, b.category AS category, SUM(e.cost) AS total_cost FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' GROUP BY b.category, e.expense_description ORDER BY b.category, e.expense_description",
+  "SELECT e.expense_description AS item_name, b.category AS category, SUM(e.cost) AS total_cost FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND LOWER(e.approved) = 'true' GROUP BY e.expense_description, b.category ORDER BY b.category, e.expense_description",
+  "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3
+  ],
+  [
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT e.expense_description AS item, b.category AS category, SUM(e.cost) AS total_cost FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' GROUP BY b.category, e.expense_description ORDER BY b.category, e.expense_description",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;",
+  "index": 4
+ },
+ "no_smt": {
+  "sql": "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 14
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 15
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_regression": {
+  "sql": "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 15
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 15
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 15
+   }
+  ],
+  "calls": 3,
+  "seconds": 5.2
+ },
+ "dr": {
+  "sql": "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 15,
+    "cur": "WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND NOT \"expense\".\"expense_description\" IS NULL) AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", SUBSTRING(\"cte1\".\"c4\", INSTR(\"cte1\".\"c4\", ',') + 1) AS \"c4\", TRIM(SUBSTRING(\"cte1\".\"c4\", 1, INSTR(\"cte1\".\"c4\", ',') - 1)) AS \"c5\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" <> '') SELECT \"d1\".\"c4\", \"d1\".\"c3\", SUM(\"d1\".\"c2\") FROM (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c5\" AS \"c4\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c5\" IS NULL AND \"cte1\".\"c5\" <> '') AS \"d1\" GROUP BY \"d1\".\"c4\", \"d1\".\"c3\"",
+    "new": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"budget\".\"category\", \"expense\".\"expense_description\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "rec1bG6HSft7XIvTP",
+       "category": "Food",
+       "spent": 121.14,
+       "remaining": 28.86,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "recggMW2eyCYceNcy"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recggMW2eyCYceNcy",
+       "event_name": "October Meeting",
+       "event_date": "2019-10-08T12:00:00",
+       "type": "Meeting",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recTUt9QxJ0Sp3H3m",
+       "expense_description": "Water, chips, cookies",
+       "expense_date": "2019-10-08",
+       "cost": 69.33,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "rec1bG6HSft7XIvTP"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ },
+ "dr_sc": {
+  "sql": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" LIKE 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"budget\".\"category\", \"expense\".\"expense_description\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"expense\".\"approved\" = 'true'` versus `'true' = LOWER(\"expense\".\"approved\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4163,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"event\".\"event_name\" = 'October Meeting'` versus `\"event\".\"event_name\" LIKE 'October Meeting'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1213,
+    "cur": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"budget\".\"category\", \"expense\".\"expense_description\"",
+    "new": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" LIKE 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"budget\".\"category\", \"expense\".\"expense_description\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "A",
+       "category": "",
+       "link_to_event": ""
+      }
+     ],
+     "event": [
+      {
+       "event_id": "",
+       "event_name": "OCtoBER mEETING"
+      }
+     ],
+     "expense": [
+      {
+       "expense_description": "",
+       "cost": 0.0,
+       "approved": "true",
+       "link_to_budget": "A"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" LIKE 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expe",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8387,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"event\".\"event_name\" LIKE 'October Meeting'` versus `\"event\".\"event_name\" = 'October Meeting'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 1255,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" LIKE 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expe",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7718,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" LIKE 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expe",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 25.3
+ },
+ "pair": {
+  "sql": "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 18,
+    "cur": "WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND NOT \"expense\".\"expense_description\" IS NULL) AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", SUBSTRING(\"cte1\".\"c4\", INSTR(\"cte1\".\"c4\", ',') + 1) AS \"c4\", TRIM(SUBSTRING(\"cte1\".\"c4\", 1, INSTR(\"cte1\".\"c4\", ',') - 1)) AS \"c5\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" <> '') SELECT \"d1\".\"c4\", \"d1\".\"c3\", SUM(\"d1\".\"c2\") FROM (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c5\" AS \"c4\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c5\" IS NULL AND \"cte1\".\"c5\" <> '') AS \"d1\" GROUP BY \"d1\".\"c4\", \"d1\".\"c3\"",
+    "new": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"budget\".\"category\", \"expense\".\"expense_description\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "rec1bG6HSft7XIvTP",
+       "category": "Food",
+       "spent": 121.14,
+       "remaining": 28.86,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "recggMW2eyCYceNcy"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recggMW2eyCYceNcy",
+       "event_name": "October Meeting",
+       "event_date": "2019-10-08T12:00:00",
+       "type": "Meeting",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recTUt9QxJ0Sp3H3m",
+       "expense_description": "Water, chips, cookies",
+       "expense_date": "2019-10-08",
+       "cost": 69.33,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "rec1bG6HSft7XIvTP"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ },
+ "no_site": {
+  "sql": "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 20,
+    "cur": "WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND NOT \"expense\".\"expense_description\" IS NULL) AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", SUBSTRING(\"cte1\".\"c4\", INSTR(\"cte1\".\"c4\", ',') + 1) AS \"c4\", TRIM(SUBSTRING(\"cte1\".\"c4\", 1, INSTR(\"cte1\".\"c4\", ',') - 1)) AS \"c5\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" <> '') SELECT \"d1\".\"c4\", \"d1\".\"c3\", SUM(\"d1\".\"c2\") FROM (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c5\" AS \"c4\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c5\" IS NULL AND \"cte1\".\"c5\" <> '') AS \"d1\" GROUP BY \"d1\".\"c4\", \"d1\".\"c3\"",
+    "new": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"budget\".\"category\", \"expense\".\"expense_description\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "rec1bG6HSft7XIvTP",
+       "category": "Food",
+       "spent": 121.14,
+       "remaining": 28.86,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "recggMW2eyCYceNcy"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recggMW2eyCYceNcy",
+       "event_name": "October Meeting",
+       "event_date": "2019-10-08T12:00:00",
+       "type": "Meeting",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recTUt9QxJ0Sp3H3m",
+       "expense_description": "Water, chips, cookies",
+       "expense_date": "2019-10-08",
+       "cost": 69.33,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "rec1bG6HSft7XIvTP"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ },
+ "no_witness": {
+  "sql": "WITH RECURSIVE split(expense_id, cost, category, rest, item) AS (SELECT e.expense_id, e.cost, b.category, e.expense_description || ',', NULL FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id JOIN event ev ON b.link_to_event = ev.event_id WHERE ev.event_name = 'October Meeting' AND e.approved = 'true' AND e.expense_description IS NOT NULL UNION ALL SELECT expense_id, cost, category, substr(rest, instr(rest, ',') + 1), trim(substr(rest, 1, instr(rest, ',') - 1)) FROM split WHERE rest <> '') SELECT item AS item_name, category AS budget_category, SUM(cost) AS total_cost FROM (SELECT DISTINCT expense_id, cost, category, item FROM split WHERE item IS NOT NULL AND item <> '') GROUP BY item, category ORDER BY category, item;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND NOT \"expense\".\"expense_description\" IS NULL) AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", SUBSTRING(\"cte1\".\"c4\", INSTR(\"cte1\".\"c4\", ',') + 1) AS \"c4\", TRIM(SUBSTRING(\"cte1\".\"c4\", 1, INSTR(\"cte1\".\"c4\", ',') - 1)) AS \"c5\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" <> '') SELECT \"d1\".\"c4\", \"d1\".\"c3\", SUM(\"d1\".\"c2\") FROM (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c5\" AS \"c4\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c5\" IS NULL AND \"cte1\".\"c5\" <> '') AS \"d1\" GROUP BY \"d1\".\"c4\", \"d1\".\"c3\"",
+    "new": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"budget\".\"category\", \"expense\".\"expense_description\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND NOT \"expense\".\"expense_description\" IS NULL) AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", SUBSTRING(\"cte1\".\"c4\", INSTR(\"cte1\".\"c4\", ',') + 1) AS \"c4\", TRIM(SUBSTRING(\"cte1\".\"c4\", 1, INSTR(\"cte1\".\"c4\", ',') - 1)) AS \"c5\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" <> '') SELECT \"d1\".\"c4\", \"d1\".\"c3\", SUM(\"d1\".\"c2\") FROM (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c5\" AS \"c4\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c5\" IS NULL AND \"cte1\".\"c5\" <> '') AS \"d1\" GROUP BY \"d1\".\"c4\", \"d1\".\"c3\"",
+    "new": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" LIKE 'October Meeting' AND 'true' = LOWER(\"expense\".\"approved\")) AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"expense\".\"expense_description\", \"budget\".\"category\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH RECURSIVE \"cte1\" AS (SELECT \"expense\".\"expense_id\" AS \"c1\", \"expense\".\"cost\" AS \"c2\", \"budget\".\"category\" AS \"c3\", \"expense\".\"expense_description\" || ',' AS \"c4\", NULL AS \"c5\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (((\"event\".\"event_name\" = 'October Meeting' AND \"expense\".\"approved\" = 'true') AND NOT \"expense\".\"expense_description\" IS NULL) AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", SUBSTRING(\"cte1\".\"c4\", INSTR(\"cte1\".\"c4\", ',') + 1) AS \"c4\", TRIM(SUBSTRING(\"cte1\".\"c4\", 1, INSTR(\"cte1\".\"c4\", ',') - 1)) AS \"c5\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" <> '') SELECT \"d1\".\"c4\", \"d1\".\"c3\", SUM(\"d1\".\"c2\") FROM (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c5\" AS \"c4\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c5\" IS NULL AND \"cte1\".\"c5\" <> '') AS \"d1\" GROUP BY \"d1\".\"c4\", \"d1\".\"c3\"",
+    "new": "SELECT \"expense\".\"expense_description\", \"budget\".\"category\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE ((\"event\".\"event_name\" = 'October Meeting' AND 'true' = LOWER(\"expense\".\"approved\")) AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"expense\".\"expense_description\", \"budget\".\"category\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.0
+ }
+}

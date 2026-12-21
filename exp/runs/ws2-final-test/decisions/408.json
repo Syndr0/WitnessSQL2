@@ -1,0 +1,292 @@
+{
+ "candidates": [
+  "WITH psa AS (SELECT ID FROM Patient WHERE Diagnosis LIKE '%psoriatic%' OR Diagnosis LIKE '%PsA%') SELECT (SELECT COUNT(*) FROM Laboratory l JOIN psa p ON l.ID = p.ID) AS total_lab_tests, (SELECT COUNT(*) FROM psa p WHERE NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)) AS patients_without_lab_tests;",
+  "SELECT (SELECT COUNT(*) FROM Laboratory L JOIN Patient P ON L.ID = P.ID WHERE P.Diagnosis LIKE '%PsA%') AS total_tests, (SELECT COUNT(*) FROM Patient P WHERE P.Diagnosis LIKE '%PsA%' AND NOT EXISTS (SELECT 1 FROM Laboratory L WHERE L.ID = P.ID)) AS patients_without_tests",
+  "SELECT (SELECT COUNT(*) FROM Laboratory l JOIN Patient p ON l.ID = p.ID WHERE p.Diagnosis = 'PsA' COLLATE NOCASE) AS total_lab_tests, (SELECT COUNT(*) FROM Patient p WHERE p.Diagnosis = 'PsA' COLLATE NOCASE AND NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)) AS patients_without_lab_tests",
+  "SELECT (SELECT COUNT(*) FROM Laboratory l WHERE l.ID IN (SELECT p.ID FROM Patient p WHERE p.Diagnosis LIKE '%PsA%' OR p.Diagnosis LIKE '%psoriatic%')) AS total_lab_tests, (SELECT COUNT(*) FROM Patient p WHERE (p.Diagnosis LIKE '%PsA%' OR p.Diagnosis LIKE '%psoriatic%') AND NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)) AS patients_without_lab_tests",
+  "SELECT (SELECT COUNT(*) FROM Laboratory L JOIN Patient P ON L.ID = P.ID WHERE P.Diagnosis = 'PsA') AS total_lab_tests, (SELECT COUNT(*) FROM Patient P WHERE P.Diagnosis = 'PsA' AND NOT EXISTS (SELECT 1 FROM Laboratory L WHERE L.ID = P.ID)) AS patients_without_lab_tests"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   4
+  ],
+  [
+   0,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT (SELECT COUNT(*) FROM Laboratory L JOIN Patient P ON L.ID = P.ID WHERE P.Diagnosis LIKE '%PsA%') AS total_tests, (SELECT COUNT(*) FROM Patient P WHERE P.Diagnosis LIKE '%PsA%' AND NOT EXISTS (SELECT 1 FROM Laboratory L WHERE L.ID = P.ID)) AS patients_without_tests",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "WITH psa AS (SELECT ID FROM Patient WHERE Diagnosis LIKE '%psoriatic%' OR Diagnosis LIKE '%PsA%') SELECT (SELECT COUNT(*) FROM Laboratory l JOIN psa p ON l.ID = p.ID) AS total_lab_tests, (SELECT COUNT(*) FROM psa p WHERE NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)) AS patients_without_lab_tests;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH psa AS (SELECT ID FROM Patient WHERE Diagnosis LIKE '%psoriatic%' OR Diagnosis LIKE '%PsA%') SELECT (SELECT COUNT(*) FROM Laboratory l JOIN psa p ON l.ID = p.ID) AS total_lab_tests, (SELECT COUNT(*) FROM psa p WHERE NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)) AS patients_without_lab_tests;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"))",
+    "new": "SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' AND \"laboratory\".\"id\" = \"patient\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\"))",
+    "witness": {
+     "patient": [
+      {
+       "ID": 4547222,
+       "SEX": "F",
+       "Birthday": "1955-03-16",
+       "Description": "1998-06-24",
+       "First Date": "1995-09-05",
+       "Admission": "+",
+       "Diagnosis": "Psoriatic arthritis"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 241,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.2
+ },
+ "pair": {
+  "sql": "WITH psa AS (SELECT ID FROM Patient WHERE Diagnosis LIKE '%psoriatic%' OR Diagnosis LIKE '%PsA%') SELECT (SELECT COUNT(*) FROM Laboratory l JOIN psa p ON l.ID = p.ID) AS total_lab_tests, (SELECT COUNT(*) FROM psa p WHERE NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)) AS patients_without_lab_tests;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 32,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"))",
+    "new": "SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' AND \"laboratory\".\"id\" = \"patient\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\"))",
+    "witness": {
+     "patient": [
+      {
+       "ID": 4547222,
+       "SEX": "F",
+       "Birthday": "1955-03-16",
+       "Description": "1998-06-24",
+       "First Date": "1995-09-05",
+       "Admission": "+",
+       "Diagnosis": "Psoriatic arthritis"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 257,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.4
+ },
+ "no_witness": {
+  "sql": "WITH psa AS (SELECT ID FROM Patient WHERE Diagnosis LIKE '%psoriatic%' OR Diagnosis LIKE '%PsA%') SELECT (SELECT COUNT(*) FROM Laboratory l JOIN psa p ON l.ID = p.ID) AS total_lab_tests, (SELECT COUNT(*) FROM psa p WHERE NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)) AS patients_without_lab_tests;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"))",
+    "new": "SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' AND \"laboratory\".\"id\" = \"patient\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\"))",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"))",
+    "new": "SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'PsA' COLLATE NOCASE AND \"laboratory\".\"id\" = \"patient\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'PsA' COLLATE NOCASE AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\"))",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"))",
+    "new": "SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'PsA' AND \"laboratory\".\"id\" = \"patient\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'PsA' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\"))",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"))",
+    "new": "SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" IN (SELECT \"patient\".\"id\" AS \"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' OR \"patient\".\"diagnosis\" LIKE '%psoriatic%')), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient\" WHERE (\"patient\".\"diagnosis\" LIKE '%PsA%' OR \"patient\".\"diagnosis\" LIKE '%psoriatic%') AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\"))",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 8.8
+ },
+ "no_smt": {
+  "sql": "WITH psa AS (SELECT ID FROM Patient WHERE Diagnosis LIKE '%psoriatic%' OR Diagnosis LIKE '%PsA%') SELECT (SELECT COUNT(*) FROM Laboratory l JOIN psa p ON l.ID = p.ID) AS total_lab_tests, (SELECT COUNT(*) FROM psa p WHERE NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)) AS patients_without_lab_tests;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 9,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\"))",
+    "new": "SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' AND \"laboratory\".\"id\" = \"patient\".\"id\"), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%PsA%' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\"))",
+    "witness": {
+     "patient": [
+      {
+       "ID": 4547222,
+       "SEX": "F",
+       "Birthday": "1955-03-16",
+       "Description": "1998-06-24",
+       "First Date": "1995-09-05",
+       "Admission": "+",
+       "Diagnosis": "Psoriatic arthritis"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%psoriatic%' OR \"patient\".\"diagnosis\" LIKE '%PsA%') SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ws2-final",
+  "model": "haiku",
+  "n_candidates": 5,
+  "jobs": 8,
+  "max_judge": 6,
+  "max_steps": 16,
+  "synth": {
+    "d0_seed_rows": 20,
+    "d0_slice_cap": 80,
+    "smt_bounds": [
+      1,
+      2,
+      3
+    ],
+    "smt_rlimit": 30000000,
+    "cegis_rounds": 3
+  },
+  "arms": {
+    "dr": {},
+    "pair": {
+      "decompose": false
+    },
+    "no_witness": {
+      "evidence": "none"
+    },
+    "no_smt": {
+      "use_smt": false
+    }
+  }
+}

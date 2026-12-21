@@ -1,0 +1,664 @@
+{
+ "candidates": [
+  "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "WITH vc AS (SELECT County, COUNT(*) AS cnt FROM schools WHERE Virtual = 'F' GROUP BY County), ranked AS (SELECT County, cnt, DENSE_RANK() OVER (ORDER BY cnt DESC) AS r FROM vc), top AS (SELECT County, cnt FROM ranked WHERE r <= 5), ev AS (SELECT s.County, s.School, sa.AvgScrRead FROM schools s JOIN satscores sa ON sa.cds = s.CDSCode WHERE s.Virtual = 'F' AND sa.AvgScrRead IS NOT NULL), best AS (SELECT County, MAX(AvgScrRead) AS mx FROM ev GROUP BY County), winners AS (SELECT ev.County, ev.School FROM ev JOIN best ON ev.County = best.County AND ev.AvgScrRead = best.mx) SELECT t.County AS county, t.cnt AS virtual_school_count, COALESCE(w.School, 'None') AS top_reading_school FROM top t LEFT JOIN winners w ON w.County = t.County ORDER BY t.cnt DESC, t.County, w.School",
+  "WITH virt AS (SELECT s.CDSCode, s.County, s.School, sat.AvgScrRead FROM schools s LEFT JOIN satscores sat ON sat.cds = s.CDSCode WHERE s.Virtual = 'F'), cnt AS (SELECT County, COUNT(*) AS n FROM virt GROUP BY County), top AS (SELECT County, n FROM cnt WHERE n >= (SELECT MIN(n) FROM (SELECT n FROM cnt ORDER BY n DESC LIMIT 5))) SELECT t.County, t.n, COALESCE(v.School, 'None') AS School FROM top t LEFT JOIN virt v ON v.County = t.County AND v.AvgScrRead = (SELECT MAX(v2.AvgScrRead) FROM virt v2 WHERE v2.County = t.County) ORDER BY t.n DESC, t.County, School;",
+  "WITH cnt AS (SELECT County, COUNT(*) AS n FROM schools WHERE Virtual = 'F' GROUP BY County), threshold AS (SELECT COALESCE((SELECT n FROM cnt ORDER BY n DESC LIMIT 1 OFFSET 4), 0) AS t), ranked AS (SELECT c.County, c.n FROM cnt c, threshold WHERE c.n >= threshold.t), v AS (SELECT s.CDSCode, s.County, s.School, sat.AvgScrRead FROM schools s LEFT JOIN satscores sat ON sat.cds = s.CDSCode WHERE s.Virtual = 'F'), maxr AS (SELECT County, MAX(AvgScrRead) AS mx FROM v WHERE AvgScrRead IS NOT NULL GROUP BY County) SELECT r.County, r.n, v.School FROM ranked r JOIN v ON v.County = r.County JOIN maxr m ON m.County = r.County AND v.AvgScrRead = m.mx UNION ALL SELECT r.County, r.n, 'None' FROM ranked r WHERE r.County NOT IN (SELECT County FROM maxr) ORDER BY 2 DESC, 1, 3",
+  "WITH vs AS (SELECT CDSCode, County, School FROM schools WHERE Virtual = 'F'), cc AS (SELECT County, COUNT(*) AS cnt FROM vs GROUP BY County), top AS (SELECT County, cnt FROM cc WHERE cnt >= (SELECT MIN(t.cnt) FROM (SELECT cnt FROM cc ORDER BY cnt DESC LIMIT 5) t)), sc AS (SELECT vs.County, vs.School, sa.AvgScrRead FROM vs JOIN satscores sa ON sa.cds = vs.CDSCode WHERE sa.AvgScrRead IS NOT NULL), mx AS (SELECT County, MAX(AvgScrRead) AS mr FROM sc GROUP BY County), best AS (SELECT sc.County, sc.School FROM sc JOIN mx ON sc.County = mx.County AND sc.AvgScrRead = mx.mr) SELECT t.County, t.cnt, COALESCE(b.School, 'None') AS School FROM top t LEFT JOIN best b ON b.County = t.County ORDER BY t.cnt DESC, t.County, b.School"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 151
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 193
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 125
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 138
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.8
+ },
+ "no_d0": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 50
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 35
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 43
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 40
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_regression": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 194
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 180
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 183
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 154
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.0
+ },
+ "dr": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 86,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 110,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 94,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 135,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" >= (SELECT \"cte2_2\".\"c2\" AS \"cnt\" FROM \"cte2\" AS \"cte2_2\" ORDER BY \"cnt\" DESC LIMIT 1 OFFSET 4)), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", RANK() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c4\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c4\" IS NULL) SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte4\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte3\".\"c1\" = \"cte4\".\"c1\" AND \"cte4\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", DENSE_RANK() OVER (ORDER BY \"cte1\".\"c2\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" <= 5), \"cte4\" AS (SELECT \"schools\".\"county\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"satscores\".\"avgscrread\" AS \"c3\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"virtual\" = 'F' AND NOT \"satscores\".\"avgscrread\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte5\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", MAX(\"cte4\".\"c3\") AS \"c2\" FROM \"cte4\" AS \"cte4\" GROUP BY \"cte4\".\"c1\"), \"cte6\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", \"cte4\".\"c2\" AS \"c2\" FROM \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE \"cte4\".\"c1\" = \"cte5\".\"c1\" AND \"cte4\".\"c3\" = \"cte5\".\"c2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte6\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte6\" AS \"cte6\" ON \"cte3\".\"c1\" = \"cte6\".\"c1\"",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "56725040127043",
+       "NCESDist": "0626460",
+       "NCESSchool": "13069",
+       "StatusType": "Active",
+       "County": "Ventura",
+       "District": "Mupu Elementary",
+       "School": "Academy of Arts and Sciences: Thousand Oaks & Simi Valley",
+       "Street": "850 Hampshire Road Suite P",
+       "StreetAbr": "850 Hampshire Rd. Ste. P",
+       "City": "Westlake Village",
+       "Zip": "91361-2813",
+       "State": "CA",
+       "MailStreet": "850 Hampshire Road Suite P",
+       "MailStrAbr": "850 Hampshire Rd. Ste. P",
+       "MailCity": "Westlake Village",
+       "MailZip": "91361-2813",
+       "MailState": "CA",
+       "Phone": "(855) 937-4227",
+       "Ext": null,
+       "Website": "www.aascalifornia.org",
+       "OpenDate": "2012-08-15",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "1455",
+       "FundingType": "Directly funded",
+       "DOC": "52",
+       "DOCType": "Elementary School District",
+       "SOC": "65",
+       "SOCType": "K-12 Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "ELEMHIGH",
+       "EILName": "Elementary-High Combination",
+       "GSoffered": "K-12",
+       "GSserved": "K-12",
+       "Virtual": "F",
+       "Magnet": 0,
+       "Latitude": 34.155695,
+       "Longitude": -118.83089,
+       "AdmFName1": "JJ",
+       "AdmLName1": "Lewis",
+       "AdmEmail1": "jj.lewis@aascalifornia.org",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-10-11"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.5
+ },
+ "dr_sc": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 95,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 90,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 91,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 79,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" >= (SELECT \"cte2_2\".\"c2\" AS \"cnt\" FROM \"cte2\" AS \"cte2_2\" ORDER BY \"cnt\" DESC LIMIT 1 OFFSET 4)), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", RANK() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c4\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c4\" IS NULL) SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte4\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte3\".\"c1\" = \"cte4\".\"c1\" AND \"cte4\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", DENSE_RANK() OVER (ORDER BY \"cte1\".\"c2\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" <= 5), \"cte4\" AS (SELECT \"schools\".\"county\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"satscores\".\"avgscrread\" AS \"c3\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"virtual\" = 'F' AND NOT \"satscores\".\"avgscrread\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte5\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", MAX(\"cte4\".\"c3\") AS \"c2\" FROM \"cte4\" AS \"cte4\" GROUP BY \"cte4\".\"c1\"), \"cte6\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", \"cte4\".\"c2\" AS \"c2\" FROM \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE \"cte4\".\"c1\" = \"cte5\".\"c1\" AND \"cte4\".\"c3\" = \"cte5\".\"c2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte6\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte6\" AS \"cte6\" ON \"cte3\".\"c1\" = \"cte6\".\"c1\"",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "56725040127043",
+       "NCESDist": "0626460",
+       "NCESSchool": "13069",
+       "StatusType": "Active",
+       "County": "Ventura",
+       "District": "Mupu Elementary",
+       "School": "Academy of Arts and Sciences: Thousand Oaks & Simi Valley",
+       "Street": "850 Hampshire Road Suite P",
+       "StreetAbr": "850 Hampshire Rd. Ste. P",
+       "City": "Westlake Village",
+       "Zip": "91361-2813",
+       "State": "CA",
+       "MailStreet": "850 Hampshire Road Suite P",
+       "MailStrAbr": "850 Hampshire Rd. Ste. P",
+       "MailCity": "Westlake Village",
+       "MailZip": "91361-2813",
+       "MailState": "CA",
+       "Phone": "(855) 937-4227",
+       "Ext": null,
+       "Website": "www.aascalifornia.org",
+       "OpenDate": "2012-08-15",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "1455",
+       "FundingType": "Directly funded",
+       "DOC": "52",
+       "DOCType": "Elementary School District",
+       "SOC": "65",
+       "SOCType": "K-12 Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "ELEMHIGH",
+       "EILName": "Elementary-High Combination",
+       "GSoffered": "K-12",
+       "GSserved": "K-12",
+       "Virtual": "F",
+       "Magnet": 0,
+       "Latitude": 34.155695,
+       "Longitude": -118.83089,
+       "AdmFName1": "JJ",
+       "AdmLName1": "Lewis",
+       "AdmEmail1": "jj.lewis@aascalifornia.org",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-10-11"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.5
+ },
+ "pair": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 88,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 76,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 81,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 86,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" >= (SELECT \"cte2_2\".\"c2\" AS \"cnt\" FROM \"cte2\" AS \"cte2_2\" ORDER BY \"cnt\" DESC LIMIT 1 OFFSET 4)), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", RANK() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c4\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c4\" IS NULL) SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte4\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte3\".\"c1\" = \"cte4\".\"c1\" AND \"cte4\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", DENSE_RANK() OVER (ORDER BY \"cte1\".\"c2\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" <= 5), \"cte4\" AS (SELECT \"schools\".\"county\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"satscores\".\"avgscrread\" AS \"c3\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"virtual\" = 'F' AND NOT \"satscores\".\"avgscrread\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte5\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", MAX(\"cte4\".\"c3\") AS \"c2\" FROM \"cte4\" AS \"cte4\" GROUP BY \"cte4\".\"c1\"), \"cte6\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", \"cte4\".\"c2\" AS \"c2\" FROM \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE \"cte4\".\"c1\" = \"cte5\".\"c1\" AND \"cte4\".\"c3\" = \"cte5\".\"c2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte6\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte6\" AS \"cte6\" ON \"cte3\".\"c1\" = \"cte6\".\"c1\"",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "56725040127043",
+       "NCESDist": "0626460",
+       "NCESSchool": "13069",
+       "StatusType": "Active",
+       "County": "Ventura",
+       "District": "Mupu Elementary",
+       "School": "Academy of Arts and Sciences: Thousand Oaks & Simi Valley",
+       "Street": "850 Hampshire Road Suite P",
+       "StreetAbr": "850 Hampshire Rd. Ste. P",
+       "City": "Westlake Village",
+       "Zip": "91361-2813",
+       "State": "CA",
+       "MailStreet": "850 Hampshire Road Suite P",
+       "MailStrAbr": "850 Hampshire Rd. Ste. P",
+       "MailCity": "Westlake Village",
+       "MailZip": "91361-2813",
+       "MailState": "CA",
+       "Phone": "(855) 937-4227",
+       "Ext": null,
+       "Website": "www.aascalifornia.org",
+       "OpenDate": "2012-08-15",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "1455",
+       "FundingType": "Directly funded",
+       "DOC": "52",
+       "DOCType": "Elementary School District",
+       "SOC": "65",
+       "SOCType": "K-12 Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "ELEMHIGH",
+       "EILName": "Elementary-High Combination",
+       "GSoffered": "K-12",
+       "GSserved": "K-12",
+       "Virtual": "F",
+       "Magnet": 0,
+       "Latitude": 34.155695,
+       "Longitude": -118.83089,
+       "AdmFName1": "JJ",
+       "AdmLName1": "Lewis",
+       "AdmEmail1": "jj.lewis@aascalifornia.org",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-10-11"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.4
+ },
+ "no_site": {
+  "sql": "WITH v AS (SELECT s.CDSCode AS cds, s.County AS County, s.School AS School, t.AvgScrRead AS AvgScrRead FROM schools s LEFT JOIN satscores t ON t.cds = s.CDSCode WHERE s.Virtual = 'F'), c AS (SELECT County, COUNT(*) AS cnt FROM v GROUP BY County), top AS (SELECT County, cnt FROM c WHERE cnt >= (SELECT cnt FROM c ORDER BY cnt DESC LIMIT 1 OFFSET 4)), best AS (SELECT County, School, RANK() OVER (PARTITION BY County ORDER BY AvgScrRead DESC) AS rk FROM v WHERE AvgScrRead IS NOT NULL) SELECT top.County AS county, top.cnt AS exclusively_virtual_schools, COALESCE(b.School, 'None') AS top_reading_school FROM top LEFT JOIN best b ON b.County = top.County AND b.rk = 1 ORDER BY top.cnt DESC, top.County, b.School",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 66,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 75,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 91,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 80,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" >= (SELECT \"cte2_2\".\"c2\" AS \"cnt\" FROM \"cte2\" AS \"cte2_2\" ORDER BY \"cnt\" DESC LIMIT 1 OFFSET 4)), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", RANK() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c4\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c4\" IS NULL) SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte4\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte3\".\"c1\" = \"cte4\".\"c1\" AND \"cte4\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", DENSE_RANK() OVER (ORDER BY \"cte1\".\"c2\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" <= 5), \"cte4\" AS (SELECT \"schools\".\"county\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"satscores\".\"avgscrread\" AS \"c3\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"virtual\" = 'F' AND NOT \"satscores\".\"avgscrread\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte5\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", MAX(\"cte4\".\"c3\") AS \"c2\" FROM \"cte4\" AS \"cte4\" GROUP BY \"cte4\".\"c1\"), \"cte6\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", \"cte4\".\"c2\" AS \"c2\" FROM \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE \"cte4\".\"c1\" = \"cte5\".\"c1\" AND \"cte4\".\"c3\" = \"cte5\".\"c2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte6\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte6\" AS \"cte6\" ON \"cte3\".\"c1\" = \"cte6\".\"c1\"",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "56725040127043",
+       "NCESDist": "0626460",
+       "NCESSchool": "13069",
+       "StatusType": "Active",
+       "County": "Ventura",
+       "District": "Mupu Elementary",
+       "School": "Academy of Arts and Sciences: Thousand Oaks & Simi Valley",
+       "Street": "850 Hampshire Road Suite P",
+       "StreetAbr": "850 Hampshire Rd. Ste. P",
+       "City": "Westlake Village",
+       "Zip": "91361-2813",
+       "State": "CA",
+       "MailStreet": "850 Hampshire Road Suite P",
+       "MailStrAbr": "850 Hampshire Rd. Ste. P",
+       "MailCity": "Westlake Village",
+       "MailZip": "91361-2813",
+       "MailState": "CA",
+       "Phone": "(855) 937-4227",
+       "Ext": null,
+       "Website": "www.aascalifornia.org",
+       "OpenDate": "2012-08-15",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "1455",
+       "FundingType": "Directly funded",
+       "DOC": "52",
+       "DOCType": "Elementary School District",
+       "SOC": "65",
+       "SOCType": "K-12 Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "ELEMHIGH",
+       "EILName": "Elementary-High Combination",
+       "GSoffered": "K-12",
+       "GSserved": "K-12",
+       "Virtual": "F",
+       "Magnet": 0,
+       "Latitude": 34.155695,
+       "Longitude": -118.83089,
+       "AdmFName1": "JJ",
+       "AdmLName1": "Lewis",
+       "AdmEmail1": "jj.lewis@aascalifornia.org",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-10-11"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.4
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT COALESCE((SELECT \"cte1\".\"c2\" AS \"n\" FROM \"cte1\" AS \"cte1\" ORDER BY \"n\" DESC LIMIT 1 OFFSET 4), 0) AS \"c1\"), \"cte3\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c2\" >= \"cte2\".\"c1\"), \"cte4\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte5\" AS (SELECT \"cte4\".\"c2\" AS \"c1\", MAX(\"cte4\".\"c4\") AS \"c2\" FROM \"cte4\" AS \"cte4\" WHERE NOT \"cte4\".\"c4\" IS NULL GROUP BY \"cte4\".\"c2\") SELECT \"cte3\".\"c1\" AS \"county\", \"cte3\".\"c2\" AS \"n\", \"cte4\".\"c3\" AS \"school\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (\"cte3\".\"c1\" = \"cte4\".\"c2\" AND \"cte3\".\"c1\" = \"cte5\".\"c1\") AND \"cte4\".\"c4\" = \"cte5\".\"c2\" UNION ALL SELECT \"cte3\".\"c1\" AS \"county\", \"cte3\".\"c2\" AS \"n\", 'None' AS \"None\" FROM \"cte3\" AS \"cte3\" WHERE NOT \"cte3\".\"c1\" IN (SELECT \"cte5\".\"c1\" AS \"county\" FROM \"cte5\" AS \"cte5\") ORDER BY \"n\" DESC, \"county\", \"school\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" >= (SELECT \"cte2_2\".\"c2\" AS \"cnt\" FROM \"cte2\" AS \"cte2_2\" ORDER BY \"cnt\" DESC LIMIT 1 OFFSET 4)), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", RANK() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c4\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE NOT \"cte1\".\"c4\" IS NULL) SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte4\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte3\".\"c1\" = \"cte4\".\"c1\" AND \"cte4\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT \"cte2\".\"c2\" AS \"c1\" FROM \"cte2\" AS \"cte2\" ORDER BY \"cte2\".\"c2\" DESC LIMIT 5) AS \"d1\")) SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte1\".\"c3\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c2\" = \"cte3\".\"c1\" AND \"cte1\".\"c4\" = (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\" WHERE \"cte1_2\".\"c2\" = \"cte3\".\"c1\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT \"cte2\".\"c2\" AS \"c1\" FROM \"cte2\" AS \"cte2\" ORDER BY \"cte2\".\"c2\" DESC LIMIT 5) AS \"d1\")) SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte1\".\"c3\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c2\" = \"cte3\".\"c1\" AND \"cte1\".\"c4\" = (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\" WHERE \"cte1_2\".\"c2\" = \"cte3\".\"c1\")",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT COALESCE((SELECT \"cte1\".\"c2\" AS \"n\" FROM \"cte1\" AS \"cte1\" ORDER BY \"n\" DESC LIMIT 1 OFFSET 4), 0) AS \"c1\"), \"cte3\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c2\" >= \"cte2\".\"c1\"), \"cte4\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte5\" AS (SELECT \"cte4\".\"c2\" AS \"c1\", MAX(\"cte4\".\"c4\") AS \"c2\" FROM \"cte4\" AS \"cte4\" WHERE NOT \"cte4\".\"c4\" IS NULL GROUP BY \"cte4\".\"c2\") SELECT \"cte3\".\"c1\" AS \"county\", \"cte3\".\"c2\" AS \"n\", \"cte4\".\"c3\" AS \"school\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (\"cte3\".\"c1\" = \"cte4\".\"c2\" AND \"cte3\".\"c1\" = \"cte5\".\"c1\") AND \"cte4\".\"c4\" = \"cte5\".\"c2\" UNION ALL SELECT \"cte3\".\"c1\" AS \"county\", \"cte3\".\"c2\" AS \"n\", 'None' AS \"None\" FROM \"cte3\" AS \"cte3\" WHERE NOT \"cte3\".\"c1\" IN (SELECT \"cte5\".\"c1\" AS \"county\" FROM \"cte5\" AS \"cte5\") ORDER BY \"n\" DESC, \"county\", \"school\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT COALESCE((SELECT \"cte1\".\"c2\" AS \"n\" FROM \"cte1\" AS \"cte1\" ORDER BY \"n\" DESC LIMIT 1 OFFSET 4), 0) AS \"c1\"), \"cte3\" A",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT COALESCE((SELECT \"cte1\".\"c2\" AS \"n\" FROM \"cte1\" AS \"cte1\" ORDER BY \"n\" DESC LIMIT 1 OFFSET 4), 0) AS \"c1\"), \"cte3\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c2\" >= \"cte2\".\"c1\"), \"cte4\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte5\" AS (SELECT \"cte4\".\"c2\" AS \"c1\", MAX(\"cte4\".\"c4\") AS \"c2\" FROM \"cte4\" AS \"cte4\" WHERE NOT \"cte4\".\"c4\" IS NULL GROUP BY \"cte4\".\"c2\") SELECT \"cte3\".\"c1\" AS \"county\", \"cte3\".\"c2\" AS \"n\", \"cte4\".\"c3\" AS \"school\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (\"cte3\".\"c1\" = \"cte4\".\"c2\" AND \"cte3\".\"c1\" = \"cte5\".\"c1\") AND \"cte4\".\"c4\" = \"cte5\".\"c2\" UNION ALL SELECT \"cte3\".\"c1\" AS \"county\", \"cte3\".\"c2\" AS \"n\", 'None' AS \"None\" FROM \"cte3\" AS \"cte3\" WHERE NOT \"cte3\".\"c1\" IN (SELECT \"cte5\".\"c1\" AS \"county\" FROM \"cte5\" AS \"cte5\") ORDER BY \"n\" DESC, \"county\", \"school\"",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F'), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT \"cte2\".\"c2\" AS \"c1\" FROM \"cte2\" AS \"cte2\" ORDER BY \"cte2\".\"c2\" DESC LIMIT 5) AS \"d1\")), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", \"satscores\".\"avgscrread\" AS \"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE NOT \"satscores\".\"avgscrread\" IS NULL AND \"cte1\".\"c1\" = \"satscores\".\"cds\"), \"cte5\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", MAX(\"cte4\".\"c3\") AS \"c2\" FROM \"cte4\" AS \"cte4\" GROUP BY \"cte4\".\"c1\"), \"cte6\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", \"cte4\".\"c2\" AS \"c2\" FROM \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE \"cte4\".\"c1\" = \"cte5\".\"c1\" AND \"cte4\".\"c3\" = \"cte5\".\"c2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte6\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte6\" AS \"cte6\" ON \"cte3\".\"c1\" = \"cte6\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT COALESCE((SELECT \"cte1\".\"c2\" AS \"n\" FROM \"cte1\" AS \"cte1\" ORDER BY \"n\" DESC LIMIT 1 OFFSET 4), 0) AS \"c1\"), \"cte3\" A",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT COALESCE((SELECT \"cte1\".\"c2\" AS \"n\" FROM \"cte1\" AS \"cte1\" ORDER BY \"n\" DESC LIMIT 1 OFFSET 4), 0) AS \"c1\"), \"cte3\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c2\" >= \"cte2\".\"c1\"), \"cte4\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"county\" AS \"c2\", \"schools\".\"school\" AS \"c3\", \"satscores\".\"avgscrread\" AS \"c4\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"virtual\" = 'F'), \"cte5\" AS (SELECT \"cte4\".\"c2\" AS \"c1\", MAX(\"cte4\".\"c4\") AS \"c2\" FROM \"cte4\" AS \"cte4\" WHERE NOT \"cte4\".\"c4\" IS NULL GROUP BY \"cte4\".\"c2\") SELECT \"cte3\".\"c1\" AS \"county\", \"cte3\".\"c2\" AS \"n\", \"cte4\".\"c3\" AS \"school\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (\"cte3\".\"c1\" = \"cte4\".\"c2\" AND \"cte3\".\"c1\" = \"cte5\".\"c1\") AND \"cte4\".\"c4\" = \"cte5\".\"c2\" UNION ALL SELECT \"cte3\".\"c1\" AS \"county\", \"cte3\".\"c2\" AS \"n\", 'None' AS \"None\" FROM \"cte3\" AS \"cte3\" WHERE NOT \"cte3\".\"c1\" IN (SELECT \"cte5\".\"c1\" AS \"county\" FROM \"cte5\" AS \"cte5\") ORDER BY \"n\" DESC, \"county\", \"school\"",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"county\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"virtual\" = 'F' GROUP BY \"schools\".\"county\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", DENSE_RANK() OVER (ORDER BY \"cte1\".\"c2\" DESC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" <= 5), \"cte4\" AS (SELECT \"schools\".\"county\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"satscores\".\"avgscrread\" AS \"c3\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"virtual\" = 'F' AND NOT \"satscores\".\"avgscrread\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte5\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", MAX(\"cte4\".\"c3\") AS \"c2\" FROM \"cte4\" AS \"cte4\" GROUP BY \"cte4\".\"c1\"), \"cte6\" AS (SELECT \"cte4\".\"c1\" AS \"c1\", \"cte4\".\"c2\" AS \"c2\" FROM \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE \"cte4\".\"c1\" = \"cte5\".\"c1\" AND \"cte4\".\"c3\" = \"cte5\".\"c2\") SELECT \"cte3\".\"c1\", \"cte3\".\"c2\", COALESCE(\"cte6\".\"c2\", 'None') FROM \"cte3\" AS \"cte3\" LEFT JOIN \"cte6\" AS \"cte6\" ON \"cte3\".\"c1\" = \"cte6\".\"c1\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 0.1
+ }
+}

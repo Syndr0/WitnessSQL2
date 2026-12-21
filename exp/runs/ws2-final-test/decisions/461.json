@@ -1,0 +1,302 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0', '0.00');",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0');",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE p.Admission = '-' AND (l.RNP = '-' OR (l.RNP GLOB '*[0-9]*' AND CAST(l.RNP AS REAL) = 0.0))",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.Admission = '-' AND l.RNP IN ('-', '0', '0.0')",
+  "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0', '0.00');",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0', '0.00');",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0', '0.00');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 256,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 238,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `\"laboratory\".\"rnp\" = '-' OR (\"laboratory\".\"rnp\" GLOB '*[0-9]*' AND 0.0 = CAST(\"laboratory\".\"rnp\" AS REAL))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `\"laboratory\".\"rnp\" IN ('-', '0', '0.0')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 312,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 337,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.2
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0', '0.00');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 251,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 327,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.6
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0', '0.00');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0')) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0')) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `\"laboratory\".\"rnp\" = '-' OR (\"laboratory\".\"rnp\" GLOB '*[0-9]*' AND 0.0 = CAST(\"laboratory\".\"rnp\" AS REAL))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND (\"laboratory\".\"rnp\" = '-' OR (\"laboratory\".\"rnp\" GLOB '*[0-9]*' AND 0.0 = CAST(\"laboratory\".\"rnp\" AS REAL)))) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND (\"laboratory\".\"rnp\" = '-' OR (\"laboratory\".\"rnp\" GLOB '*[0-9]*' AND 0.0 = CAST(\"laboratory\".\"rnp\" AS REAL)))) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `\"laboratory\".\"rnp\" IN ('-', '0', '0.0')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND \"laboratory\".\"rnp\" IN ('-', '0', '0.0')) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.3
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.Admission = '-' AND TRIM(l.RNP) IN ('-', '0', '0.0', '0.00');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `\"laboratory\".\"rnp\" = '-' OR (\"laboratory\".\"rnp\" GLOB '*[0-9]*' AND 0.0 = CAST(\"laboratory\".\"rnp\" AS REAL))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')` versus `\"laboratory\".\"rnp\" IN ('-', '0', '0.0')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"patient\".\"admission\" = '-' AND TRIM(\"laboratory\".\"rnp\") IN ('-', '0', '0.0', '0.00')) AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

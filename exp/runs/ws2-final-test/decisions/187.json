@@ -1,0 +1,1112 @@
+{
+ "candidates": [
+  "WITH mp AS (SELECT m.country_id, m.home_player_1 AS pid FROM Match m UNION ALL SELECT m.country_id, m.home_player_2 FROM Match m UNION ALL SELECT m.country_id, m.home_player_3 FROM Match m UNION ALL SELECT m.country_id, m.home_player_4 FROM Match m UNION ALL SELECT m.country_id, m.home_player_5 FROM Match m UNION ALL SELECT m.country_id, m.home_player_6 FROM Match m UNION ALL SELECT m.country_id, m.home_player_7 FROM Match m UNION ALL SELECT m.country_id, m.home_player_8 FROM Match m UNION ALL SELECT m.country_id, m.home_player_9 FROM Match m UNION ALL SELECT m.country_id, m.home_player_10 FROM Match m UNION ALL SELECT m.country_id, m.home_player_11 FROM Match m UNION ALL SELECT m.country_id, m.away_player_1 FROM Match m UNION ALL SELECT m.country_id, m.away_player_2 FROM Match m UNION ALL SELECT m.country_id, m.away_player_3 FROM Match m UNION ALL SELECT m.country_id, m.away_player_4 FROM Match m UNION ALL SELECT m.country_id, m.away_player_5 FROM Match m UNION ALL SELECT m.country_id, m.away_player_6 FROM Match m UNION ALL SELECT m.country_id, m.away_player_7 FROM Match m UNION ALL SELECT m.country_id, m.away_player_8 FROM Match m UNION ALL SELECT m.country_id, m.away_player_9 FROM Match m UNION ALL SELECT m.country_id, m.away_player_10 FROM Match m UNION ALL SELECT m.country_id, m.away_player_11 FROM Match m), cp AS (SELECT DISTINCT mp.country_id, mp.pid FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160 AND mp.pid IS NOT NULL), cnt AS (SELECT c.id, c.name, COUNT(cp.pid) AS n FROM Country c LEFT JOIN cp ON cp.country_id = c.id GROUP BY c.id, c.name) SELECT name FROM cnt WHERE n = (SELECT MIN(n) FROM cnt);",
+  "WITH mp AS (SELECT country_id, home_player_1 AS pid FROM Match UNION ALL SELECT country_id, home_player_2 FROM Match UNION ALL SELECT country_id, home_player_3 FROM Match UNION ALL SELECT country_id, home_player_4 FROM Match UNION ALL SELECT country_id, home_player_5 FROM Match UNION ALL SELECT country_id, home_player_6 FROM Match UNION ALL SELECT country_id, home_player_7 FROM Match UNION ALL SELECT country_id, home_player_8 FROM Match UNION ALL SELECT country_id, home_player_9 FROM Match UNION ALL SELECT country_id, home_player_10 FROM Match UNION ALL SELECT country_id, home_player_11 FROM Match UNION ALL SELECT country_id, away_player_1 FROM Match UNION ALL SELECT country_id, away_player_2 FROM Match UNION ALL SELECT country_id, away_player_3 FROM Match UNION ALL SELECT country_id, away_player_4 FROM Match UNION ALL SELECT country_id, away_player_5 FROM Match UNION ALL SELECT country_id, away_player_6 FROM Match UNION ALL SELECT country_id, away_player_7 FROM Match UNION ALL SELECT country_id, away_player_8 FROM Match UNION ALL SELECT country_id, away_player_9 FROM Match UNION ALL SELECT country_id, away_player_10 FROM Match UNION ALL SELECT country_id, away_player_11 FROM Match), light AS (SELECT player_api_id FROM Player WHERE weight <= 160), cnt AS (SELECT c.id AS country_id, c.name AS name, COUNT(DISTINCT mp.pid) AS n FROM Country c JOIN Match m ON m.country_id = c.id LEFT JOIN mp ON mp.country_id = c.id AND mp.pid IN (SELECT player_api_id FROM light) GROUP BY c.id, c.name) SELECT name FROM cnt WHERE n = (SELECT MIN(n) FROM cnt);",
+  "WITH mp AS (SELECT m.country_id AS cid, m.home_player_1 AS pid FROM Match m UNION ALL SELECT m.country_id, m.home_player_2 FROM Match m UNION ALL SELECT m.country_id, m.home_player_3 FROM Match m UNION ALL SELECT m.country_id, m.home_player_4 FROM Match m UNION ALL SELECT m.country_id, m.home_player_5 FROM Match m UNION ALL SELECT m.country_id, m.home_player_6 FROM Match m UNION ALL SELECT m.country_id, m.home_player_7 FROM Match m UNION ALL SELECT m.country_id, m.home_player_8 FROM Match m UNION ALL SELECT m.country_id, m.home_player_9 FROM Match m UNION ALL SELECT m.country_id, m.home_player_10 FROM Match m UNION ALL SELECT m.country_id, m.home_player_11 FROM Match m UNION ALL SELECT m.country_id, m.away_player_1 FROM Match m UNION ALL SELECT m.country_id, m.away_player_2 FROM Match m UNION ALL SELECT m.country_id, m.away_player_3 FROM Match m UNION ALL SELECT m.country_id, m.away_player_4 FROM Match m UNION ALL SELECT m.country_id, m.away_player_5 FROM Match m UNION ALL SELECT m.country_id, m.away_player_6 FROM Match m UNION ALL SELECT m.country_id, m.away_player_7 FROM Match m UNION ALL SELECT m.country_id, m.away_player_8 FROM Match m UNION ALL SELECT m.country_id, m.away_player_9 FROM Match m UNION ALL SELECT m.country_id, m.away_player_10 FROM Match m UNION ALL SELECT m.country_id, m.away_player_11 FROM Match m), cnt AS (SELECT c.name AS country, COUNT(DISTINCT p.player_api_id) AS n FROM Country c LEFT JOIN mp ON mp.cid = c.id LEFT JOIN Player p ON p.player_api_id = mp.pid AND p.weight <= 160 GROUP BY c.name) SELECT country FROM cnt WHERE n = (SELECT MIN(n) FROM cnt)",
+  "WITH mp AS (SELECT country_id, home_player_1 AS pid FROM Match UNION ALL SELECT country_id, home_player_2 FROM Match UNION ALL SELECT country_id, home_player_3 FROM Match UNION ALL SELECT country_id, home_player_4 FROM Match UNION ALL SELECT country_id, home_player_5 FROM Match UNION ALL SELECT country_id, home_player_6 FROM Match UNION ALL SELECT country_id, home_player_7 FROM Match UNION ALL SELECT country_id, home_player_8 FROM Match UNION ALL SELECT country_id, home_player_9 FROM Match UNION ALL SELECT country_id, home_player_10 FROM Match UNION ALL SELECT country_id, home_player_11 FROM Match UNION ALL SELECT country_id, away_player_1 FROM Match UNION ALL SELECT country_id, away_player_2 FROM Match UNION ALL SELECT country_id, away_player_3 FROM Match UNION ALL SELECT country_id, away_player_4 FROM Match UNION ALL SELECT country_id, away_player_5 FROM Match UNION ALL SELECT country_id, away_player_6 FROM Match UNION ALL SELECT country_id, away_player_7 FROM Match UNION ALL SELECT country_id, away_player_8 FROM Match UNION ALL SELECT country_id, away_player_9 FROM Match UNION ALL SELECT country_id, away_player_10 FROM Match UNION ALL SELECT country_id, away_player_11 FROM Match), lp AS (SELECT mp.country_id, COUNT(DISTINCT mp.pid) AS n FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160 GROUP BY mp.country_id), cnt AS (SELECT c.id, c.name, COALESCE(lp.n, 0) AS n FROM Country c LEFT JOIN lp ON lp.country_id = c.id) SELECT name, n FROM cnt WHERE n = (SELECT MIN(n) FROM cnt)",
+  "WITH mp AS (SELECT m.country_id, m.home_player_1 AS pid FROM Match m UNION ALL SELECT m.country_id, m.home_player_2 FROM Match m UNION ALL SELECT m.country_id, m.home_player_3 FROM Match m UNION ALL SELECT m.country_id, m.home_player_4 FROM Match m UNION ALL SELECT m.country_id, m.home_player_5 FROM Match m UNION ALL SELECT m.country_id, m.home_player_6 FROM Match m UNION ALL SELECT m.country_id, m.home_player_7 FROM Match m UNION ALL SELECT m.country_id, m.home_player_8 FROM Match m UNION ALL SELECT m.country_id, m.home_player_9 FROM Match m UNION ALL SELECT m.country_id, m.home_player_10 FROM Match m UNION ALL SELECT m.country_id, m.home_player_11 FROM Match m UNION ALL SELECT m.country_id, m.away_player_1 FROM Match m UNION ALL SELECT m.country_id, m.away_player_2 FROM Match m UNION ALL SELECT m.country_id, m.away_player_3 FROM Match m UNION ALL SELECT m.country_id, m.away_player_4 FROM Match m UNION ALL SELECT m.country_id, m.away_player_5 FROM Match m UNION ALL SELECT m.country_id, m.away_player_6 FROM Match m UNION ALL SELECT m.country_id, m.away_player_7 FROM Match m UNION ALL SELECT m.country_id, m.away_player_8 FROM Match m UNION ALL SELECT m.country_id, m.away_player_9 FROM Match m UNION ALL SELECT m.country_id, m.away_player_10 FROM Match m UNION ALL SELECT m.country_id, m.away_player_11 FROM Match m), light AS (SELECT mp.country_id, mp.pid FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160), counts AS (SELECT c.name AS name, COUNT(DISTINCT l.pid) AS n FROM Country c JOIN light l ON l.country_id = c.id GROUP BY c.name) SELECT name FROM counts WHERE n = (SELECT MIN(n) FROM counts);"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   4
+  ],
+  [
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "WITH mp AS (SELECT m.country_id, m.home_player_1 AS pid FROM Match m UNION ALL SELECT m.country_id, m.home_player_2 FROM Match m UNION ALL SELECT m.country_id, m.home_player_3 FROM Match m UNION ALL SELECT m.country_id, m.home_player_4 FROM Match m UNION ALL SELECT m.country_id, m.home_player_5 FROM Match m UNION ALL SELECT m.country_id, m.home_player_6 FROM Match m UNION ALL SELECT m.country_id, m.home_player_7 FROM Match m UNION ALL SELECT m.country_id, m.home_player_8 FROM Match m UNION ALL SELECT m.country_id, m.home_player_9 FROM Match m UNION ALL SELECT m.country_id, m.home_player_10 FROM Match m UNION ALL SELECT m.country_id, m.home_player_11 FROM Match m UNION ALL SELECT m.country_id, m.away_player_1 FROM Match m UNION ALL SELECT m.country_id, m.away_player_2 FROM Match m UNION ALL SELECT m.country_id, m.away_player_3 FROM Match m UNION ALL SELECT m.country_id, m.away_player_4 FROM Match m UNION ALL SELECT m.country_id, m.away_player_5 FROM Match m UNION ALL SELECT m.country_id, m.away_player_6 FROM Match m UNION ALL SELECT m.country_id, m.away_player_7 FROM Match m UNION ALL SELECT m.country_id, m.away_player_8 FROM Match m UNION ALL SELECT m.country_id, m.away_player_9 FROM Match m UNION ALL SELECT m.country_id, m.away_player_10 FROM Match m UNION ALL SELECT m.country_id, m.away_player_11 FROM Match m), cp AS (SELECT DISTINCT mp.country_id, mp.pid FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160 AND mp.pid IS NOT NULL), cnt AS (SELECT c.id, c.name, COUNT(cp.pid) AS n FROM Country c LEFT JOIN cp ON cp.country_id = c.id GROUP BY c.id, c.name) SELECT name FROM cnt WHERE n = (SELECT MIN(n) FROM cnt);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH mp AS (SELECT country_id, home_player_1 AS pid FROM Match UNION ALL SELECT country_id, home_player_2 FROM Match UNION ALL SELECT country_id, home_player_3 FROM Match UNION ALL SELECT country_id, home_player_4 FROM Match UNION ALL SELECT country_id, home_player_5 FROM Match UNION ALL SELECT country_id, home_player_6 FROM Match UNION ALL SELECT country_id, home_player_7 FROM Match UNION ALL SELECT country_id, home_player_8 FROM Match UNION ALL SELECT country_id, home_player_9 FROM Match UNION ALL SELECT country_id, home_player_10 FROM Match UNION ALL SELECT country_id, home_player_11 FROM Match UNION ALL SELECT country_id, away_player_1 FROM Match UNION ALL SELECT country_id, away_player_2 FROM Match UNION ALL SELECT country_id, away_player_3 FROM Match UNION ALL SELECT country_id, away_player_4 FROM Match UNION ALL SELECT country_id, away_player_5 FROM Match UNION ALL SELECT country_id, away_player_6 FROM Match UNION ALL SELECT country_id, away_player_7 FROM Match UNION ALL SELECT country_id, away_player_8 FROM Match UNION ALL SELECT country_id, away_player_9 FROM Match UNION ALL SELECT country_id, away_player_10 FROM Match UNION ALL SELECT country_id, away_player_11 FROM Match), lp AS (SELECT mp.country_id, COUNT(DISTINCT mp.pid) AS n FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160 GROUP BY mp.country_id), cnt AS (SELECT c.id, c.name, COALESCE(lp.n, 0) AS n FROM Country c LEFT JOIN lp ON lp.country_id = c.id) SELECT name, n FROM cnt WHERE n = (SELECT MIN(n) FROM cnt)",
+  "index": 3
+ },
+ "dr": {
+  "sql": "WITH mp AS (SELECT country_id, home_player_1 AS pid FROM Match UNION ALL SELECT country_id, home_player_2 FROM Match UNION ALL SELECT country_id, home_player_3 FROM Match UNION ALL SELECT country_id, home_player_4 FROM Match UNION ALL SELECT country_id, home_player_5 FROM Match UNION ALL SELECT country_id, home_player_6 FROM Match UNION ALL SELECT country_id, home_player_7 FROM Match UNION ALL SELECT country_id, home_player_8 FROM Match UNION ALL SELECT country_id, home_player_9 FROM Match UNION ALL SELECT country_id, home_player_10 FROM Match UNION ALL SELECT country_id, home_player_11 FROM Match UNION ALL SELECT country_id, away_player_1 FROM Match UNION ALL SELECT country_id, away_player_2 FROM Match UNION ALL SELECT country_id, away_player_3 FROM Match UNION ALL SELECT country_id, away_player_4 FROM Match UNION ALL SELECT country_id, away_player_5 FROM Match UNION ALL SELECT country_id, away_player_6 FROM Match UNION ALL SELECT country_id, away_player_7 FROM Match UNION ALL SELECT country_id, away_player_8 FROM Match UNION ALL SELECT country_id, away_player_9 FROM Match UNION ALL SELECT country_id, away_player_10 FROM Match UNION ALL SELECT country_id, away_player_11 FROM Match), lp AS (SELECT mp.country_id, COUNT(DISTINCT mp.pid) AS n FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160 GROUP BY mp.country_id), cnt AS (SELECT c.id, c.name, COALESCE(lp.n, 0) AS n FROM Country c LEFT JOIN lp ON lp.country_id = c.id) SELECT name, n FROM cnt WHERE n = (SELECT MIN(n) FROM cnt)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 59044,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\"` versus `\"cte1\".\"c2\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 3760,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ],
+     "league": [
+      {
+       "id": 4769,
+       "country_id": 4769,
+       "name": "France Ligue 1"
+      }
+     ],
+     "match": [
+      {
+       "id": 4888,
+       "country_id": 4769,
+       "league_id": 4769,
+       "season": "2008/2009",
+       "stage": 2,
+       "date": "2008-08-16 00:00:00",
+       "match_api_id": 483148,
+       "home_team_api_id": 9941,
+       "away_team_api_id": 9746,
+       "home_team_goal": 2,
+       "away_team_goal": 1,
+       "home_player_X1": 1,
+       "home_player_X2": 2,
+       "home_player_X3": 4,
+       "home_player_X4": 6,
+       "home_player_X5": 8,
+       "home_player_X6": 2,
+       "home_player_X7": 4,
+       "home_player_X8": 6,
+       "home_player_X9": 8,
+       "home_player_X10": 4,
+       "home_player_X11": 6,
+       "away_player_X1": 1,
+       "away_player_X2": 4,
+       "away_player_X3": 6,
+       "away_player_X4": 8,
+       "away_player_X5": 2,
+       "away_player_X6": 2,
+       "away_player_X7": 4,
+       "away_player_X8": 6,
+       "away_player_X9": 8,
+       "away_player_X10": 4,
+       "away_player_X11": 6,
+       "home_player_Y1": 1,
+       "home_player_Y2": 3,
+       "home_player_Y3": 3,
+       "home_player_Y4": 3,
+       "home_player_Y5": 3,
+       "home_player_Y6": 7,
+       "home_player_Y7": 7,
+       "home_player_Y8": 7,
+       "home_player_Y9": 7,
+       "home_player_Y10": 10,
+       "home_player_Y11": 10,
+       "away_player_Y1": 1,
+       "away_player_Y2": 3,
+       "away_player_Y3": 3,
+       "away_player_Y4": 3,
+       "away_player_Y5": 3,
+       "away_player_Y6": 7,
+       "away_player_Y7": 7,
+       "away_player_Y8": 7,
+       "away_player_Y9": 7,
+       "away_player_Y10": 10,
+       "away_player_Y11": 10,
+       "home_player_1": 26168,
+       "home_player_2": 26402,
+       "home_player_3": 26399,
+       "home_player_4": 26253,
+       "home_player_5": 26403,
+       "home_player_6": 26326,
+       "home_player_7": null,
+       "home_player_8": 37791,
+       "home_player_9": 94550,
+       "home_player_10": 40103,
+       "home_player_11": 38098,
+       "away_player_1": 41186,
+       "away_player_2": 38111,
+       "away_player_3": 46447,
+       "away_player_4": 24423,
+       "away_player_5": 71607,
+       "away_player_6": 46651,
+       "away_player_7": 46647,
+       "away_player_8": 46656,
+       "away_player_9": 33108,
+       "away_player_10": 26405,
+       "away_player_11": 46660,
+       "goal": null,
+       "shoton": null,
+       "shotoff": null,
+       "foulcommit": null,
+       "card": null,
+       "cross": null,
+       "corner": null,
+       "possession": null,
+       "B365H": 2.15,
+       "B365D": 3.1,
+       "B365A": 3.6,
+       "BWH": 2.1,
+       "BWD": 3.0,
+       "BWA": 3.45,
+       "IWH": 2.1,
+       "IWD": 2.9,
+       "IWA": 3.4,
+       "LBH": 2.0,
+       "LBD": 2.88,
+       "LBA": 3.6,
+       "PSH": null,
+       "PSD": null,
+       "PSA": null,
+       "WHH": 2.1,
+       "WHD": 2.88,
+       "WHA": 3.3,
+       "SJH": 2.25,
+       "SJD": 2.88,
+       "SJA": 3.25,
+       "VCH": 2.1,
+       "VCD": 3.0,
+       "VCA": 3.4,
+       "GBH": 2.1,
+       "GBD": 3.0,
+       "GBA": 3.6,
+       "BSH": 2.1,
+       "BSD": 2.88,
+       "BSA": 3.5
+      }
+     ],
+     "player": [
+      {
+       "id": 20,
+       "player_api_id": 46447,
+       "player_name": "Abasse Ba",
+       "player_fifa_api_id": 156626,
+       "birthday": "1976-07-12 00:00:00",
+       "height": 187,
+       "weight": 185
+      },
+      {
+       "id": 580,
+       "player_api_id": 46660,
+       "player_name": "Amadou Alassane",
+       "player_fifa_api_id": 179763,
+       "birthday": "1983-04-07 00:00:00",
+       "height": 187,
+       "weight": 168
+      },
+      {
+       "id": 676,
+       "player_api_id": 38098,
+       "player_name": "Andre-Pierre Gignac",
+       "player_fifa_api_id": 153244,
+       "birthday": "1985-12-05 00:00:00",
+       "height": 187,
+       "weight": 185
+      },
+      {
+       "id": 1613,
+       "player_api_id": 26168,
+       "player_name": "Cedric Carrasso",
+       "player_fifa_api_id": 116494,
+       "birthday": "1981-12-30 00:00:00",
+       "height": 187,
+       "weight": 192
+      },
+      {
+       "id": 1806,
+       "player_api_id": 41186,
+       "player_name": "Christophe Revault",
+       "player_fifa_api_id": 117254,
+       "birthday": "1972-03-22 00:00:00",
+       "height": 185,
+       "weight": 194
+      },
+      {
+       "id": 2047,
+       "player_api_id": 24423,
+       "player_name": "Damian Tixier",
+       "player_fifa_api_id": 20525,
+       "birthday": "1980-06-23 00:00:00",
+       "height": 180,
+       "weight": 150
+      },
+      {
+       "id": 2115,
+       "player_api_id": 26399,
+       "player_name": "Daniel Congre",
+       "player_fifa_api_id": 163665,
+       "birthday": "1985-04-05 00:00:00",
+       "height": 185,
+       "weight": 176
+      },
+      {
+       "id": 2154,
+       "player_api_id": 40103,
+       "player_name": "Daniel Omoya Braaten",
+       "player_fifa_api_id": 104702,
+       "birthday": "1982-05-25 00:00:00",
+       "height": 182,
+       "weight": 187
+      },
+      {
+       "id": 3112,
+       "player_api_id": 26326,
+       "player_name": "Etienne Didot",
+       "player_fifa_api_id": 49488,
+       "birthday": "1983-07-24 00:00:00",
+       "height": 175,
+       "weight": 152
+      },
+      {
+       "id": 4576,
+       "player_api_id": 46651,
+       "player_name": "Jamel Ait Ben Idir",
+       "player_fifa_api_id": 53034,
+       "birthday": "1984-01-10 00:00:00",
+       "height": 172,
+       "weight": 165
+      },
+      {
+       "id": 4786,
+       "player_api_id": 46656,
+       "player_name": "Jean-Michel Lesage",
+       "player_fifa_api_id": 3189,
+       "birthday": "1977-05-01 00:00:00",
+       "height": 177,
+       "weight": 161
+      },
+      {
+       "id": 4854,
+       "player_api_id": 38111,
+       "player_name": "Jeremy Henin",
+       "player_fifa_api_id": 11495,
+       "birthday": "1977-11-12 00:00:00",
+       "height": 185,
+       "weight": 172
+      },
+      {
+       "id": 4858,
+       "player_api_id": 26403,
+       "player_name": "Jeremy Mathieu",
+       "player_fifa_api_id": 112316,
+       "birthday": "1983-10-29 00:00:00",
+       "height": 187,
+       "weight": 185
+      },
+      {
+       "id": 7024,
+       "player_api_id": 71607,
+       "player_name": "Massamba Lo Sambou",
+       "player_fifa_api_id": 177016,
+       "birthday": "1986-09-17 00:00:00",
+       "height": 187,
+       "weight": 192
+      },
+      {
+       "id": 7093,
+       "player_api_id": 37791,
+       "player_name": "Mathieu Berson",
+       "player_fifa_api_id": 12326,
+       "birthday": "1980-02-23 00:00:00",
+       "height": 180,
+       "weight": 161
+      },
+      {
+       "id": 7237,
+       "player_api_id": 26253,
+       "player_name": "Mauro Cetto",
+       "player_fifa_api_id": 49485,
+       "birthday": "1982-04-14 00:00:00",
+       "height": 182,
+       "weight": 179
+      },
+      {
+       "id": 7658,
+       "player_api_id": 26402,
+       "player_name": "Mohamed Fofana",
+       "player_fifa_api_id": 173033,
+       "birthday": "1985-03-07 00:00:00",
+       "height": 180,
+       "weight": 165
+      },
+      {
+       "id": 7731,
+       "player_api_id": 94550,
+       "player_name": "Moussa Sissoko",
+       "player_fifa_api_id": 183394,
+       "birthday": "1989-08-16 00:00:00",
+       "height": 187,
+       "weight": 183
+      },
+      {
+       "id": 7938,
+       "player_api_id": 26405,
+       "player_name": "Nicolas Dieuze",
+       "player_fifa_api_id": 41615,
+       "birthday": "1979-02-07 00:00:00",
+       "height": 185,
+       "weight": 181
+      },
+      {
+       "id": 8132,
+       "player_api_id": 46647,
+       "player_name": "Olivier Davidas",
+       "player_fifa_api_id": 139786,
+       "birthday": "1981-11-08 00:00:00",
+       "height": 180,
+       "weight": 161
+      },
+      {
+       "id": 9968,
+       "player_api_id": 33108,
+       "player_name": "Stephane Noro",
+       "player_fifa_api_id": 159048,
+       "birthday": "1979-11-22 00:00:00",
+       "height": 172,
+       "weight": 159
+      }
+     ],
+     "team": [
+      {
+       "id": 9541,
+       "team_api_id": 9746,
+       "team_fifa_api_id": 1738,
+       "team_long_name": "Le Havre AC",
+       "team_short_name": "LEH"
+      },
+      {
+       "id": 9546,
+       "team_api_id": 9941,
+       "team_fifa_api_id": 1809,
+       "team_long_name": "Toulouse FC",
+       "team_short_name": "TOU"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(\"cte2\".\"c2\", 0) AS \"c3\"` versus `COUNT(\"cte2\".\"c2\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 2076,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COUNT(\"cte2\".\"c2\") AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "team": [
+      {
+       "id": 9556,
+       "team_api_id": 9853,
+       "team_fifa_api_id": 1819,
+       "team_long_name": "AS Saint-\u00c9tienne",
+       "team_short_name": "ETI"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"cte3\".\"c2\", \"cte3\".\"c3\"` versus `\"cte3\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 3041,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"cte1\".\"c2\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 59731,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"country\".\"id\", \"country\".\"name\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 57010,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 59648,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" F",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 2832,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE (\"player\".\"weight\" <= 160 AND NOT \"cte1\".\"c2\" IS NULL) AND \"cte1\".\"c2\" = \"player\".\"player_api_id\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COUNT(\"cte2\".\"c2\") AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\" GROUP BY \"country\".\"id\", \"country\".\"name\") SELECT \"cte3\".\"c2\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 291.4
+ },
+ "pair": {
+  "sql": "WITH mp AS (SELECT country_id, home_player_1 AS pid FROM Match UNION ALL SELECT country_id, home_player_2 FROM Match UNION ALL SELECT country_id, home_player_3 FROM Match UNION ALL SELECT country_id, home_player_4 FROM Match UNION ALL SELECT country_id, home_player_5 FROM Match UNION ALL SELECT country_id, home_player_6 FROM Match UNION ALL SELECT country_id, home_player_7 FROM Match UNION ALL SELECT country_id, home_player_8 FROM Match UNION ALL SELECT country_id, home_player_9 FROM Match UNION ALL SELECT country_id, home_player_10 FROM Match UNION ALL SELECT country_id, home_player_11 FROM Match UNION ALL SELECT country_id, away_player_1 FROM Match UNION ALL SELECT country_id, away_player_2 FROM Match UNION ALL SELECT country_id, away_player_3 FROM Match UNION ALL SELECT country_id, away_player_4 FROM Match UNION ALL SELECT country_id, away_player_5 FROM Match UNION ALL SELECT country_id, away_player_6 FROM Match UNION ALL SELECT country_id, away_player_7 FROM Match UNION ALL SELECT country_id, away_player_8 FROM Match UNION ALL SELECT country_id, away_player_9 FROM Match UNION ALL SELECT country_id, away_player_10 FROM Match UNION ALL SELECT country_id, away_player_11 FROM Match), lp AS (SELECT mp.country_id, COUNT(DISTINCT mp.pid) AS n FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160 GROUP BY mp.country_id), cnt AS (SELECT c.id, c.name, COALESCE(lp.n, 0) AS n FROM Country c LEFT JOIN lp ON lp.country_id = c.id) SELECT name, n FROM cnt WHERE n = (SELECT MIN(n) FROM cnt)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" F",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 2733,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE (\"player\".\"weight\" <= 160 AND NOT \"cte1\".\"c2\" IS NULL) AND \"cte1\".\"c2\" = \"player\".\"player_api_id\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COUNT(\"cte2\".\"c2\") AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\" GROUP BY \"country\".\"id\", \"country\".\"name\") SELECT \"cte3\".\"c2\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" F",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 3271,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"country\".\"name\" AS \"c1\", COUNT(DISTINCT \"player\".\"player_api_id\") AS \"c2\" FROM \"country\" AS \"country\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"country\".\"id\" = \"cte1\".\"c1\" LEFT JOIN \"player\" AS \"player\" ON \"cte1\".\"c2\" = \"player\".\"player_api_id\" AND \"player\".\"weight\" <= 160 GROUP BY \"country\".\"name\") SELECT \"cte2\".\"c1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = (SELECT MIN(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" F",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 3028,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\"), \"cte3\" AS (SELECT \"country\".\"name\" AS \"c1\", COUNT(DISTINCT \"cte2\".\"c2\") AS \"c2\" FROM \"country\" AS \"country\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"country\".\"id\" = \"cte2\".\"c1\" GROUP BY \"country\".\"name\") SELECT \"cte3\".\"c1\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c2\" = (SELECT MIN(\"cte3_2\".\"c2\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 4,
+  "seconds": 25.7
+ },
+ "no_witness": {
+  "sql": "WITH mp AS (SELECT country_id, home_player_1 AS pid FROM Match UNION ALL SELECT country_id, home_player_2 FROM Match UNION ALL SELECT country_id, home_player_3 FROM Match UNION ALL SELECT country_id, home_player_4 FROM Match UNION ALL SELECT country_id, home_player_5 FROM Match UNION ALL SELECT country_id, home_player_6 FROM Match UNION ALL SELECT country_id, home_player_7 FROM Match UNION ALL SELECT country_id, home_player_8 FROM Match UNION ALL SELECT country_id, home_player_9 FROM Match UNION ALL SELECT country_id, home_player_10 FROM Match UNION ALL SELECT country_id, home_player_11 FROM Match UNION ALL SELECT country_id, away_player_1 FROM Match UNION ALL SELECT country_id, away_player_2 FROM Match UNION ALL SELECT country_id, away_player_3 FROM Match UNION ALL SELECT country_id, away_player_4 FROM Match UNION ALL SELECT country_id, away_player_5 FROM Match UNION ALL SELECT country_id, away_player_6 FROM Match UNION ALL SELECT country_id, away_player_7 FROM Match UNION ALL SELECT country_id, away_player_8 FROM Match UNION ALL SELECT country_id, away_player_9 FROM Match UNION ALL SELECT country_id, away_player_10 FROM Match UNION ALL SELECT country_id, away_player_11 FROM Match), lp AS (SELECT mp.country_id, COUNT(DISTINCT mp.pid) AS n FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160 GROUP BY mp.country_id), cnt AS (SELECT c.id, c.name, COALESCE(lp.n, 0) AS n FROM Country c LEFT JOIN lp ON lp.country_id = c.id) SELECT name, n FROM cnt WHERE n = (SELECT MIN(n) FROM cnt)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\"` versus `\"cte1\".\"c2\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(\"cte2\".\"c2\", 0) AS \"c3\"` versus `COUNT(\"cte2\".\"c2\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COUNT(\"cte2\".\"c2\") AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte3\".\"c2\", \"cte3\".\"c3\"` versus `\"cte3\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"cte1\".\"c2\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE (\"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\") AND NOT \"cte1\".\"c2\" IS NULL GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"country\".\"id\", \"country\".\"name\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\" GROUP BY \"country\".\"id\", \"country\".\"name\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 26.5
+ },
+ "no_smt": {
+  "sql": "WITH mp AS (SELECT country_id, home_player_1 AS pid FROM Match UNION ALL SELECT country_id, home_player_2 FROM Match UNION ALL SELECT country_id, home_player_3 FROM Match UNION ALL SELECT country_id, home_player_4 FROM Match UNION ALL SELECT country_id, home_player_5 FROM Match UNION ALL SELECT country_id, home_player_6 FROM Match UNION ALL SELECT country_id, home_player_7 FROM Match UNION ALL SELECT country_id, home_player_8 FROM Match UNION ALL SELECT country_id, home_player_9 FROM Match UNION ALL SELECT country_id, home_player_10 FROM Match UNION ALL SELECT country_id, home_player_11 FROM Match UNION ALL SELECT country_id, away_player_1 FROM Match UNION ALL SELECT country_id, away_player_2 FROM Match UNION ALL SELECT country_id, away_player_3 FROM Match UNION ALL SELECT country_id, away_player_4 FROM Match UNION ALL SELECT country_id, away_player_5 FROM Match UNION ALL SELECT country_id, away_player_6 FROM Match UNION ALL SELECT country_id, away_player_7 FROM Match UNION ALL SELECT country_id, away_player_8 FROM Match UNION ALL SELECT country_id, away_player_9 FROM Match UNION ALL SELECT country_id, away_player_10 FROM Match UNION ALL SELECT country_id, away_player_11 FROM Match), lp AS (SELECT mp.country_id, COUNT(DISTINCT mp.pid) AS n FROM mp JOIN Player p ON p.player_api_id = mp.pid WHERE p.weight <= 160 GROUP BY mp.country_id), cnt AS (SELECT c.id, c.name, COALESCE(lp.n, 0) AS n FROM Country c LEFT JOIN lp ON lp.country_id = c.id) SELECT name, n FROM cnt WHERE n = (SELECT MIN(n) FROM cnt)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1646,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\"` versus `\"cte1\".\"c2\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 3019,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ],
+     "league": [
+      {
+       "id": 4769,
+       "country_id": 4769,
+       "name": "France Ligue 1"
+      }
+     ],
+     "match": [
+      {
+       "id": 4888,
+       "country_id": 4769,
+       "league_id": 4769,
+       "season": "2008/2009",
+       "stage": 2,
+       "date": "2008-08-16 00:00:00",
+       "match_api_id": 483148,
+       "home_team_api_id": 9941,
+       "away_team_api_id": 9746,
+       "home_team_goal": 2,
+       "away_team_goal": 1,
+       "home_player_X1": 1,
+       "home_player_X2": 2,
+       "home_player_X3": 4,
+       "home_player_X4": 6,
+       "home_player_X5": 8,
+       "home_player_X6": 2,
+       "home_player_X7": 4,
+       "home_player_X8": 6,
+       "home_player_X9": 8,
+       "home_player_X10": 4,
+       "home_player_X11": 6,
+       "away_player_X1": 1,
+       "away_player_X2": 4,
+       "away_player_X3": 6,
+       "away_player_X4": 8,
+       "away_player_X5": 2,
+       "away_player_X6": 2,
+       "away_player_X7": 4,
+       "away_player_X8": 6,
+       "away_player_X9": 8,
+       "away_player_X10": 4,
+       "away_player_X11": 6,
+       "home_player_Y1": 1,
+       "home_player_Y2": 3,
+       "home_player_Y3": 3,
+       "home_player_Y4": 3,
+       "home_player_Y5": 3,
+       "home_player_Y6": 7,
+       "home_player_Y7": 7,
+       "home_player_Y8": 7,
+       "home_player_Y9": 7,
+       "home_player_Y10": 10,
+       "home_player_Y11": 10,
+       "away_player_Y1": 1,
+       "away_player_Y2": 3,
+       "away_player_Y3": 3,
+       "away_player_Y4": 3,
+       "away_player_Y5": 3,
+       "away_player_Y6": 7,
+       "away_player_Y7": 7,
+       "away_player_Y8": 7,
+       "away_player_Y9": 7,
+       "away_player_Y10": 10,
+       "away_player_Y11": 10,
+       "home_player_1": 26168,
+       "home_player_2": 26402,
+       "home_player_3": 26399,
+       "home_player_4": 26253,
+       "home_player_5": 26403,
+       "home_player_6": 26326,
+       "home_player_7": null,
+       "home_player_8": 37791,
+       "home_player_9": 94550,
+       "home_player_10": 40103,
+       "home_player_11": 38098,
+       "away_player_1": 41186,
+       "away_player_2": 38111,
+       "away_player_3": 46447,
+       "away_player_4": 24423,
+       "away_player_5": 71607,
+       "away_player_6": 46651,
+       "away_player_7": 46647,
+       "away_player_8": 46656,
+       "away_player_9": 33108,
+       "away_player_10": 26405,
+       "away_player_11": 46660,
+       "goal": null,
+       "shoton": null,
+       "shotoff": null,
+       "foulcommit": null,
+       "card": null,
+       "cross": null,
+       "corner": null,
+       "possession": null,
+       "B365H": 2.15,
+       "B365D": 3.1,
+       "B365A": 3.6,
+       "BWH": 2.1,
+       "BWD": 3.0,
+       "BWA": 3.45,
+       "IWH": 2.1,
+       "IWD": 2.9,
+       "IWA": 3.4,
+       "LBH": 2.0,
+       "LBD": 2.88,
+       "LBA": 3.6,
+       "PSH": null,
+       "PSD": null,
+       "PSA": null,
+       "WHH": 2.1,
+       "WHD": 2.88,
+       "WHA": 3.3,
+       "SJH": 2.25,
+       "SJD": 2.88,
+       "SJA": 3.25,
+       "VCH": 2.1,
+       "VCD": 3.0,
+       "VCA": 3.4,
+       "GBH": 2.1,
+       "GBD": 3.0,
+       "GBA": 3.6,
+       "BSH": 2.1,
+       "BSD": 2.88,
+       "BSA": 3.5
+      }
+     ],
+     "player": [
+      {
+       "id": 20,
+       "player_api_id": 46447,
+       "player_name": "Abasse Ba",
+       "player_fifa_api_id": 156626,
+       "birthday": "1976-07-12 00:00:00",
+       "height": 187,
+       "weight": 185
+      },
+      {
+       "id": 580,
+       "player_api_id": 46660,
+       "player_name": "Amadou Alassane",
+       "player_fifa_api_id": 179763,
+       "birthday": "1983-04-07 00:00:00",
+       "height": 187,
+       "weight": 168
+      },
+      {
+       "id": 676,
+       "player_api_id": 38098,
+       "player_name": "Andre-Pierre Gignac",
+       "player_fifa_api_id": 153244,
+       "birthday": "1985-12-05 00:00:00",
+       "height": 187,
+       "weight": 185
+      },
+      {
+       "id": 1613,
+       "player_api_id": 26168,
+       "player_name": "Cedric Carrasso",
+       "player_fifa_api_id": 116494,
+       "birthday": "1981-12-30 00:00:00",
+       "height": 187,
+       "weight": 192
+      },
+      {
+       "id": 1806,
+       "player_api_id": 41186,
+       "player_name": "Christophe Revault",
+       "player_fifa_api_id": 117254,
+       "birthday": "1972-03-22 00:00:00",
+       "height": 185,
+       "weight": 194
+      },
+      {
+       "id": 2047,
+       "player_api_id": 24423,
+       "player_name": "Damian Tixier",
+       "player_fifa_api_id": 20525,
+       "birthday": "1980-06-23 00:00:00",
+       "height": 180,
+       "weight": 150
+      },
+      {
+       "id": 2115,
+       "player_api_id": 26399,
+       "player_name": "Daniel Congre",
+       "player_fifa_api_id": 163665,
+       "birthday": "1985-04-05 00:00:00",
+       "height": 185,
+       "weight": 176
+      },
+      {
+       "id": 2154,
+       "player_api_id": 40103,
+       "player_name": "Daniel Omoya Braaten",
+       "player_fifa_api_id": 104702,
+       "birthday": "1982-05-25 00:00:00",
+       "height": 182,
+       "weight": 187
+      },
+      {
+       "id": 3112,
+       "player_api_id": 26326,
+       "player_name": "Etienne Didot",
+       "player_fifa_api_id": 49488,
+       "birthday": "1983-07-24 00:00:00",
+       "height": 175,
+       "weight": 152
+      },
+      {
+       "id": 4576,
+       "player_api_id": 46651,
+       "player_name": "Jamel Ait Ben Idir",
+       "player_fifa_api_id": 53034,
+       "birthday": "1984-01-10 00:00:00",
+       "height": 172,
+       "weight": 165
+      },
+      {
+       "id": 4786,
+       "player_api_id": 46656,
+       "player_name": "Jean-Michel Lesage",
+       "player_fifa_api_id": 3189,
+       "birthday": "1977-05-01 00:00:00",
+       "height": 177,
+       "weight": 161
+      },
+      {
+       "id": 4854,
+       "player_api_id": 38111,
+       "player_name": "Jeremy Henin",
+       "player_fifa_api_id": 11495,
+       "birthday": "1977-11-12 00:00:00",
+       "height": 185,
+       "weight": 172
+      },
+      {
+       "id": 4858,
+       "player_api_id": 26403,
+       "player_name": "Jeremy Mathieu",
+       "player_fifa_api_id": 112316,
+       "birthday": "1983-10-29 00:00:00",
+       "height": 187,
+       "weight": 185
+      },
+      {
+       "id": 7024,
+       "player_api_id": 71607,
+       "player_name": "Massamba Lo Sambou",
+       "player_fifa_api_id": 177016,
+       "birthday": "1986-09-17 00:00:00",
+       "height": 187,
+       "weight": 192
+      },
+      {
+       "id": 7093,
+       "player_api_id": 37791,
+       "player_name": "Mathieu Berson",
+       "player_fifa_api_id": 12326,
+       "birthday": "1980-02-23 00:00:00",
+       "height": 180,
+       "weight": 161
+      },
+      {
+       "id": 7237,
+       "player_api_id": 26253,
+       "player_name": "Mauro Cetto",
+       "player_fifa_api_id": 49485,
+       "birthday": "1982-04-14 00:00:00",
+       "height": 182,
+       "weight": 179
+      },
+      {
+       "id": 7658,
+       "player_api_id": 26402,
+       "player_name": "Mohamed Fofana",
+       "player_fifa_api_id": 173033,
+       "birthday": "1985-03-07 00:00:00",
+       "height": 180,
+       "weight": 165
+      },
+      {
+       "id": 7731,
+       "player_api_id": 94550,
+       "player_name": "Moussa Sissoko",
+       "player_fifa_api_id": 183394,
+       "birthday": "1989-08-16 00:00:00",
+       "height": 187,
+       "weight": 183
+      },
+      {
+       "id": 7938,
+       "player_api_id": 26405,
+       "player_name": "Nicolas Dieuze",
+       "player_fifa_api_id": 41615,
+       "birthday": "1979-02-07 00:00:00",
+       "height": 185,
+       "weight": 181
+      },
+      {
+       "id": 8132,
+       "player_api_id": 46647,
+       "player_name": "Olivier Davidas",
+       "player_fifa_api_id": 139786,
+       "birthday": "1981-11-08 00:00:00",
+       "height": 180,
+       "weight": 161
+      },
+      {
+       "id": 9968,
+       "player_api_id": 33108,
+       "player_name": "Stephane Noro",
+       "player_fifa_api_id": 159048,
+       "birthday": "1979-11-22 00:00:00",
+       "height": 172,
+       "weight": 159
+      }
+     ],
+     "team": [
+      {
+       "id": 9541,
+       "team_api_id": 9746,
+       "team_fifa_api_id": 1738,
+       "team_long_name": "Le Havre AC",
+       "team_short_name": "LEH"
+      },
+      {
+       "id": 9546,
+       "team_api_id": 9941,
+       "team_fifa_api_id": 1809,
+       "team_long_name": "Toulouse FC",
+       "team_short_name": "TOU"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(\"cte2\".\"c2\", 0) AS \"c3\"` versus `COUNT(\"cte2\".\"c2\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 1889,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COUNT(\"cte2\".\"c2\") AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "team": [
+      {
+       "id": 9556,
+       "team_api_id": 9853,
+       "team_fifa_api_id": 1819,
+       "team_long_name": "AS Saint-\u00c9tienne",
+       "team_short_name": "ETI"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"cte3\".\"c2\", \"cte3\".\"c3\"` versus `\"cte3\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 2450,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"cte1\".\"c2\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1934,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"country\".\"id\", \"country\".\"name\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1644,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1615,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" F",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 2643,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"weight\" <= 160 AND \"cte1\".\"c2\" = \"player\".\"player_api_id\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COALESCE(\"cte2\".\"c2\", 0) AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\") SELECT \"cte3\".\"c2\", \"cte3\".\"c3\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"home_player_11\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_1\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_2\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_3\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_4\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_5\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_6\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_7\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_8\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_9\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_10\" AS \"c2\" FROM \"match\" AS \"match\" UNION ALL SELECT \"match\".\"country_id\" AS \"c1\", \"match\".\"away_player_11\" AS \"c2\" FROM \"match\" AS \"match\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"player\" AS \"player\" WHERE (\"player\".\"weight\" <= 160 AND NOT \"cte1\".\"c2\" IS NULL) AND \"cte1\".\"c2\" = \"player\".\"player_api_id\"), \"cte3\" AS (SELECT \"country\".\"id\" AS \"c1\", \"country\".\"name\" AS \"c2\", COUNT(\"cte2\".\"c2\") AS \"c3\" FROM \"country\" AS \"country\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"country\".\"id\" = \"cte2\".\"c1\" GROUP BY \"country\".\"id\", \"country\".\"name\") SELECT \"cte3\".\"c2\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c3\" = (SELECT MIN(\"cte3_2\".\"c3\") AS \"_col_0\" FROM \"cte3\" AS \"cte3_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 4769,
+       "name": "France"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 23.9
+ }
+}

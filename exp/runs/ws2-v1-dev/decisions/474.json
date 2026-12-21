@@ -1,0 +1,1105 @@
+{
+ "candidates": [
+  "SELECT DISTINCT c.bond_id FROM connected AS c JOIN atom AS a1 ON c.atom_id = a1.atom_id JOIN atom AS a2 ON c.atom_id2 = a2.atom_id WHERE (a1.element = 'p' AND a2.element = 'n') OR (a1.element = 'n' AND a2.element = 'p')",
+  "SELECT DISTINCT c.bond_id FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE (LOWER(a1.element) = 'p' AND LOWER(a2.element) = 'n') OR (LOWER(a1.element) = 'n' AND LOWER(a2.element) = 'p')",
+  "SELECT DISTINCT c.bond_id FROM connected AS c JOIN atom AS a1 ON c.atom_id = a1.atom_id JOIN atom AS a2 ON c.atom_id2 = a2.atom_id WHERE (LOWER(a1.element) = 'p' AND LOWER(a2.element) = 'n') OR (LOWER(a1.element) = 'n' AND LOWER(a2.element) = 'p')",
+  "SELECT b.bond_id FROM bond AS b JOIN connected AS c ON c.bond_id = b.bond_id JOIN atom AS a ON a.atom_id = c.atom_id WHERE LOWER(a.element) IN ('p', 'n') GROUP BY b.bond_id HAVING COUNT(DISTINCT LOWER(a.element)) = 2",
+  "SELECT DISTINCT c.bond_id FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE (a1.element = 'p' AND a2.element = 'n') OR (a1.element = 'n' AND a2.element = 'p')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT DISTINCT c.bond_id FROM connected AS c JOIN atom AS a1 ON c.atom_id = a1.atom_id JOIN atom AS a2 ON c.atom_id2 = a2.atom_id WHERE (a1.element = 'p' AND a2.element = 'n') OR (a1.element = 'n' AND a2.element = 'p')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT DISTINCT c.bond_id FROM connected AS c JOIN atom AS a1 ON c.atom_id = a1.atom_id JOIN atom AS a2 ON c.atom_id2 = a2.atom_id WHERE (a1.element = 'p' AND a2.element = 'n') OR (a1.element = 'n' AND a2.element = 'p')",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT DISTINCT c.bond_id FROM connected AS c JOIN atom AS a1 ON c.atom_id = a1.atom_id JOIN atom AS a2 ON c.atom_id2 = a2.atom_id WHERE (a1.element = 'p' AND a2.element = 'n') OR (a1.element = 'n' AND a2.element = 'p')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `(\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')` versus `('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 62
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 50
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 46
+   },
+   {
+    "delta": "WHERE: only one version has `LOWER(\"atom\".\"element\") IN ('p', 'n')`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 47
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"bond\".\"bond_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "HAVING: only one version has `2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))`",
+    "slot": "having",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"connected\".\"bond_id\"` versus `\"bond\".\"bond_id\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom_2\" AND (\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p') AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 45
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 48
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.4
+ },
+ "no_d0": {
+  "sql": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `(\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')` versus `('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4857
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4424
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 2041
+   },
+   {
+    "delta": "WHERE: only one version has `LOWER(\"atom\".\"element\") IN ('p', 'n')`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7730
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"bond\".\"bond_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6717
+   },
+   {
+    "delta": "HAVING: only one version has `2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))`",
+    "slot": "having",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"connected\".\"bond_id\"` versus `\"bond\".\"bond_id\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5759
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5528
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom_2\" AND (\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p') AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 94
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"ato",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1625
+   }
+  ],
+  "calls": 3,
+  "seconds": 46.3
+ },
+ "no_regression": {
+  "sql": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `(\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')` versus `('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5573
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4986
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1447
+   },
+   {
+    "delta": "WHERE: only one version has `LOWER(\"atom\".\"element\") IN ('p', 'n')`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7775
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"bond\".\"bond_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 5167
+   },
+   {
+    "delta": "HAVING: only one version has `2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))`",
+    "slot": "having",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"connected\".\"bond_id\"` versus `\"bond\".\"bond_id\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6021
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5733
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom_2\" AND (\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p') AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 43
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"ato",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 8003
+   }
+  ],
+  "calls": 3,
+  "seconds": 50.0
+ },
+ "dr": {
+  "sql": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `(\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')` versus `('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4750,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5872,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 849,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "_",
+       "element": "p"
+      },
+      {
+       "atom_id": "",
+       "element": "n"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "",
+       "atom_id2": "_",
+       "bond_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `LOWER(\"atom\".\"element\") IN ('p', 'n')`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8641,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"bond\".\"bond_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 5642,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "HAVING: only one version has `2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))`",
+    "slot": "having",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"connected\".\"bond_id\"` versus `\"bond\".\"bond_id\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5768,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5661,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom_2\" AND (\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p') AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 46,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"atom\".\"atom_id\" = \"connected\".\"atom_id\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR000_2",
+       "molecule_id": "TR000",
+       "element": "c"
+      },
+      {
+       "atom_id": "TR000_3",
+       "molecule_id": "TR000",
+       "element": "cl"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR000_2_3",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR000_3",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_3"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"ato",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 2842,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "new": "SELECT \"bond\".\"bond_id\" FROM \"bond\" AS \"bond\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE (LOWER(\"atom\".\"element\") IN ('p', 'n') AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\" GROUP BY \"bond\".\"bond_id\" HAVING 2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "D",
+       "element": "n"
+      },
+      {
+       "atom_id": "T",
+       "element": "p"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "T"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "T",
+       "atom_id2": "D",
+       "bond_id": "T"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 45.6
+ },
+ "dr_sc": {
+  "sql": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `(\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')` versus `('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4982,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4698,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1009,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "",
+       "element": "p"
+      },
+      {
+       "atom_id": "O",
+       "element": "n"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "",
+       "atom_id2": "O",
+       "bond_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `LOWER(\"atom\".\"element\") IN ('p', 'n')`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8769,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"bond\".\"bond_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7788,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "HAVING: only one version has `2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))`",
+    "slot": "having",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"connected\".\"bond_id\"` versus `\"bond\".\"bond_id\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6007,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 4280,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom_2\" AND (\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p') AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 61,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"atom\".\"atom_id\" = \"connected\".\"atom_id\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR000_2",
+       "molecule_id": "TR000",
+       "element": "c"
+      },
+      {
+       "atom_id": "TR000_3",
+       "molecule_id": "TR000",
+       "element": "cl"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR000_2_3",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR000_3",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_3"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"ato",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 2393,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "new": "SELECT \"bond\".\"bond_id\" FROM \"bond\" AS \"bond\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE (LOWER(\"atom\".\"element\") IN ('p', 'n') AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\" GROUP BY \"bond\".\"bond_id\" HAVING 2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "t",
+       "element": "p"
+      },
+      {
+       "atom_id": "",
+       "element": "n"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": ""
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "",
+       "atom_id2": "t",
+       "bond_id": ""
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 45.9
+ },
+ "pair": {
+  "sql": "SELECT DISTINCT c.bond_id FROM connected AS c JOIN atom AS a1 ON c.atom_id = a1.atom_id JOIN atom AS a2 ON c.atom_id2 = a2.atom_id WHERE (a1.element = 'p' AND a2.element = 'n') OR (a1.element = 'n' AND a2.element = 'p')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6006,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 7323,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT \"bond\".\"bond_id\" FROM \"bond\" AS \"bond\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE (LOWER(\"atom\".\"element\") IN ('p', 'n') AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\" GROUP BY \"bond\".\"bond_id\" HAVING 2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": " ",
+       "element": "p"
+      },
+      {
+       "atom_id": "N",
+       "element": "n"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": ""
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "N",
+       "atom_id2": " ",
+       "bond_id": ""
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 17.3
+ },
+ "no_site": {
+  "sql": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `(\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')` versus `('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5370,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4766,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1876,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "",
+       "element": "n"
+      },
+      {
+       "atom_id": " ",
+       "element": "p"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "",
+       "atom_id2": " ",
+       "bond_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `LOWER(\"atom\".\"element\") IN ('p', 'n')`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9014,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"bond\".\"bond_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6694,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "HAVING: only one version has `2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))`",
+    "slot": "having",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"connected\".\"bond_id\"` versus `\"bond\".\"bond_id\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5644,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3628,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom_2\" AND (\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p') AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 44,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"atom\".\"atom_id\" = \"connected\".\"atom_id\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR000_2",
+       "molecule_id": "TR000",
+       "element": "c"
+      },
+      {
+       "atom_id": "TR000_3",
+       "molecule_id": "TR000",
+       "element": "cl"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR000_2_3",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR000_3",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_3"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"ato",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 2723,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "new": "SELECT \"bond\".\"bond_id\" FROM \"bond\" AS \"bond\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE (LOWER(\"atom\".\"element\") IN ('p', 'n') AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\" GROUP BY \"bond\".\"bond_id\" HAVING 2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "",
+       "element": "n"
+      },
+      {
+       "atom_id": " ",
+       "element": "p"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": " "
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "",
+       "atom_id2": " ",
+       "bond_id": " "
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 46.1
+ },
+ "no_witness": {
+  "sql": "SELECT DISTINCT c.bond_id FROM connected AS c JOIN atom AS a1 ON c.atom_id = a1.atom_id JOIN atom AS a2 ON c.atom_id2 = a2.atom_id WHERE (a1.element = 'p' AND a2.element = 'n') OR (a1.element = 'n' AND a2.element = 'p')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `(\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')` versus `('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((('p' = LOWER(\"atom\".\"element\") AND 'n' = LOWER(\"atom_2\".\"element\")) OR ('n' = LOWER(\"atom\".\"element\") AND 'p' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `LOWER(\"atom\".\"element\") IN ('p', 'n')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND LOWER(\"atom\".\"element\") IN ('p', 'n')",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"bond\".\"bond_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "HAVING: only one version has `2 = COUNT(DISTINCT LOWER(\"atom\".\"element\"))`",
+    "slot": "having",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"connected\".\"bond_id\"` versus `\"bond\".\"bond_id\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom_2\" AND (\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p') AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"atom\".\"element\" = 'p' AND \"atom_2\".\"element\" = 'n') OR (\"atom\".\"element\" = 'n' AND \"atom_2\".\"element\" = 'p')) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT DISTINCT \"connected\".\"bond_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.1
+ }
+}

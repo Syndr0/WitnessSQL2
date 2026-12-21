@@ -1,0 +1,330 @@
+{
+ "candidates": [
+  "WITH base AS (SELECT p.ID, CASE p.Admission WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS care_setting, EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) >= 4) AS has_high FROM Patient p WHERE p.SEX = 'F' AND p.Birthday <= '1976-10-09' AND p.Admission IN ('+', '-')) SELECT care_setting, SUM(CASE WHEN has_high THEN 1 ELSE 0 END) AS patients_with_high_anti_rnp, SUM(CASE WHEN has_high THEN 0 ELSE 1 END) AS patients_without_high_anti_rnp FROM base GROUP BY care_setting ORDER BY care_setting;",
+  "SELECT CASE p.Admission WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS care_setting, SUM(CASE WHEN EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) >= 4) THEN 1 ELSE 0 END) AS patients_with_elevated_anti_rnp, SUM(CASE WHEN EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) >= 4) THEN 0 ELSE 1 END) AS patients_without_elevated_anti_rnp FROM Patient p WHERE p.SEX = 'F' AND p.Birthday <= '1976-10-09' AND p.Admission IN ('+', '-') GROUP BY p.Admission ORDER BY care_setting;",
+  "SELECT CASE p.Admission WHEN '+' THEN 'admitted' WHEN '-' THEN 'outpatient' END AS care_setting, SUM(CASE WHEN EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS INTEGER) >= 4) THEN 1 ELSE 0 END) AS patients_with_elevated_rnp, SUM(CASE WHEN EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS INTEGER) >= 4) THEN 0 ELSE 1 END) AS patients_without_elevated_rnp FROM Patient p WHERE p.SEX = 'F' AND p.Birthday <= '1976-10-09' AND p.Admission IN ('+', '-') GROUP BY p.Admission ORDER BY care_setting;",
+  "WITH pts AS (SELECT ID, Admission FROM Patient WHERE SEX = 'F' AND Admission IN ('+', '-') AND (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', Birthday) AS INTEGER) - (CASE WHEN strftime('%m-%d', Birthday) > '10-09' THEN 1 ELSE 0 END)) >= 50), flag AS (SELECT p.ID, p.Admission, CASE WHEN EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) >= 4) THEN 1 ELSE 0 END AS has_elevated FROM pts p) SELECT CASE Admission WHEN '+' THEN 'admitted to hospital' ELSE 'outpatient clinic' END AS care_setting, SUM(has_elevated) AS patients_with_elevated_anti_rnp, SUM(1 - has_elevated) AS patients_without_elevated_anti_rnp FROM flag GROUP BY Admission ORDER BY care_setting",
+  "SELECT CASE p.Admission WHEN '+' THEN 'admitted to hospital' WHEN '-' THEN 'outpatient clinic' END AS care_setting, SUM(CASE WHEN EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS INTEGER) >= 4) THEN 1 ELSE 0 END) AS patients_with_elevated_rnp, SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS INTEGER) >= 4) THEN 1 ELSE 0 END) AS patients_without_elevated_rnp FROM Patient p WHERE p.SEX = 'F' AND p.Birthday <= '1976-10-09' AND p.Admission IN ('+', '-') GROUP BY p.Admission ORDER BY care_setting;"
+ ],
+ "clusters": [
+  [
+   0,
+   1
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "WITH base AS (SELECT p.ID, CASE p.Admission WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS care_setting, EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) >= 4) AS has_high FROM Patient p WHERE p.SEX = 'F' AND p.Birthday <= '1976-10-09' AND p.Admission IN ('+', '-')) SELECT care_setting, SUM(CASE WHEN has_high THEN 1 ELSE 0 END) AS patients_with_high_anti_rnp, SUM(CASE WHEN has_high THEN 0 ELSE 1 END) AS patients_without_high_anti_rnp FROM base GROUP BY care_setting ORDER BY care_setting;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH pts AS (SELECT ID, Admission FROM Patient WHERE SEX = 'F' AND Admission IN ('+', '-') AND (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', Birthday) AS INTEGER) - (CASE WHEN strftime('%m-%d', Birthday) > '10-09' THEN 1 ELSE 0 END)) >= 50), flag AS (SELECT p.ID, p.Admission, CASE WHEN EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) >= 4) THEN 1 ELSE 0 END AS has_elevated FROM pts p) SELECT CASE Admission WHEN '+' THEN 'admitted to hospital' ELSE 'outpatient clinic' END AS care_setting, SUM(has_elevated) AS patients_with_elevated_anti_rnp, SUM(1 - has_elevated) AS patients_without_elevated_anti_rnp FROM flag GROUP BY Admission ORDER BY care_setting",
+  "index": 3
+ },
+ "dr": {
+  "sql": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 17,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) >= 50), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END AS \"c3\" FROM \"cte1\" AS \"cte1\") SELECT CASE \"cte2\".\"c2\" WHEN '+' THEN 'admitted to hospital' ELSE 'outpatient clinic' END, SUM(\"cte2\".\"c3\"), SUM(1 - \"cte2\".\"c3\") FROM \"cte2\" AS \"cte2\" GROUP BY \"cte2\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 130370,
+       "SEX": "F",
+       "Birthday": "1952-08-22",
+       "Description": "1997-08-20",
+       "First Date": null,
+       "Admission": "+",
+       "Diagnosis": "RA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1858,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 14,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+    "new": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted' WHEN '-' THEN 'outpatient' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 4) THEN 0 ELSE 1 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 130370,
+       "SEX": "F",
+       "Birthday": "1952-08-22",
+       "Description": "1997-08-20",
+       "First Date": null,
+       "Admission": "+",
+       "Diagnosis": "RA"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 16.7
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 25,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) >= 50), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END AS \"c3\" FROM \"cte1\" AS \"cte1\") SELECT CASE \"cte2\".\"c2\" WHEN '+' THEN 'admitted to hospital' ELSE 'outpatient clinic' END, SUM(\"cte2\".\"c3\"), SUM(1 - \"cte2\".\"c3\") FROM \"cte2\" AS \"cte2\" GROUP BY \"cte2\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 130370,
+       "SEX": "F",
+       "Birthday": "1952-08-22",
+       "Description": "1997-08-20",
+       "First Date": null,
+       "Admission": "+",
+       "Diagnosis": "RA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1932,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 13,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+    "new": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted' WHEN '-' THEN 'outpatient' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 4) THEN 0 ELSE 1 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 130370,
+       "SEX": "F",
+       "Birthday": "1952-08-22",
+       "Description": "1997-08-20",
+       "First Date": null,
+       "Admission": "+",
+       "Diagnosis": "RA"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 2.0
+ },
+ "no_witness": {
+  "sql": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 0 ELSE 1 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) >= 50), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END AS \"c3\" FROM \"cte1\" AS \"cte1\") SELECT CASE \"cte2\".\"c2\" WHEN '+' THEN 'admitted to hospital' ELSE 'outpatient clinic' END, SUM(\"cte2\".\"c3\"), SUM(1 - \"cte2\".\"c3\") FROM \"cte2\" AS \"cte2\" GROUP BY \"cte2\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) >= 50), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END AS \"c3\" FROM \"cte1\" AS \"cte1\") SELECT CASE \"cte2\".\"c2\" WHEN '+' THEN 'admitted to hospital' ELSE 'outpatient clinic' END, SUM(\"cte2\".\"c3\"), SUM(1 - \"cte2\".\"c3\") FROM \"cte2\" AS \"cte2\" GROUP BY \"cte2\".\"c2\"",
+    "new": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 0 ELSE 1 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END` versus `CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to hospital' WHEN '-' THEN 'outpatient clinic' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 0 ELSE 1 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+    "new": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to hospital' WHEN '-' THEN 'outpatient clinic' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 0 ELSE 1 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 0 ELSE 1 END)` versus `SUM(CASE WHEN NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patien",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 0 ELSE 1 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+    "new": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN NOT EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 4) THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 26.0
+ },
+ "no_smt": {
+  "sql": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 22,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", \"patient\".\"admission\" AS \"c2\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" IN ('+', '-') AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) >= 50), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) THEN 1 ELSE 0 END AS \"c3\" FROM \"cte1\" AS \"cte1\") SELECT CASE \"cte2\".\"c2\" WHEN '+' THEN 'admitted to hospital' ELSE 'outpatient clinic' END, SUM(\"cte2\".\"c3\"), SUM(1 - \"cte2\".\"c3\") FROM \"cte2\" AS \"cte2\" GROUP BY \"cte2\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 130370,
+       "SEX": "F",
+       "Birthday": "1952-08-22",
+       "Description": "1997-08-20",
+       "First Date": null,
+       "Admission": "+",
+       "Diagnosis": "RA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"labora",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 19,
+    "cur": "WITH \"cte1\" AS (SELECT \"patient\".\"id\" AS \"c1\", CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted to the hospital' WHEN '-' THEN 'followed at the outpatient clinic' END AS \"c2\", EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) >= 4) AS \"c3\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-')) SELECT \"cte1\".\"c2\", SUM(CASE WHEN \"cte1\".\"c3\" THEN 1 ELSE 0 END), SUM(CASE WHEN \"cte1\".\"c3\" THEN 0 ELSE 1 END) FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"",
+    "new": "SELECT CASE \"patient\".\"admission\" WHEN '+' THEN 'admitted' WHEN '-' THEN 'outpatient' END, SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 4) THEN 1 ELSE 0 END), SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 4) THEN 0 ELSE 1 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"birthday\" <= '1976-10-09' AND \"patient\".\"admission\" IN ('+', '-') GROUP BY \"patient\".\"admission\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 130370,
+       "SEX": "F",
+       "Birthday": "1952-08-22",
+       "Description": "1997-08-20",
+       "First Date": null,
+       "Admission": "+",
+       "Diagnosis": "RA"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.1
+ }
+}

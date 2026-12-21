@@ -1,0 +1,420 @@
+{
+ "candidates": [
+  "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = (SELECT MAX(T5.attribute_value) FROM hero_attribute AS T5 INNER JOIN attribute AS T6 ON T5.attribute_id = T6.id WHERE T6.attribute_name = 'Strength') AND T1.full_name IS NOT NULL AND T1.full_name <> '' AND T1.full_name <> '-'",
+  "SELECT DISTINCT s.full_name FROM superhero s JOIN hero_attribute ha ON s.id = ha.hero_id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Strength' AND ha.attribute_value = (SELECT MAX(ha2.attribute_value) FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id WHERE a2.attribute_name = 'Strength') AND s.full_name IS NOT NULL AND s.full_name <> '' AND s.full_name <> '-'",
+  "SELECT DISTINCT s.full_name FROM superhero s JOIN hero_attribute ha ON s.id = ha.hero_id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Strength' AND ha.attribute_value = (SELECT MAX(ha2.attribute_value) FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id WHERE a2.attribute_name = 'Strength') AND s.full_name IS NOT NULL AND s.full_name <> '' AND s.full_name <> '-'",
+  "SELECT DISTINCT s.full_name FROM superhero s JOIN hero_attribute ha ON s.id = ha.hero_id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Strength' AND ha.attribute_value = (SELECT MAX(ha2.attribute_value) FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id WHERE a2.attribute_name = 'Strength') AND s.full_name IS NOT NULL AND s.full_name <> '' AND s.full_name <> '-';",
+  "SELECT DISTINCT s.full_name FROM superhero s JOIN hero_attribute ha ON s.id = ha.hero_id JOIN attribute a ON ha.attribute_id = a.id WHERE a.attribute_name = 'Strength' AND s.full_name IS NOT NULL AND s.full_name != '' AND ha.attribute_value = (SELECT MAX(ha2.attribute_value) FROM hero_attribute ha2 JOIN attribute a2 ON ha2.attribute_id = a2.id WHERE a2.attribute_name = 'Strength')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3
+  ],
+  [
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = (SELECT MAX(T5.attribute_value) FROM hero_attribute AS T5 INNER JOIN attribute AS T6 ON T5.attribute_id = T6.id WHERE T6.attribute_name = 'Strength') AND T1.full_name IS NOT NULL AND T1.full_name <> '' AND T1.full_name <> '-'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = (SELECT MAX(T5.attribute_value) FROM hero_attribute AS T5 INNER JOIN attribute AS T6 ON T5.attribute_id = T6.id WHERE T6.attribute_name = 'Strength') AND T1.full_name IS NOT NULL AND T1.full_name <> '' AND T1.full_name <> '-'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = (SELECT MAX(T5.attribute_value) FROM hero_attribute AS T5 INNER JOIN attribute AS T6 ON T5.attribute_id = T6.id WHERE T6.attribute_name = 'Strength') AND T1.full_name IS NOT NULL AND T1.full_name <> '' AND T1.full_name <> '-'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 5434,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 5340,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"full_name\" <> '-'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 103,
+    "cur": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 2,
+       "attribute_name": "Strength"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 23,
+       "colour": "Red"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 21,
+       "attribute_id": 2,
+       "attribute_value": 100
+      }
+     ],
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 5,
+       "race": "Android"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 21,
+       "superhero_name": "Amazo",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 23,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 5,
+       "publisher_id": 4,
+       "alignment_id": 2,
+       "height_cm": 257,
+       "weight_kg": 173
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 189,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 12.6
+ },
+ "pair": {
+  "sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = (SELECT MAX(T5.attribute_value) FROM hero_attribute AS T5 INNER JOIN attribute AS T6 ON T5.attribute_id = T6.id WHERE T6.attribute_name = 'Strength') AND T1.full_name IS NOT NULL AND T1.full_name <> '' AND T1.full_name <> '-'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 5145,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 163,
+    "cur": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT DISTINCT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((((\"attribute\".\"attribute_name\" = 'Strength' AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 2,
+       "attribute_name": "Strength"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 199,
+       "attribute_id": 2,
+       "attribute_value": 100
+      }
+     ],
+     "publisher": [
+      {
+       "id": 10,
+       "publisher_name": "Image Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 199,
+       "superhero_name": "Cy-Gor",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 1,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 10,
+       "alignment_id": 2,
+       "height_cm": 0,
+       "weight_kg": 0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 8.5
+ },
+ "no_witness": {
+  "sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = (SELECT MAX(T5.attribute_value) FROM hero_attribute AS T5 INNER JOIN attribute AS T6 ON T5.attribute_id = T6.id WHERE T6.attribute_name = 'Strength') AND T1.full_name IS NOT NULL AND T1.full_name <> '' AND T1.full_name <> '-'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT DISTINCT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT DISTINCT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"full_name\" <> '-'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT DISTINCT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((((\"attribute\".\"attribute_name\" = 'Strength' AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 7.7
+ },
+ "no_smt": {
+  "sql": "SELECT T1.full_name FROM superhero AS T1 INNER JOIN hero_attribute AS T2 ON T1.id = T2.hero_id INNER JOIN attribute AS T3 ON T2.attribute_id = T3.id WHERE T3.attribute_name = 'Strength' AND T2.attribute_value = (SELECT MAX(T5.attribute_value) FROM hero_attribute AS T5 INNER JOIN attribute AS T6 ON T5.attribute_id = T6.id WHERE T6.attribute_name = 'Strength') AND T1.full_name IS NOT NULL AND T1.full_name <> '' AND T1.full_name <> '-'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"full_name\" <> '-'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 109,
+    "cur": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"superhero\".\"full_name\" <> '-') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\") AS \"_col_0\" FROM \"hero_attribute\" AS \"hero_attribute_2\" INNER JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" WHERE \"attribute_2\".\"attribute_name\" = 'Strength')) AND NOT \"superhero\".\"full_name\" IS NULL) AND \"superhero\".\"full_name\" <> '') AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 2,
+       "attribute_name": "Strength"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 23,
+       "colour": "Red"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 21,
+       "attribute_id": 2,
+       "attribute_value": 100
+      }
+     ],
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 5,
+       "race": "Android"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 21,
+       "superhero_name": "Amazo",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 23,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 5,
+       "publisher_id": 4,
+       "alignment_id": 2,
+       "height_cm": 257,
+       "weight_kg": 173
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"full_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((((\"attribute\".\"attribute_name\" = 'Strength' AND \"hero_attribute\".\"attribute_value\" = (SELECT MAX(\"hero_attribute_2\".\"attribute_value\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 182,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.4
+ }
+}

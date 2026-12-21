@@ -1,0 +1,194 @@
+{
+ "candidates": [
+  "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district dt ON a.district_id = dt.district_id WHERE d.type <> 'OWNER' AND dt.A11 > 8000 AND dt.A11 <= 9000 GROUP BY d.type;",
+  "SELECT d.type, COUNT(DISTINCT a.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district t ON a.district_id = t.district_id WHERE d.type <> 'OWNER' AND t.A11 > 8000 AND t.A11 <= 9000 GROUP BY d.type;",
+  "SELECT d.type AS type, COUNT(DISTINCT d.account_id) AS account_count FROM disp AS d JOIN account AS a ON d.account_id = a.account_id JOIN district AS t ON a.district_id = t.district_id WHERE t.A11 > 8000 AND t.A11 <= 9000 AND d.type <> 'OWNER' GROUP BY d.type;",
+  "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district t ON a.district_id = t.district_id WHERE d.type <> 'OWNER' AND t.A11 > 8000 AND t.A11 <= 9000 GROUP BY d.type",
+  "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district t ON a.district_id = t.district_id WHERE d.type <> 'OWNER' AND t.A11 > 8000 AND t.A11 <= 9000 GROUP BY d.type"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district dt ON a.district_id = dt.district_id WHERE d.type <> 'OWNER' AND dt.A11 > 8000 AND dt.A11 <= 9000 GROUP BY d.type;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district dt ON a.district_id = dt.district_id WHERE d.type <> 'OWNER' AND dt.A11 > 8000 AND dt.A11 <= 9000 GROUP BY d.type;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district dt ON a.district_id = dt.district_id WHERE d.type <> 'OWNER' AND dt.A11 > 8000 AND dt.A11 <= 9000 GROUP BY d.type;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"disp\".\"account_id\")` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 39448,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 38253,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 46081,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 123.8
+ },
+ "pair": {
+  "sql": "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district dt ON a.district_id = dt.district_id WHERE d.type <> 'OWNER' AND dt.A11 > 8000 AND dt.A11 <= 9000 GROUP BY d.type;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 36919,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 49571,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 86.5
+ },
+ "no_witness": {
+  "sql": "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district dt ON a.district_id = dt.district_id WHERE d.type <> 'OWNER' AND dt.A11 > 8000 AND dt.A11 <= 9000 GROUP BY d.type;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"disp\".\"account_id\")` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"disp\".\"type\"",
+    "new": "SELECT \"disp\".\"type\", COUNT(DISTINCT \"account\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"disp\".\"type\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"disp\".\"type\"",
+    "new": "SELECT \"disp\".\"type\", COUNT(DISTINCT \"account\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"disp\".\"type\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"disp\".\"type\"",
+    "new": "SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a11\" > 8000 AND \"district\".\"a11\" <= 9000) AND \"disp\".\"type\" <> 'OWNER') AND \"account\".\"account_id\" = \"disp\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"disp\".\"type\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 3.6
+ },
+ "no_smt": {
+  "sql": "SELECT d.type, COUNT(DISTINCT d.account_id) AS account_count FROM disp d JOIN account a ON d.account_id = a.account_id JOIN district dt ON a.district_id = dt.district_id WHERE d.type <> 'OWNER' AND dt.A11 > 8000 AND dt.A11 <= 9000 GROUP BY d.type;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"disp\".\"account_id\")` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"disp\".\"type\", COUNT(DISTINCT \"disp\".\"account_id\") FROM \"disp\" AS \"disp\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"disp\".\"type\" <> 'OWNER' AND \"district\".\"a11\" > 8000) AND \"district\".\"a11\" <= 9000) AND \"account\".\"account_id\" = \"disp\".\"account_id\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

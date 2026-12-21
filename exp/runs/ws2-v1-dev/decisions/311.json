@@ -1,0 +1,737 @@
+{
+ "candidates": [
+  "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mem ON a.link_to_member = mem.member_id JOIN major m ON mem.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_id, m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON e.event_id = a.link_to_event JOIN member mem ON mem.member_id = a.link_to_member JOIN major m ON m.major_id = mem.link_to_major WHERE e.event_name = 'Football game' GROUP BY m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "WITH counts AS (SELECT m.major_name AS major_name, COUNT(*) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mb ON a.link_to_member = mb.member_id JOIN major m ON mb.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "WITH counts AS (SELECT m.major_name AS major_name, COUNT(*) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mb ON a.link_to_member = mb.member_id JOIN major m ON mb.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON e.event_id = a.link_to_event JOIN member mem ON mem.member_id = a.link_to_member JOIN major m ON m.major_id = mem.link_to_major WHERE e.event_name = 'Football game' GROUP BY m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mem ON a.link_to_member = mem.member_id JOIN major m ON mem.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_id, m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mem ON a.link_to_member = mem.member_id JOIN major m ON mem.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_id, m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mem ON a.link_to_member = mem.member_id JOIN major m ON mem.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_id, m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"major\".\"major_id\", \"major\".\"major_name\"` versus `\"major\".\"major_name\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 98
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 106
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.3
+ },
+ "no_d0": {
+  "sql": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"major\".\"major_id\", \"major\".\"major_name\"` versus `\"major\".\"major_name\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1667
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1730
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 1569
+   }
+  ],
+  "calls": 2,
+  "seconds": 12.1
+ },
+ "no_regression": {
+  "sql": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"major\".\"major_id\", \"major\".\"major_name\"` versus `\"major\".\"major_name\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1444
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1612
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 100
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 106
+   }
+  ],
+  "calls": 4,
+  "seconds": 14.4
+ },
+ "dr": {
+  "sql": "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mem ON a.link_to_member = mem.member_id JOIN major m ON mem.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_id, m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"major\".\"major_id\", \"major\".\"major_name\"` versus `\"major\".\"major_name\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1993,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": " ",
+       "link_to_member": "$"
+      },
+      {
+       "link_to_event": " ",
+       "link_to_member": "/"
+      }
+     ],
+     "event": [
+      {
+       "event_id": " ",
+       "event_name": "Football game"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "G",
+       "major_name": null
+      },
+      {
+       "major_id": "?",
+       "major_name": null
+      }
+     ],
+     "member": [
+      {
+       "member_id": "$",
+       "link_to_major": "G"
+      },
+      {
+       "member_id": "/",
+       "link_to_major": "?"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 1638,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 99,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "recGxVCwaLW3mDIa3",
+       "link_to_member": "rec75vvFxgYtHmqxY"
+      },
+      {
+       "link_to_event": "recIuIXdbLe5j5vCA",
+       "link_to_member": "rec75vvFxgYtHmqxY"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recGxVCwaLW3mDIa3",
+       "event_name": "Football game",
+       "event_date": "2019-09-12T06:00:00",
+       "type": "Game",
+       "notes": "Attend school football game as a group.",
+       "location": "Campus Football stadium",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recIuIXdbLe5j5vCA",
+       "event_name": "Football game",
+       "event_date": "2019-10-10T06:00:00",
+       "type": "Game",
+       "notes": "Attend school football game as a group.",
+       "location": "Campus Football stadium",
+       "status": "Closed"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recf3mPmWq4JXKf4L",
+       "major_name": "International Business",
+       "department": "Marketing and Strategy Department",
+       "college": "School of Business"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "rec75vvFxgYtHmqxY",
+       "first_name": "Carlo",
+       "last_name": "Jacobs",
+       "email": "carlo.jacobs@lpu.edu",
+       "position": "Member",
+       "t_shirt_size": "Medium",
+       "phone": "928-555-2577",
+       "zip": 11104,
+       "link_to_major": "recf3mPmWq4JXKf4L"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 11104,
+       "type": "Standard",
+       "city": "Sunnyside",
+       "county": "Queens County",
+       "state": "New York",
+       "short_state": "NY"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 99,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 7.6
+ },
+ "dr_sc": {
+  "sql": "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mem ON a.link_to_member = mem.member_id JOIN major m ON mem.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_id, m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"major\".\"major_id\", \"major\".\"major_name\"` versus `\"major\".\"major_name\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1398,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "",
+       "link_to_member": ""
+      },
+      {
+       "link_to_event": "",
+       "link_to_member": "@"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "",
+       "event_name": "Football game"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "",
+       "major_name": ""
+      },
+      {
+       "major_id": "@",
+       "major_name": ""
+      }
+     ],
+     "member": [
+      {
+       "member_id": "@",
+       "link_to_major": "@"
+      },
+      {
+       "member_id": "",
+       "link_to_major": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 1696,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 101,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "recGxVCwaLW3mDIa3",
+       "link_to_member": "rec75vvFxgYtHmqxY"
+      },
+      {
+       "link_to_event": "recIuIXdbLe5j5vCA",
+       "link_to_member": "rec75vvFxgYtHmqxY"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recGxVCwaLW3mDIa3",
+       "event_name": "Football game",
+       "event_date": "2019-09-12T06:00:00",
+       "type": "Game",
+       "notes": "Attend school football game as a group.",
+       "location": "Campus Football stadium",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recIuIXdbLe5j5vCA",
+       "event_name": "Football game",
+       "event_date": "2019-10-10T06:00:00",
+       "type": "Game",
+       "notes": "Attend school football game as a group.",
+       "location": "Campus Football stadium",
+       "status": "Closed"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recf3mPmWq4JXKf4L",
+       "major_name": "International Business",
+       "department": "Marketing and Strategy Department",
+       "college": "School of Business"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "rec75vvFxgYtHmqxY",
+       "first_name": "Carlo",
+       "last_name": "Jacobs",
+       "email": "carlo.jacobs@lpu.edu",
+       "position": "Member",
+       "t_shirt_size": "Medium",
+       "phone": "928-555-2577",
+       "zip": 11104,
+       "link_to_major": "recf3mPmWq4JXKf4L"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 11104,
+       "type": "Standard",
+       "city": "Sunnyside",
+       "county": "Queens County",
+       "state": "New York",
+       "short_state": "NY"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 99,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 7.0
+ },
+ "pair": {
+  "sql": "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mem ON a.link_to_member = mem.member_id JOIN major m ON mem.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_id, m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1563,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": " ",
+       "link_to_member": " "
+      },
+      {
+       "link_to_event": " ",
+       "link_to_member": ""
+      }
+     ],
+     "event": [
+      {
+       "event_id": " ",
+       "event_name": "Football game"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "",
+       "major_name": null
+      },
+      {
+       "major_id": " ",
+       "major_name": null
+      }
+     ],
+     "member": [
+      {
+       "member_id": " ",
+       "link_to_major": ""
+      },
+      {
+       "member_id": "",
+       "link_to_major": " "
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 115,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 6.6
+ },
+ "no_site": {
+  "sql": "WITH counts AS (SELECT m.major_name AS major_name, COUNT(DISTINCT mem.member_id) AS attendee_count FROM attendance a JOIN event e ON a.link_to_event = e.event_id JOIN member mem ON a.link_to_member = mem.member_id JOIN major m ON mem.link_to_major = m.major_id WHERE e.event_name = 'Football game' GROUP BY m.major_id, m.major_name) SELECT major_name, attendee_count FROM counts WHERE attendee_count = (SELECT MAX(attendee_count) FROM counts) ORDER BY major_name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"major\".\"major_id\", \"major\".\"major_name\"` versus `\"major\".\"major_name\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1537,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "",
+       "link_to_member": " "
+      },
+      {
+       "link_to_event": "",
+       "link_to_member": ""
+      }
+     ],
+     "event": [
+      {
+       "event_id": "",
+       "event_name": "Football game"
+      }
+     ],
+     "major": [
+      {
+       "major_id": " ",
+       "major_name": null
+      },
+      {
+       "major_id": "",
+       "major_name": null
+      }
+     ],
+     "member": [
+      {
+       "member_id": " ",
+       "link_to_major": ""
+      },
+      {
+       "member_id": "",
+       "link_to_major": " "
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 1621,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 96,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "recGxVCwaLW3mDIa3",
+       "link_to_member": "rec75vvFxgYtHmqxY"
+      },
+      {
+       "link_to_event": "recIuIXdbLe5j5vCA",
+       "link_to_member": "rec75vvFxgYtHmqxY"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recGxVCwaLW3mDIa3",
+       "event_name": "Football game",
+       "event_date": "2019-09-12T06:00:00",
+       "type": "Game",
+       "notes": "Attend school football game as a group.",
+       "location": "Campus Football stadium",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recIuIXdbLe5j5vCA",
+       "event_name": "Football game",
+       "event_date": "2019-10-10T06:00:00",
+       "type": "Game",
+       "notes": "Attend school football game as a group.",
+       "location": "Campus Football stadium",
+       "status": "Closed"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recf3mPmWq4JXKf4L",
+       "major_name": "International Business",
+       "department": "Marketing and Strategy Department",
+       "college": "School of Business"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "rec75vvFxgYtHmqxY",
+       "first_name": "Carlo",
+       "last_name": "Jacobs",
+       "email": "carlo.jacobs@lpu.edu",
+       "position": "Member",
+       "t_shirt_size": "Medium",
+       "phone": "928-555-2577",
+       "zip": 11104,
+       "link_to_major": "recf3mPmWq4JXKf4L"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 11104,
+       "type": "Standard",
+       "city": "Sunnyside",
+       "county": "Queens County",
+       "state": "New York",
+       "short_state": "NY"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 93,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 7.1
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"major\".\"major_id\", \"major\".\"major_name\"` versus `\"major\".\"major_name\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_id\", \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"lin",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(DISTINCT \"member\".\"member_id\") AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" CROSS JOIN \"event\" AS \"event\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((\"event\".\"event_name\" = 'Football game' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"attendance\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\" GROUP BY \"major\".\"major_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.0
+ }
+}

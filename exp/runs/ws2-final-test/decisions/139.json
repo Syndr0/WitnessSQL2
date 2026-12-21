@@ -1,0 +1,349 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT b.UserId) * 1.0 AS count FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Yearling' AND u.Location LIKE '%India%' AND b.Date < '2014-01-01'",
+  "SELECT COUNT(DISTINCT u.Id) AS user_count FROM users u JOIN badges b ON b.UserId = u.Id WHERE b.Name = 'Yearling' AND b.Date < '2014-01-01' AND u.Location LIKE '%India%'",
+  "SELECT COUNT(DISTINCT b.UserId) AS user_count FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Yearling' AND u.Location = 'India' AND b.Date < '2014-01-01'",
+  "SELECT COUNT(DISTINCT b.UserId) AS user_count FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Yearling' AND u.Location = 'India' AND b.Date < '2014-01-01'",
+  "SELECT COUNT(DISTINCT b.UserId) * 1.0 AS count FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Yearling' AND u.Location LIKE '%India%' AND b.Date < '2014-01-01'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT b.UserId) * 1.0 AS count FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Yearling' AND u.Location LIKE '%India%' AND b.Date < '2014-01-01'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT b.UserId) AS user_count FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Yearling' AND u.Location = 'India' AND b.Date < '2014-01-01'",
+  "index": 2
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"users\".\"location\" = 'India'` versus `\"users\".\"location\" LIKE '%India%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 24,
+    "cur": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" = 'India') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": {
+     "badges": [
+      {
+       "Id": 51536,
+       "UserId": 13474,
+       "Name": "Yearling",
+       "Date": "2013-08-21 15:00:04.0"
+      }
+     ],
+     "users": [
+      {
+       "Id": 13474,
+       "Reputation": 295,
+       "CreationDate": "2012-08-21 14:52:35.0",
+       "DisplayName": "Ananda Mahto",
+       "LastAccessDate": "2014-09-04 19:22:49.0",
+       "WebsiteUrl": "http://news.mrdwab.com",
+       "Location": "Chennai, India",
+       "AboutMe": "<p>I play with <code>R</code> mostly because I like how it allows me to deal with problems I didn't even know I had to begin with. Do I actually <em>use</em> R in my day-to-day work? As a writing teacher, not really.... </p>\n\n<p>I like <a href=\"/questions/tagged/r\" class=\"post-tag\" title=\"show questions tagged 'r'\" rel=\"tag\">r</a> questions, particularly those involving <a href=\"/questions/tagged/aggregate\" class=\"post-tag\" title=\"show questions tagged 'aggregate'\" rel=\"tag\">aggregate</a>, <a href=\"/questions/tagged/reshape\" class=\"post-tag\" title=\"show questions tagged 'reshape'\" rel=\"tag\">reshape</a>, or <a href=\"/questions/tagged/regex\" class=\"post-tag\" title=\"show questions tagged 'regex'\" rel=\"tag\">regex</a>, and recently, <a href=\"/questions/tagged/data.table\" class=\"post-tag\" title=\"show questions tagged 'data.table'\" rel=\"tag\">data.table</a>.</p>\n\n<p>More places to find me online:</p>\n\n<ul>\n<li>My rarely updated <a href=\"http://news.mrdwab.com\" rel=\"nofollow\">blog</a>, <a href=\"http://mrdwab.com\" rel=\"nofollow\">website</a>, and <a href=\"https://plus.google.com/u/0/100292419927879848929/about\" rel=\"nofollow\">Google+ profile</a></li>\n<li>Github, mostly with my slowly growing set of <a href=\"https://github.com/mrdwab/2657-R-Functions\" rel=\"nofollow\">utility functions</a></li>\n<li>Connexions, sometimes working on <a href=\"http://cnx.org/content/col11219/latest/\" rel=\"nofollow\">Collaborative Statistics Using R</a> </li>\n<li>StackExchange network, particularly <a href=\"http://graphicdesign.stackexchange.com/users/4044/\">Graphic Design</a></li>\n</ul>\n",
+       "Views": 24,
+       "UpVotes": 6,
+       "DownVotes": 1,
+       "AccountId": 1325902,
+       "Age": 36,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"badges\".\"userid\")` versus `COUNT(DISTINCT \"badges\".\"userid\") * 1.0`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 114,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"` versus `SELECT COUNT(DISTINCT \"badges\".\"useri",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 113,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"badges\".\"userid\")` versus `COUNT(DISTINCT \"users\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1680,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"` versus `SELECT COUNT(DISTINCT \"users\".\"id\") F",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1872,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 8.1
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT \"badges\".\"userid\") * 1.0 FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" = 'India') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"` versus `SELECT COUNT(DISTINCT \"badges\".\"userid\") *",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 43,
+    "cur": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" = 'India') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"badges\".\"userid\") * 1.0 FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": {
+     "badges": [
+      {
+       "Id": 51536,
+       "UserId": 13474,
+       "Name": "Yearling",
+       "Date": "2013-08-21 15:00:04.0"
+      }
+     ],
+     "users": [
+      {
+       "Id": 13474,
+       "Reputation": 295,
+       "CreationDate": "2012-08-21 14:52:35.0",
+       "DisplayName": "Ananda Mahto",
+       "LastAccessDate": "2014-09-04 19:22:49.0",
+       "WebsiteUrl": "http://news.mrdwab.com",
+       "Location": "Chennai, India",
+       "AboutMe": "<p>I play with <code>R</code> mostly because I like how it allows me to deal with problems I didn't even know I had to begin with. Do I actually <em>use</em> R in my day-to-day work? As a writing teacher, not really.... </p>\n\n<p>I like <a href=\"/questions/tagged/r\" class=\"post-tag\" title=\"show questions tagged 'r'\" rel=\"tag\">r</a> questions, particularly those involving <a href=\"/questions/tagged/aggregate\" class=\"post-tag\" title=\"show questions tagged 'aggregate'\" rel=\"tag\">aggregate</a>, <a href=\"/questions/tagged/reshape\" class=\"post-tag\" title=\"show questions tagged 'reshape'\" rel=\"tag\">reshape</a>, or <a href=\"/questions/tagged/regex\" class=\"post-tag\" title=\"show questions tagged 'regex'\" rel=\"tag\">regex</a>, and recently, <a href=\"/questions/tagged/data.table\" class=\"post-tag\" title=\"show questions tagged 'data.table'\" rel=\"tag\">data.table</a>.</p>\n\n<p>More places to find me online:</p>\n\n<ul>\n<li>My rarely updated <a href=\"http://news.mrdwab.com\" rel=\"nofollow\">blog</a>, <a href=\"http://mrdwab.com\" rel=\"nofollow\">website</a>, and <a href=\"https://plus.google.com/u/0/100292419927879848929/about\" rel=\"nofollow\">Google+ profile</a></li>\n<li>Github, mostly with my slowly growing set of <a href=\"https://github.com/mrdwab/2657-R-Functions\" rel=\"nofollow\">utility functions</a></li>\n<li>Connexions, sometimes working on <a href=\"http://cnx.org/content/col11219/latest/\" rel=\"nofollow\">Collaborative Statistics Using R</a> </li>\n<li>StackExchange network, particularly <a href=\"http://graphicdesign.stackexchange.com/users/4044/\">Graphic Design</a></li>\n</ul>\n",
+       "Views": 24,
+       "UpVotes": 6,
+       "DownVotes": 1,
+       "AccountId": 1325902,
+       "Age": 36,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"badges\".\"userid\") * 1.0 FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"` versus `SELECT COUNT(DISTINCT \"users\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1045,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.3
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"users\".\"location\" = 'India'` versus `\"users\".\"location\" LIKE '%India%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" = 'India') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"badges\".\"userid\")` versus `COUNT(DISTINCT \"badges\".\"userid\") * 1.0`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"badges\".\"userid\") * 1.0 FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"` versus `SELECT COUNT(DISTINCT \"badges\".\"useri",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"badges\".\"userid\") * 1.0 FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"badges\".\"userid\")` versus `COUNT(DISTINCT \"users\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"users\".\"id\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"` versus `SELECT COUNT(DISTINCT \"users\".\"id\") F",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"users\".\"id\") FROM \"users\" AS \"users\" CROSS JOIN \"badges\" AS \"badges\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"badges\".\"date\" < '2014-01-01') AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 11.8
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"users\".\"location\" = 'India'` versus `\"users\".\"location\" LIKE '%India%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 18,
+    "cur": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" = 'India') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": {
+     "badges": [
+      {
+       "Id": 51536,
+       "UserId": 13474,
+       "Name": "Yearling",
+       "Date": "2013-08-21 15:00:04.0"
+      }
+     ],
+     "users": [
+      {
+       "Id": 13474,
+       "Reputation": 295,
+       "CreationDate": "2012-08-21 14:52:35.0",
+       "DisplayName": "Ananda Mahto",
+       "LastAccessDate": "2014-09-04 19:22:49.0",
+       "WebsiteUrl": "http://news.mrdwab.com",
+       "Location": "Chennai, India",
+       "AboutMe": "<p>I play with <code>R</code> mostly because I like how it allows me to deal with problems I didn't even know I had to begin with. Do I actually <em>use</em> R in my day-to-day work? As a writing teacher, not really.... </p>\n\n<p>I like <a href=\"/questions/tagged/r\" class=\"post-tag\" title=\"show questions tagged 'r'\" rel=\"tag\">r</a> questions, particularly those involving <a href=\"/questions/tagged/aggregate\" class=\"post-tag\" title=\"show questions tagged 'aggregate'\" rel=\"tag\">aggregate</a>, <a href=\"/questions/tagged/reshape\" class=\"post-tag\" title=\"show questions tagged 'reshape'\" rel=\"tag\">reshape</a>, or <a href=\"/questions/tagged/regex\" class=\"post-tag\" title=\"show questions tagged 'regex'\" rel=\"tag\">regex</a>, and recently, <a href=\"/questions/tagged/data.table\" class=\"post-tag\" title=\"show questions tagged 'data.table'\" rel=\"tag\">data.table</a>.</p>\n\n<p>More places to find me online:</p>\n\n<ul>\n<li>My rarely updated <a href=\"http://news.mrdwab.com\" rel=\"nofollow\">blog</a>, <a href=\"http://mrdwab.com\" rel=\"nofollow\">website</a>, and <a href=\"https://plus.google.com/u/0/100292419927879848929/about\" rel=\"nofollow\">Google+ profile</a></li>\n<li>Github, mostly with my slowly growing set of <a href=\"https://github.com/mrdwab/2657-R-Functions\" rel=\"nofollow\">utility functions</a></li>\n<li>Connexions, sometimes working on <a href=\"http://cnx.org/content/col11219/latest/\" rel=\"nofollow\">Collaborative Statistics Using R</a> </li>\n<li>StackExchange network, particularly <a href=\"http://graphicdesign.stackexchange.com/users/4044/\">Graphic Design</a></li>\n</ul>\n",
+       "Views": 24,
+       "UpVotes": 6,
+       "DownVotes": 1,
+       "AccountId": 1325902,
+       "Age": 36,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"badges\".\"userid\")` versus `COUNT(DISTINCT \"badges\".\"userid\") * 1.0`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"` versus `SELECT COUNT(DISTINCT \"badges\".\"useri",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"badges\".\"userid\")` versus `COUNT(DISTINCT \"users\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"badges\".\"userid\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Yearling' AND \"users\".\"location\" LIKE '%India%') AND \"badges\".\"date\" < '2014-01-01') AND \"badges\".\"userid\" = \"users\".\"id\"` versus `SELECT COUNT(DISTINCT \"users\".\"id\") F",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 59,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.2
+ }
+}

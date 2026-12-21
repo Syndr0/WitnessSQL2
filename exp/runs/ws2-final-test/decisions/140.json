@@ -1,0 +1,253 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT u.DisplayName) AS distinct_display_names FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65",
+  "SELECT COUNT(DISTINCT u.DisplayName) AS distinct_display_names FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65",
+  "SELECT COUNT(DISTINCT u.DisplayName) AS distinct_display_names FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65",
+  "SELECT COUNT(DISTINCT u.DisplayName) FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65 AND u.DisplayName IS NOT NULL AND u.DisplayName <> 'NaN'",
+  "SELECT COUNT(DISTINCT u.DisplayName) AS distinct_display_names FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65 AND u.DisplayName IS NOT NULL AND u.DisplayName <> 'NaN'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT u.DisplayName) AS distinct_display_names FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT u.DisplayName) FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65 AND u.DisplayName IS NOT NULL AND u.DisplayName <> 'NaN'",
+  "index": 3
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT u.DisplayName) FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65 AND u.DisplayName IS NOT NULL AND u.DisplayName <> 'NaN'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"users\".\"displayname\" <> 'NaN'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 36,
+    "cur": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": {
+     "badges": [
+      {
+       "Id": 20736,
+       "UserId": 11588,
+       "Name": "Supporter",
+       "Date": "2012-05-28 11:30:29.0"
+      }
+     ],
+     "users": [
+      {
+       "Id": 11588,
+       "Reputation": 169,
+       "CreationDate": "2012-05-28 08:53:10.0",
+       "DisplayName": "NaN",
+       "LastAccessDate": "2014-09-02 14:50:45.0",
+       "WebsiteUrl": "http://www.stats.stackexchange.com",
+       "Location": null,
+       "AboutMe": "<p>I am a professional with interests in data mining, machine learning and statistical inference</p>\n",
+       "Views": 18,
+       "UpVotes": 19,
+       "DownVotes": 9,
+       "AccountId": 1521894,
+       "Age": 31,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"users\".\"displayname\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2196,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"` ve",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 77,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 4.4
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT u.DisplayName) FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65 AND u.DisplayName IS NOT NULL AND u.DisplayName <> 'NaN'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"` ve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 86,
+    "cur": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": {
+     "badges": [
+      {
+       "Id": 0,
+       "UserId": 10,
+       "Name": "Supporter"
+      }
+     ],
+     "users": [
+      {
+       "Id": 10,
+       "DisplayName": "NaN",
+       "Age": 64
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.8
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT u.DisplayName) FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65 AND u.DisplayName IS NOT NULL AND u.DisplayName <> 'NaN'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"users\".\"displayname\" <> 'NaN'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"users\".\"displayname\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"` ve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 5.1
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT u.DisplayName) FROM badges b JOIN users u ON b.UserId = u.Id WHERE b.Name = 'Supporter' AND u.Age BETWEEN 19 AND 65 AND u.DisplayName IS NOT NULL AND u.DisplayName <> 'NaN'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"users\".\"displayname\" <> 'NaN'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 32,
+    "cur": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE ((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"badges\".\"userid\" = \"users\".\"id\"",
+    "witness": {
+     "badges": [
+      {
+       "Id": 20736,
+       "UserId": 11588,
+       "Name": "Supporter",
+       "Date": "2012-05-28 11:30:29.0"
+      }
+     ],
+     "users": [
+      {
+       "Id": 11588,
+       "Reputation": 169,
+       "CreationDate": "2012-05-28 08:53:10.0",
+       "DisplayName": "NaN",
+       "LastAccessDate": "2014-09-02 14:50:45.0",
+       "WebsiteUrl": "http://www.stats.stackexchange.com",
+       "Location": null,
+       "AboutMe": "<p>I am a professional with interests in data mining, machine learning and statistical inference</p>\n",
+       "Views": 18,
+       "UpVotes": 19,
+       "DownVotes": 9,
+       "AccountId": 1521894,
+       "Age": 31,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"users\".\"displayname\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 40,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"users\".\"displayname\") FROM \"badges\" AS \"badges\" CROSS JOIN \"users\" AS \"users\" WHERE (((\"badges\".\"name\" = 'Supporter' AND \"users\".\"age\" BETWEEN 19 AND 65) AND NOT \"users\".\"displayname\" IS NULL) AND \"users\".\"displayname\" <> 'NaN') AND \"badges\".\"userid\" = \"users\".\"id\"` ve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

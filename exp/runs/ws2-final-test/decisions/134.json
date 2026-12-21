@@ -1,0 +1,338 @@
+{
+ "candidates": [
+  "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27' AND p.LasActivityDate < '2014-08-28' AND p.OwnerUserId IS NOT NULL)",
+  "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<R>%' AND p.LasActivityDate >= '2014-08-27 00:00:00' AND p.LasActivityDate < '2014-08-28 00:00:00' AND p.OwnerUserId IS NOT NULL)",
+  "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27 00:00:00' AND p.LasActivityDate < '2014-08-28 00:00:00' AND p.OwnerUserId IS NOT NULL)",
+  "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27' AND p.LasActivityDate < '2014-08-28' AND p.OwnerUserId IS NOT NULL)",
+  "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27 00:00:00' AND p.LasActivityDate < '2014-08-28 00:00:00')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27' AND p.LasActivityDate < '2014-08-28' AND p.OwnerUserId IS NOT NULL)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27' AND p.LasActivityDate < '2014-08-28' AND p.OwnerUserId IS NOT NULL)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27' AND p.LasActivityDate < '2014-08-28' AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"lasactivitydate\" < '2014-08-28'` versus `\"posts\".\"lasactivitydate\" < '2014-08-28 00:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 64582,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"lasactivitydate\" >= '2014-08-27'` versus `\"posts\".\"lasactivitydate\" >= '2014-08-27 00:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 54171,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"tags\" LIKE '%<r>%'` versus `\"posts\".\"tags\" LIKE '%<R>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 513,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 53958,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 56927,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 734,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 55496,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 286.8
+ },
+ "pair": {
+  "sql": "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27' AND p.LasActivityDate < '2014-08-28' AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 56725,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 67466,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 57385,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 181.9
+ },
+ "no_witness": {
+  "sql": "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27' AND p.LasActivityDate < '2014-08-28' AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"lasactivitydate\" < '2014-08-28'` versus `\"posts\".\"lasactivitydate\" < '2014-08-28 00:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE ((\"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27') AND \"posts\".\"lasactivitydate\" < '2014-08-28 00:00:00') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"lasactivitydate\" >= '2014-08-27'` versus `\"posts\".\"lasactivitydate\" >= '2014-08-27 00:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE ((\"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27 00:00:00') AND \"posts\".\"lasactivitydate\" < '2014-08-28') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"tags\" LIKE '%<r>%'` versus `\"posts\".\"tags\" LIKE '%<R>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE ((\"posts\".\"tags\" LIKE '%<R>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27') AND \"posts\".\"lasactivitydate\" < '2014-08-28') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<R>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27 00:00:00' AND \"posts\".\"lasactivitydate\" < '2014-08-28 00:00:00' AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27 00:00:00' AND \"posts\".\"lasactivitydate\" < '2014-08-28 00:00:00' AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27') AND \"posts\".\"lasactivitydate\" < '2014-08-28')",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.8
+ },
+ "no_smt": {
+  "sql": "SELECT SUM(u.Reputation) AS total_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.LasActivityDate >= '2014-08-27' AND p.LasActivityDate < '2014-08-28' AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"lasactivitydate\" < '2014-08-28'` versus `\"posts\".\"lasactivitydate\" < '2014-08-28 00:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 375,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"lasactivitydate\" >= '2014-08-27'` versus `\"posts\".\"lasactivitydate\" >= '2014-08-27 00:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 444,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"posts\".\"tags\" LIKE '%<r>%'` versus `\"posts\".\"tags\" LIKE '%<R>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 481,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 406,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 428,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 477,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"lasactivitydate\" >= '2014-08-27' AND \"posts\".\"lasactivitydate\" < '2014-08-28' AND NOT \"posts\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 451,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.5
+ }
+}

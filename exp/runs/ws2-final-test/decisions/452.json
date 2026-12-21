@@ -1,0 +1,286 @@
+{
+ "candidates": [
+  "SELECT e.Symptoms, p.Diagnosis FROM Examination e JOIN Patient p ON p.ID = e.ID WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND e.Symptoms <> '' ORDER BY p.Birthday DESC, p.ID ASC, e.\"Examination Date\" DESC LIMIT 1;",
+  "SELECT e.Symptoms, p.Diagnosis FROM Examination e JOIN Patient p ON p.ID = e.ID WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND TRIM(e.Symptoms) <> '' AND p.Birthday IS NOT NULL ORDER BY p.Birthday DESC, p.ID ASC, e.\"Examination Date\" DESC LIMIT 1;",
+  "SELECT e.Symptoms, p.Diagnosis FROM Examination e JOIN Patient p ON p.ID = e.ID WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND TRIM(e.Symptoms) <> '' AND p.Birthday IS NOT NULL ORDER BY p.Birthday DESC, p.ID ASC, e.`Examination Date` DESC LIMIT 1;",
+  "WITH q AS (SELECT e.ID, e.\"Examination Date\", e.Symptoms, p.Birthday, p.Diagnosis AS OverallDx FROM Examination e JOIN Patient p ON p.ID = e.ID WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND e.Symptoms <> ''), pick AS (SELECT ID FROM q ORDER BY Birthday DESC, ID ASC LIMIT 1) SELECT q.Symptoms, q.OverallDx FROM q WHERE q.ID = (SELECT ID FROM pick) ORDER BY q.\"Examination Date\" DESC LIMIT 1;",
+  "WITH q AS (SELECT e.ID, e.`Examination Date`, e.Symptoms FROM Examination e WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND TRIM(e.Symptoms) <> '') SELECT q.Symptoms, p.Diagnosis FROM q JOIN Patient p ON p.ID = q.ID WHERE p.ID = (SELECT p2.ID FROM Patient p2 WHERE p2.ID IN (SELECT ID FROM q) AND p2.Birthday = (SELECT MAX(p3.Birthday) FROM Patient p3 WHERE p3.ID IN (SELECT ID FROM q)) ORDER BY p2.ID LIMIT 1) ORDER BY q.`Examination Date` DESC LIMIT 1"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT e.Symptoms, p.Diagnosis FROM Examination e JOIN Patient p ON p.ID = e.ID WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND e.Symptoms <> '' ORDER BY p.Birthday DESC, p.ID ASC, e.\"Examination Date\" DESC LIMIT 1;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT e.Symptoms, p.Diagnosis FROM Examination e JOIN Patient p ON p.ID = e.ID WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND e.Symptoms <> '' ORDER BY p.Birthday DESC, p.ID ASC, e.\"Examination Date\" DESC LIMIT 1;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", \"examination\".\"examination date\" AS \"c2\", \"examination\".\"symptoms\" AS \"c3\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%' AND NOT \"examination\".\"symptoms\" IS NULL AND '' <> TRIM(\"examination\".\"symptoms\")) SELECT \"cte1\".\"c3\", \"patient\".\"diagnosis\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"patient\".\"id\" = (SELECT \"patient_2\".\"id\" AS \"id\" FROM \"patient\" AS \"patient_2\" WHERE \"patient_2\".\"id\" IN (SELECT \"cte1_2\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1_2\") AND \"patient_2\".\"birthday\" = (SELECT MAX(\"patient_3\".\"birthday\") AS \"_col_0\" FROM \"patient\" AS \"patient_3\" WHERE \"patient_3\".\"id\" IN (SELECT \"cte1_2\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1_2\")) ORDER BY \"patient_2\".\"id\" LIMIT 1) AND \"cte1\".\"c1\" = \"patient\".\"id\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"examination\".\"symptoms\" <> ''` versus `'' <> TRIM(\"examination\".\"symptoms\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23817,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"birthday\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 55,
+    "cur": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"symptoms\" <> '') AND \"examination\".\"id\" = \"patient\".\"id\" ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "new": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"symptoms\" <> '') AND \"examination\".\"id\" = \"patient\".\"id\") AND NOT \"patient\".\"birthday\" IS NULL ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "witness": {
+     "examination": [
+      {
+       "ID": 4,
+       "Examination Date": "A",
+       "Diagnosis": "SLE",
+       "Symptoms": "P"
+      }
+     ],
+     "patient": [
+      {
+       "ID": 4,
+       "Birthday": null,
+       "Diagnosis": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"symp",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5878,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"symp",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 70,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"symp",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 12118,
+    "cur": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"symptoms\" <> '') AND \"examination\".\"id\" = \"patient\".\"id\") AND NOT \"patient\".\"birthday\" IS NULL ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", \"examination\".\"examination date\" AS \"c2\", \"examination\".\"symptoms\" AS \"c3\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%' AND NOT \"examination\".\"symptoms\" IS NULL AND '' <> TRIM(\"examination\".\"symptoms\")) SELECT \"cte1\".\"c3\", \"patient\".\"diagnosis\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"patient\".\"id\" = (SELECT \"patient_2\".\"id\" AS \"id\" FROM \"patient\" AS \"patient_2\" WHERE \"patient_2\".\"id\" IN (SELECT \"cte1_2\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1_2\") AND \"patient_2\".\"birthday\" = (SELECT MAX(\"patient_3\".\"birthday\") AS \"_col_0\" FROM \"patient\" AS \"patient_3\" WHERE \"patient_3\".\"id\" IN (SELECT \"cte1_2\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1_2\")) ORDER BY \"patient_2\".\"id\" LIMIT 1) AND \"cte1\".\"c1\" = \"patient\".\"id\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+    "witness": {
+     "examination": [
+      {
+       "ID": -1,
+       "Examination Date": "",
+       "Diagnosis": "FsLe",
+       "Symptoms": " "
+      }
+     ],
+     "patient": [
+      {
+       "ID": -1,
+       "Birthday": "",
+       "Diagnosis": "P"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 4,
+  "seconds": 54.3
+ },
+ "pair": {
+  "sql": "SELECT e.Symptoms, p.Diagnosis FROM Examination e JOIN Patient p ON p.ID = e.ID WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND e.Symptoms <> '' ORDER BY p.Birthday DESC, p.ID ASC, e.\"Examination Date\" DESC LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"sympt",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25639,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"sympt",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3001,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"sympt",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12616,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 41.3
+ },
+ "no_witness": {
+  "sql": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND '' <> TRIM(\"examination\".\"symptoms\")) AND NOT \"patient\".\"birthday\" IS NULL) AND \"examination\".\"id\" = \"patient\".\"id\" ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"examination\".\"symptoms\" <> ''` versus `'' <> TRIM(\"examination\".\"symptoms\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"symptoms\" <> '') AND \"examination\".\"id\" = \"patient\".\"id\" ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "new": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND '' <> TRIM(\"examination\".\"symptoms\")) AND \"examination\".\"id\" = \"patient\".\"id\" ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"birthday\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND '' <> TRIM(\"examination\".\"symptoms\")) AND \"examination\".\"id\" = \"patient\".\"id\" ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "new": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND '' <> TRIM(\"examination\".\"symptoms\")) AND \"examination\".\"id\" = \"patient\".\"id\") AND NOT \"patient\".\"birthday\" IS NULL ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND '' <> TRIM(\"examinat",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND '' <> TRIM(\"examination\".\"symptoms\")) AND \"examination\".\"id\" = \"patient\".\"id\" ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "new": "SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND '' <> TRIM(\"examination\".\"symptoms\")) AND NOT \"patient\".\"birthday\" IS NULL) AND \"examination\".\"id\" = \"patient\".\"id\" ORDER BY \"patient\".\"birthday\" DESC, \"patient\".\"id\" ASC, \"examination\".\"examination date\" DESC LIMIT 1",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 15.6
+ },
+ "no_smt": {
+  "sql": "SELECT e.Symptoms, p.Diagnosis FROM Examination e JOIN Patient p ON p.ID = e.ID WHERE e.Diagnosis LIKE '%SLE%' AND e.Diagnosis NOT LIKE '%SLE susp%' AND e.Symptoms IS NOT NULL AND e.Symptoms <> '' ORDER BY p.Birthday DESC, p.ID ASC, e.\"Examination Date\" DESC LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"examination\".\"symptoms\" <> ''` versus `'' <> TRIM(\"examination\".\"symptoms\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"birthday\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"sympt",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"sympt",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 49,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"examination\".\"symptoms\", \"patient\".\"diagnosis\" FROM \"examination\" AS \"examination\" CROSS JOIN \"patient\" AS \"patient\" WHERE (((\"examination\".\"diagnosis\" LIKE '%SLE%' AND NOT \"examination\".\"diagnosis\" LIKE '%SLE susp%') AND NOT \"examination\".\"symptoms\" IS NULL) AND \"examination\".\"sympt",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

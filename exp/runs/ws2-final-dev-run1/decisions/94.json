@@ -1,0 +1,388 @@
+{
+ "candidates": [
+  "WITH guild_counts AS (SELECT c.watermark AS guild, COUNT(DISTINCT c.uuid) AS n FROM cards c WHERE c.watermark IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.watermark) SELECT guild, n FROM guild_counts WHERE n = (SELECT MAX(n) FROM guild_counts)",
+  "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "WITH g AS (SELECT c.watermark AS guild, COUNT(DISTINCT c.uuid) AS n FROM cards c JOIN foreign_data f ON f.uuid = c.uuid WHERE c.watermark IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic') GROUP BY c.watermark) SELECT guild, n FROM g WHERE n = (SELECT MAX(n) FROM g);",
+  "WITH g AS (SELECT LOWER(c.watermark) AS guild, COUNT(DISTINCT c.uuid) AS cnt FROM cards c WHERE LOWER(c.watermark) IN ('azorius','boros','dimir','golgari','gruul','izzet','orzhov','rakdos','selesnya','simic') AND c.uuid IN (SELECT fd.uuid FROM foreign_data fd WHERE fd.uuid IS NOT NULL) GROUP BY LOWER(c.watermark)) SELECT guild, cnt AS card_count FROM g WHERE cnt = (SELECT MAX(cnt) FROM g);",
+  "WITH guild_counts AS (SELECT c.watermark AS guild, COUNT(DISTINCT c.uuid) AS n FROM cards c WHERE c.watermark IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.watermark) SELECT guild, n FROM guild_counts WHERE n = (SELECT MAX(n) FROM guild_counts);"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   4
+  ],
+  [
+   1,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "WITH guild_counts AS (SELECT c.watermark AS guild, COUNT(DISTINCT c.uuid) AS n FROM cards c WHERE c.watermark IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.watermark) SELECT guild, n FROM guild_counts WHERE n = (SELECT MAX(n) FROM guild_counts)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "index": 1
+ },
+ "dr": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 290,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 288,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 498,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.5
+ },
+ "no_confirm": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 280,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 303,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 493,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.5
+ },
+ "pair": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 277,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 279,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 487,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.4
+ },
+ "no_site": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 274,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 289,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 488,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.4
+ },
+ "no_witness": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c1\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"foreign_data\" AS \"foreign_data\" WHERE \"foreign_data\".\"language\" <> 'English' AND \"cte1\".\"c1\" = \"foreign_data\".\"uuid\" GROUP BY \"cte1\".\"c2\") SELECT \"cte2\".\"c1\", \"cte2\".\"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"cards\".\"watermark\" AS \"c1\", COUNT(DISTINCT \"cards\".\"uuid\") AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"watermark\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c1\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"foreign_data\" AS \"foreign_data\" WHERE \"foreign_data\".\"language\" <> 'English' AND \"cte1\".\"c1\" = \"foreign_data\".\"uuid\" GROUP BY \"cte1\".\"c2\") SELECT \"cte2\".\"c1\", \"cte2\".\"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"cards\".\"watermark\" AS \"c1\", COUNT(DISTINCT \"cards\".\"uuid\") AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"watermark\" IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic') AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" GROUP BY \"cards\".\"watermark\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DISTINCT \"cte1\".\"c1\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"foreign_data\" AS \"foreign_data\" WHERE \"foreign_data\".\"language\" <> 'English' AND \"cte1\".\"c1\" = \"foreign_data\".\"uuid\" GROUP BY \"cte1\".\"c2\") SELECT \"cte2\".\"c1\", \"cte2\".\"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")",
+    "new": "WITH \"cte1\" AS (SELECT LOWER(\"cards\".\"watermark\") AS \"c1\", COUNT(DISTINCT \"cards\".\"uuid\") AS \"c2\" FROM \"cards\" AS \"cards\" WHERE LOWER(\"cards\".\"watermark\") IN ('azorius', 'boros', 'dimir', 'golgari', 'gruul', 'izzet', 'orzhov', 'rakdos', 'selesnya', 'simic') AND \"cards\".\"uuid\" IN (SELECT \"foreign_data\".\"uuid\" AS \"uuid\" FROM \"foreign_data\" AS \"foreign_data\" WHERE NOT \"foreign_data\".\"uuid\" IS NULL) GROUP BY LOWER(\"cards\".\"watermark\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.4
+ },
+ "no_smt": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 270,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 278,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 482,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.4
+ },
+ "no_d0": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 206,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 207,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 303,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.1
+ },
+ "no_regression": {
+  "sql": "WITH guild_cards AS (SELECT c.uuid, c.watermark AS guild FROM cards c WHERE c.watermark COLLATE NOCASE IN ('Azorius','Boros','Dimir','Golgari','Gruul','Izzet','Orzhov','Rakdos','Selesnya','Simic')), counts AS (SELECT g.guild AS guild, COUNT(DISTINCT g.uuid) AS n FROM guild_cards g JOIN foreign_data f ON f.uuid = g.uuid WHERE f.language <> 'English' GROUP BY g.guild) SELECT guild, n FROM counts WHERE n = (SELECT MAX(n) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 278,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 279,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"uuid\" AS \"c1\", \"cards\".\"watermark\" AS \"c2\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" COLLATE NOCASE IN ('Azorius', 'Boros', 'Dimir', 'Golgari', 'Gruul', 'Izzet', 'Orzhov', 'Rakdos', 'Selesnya', 'Simic')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DI",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 502,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.4
+ }
+}

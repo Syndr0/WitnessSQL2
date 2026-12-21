@@ -1,0 +1,352 @@
+[
+  {
+    "question_id": 106,
+    "db_id": "card_games",
+    "difficulty": "challenging",
+    "question": "For the blocks named exactly \"Masques\" and \"Mirage\", how widely were their sets localized? For each of these two blocks, give me one row with the block's name, how many of its sets have an official translated name, and the total number of cards in the base sets of those sets combined. Base set size means the number of cards in the set's base set, not counting supplementary cards. Nothing else, please.",
+    "evidence": ""
+  },
+  {
+    "question_id": 411,
+    "db_id": "thrombosis_prediction",
+    "difficulty": "challenging",
+    "question": "In our autoimmune disease cohort, what percentage of thrombosis patients were diagnosed with SLE at the examination visit? I need the percentage on a 0-100 scale, rounded to two decimal places. Please use the diagnosis recorded at the examination visit, not the diagnosis on the patient's overall file. This is for a write-up on which diagnoses accompany thrombotic events in this cohort.",
+    "evidence": "SLE: systemic lupus erythematosus, an autoimmune disease; thrombosis: formation of a blood clot within a blood vessel"
+  },
+  {
+    "question_id": 8,
+    "db_id": "california_schools",
+    "difficulty": "challenging",
+    "question": "List the distinct available administrator email addresses for public intermediate/middle schools in San Bernardino city and county, in a unified school district, opened during 2009 or 2010.",
+    "evidence": ""
+  },
+  {
+    "question_id": 204,
+    "db_id": "financial",
+    "difficulty": "challenging",
+    "question": "As part of a data-quality review for a segment report, I need to know how much of the recorded transaction activity for one of our segments has no payment purpose noted. How many transactions are there, over the whole recorded history, on the accounts held by male customers born between 1974 and 1976 (birth years 1974, 1975 and 1976), for which no payment purpose is noted? Please give me just that single number.",
+    "evidence": "Payment purpose: the stated reason or note recorded for a transaction."
+  },
+  {
+    "question_id": 16,
+    "db_id": "california_schools",
+    "difficulty": "challenging",
+    "question": "I'm looking at a directly-funded charter high school in California with CDS code 1611190130609. Could you tell me its average SAT math score and how many students took the SAT there? Just that one school's figures. If the school with that CDS code turns out not to be directly funded, then there's no answer.",
+    "evidence": "CDS code: the identification number the California Department of Education assigns to a county, district, or school. Directly-funded charter school: a charter school that receives its funding directly from the state rather than through its district."
+  },
+  {
+    "question_id": 118,
+    "db_id": "codebase_community",
+    "difficulty": "moderate",
+    "question": "What is the display name of the user who last edited the post \"Examples for teaching: Correlation does not mean causation\"?",
+    "evidence": ""
+  },
+  {
+    "question_id": 133,
+    "db_id": "codebase_community",
+    "difficulty": "challenging",
+    "question": "I'm reviewing R-language activity on the site. I'd like to gauge the standing of the community members behind the highly-rated R posts: what is the combined reputation of the users who own a post with a score of exactly 10 that carries the R programming language tag? Please return just that single number. Note that by R I mean the R programming language tag specifically, not any other tag or value that just happens to contain the letter r.",
+    "evidence": ""
+  },
+  {
+    "question_id": 424,
+    "db_id": "thrombosis_prediction",
+    "difficulty": "challenging",
+    "question": "For a study of laboratory test patterns, I need to size a cohort. How many female patients have at least one anti-DNA antibody level below 8 (the upper bound of the normal range)? Any laboratory visit of the patient qualifies; there is no time scope. I just need that single count back.",
+    "evidence": "anti-DNA level: the anti-DNA antibody concentration measured in the laboratory tests"
+  },
+  {
+    "question_id": 335,
+    "db_id": "superhero",
+    "difficulty": "challenging",
+    "question": "Between Marvel Comics and DC Comics, which publisher has more superheroes, and by how many?",
+    "evidence": ""
+  },
+  {
+    "question_id": 494,
+    "db_id": "toxicology",
+    "difficulty": "challenging",
+    "question": "I'm studying bond patterns in compounds that are not carcinogenic. For each element, how many double or triple bonds join a carbon atom to an atom of that element, across all non-carcinogenic molecules? Give me one row per element with the element and its count of such bonds—nothing else.",
+    "evidence": "A molecule labeled '-' is not carcinogenic; a molecule labeled '+' is carcinogenic."
+  },
+  {
+    "question_id": 159,
+    "db_id": "debit_card_specializing",
+    "difficulty": "challenging",
+    "question": "I'm reviewing customer 15621's fuel spending on the fleet card in 2013. What was their average fuel consumption per month, counting only the months in which they actually purchased fuel? Give me the single average value rounded to two decimal places.",
+    "evidence": ""
+  },
+  {
+    "question_id": 273,
+    "db_id": "formula_1",
+    "difficulty": "challenging",
+    "question": "I'm writing a piece about how the same common forenames recur across Formula 1 history. Could you tell me how many different drivers named Peter have ever won a Formula 1 race, and the same for drivers named John? Please give me one count per forename, so I can compare the two — if they turn out to be equal, just report both counts side by side. Nothing else needed.",
+    "evidence": "A race win means the driver finished first in that race."
+  },
+  {
+    "question_id": 156,
+    "db_id": "debit_card_specializing",
+    "difficulty": "challenging",
+    "question": "I'm preparing a loyalty review of our steadily active customers in 2013. For each currency, I'd like to know how many customers bought fuel in every month from January through November 2013, with both January and November included. Please give me the currency and that customer count. If several currencies tie, list them all – no ranking needed.",
+    "evidence": "Consumption means the total fuel a customer purchased in a month on their fuel card; a customer counts for a month if they had any consumption that month."
+  },
+  {
+    "question_id": 207,
+    "db_id": "financial",
+    "difficulty": "challenging",
+    "question": "I'd like to know how many customer accounts based in North Bohemia as of the end of 1995 have had at least one transaction with partner bank AB at some point in their history. Please give me just that count as a single integer.",
+    "evidence": "'End of 1995' means the state on 31 December 1995, and the AB transaction may date from any time, before or after that date; 'AB' is the code identifying the partner bank of the transaction."
+  },
+  {
+    "question_id": 100,
+    "db_id": "card_games",
+    "difficulty": "challenging",
+    "question": "I'm cataloguing European releases of Counterspell. How many of its printings were released with both a French and an Italian localization? I just need the count as a single number.",
+    "evidence": "A printing is one release of the card identified by its set and its card number in that set; 'Counterspell' is the English card name as catalogued."
+  },
+  {
+    "question_id": 311,
+    "db_id": "student_club",
+    "difficulty": "challenging",
+    "question": "I'm planning study-partner pairings around our biggest social-attendance event. Can you tell me which academic majors were most represented among the members who attended the football game? For each major, give me the major name and the number of attendees in that major. If several majors tie for the highest attendee count, list all of them, ordered alphabetically by major name.",
+    "evidence": "Football game: the event named 'Football game'"
+  },
+  {
+    "question_id": 498,
+    "db_id": "toxicology",
+    "difficulty": "challenging",
+    "question": "In the toxicology compound database, which elements take part in a triple bond, and how widely are they distributed across the tested compounds? For each such element, give me its element symbol and the number of molecules that contain that element. Order the results from the most widespread element to the least; where two elements have equal counts, list them alphabetically by element symbol.",
+    "evidence": "The '#' bond-type symbol denotes a triple bond."
+  },
+  {
+    "question_id": 292,
+    "db_id": "formula_1",
+    "difficulty": "challenging",
+    "question": "For the 2017 Italian Grand Prix, I need the list of drivers who were eliminated after the first qualifying session. Give me one row per eliminated driver with their reference name, ordered by their first-segment time from slowest to fastest. If two eliminated drivers have the same first-segment time, list the one with the lower driverId first.",
+    "evidence": "Eliminated after the first qualifying session means the driver took part in qualifying but did not go out in the second qualifying session."
+  },
+  {
+    "question_id": 350,
+    "db_id": "superhero",
+    "difficulty": "challenging",
+    "question": "I'm putting together a comparison of the heaviest brick-strength characters. What is the average weight, in kilograms, of all superheroes whose Strength score equals the Hulk's? I just need a single integer rounded to the nearest kilogram. Include every superhero in the database, no restrictions on publisher or alignment. If a hero's weight is unknown, leave them out and average only over the heroes whose weight has actually been measured.",
+    "evidence": "Strength is one of the six measured hero attributes, each scored on a 1-100 scale; the Hulk is the superhero named 'Hulk'; weight is the superhero's weight in kilograms."
+  },
+  {
+    "question_id": 70,
+    "db_id": "card_games",
+    "difficulty": "challenging",
+    "question": "I'm tracking printings of Tarmogoyf. Of all its printings, which frame version is the newest? Please give me the year that identifies that latest frame version, and the percentage of the card's printings that use it, rounded to two decimal places. The percentage should be over all printings of the card.",
+    "evidence": "A printing is an occurrence of the card in a set; a frame version is the version of the card frame style of a printing."
+  },
+  {
+    "question_id": 339,
+    "db_id": "superhero",
+    "difficulty": "challenging",
+    "question": "List superheroes whose known eye, hair and skin colours are all the same, along with any recorded publisher name.",
+    "evidence": ""
+  },
+  {
+    "question_id": 327,
+    "db_id": "student_club",
+    "difficulty": "challenging",
+    "question": "I'm wrapping up the October Meeting and need the final numbers broken down by what we actually bought, not just by budget category. For every item bought with approved money for the October Meeting, can you give me: the item's name, the budget category of the purchase that included the item, and the total cost in dollars of the approved October Meeting purchases that included the item? Only expenses marked as approved count - an expense without an approval mark doesn't. If an item was included in approved purchases recorded under more than one budget category, give me one row per category. Costs should be plain sums in US dollars with no rounding, and please sort the list by category and then by item name.",
+    "evidence": "An item is a single thing bought with club money, such as water, pizza or posters. A purchase is an expense recorded for the event."
+  },
+  {
+    "question_id": 89,
+    "db_id": "card_games",
+    "difficulty": "challenging",
+    "question": "I'm reviewing the very first cards in the database and want to compare how widely accepted white cards are versus black cards across play formats. For each card color that appears among the cards with ID 1 through 20, please tell me the card color and the number of play formats in which cards of that color are legal. A card only counts as legal in a format if its legality status for that format is 'Legal' - banned or restricted doesn't count.",
+    "evidence": "Formats of play: the game formats a card is permitted in, such as commander or vintage."
+  },
+  {
+    "question_id": 62,
+    "db_id": "card_games",
+    "difficulty": "challenging",
+    "question": "I collect promotional printings and play Brawl. How many different creature cards that have a promotional printing can serve as a Brawl commander? I just want a single number back.",
+    "evidence": "A promotional printing is a printing of a card made as a promotion, as opposed to a regular set printing. Brawl is a Magic: The Gathering format; the deck's commander is the card that leads it, and only certain cards are legal as a Brawl commander."
+  },
+  {
+    "question_id": 221,
+    "db_id": "financial",
+    "difficulty": "challenging",
+    "question": "For every district with at least 100,000 inhabitants that has withdrawal transactions, can you show me the district name, region, population, total amount withdrawn in the district, withdrawals per inhabitant (rounded to 2 decimals), the district's rank by withdrawals per inhabitant (highest first), and the average standing-order debit per account held in the district (rounded to 2 decimals)? I want to compare withdrawal pressure and the standing-order burden side by side across our major districts. Please rank all qualifying districts, not just the top few, using competition ranking so tied districts share a rank and the next rank is skipped (e.g. 1, 1, 3). The whole transaction history on record is in scope. For the average standing-order debit per account, every account held in the district counts, including ones with no standing orders – those simply bring no debits.",
+    "evidence": "Withdrawal transactions are those recorded with type = 'VYDAJ'; a standing order is a recurring payment order that debits the account."
+  },
+  {
+    "question_id": 94,
+    "db_id": "card_games",
+    "difficulty": "challenging",
+    "question": "Among the Magic: The Gathering cards whose watermark is one of the ten Ravnica guild symbols (Azorius, Boros, Dimir, Golgari, Gruul, Izzet, Orzhov, Rakdos, Selesnya, Simic), which guild has the most cards that were printed in another language, and how many of that guild's cards is that? If several guilds tie for the most, give me each tied guild along with the number.",
+    "evidence": "A Ravnica guild is the guild a card's watermark belongs to; a card 'printed in another language' is a card that exists in a language edition other than English."
+  },
+  {
+    "question_id": 482,
+    "db_id": "toxicology",
+    "difficulty": "challenging",
+    "question": "For the molecule containing atom TR041_10, I'd like to know the molecule id, whether it's carcinogenic (YES or NO), and the number of multiple bonds in that molecule. Please use the rule that a molecule labeled '+' is carcinogenic (YES) and one labeled '-' is not (NO).",
+    "evidence": ""
+  },
+  {
+    "question_id": 478,
+    "db_id": "toxicology",
+    "difficulty": "challenging",
+    "question": "What fraction of all atoms in molecule TR006 are hydrogen? Give the fraction and the molecule's recorded carcinogenicity label.",
+    "evidence": ""
+  },
+  {
+    "question_id": 492,
+    "db_id": "toxicology",
+    "difficulty": "challenging",
+    "question": "I'm studying the hydrogen bonding pattern of the molecule that contains the yttrium atom. How many bonds in that molecule have a hydrogen atom at one end? Just give me the single overall count, please.",
+    "evidence": "An yttrium atom has element symbol Y; a hydrogen atom has element symbol H."
+  },
+  {
+    "question_id": 328,
+    "db_id": "student_club",
+    "difficulty": "challenging",
+    "question": "For every event in the club's records, can you give me the event name, event date, total amount budgeted for the event, and the number of members who attended it? Please sort the list by event name, then by event date, both in ascending order.",
+    "evidence": ""
+  },
+  {
+    "question_id": 22,
+    "db_id": "california_schools",
+    "difficulty": "challenging",
+    "question": "I have a school's CDS code from a separate list of Alameda County schools on Breakfast Provision 2, and I need to confirm which school it is. For the school with CDS code 1612590136051, please give me the school name and the educational instruction level name. This CDS code identifies exactly one school, so return only that school.",
+    "evidence": "Breakfast Provision 2: the NSLP provision status category the school participates in. CDS code 1612590136051: the school identifier being asked about."
+  },
+  {
+    "question_id": 38,
+    "db_id": "california_schools",
+    "difficulty": "challenging",
+    "question": "I'm mapping where exclusively virtual schools are concentrated. For the five counties with the most exclusively virtual schools - if several counties tie with the fifth-highest count, include all of them - please give me for each county: the county name, how many exclusively virtual schools it has, and the name of the exclusively virtual school in that county with the highest average SAT reading score. If several schools tie for the highest average reading score in a county, list each of them. If none of the county's exclusively virtual schools has a reported reading average, show 'None' as the school name.",
+    "evidence": "An exclusively virtual school is one whose Virtual field holds the code 'F'."
+  },
+  {
+    "question_id": 435,
+    "db_id": "thrombosis_prediction",
+    "difficulty": "challenging",
+    "question": "I'm reviewing the current kidney involvement status of the thrombosis prediction cohort. For every patient who has had a proteinuria test, I need their patient identifier, sex, the date of their most recent proteinuria test, and the proteinuria level measured on that test. \"Most recent\" means the latest proteinuria test by test date.",
+    "evidence": "A proteinuria test is a test that measures the level of protein in the urine; the proteinuria level is the result value it reports."
+  },
+  {
+    "question_id": 6,
+    "db_id": "california_schools",
+    "difficulty": "moderate",
+    "question": "Which schools served a grade span of Kindergarten to 9th grade in the county of Los Angeles and what is its Percent (%) Eligible FRPM (Ages 5-17)?",
+    "evidence": "FRPM eligibility percentage is free-or-reduced-price meal recipients divided by same-age-band enrollment, times 100."
+  },
+  {
+    "question_id": 52,
+    "db_id": "card_games",
+    "difficulty": "simple",
+    "question": "What rules text is printed on Benalish Knight? Return the distinct text as one line.",
+    "evidence": ""
+  },
+  {
+    "question_id": 298,
+    "db_id": "student_club",
+    "difficulty": "challenging",
+    "question": "What is the ratio of the Advertisement budget for the Yearly Kickoff meeting to that for the October Meeting?",
+    "evidence": ""
+  },
+  {
+    "question_id": 474,
+    "db_id": "toxicology",
+    "difficulty": "moderate",
+    "question": "What are the bonds that have phosphorus and nitrogen as their atom elements?",
+    "evidence": ""
+  },
+  {
+    "question_id": 345,
+    "db_id": "superhero",
+    "difficulty": "challenging",
+    "question": "I'm setting a typical weight for a green-skinned creature class. Can you tell me the average weight in kg of the heroes with green skin? Count only heroes whose weight is known, and give me one number rounded to one decimal place.",
+    "evidence": "Green skin means the hero's skin colour is green."
+  },
+  {
+    "question_id": 374,
+    "db_id": "superhero",
+    "difficulty": "challenging",
+    "question": "I want to know about the lightest superhero whose weight has actually been recorded. Among all heroes sharing that lightest weight, give me the largest number of superpowers any of them has. If such a hero has no powers, that counts as 0. Please return just that one number.",
+    "evidence": "A superpower is one power a hero has, identified by its name."
+  },
+  {
+    "question_id": 168,
+    "db_id": "european_football_2",
+    "difficulty": "challenging",
+    "question": "What is Abdou Diallo's mean recorded ball-control score minus Aaron Appindangoye's mean recorded ball-control score?",
+    "evidence": ""
+  },
+  {
+    "question_id": 19,
+    "db_id": "california_schools",
+    "difficulty": "challenging",
+    "question": "What is the lowest grade level at which any school in our district begins serving students? If several schools tie at the lowest grade, just report that single grade level for the whole district. Our district is NCES district ID 0632640.",
+    "evidence": "'P' stands for preschool."
+  },
+  {
+    "question_id": 87,
+    "db_id": "card_games",
+    "difficulty": "challenging",
+    "question": "I'm compiling the official rulings archive for the Magic: The Gathering card Fireball. How many official rulings have ever been issued for Fireball? I need the total across all time, with no date restriction.",
+    "evidence": "A ruling is an official clarification issued by Wizards of the Coast about how a card works."
+  },
+  {
+    "question_id": 390,
+    "db_id": "thrombosis_prediction",
+    "difficulty": "challenging",
+    "question": "Among patients in the thrombosis registry born between 1930 and 1940 inclusive who had laboratory tests, what percentage were inpatients? Please give me just the percentage rounded to two decimal places.",
+    "evidence": "An inpatient is a patient who was admitted to the hospital; an outpatient is a patient who was followed at the outpatient clinic."
+  },
+  {
+    "question_id": 395,
+    "db_id": "thrombosis_prediction",
+    "difficulty": "challenging",
+    "question": "As part of the data-completeness review, I'd like to know how much laboratory follow-up our never-examined patients actually have, split by sex. Could you give me, for each sex (F and M), the average number of laboratory test dates recorded for the patients of that sex who have no examination record at all? Please cover the whole registry, all years, and round the averages to two decimal places. Nothing else needed beyond the two averages.",
+    "evidence": "F denotes a female patient and M denotes a male patient. A laboratory test date is a date on which laboratory tests were recorded for a patient."
+  },
+  {
+    "question_id": 172,
+    "db_id": "european_football_2",
+    "difficulty": "challenging",
+    "question": "What is the average height, in centimetres, of the players taller than 180 cm who have appeared in the home team's number-3 lineup slot? This should cover the whole recorded match history with no season or date restriction. 'Taller than 180' means strictly taller than 180 cm. Please round the final average to two decimal places and return just that single value.",
+    "evidence": "Number-3 lineup slot: each match records a home team's starting eleven as eleven ordered player slots; the number-3 slot is the home team's third slot."
+  },
+  {
+    "question_id": 148,
+    "db_id": "codebase_community",
+    "difficulty": "challenging",
+    "question": "I'm reviewing the history of the question 'Why square the difference instead of taking the absolute value in standard deviation?'. For that post, who left the most edit comments, and how many did they leave? Please give me each editor's display name along with their number of edit comments on that post. If several editors are tied for the most, list each of them with their count. Also, please count every revision as its own event, even when successive revisions carry the same note.",
+    "evidence": "An edit comment is the note an editor records together with a revision of a post, not a comment posted under the post."
+  },
+  {
+    "question_id": 419,
+    "db_id": "thrombosis_prediction",
+    "difficulty": "challenging",
+    "question": "I'm reviewing the 1991 lab records of the thrombosis cohort, checking whether heavy proteinuria went hand in hand with lower hematocrit that year, as a sign of anemia in kidney involvement. Among the laboratory tests done in 1991 that reported proteinuria of at least 300 mg/dL, what was the average hematocrit value? Please note: proteinuria levels are measured in mg/dL; a proteinuria result reported only as a lower bound that the reading reached or exceeded still counts as being at least that level; a trace result is below 30 mg/dL; and tests without a hematocrit reading should be left out of the average.",
+    "evidence": ""
+  },
+  {
+    "question_id": 432,
+    "db_id": "thrombosis_prediction",
+    "difficulty": "challenging",
+    "question": "For an audit, I need the number of admitted female patients born between 1945 and 1989 (inclusive) who have an ANA examination where the observed pattern is exactly P, with no other pattern alongside it. Please return just that single count.",
+    "evidence": "ANA pattern: the pattern observed in the ANA examination, e.g. 'P' or 'P,S'; the admission mark starting with a plus indicates the patient was admitted."
+  },
+  {
+    "question_id": 196,
+    "db_id": "financial",
+    "difficulty": "challenging",
+    "question": "Among south Bohemia districts, in the one with the largest population, what percentage of resident clients are male? Round to two decimals.",
+    "evidence": ""
+  },
+  {
+    "question_id": 77,
+    "db_id": "card_games",
+    "difficulty": "challenging",
+    "question": "I'm putting together a showcase of instant-speed cards from Magic: The Gathering. Which cards in the Dark Ascension set have the Flash keyword and, among those, the highest converted mana cost? Please list just the card names, one row per card, alphabetically by name, and include every card that ties on that highest cost.",
+    "evidence": "Dark Ascension is the Magic: The Gathering set named 'Dark Ascension'. Flash is the keyword that lets a card be cast any time you could cast an instant. Converted mana cost is the total amount of mana a card costs to cast."
+  }
+]

@@ -1,0 +1,848 @@
+{
+ "candidates": [
+  "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "SELECT AVG(HCT) FROM Laboratory WHERE Date LIKE '1991%' AND HCT IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "SELECT AVG(HCT) AS average_hematocrit FROM Laboratory WHERE Date BETWEEN '1991-01-01' AND '1991-12-31' AND HCT IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300",
+  "SELECT AVG(HCT) AS average_hct FROM Laboratory WHERE strftime('%Y', Date) = '1991' AND HCT IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(TRIM(`U-PRO`), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0",
+  "SELECT AVG(HCT) AS avg_hematocrit FROM Laboratory WHERE strftime('%Y', Date) = '1991' AND HCT IS NOT NULL AND CAST(TRIM(REPLACE(REPLACE(REPLACE(REPLACE(\"U-PRO\", '>', ''), '=', ''), '+', ''), ' ', '')) AS REAL) >= 300"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" LIKE '1991%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(TRIM(\"laboratory\".\"u-pro\"), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `'1991' = STRFTIME('%Y', \"laboratory\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(TRIM(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '+', ''), ' ', '')) AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ },
+ "no_d0": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" LIKE '1991%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12674
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12671
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12668
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12672
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12657
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(TRIM(\"laboratory\".\"u-pro\"), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12661
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `'1991' = STRFTIME('%Y', \"laboratory\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12640
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12649
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(TRIM(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '+', ''), ' ', '')) AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12751
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12660
+   }
+  ],
+  "calls": 0,
+  "seconds": 126.8
+ },
+ "no_regression": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" LIKE '1991%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12663
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12650
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12646
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12660
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12657
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(TRIM(\"laboratory\".\"u-pro\"), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12657
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `'1991' = STRFTIME('%Y', \"laboratory\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12660
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12662
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(TRIM(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '+', ''), ' ', '')) AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12653
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12660
+   }
+  ],
+  "calls": 0,
+  "seconds": 126.6
+ },
+ "dr": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" LIKE '1991%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12663,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12669,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12665,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12655,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12673,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(TRIM(\"laboratory\".\"u-pro\"), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12651,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `'1991' = STRFTIME('%Y', \"laboratory\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12676,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12660,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(TRIM(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '+', ''), ' ', '')) AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12676,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12677,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 126.7
+ },
+ "dr_sc": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" LIKE '1991%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12714,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12746,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12676,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12688,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12663,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(TRIM(\"laboratory\".\"u-pro\"), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12659,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `'1991' = STRFTIME('%Y', \"laboratory\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12782,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12669,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(TRIM(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '+', ''), ' ', '')) AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12644,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12664,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 127.0
+ },
+ "pair": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12638,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12659,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12662,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12665,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 50.6
+ },
+ "no_site": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" LIKE '1991%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12646,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14392,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12647,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12655,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12644,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(TRIM(\"laboratory\".\"u-pro\"), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12657,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `'1991' = STRFTIME('%Y', \"laboratory\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12652,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12650,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(TRIM(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '+', ''), ' ', '')) AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12657,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12648,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 128.3
+ },
+ "no_witness": {
+  "sql": "SELECT AVG(`HCT`) AS `average_hematocrit` FROM `Laboratory` WHERE `Date` LIKE '1991-%' AND `HCT` IS NOT NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(`U-PRO`, '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" LIKE '1991%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "new": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"date\" LIKE '1991%' AND NOT \"laboratory\".\"hct\" IS NULL) AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "new": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "new": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL) AND CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"laboratory\".\"date\" LIKE '1991-%'` versus `\"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "new": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31' AND NOT \"laboratory\".\"hct\" IS NULL) AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `SELECT AVG(\"laboratory\".\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "new": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" BETWEEN '1991-01-01' AND '1991-12-31' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', '') AS REAL) >= 300",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300` versus `CAST(REPLACE(REPLACE(REPLACE(TRIM(\"laboratory\".\"u-pro\"), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL AND CAST(REPLACE(REPLACE(REPLACE(REPLACE(\"laboratory\".\"u-pro\", '>', ''), '=', ''), '\u2265', ''), ' ', '') AS REAL) >= 300",
+    "new": "SELECT AVG(\"laboratory\".\"hct\") FROM \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"date\" LIKE '1991-%' AND NOT \"laboratory\".\"hct\" IS NULL) AND CAST(REPLACE(REPLACE(REPLACE(TRIM(\"laboratory\".\"u-pro\"), '>=', ''), '>', ''), '=', '') AS REAL) >= 300.0",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.0
+ }
+}

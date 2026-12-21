@@ -1,0 +1,839 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(CASE WHEN s.height_cm > 0 THEN CAST(s.height_cm AS REAL) END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN s.weight_kg > 0 THEN CAST(s.weight_kg AS REAL) END), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green';",
+  "SELECT ROUND(AVG(CASE WHEN s.height_cm > 0 THEN s.height_cm END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN s.weight_kg > 0 THEN s.weight_kg END), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green'",
+  "SELECT ROUND(AVG(sh.height_cm) * 1.0, 2) AS avg_height_cm, ROUND(AVG(sh.weight_kg) * 1.0, 2) AS avg_weight_kg FROM superhero sh JOIN colour c ON sh.skin_colour_id = c.id JOIN alignment a ON sh.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad'",
+  "SELECT ROUND(AVG(s.height_cm), 2) AS avg_height_cm, ROUND(AVG(s.weight_kg), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green' AND s.height_cm IS NOT NULL AND s.weight_kg IS NOT NULL;",
+  "SELECT ROUND(AVG(CASE WHEN h.height_cm > 0 THEN h.height_cm * 1.0 END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN h.weight_kg > 0 THEN h.weight_kg * 1.0 END), 2) AS avg_weight_kg FROM superhero AS h JOIN colour AS sc ON h.skin_colour_id = sc.id JOIN alignment AS a ON h.alignment_id = a.id WHERE sc.colour = 'Green' AND a.alignment = 'Bad';"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(CASE WHEN s.height_cm > 0 THEN CAST(s.height_cm AS REAL) END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN s.weight_kg > 0 THEN CAST(s.weight_kg AS REAL) END), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green';",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(CASE WHEN s.height_cm > 0 THEN CAST(s.height_cm AS REAL) END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN s.weight_kg > 0 THEN CAST(s.weight_kg AS REAL) END), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green';",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(CASE WHEN s.height_cm > 0 THEN CAST(s.height_cm AS REAL) END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN s.weight_kg > 0 THEN CAST(s.weight_kg AS REAL) END), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6080,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5904,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19065,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" * 1.0 END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 221,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" * 1.0 END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 246,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 41332,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(\"superhero\".\"height_cm\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 39,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"height_cm\") * 1.0, 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 23,
+       "colour": "Red"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 21,
+       "race": "God / Eternal"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 669,
+       "superhero_name": "Swamp Thing",
+       "full_name": "Alec Holland",
+       "gender_id": 1,
+       "eye_colour_id": 23,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 21,
+       "publisher_id": 4,
+       "alignment_id": 2,
+       "height_cm": 0,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 42,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(\"superhero\".\"weight_kg\") * 1.0, 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 22,
+       "colour": "Purple"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 5,
+       "publisher_name": "George Lucas"
+      }
+     ],
+     "race": [
+      {
+       "id": 48,
+       "race": "Rodian"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 301,
+       "superhero_name": "Greedo",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 22,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 48,
+       "publisher_id": 5,
+       "alignment_id": 2,
+       "height_cm": 170,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 53,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(\"superhero\".\"height_cm\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 45,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"height_cm\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 37,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE (((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND NOT \"superhero\".\"height_cm\" IS NULL",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 28,
+       "colour": "Green"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "skin_colour_id": 28,
+       "alignment_id": 2,
+       "height_cm": null,
+       "weight_kg": 86
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 32,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE (((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND NOT \"superhero\".\"weight_kg\" IS NULL",
+    "witness": {
+     "alignment": [
+      {
+       "id": 3,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 28,
+       "colour": "Green"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "skin_colour_id": 28,
+       "alignment_id": 3,
+       "height_cm": 185,
+       "weight_kg": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 47,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 82.1
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(CASE WHEN s.height_cm > 0 THEN CAST(s.height_cm AS REAL) END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN s.weight_kg > 0 THEN CAST(s.weight_kg AS REAL) END), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18329,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 43211,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 44,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"height_cm\") * 1.0, 2), ROUND(AVG(\"superhero\".\"weight_kg\") * 1.0, 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 22,
+       "colour": "Purple"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 5,
+       "publisher_name": "George Lucas"
+      }
+     ],
+     "race": [
+      {
+       "id": 48,
+       "race": "Rodian"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 301,
+       "superhero_name": "Greedo",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 22,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 48,
+       "publisher_id": 5,
+       "alignment_id": 2,
+       "height_cm": 170,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 55,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 63.8
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(CASE WHEN s.height_cm > 0 THEN CAST(s.height_cm AS REAL) END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN s.weight_kg > 0 THEN CAST(s.weight_kg AS REAL) END), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" * 1.0 END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" * 1.0 END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" * 1.0 END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" * 1.0 END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" * 1.0 END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" * 1.0 END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 10.5
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(CASE WHEN s.height_cm > 0 THEN CAST(s.height_cm AS REAL) END), 2) AS avg_height_cm, ROUND(AVG(CASE WHEN s.weight_kg > 0 THEN CAST(s.weight_kg AS REAL) END), 2) AS avg_weight_kg FROM superhero s JOIN alignment a ON s.alignment_id = a.id JOIN colour c ON s.skin_colour_id = c.id WHERE a.alignment = 'Bad' AND c.colour = 'Green';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN \"superhero\".\"height_cm\" * 1.0 END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN \"superhero\".\"weight_kg\" * 1.0 END), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(\"superhero\".\"height_cm\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 41,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"height_cm\") * 1.0, 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 23,
+       "colour": "Red"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 21,
+       "race": "God / Eternal"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 669,
+       "superhero_name": "Swamp Thing",
+       "full_name": "Alec Holland",
+       "gender_id": 1,
+       "eye_colour_id": 23,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 21,
+       "publisher_id": 4,
+       "alignment_id": 2,
+       "height_cm": 0,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 46,
+    "cur": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(\"superhero\".\"weight_kg\") * 1.0, 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"alignment\".\"alignment\" = 'Bad' AND \"colour\".\"colour\" = 'Green') AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 22,
+       "colour": "Purple"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 5,
+       "publisher_name": "George Lucas"
+      }
+     ],
+     "race": [
+      {
+       "id": 48,
+       "race": "Rodian"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 301,
+       "superhero_name": "Greedo",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 22,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 48,
+       "publisher_id": 5,
+       "alignment_id": 2,
+       "height_cm": 170,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 48,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2)` versus `ROUND(AVG(\"superhero\".\"height_cm\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 59,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"height_cm\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(CASE WHEN \"superhero\".\"height_cm\" > 0 THEN CAST(\"superhero\".\"height_cm\" AS REAL) END), 2), ROUND(AVG(CASE WHEN \"superhero\".\"weight_kg\" > 0 THEN CAST(\"superhero\".\"weight_kg\" AS REAL) END), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"co",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 44,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.5
+ }
+}

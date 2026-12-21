@@ -1,0 +1,325 @@
+{
+ "candidates": [
+  "SELECT e.event_name, e.event_date, (SELECT SUM(b.amount) FROM budget b WHERE b.link_to_event = e.event_id) AS total_budgeted, (SELECT COUNT(DISTINCT a.link_to_member) FROM attendance a WHERE a.link_to_event = e.event_id) AS attendee_count FROM event e ORDER BY e.event_name ASC, e.event_date ASC",
+  "SELECT e.event_name, e.event_date, (SELECT SUM(b.amount) FROM budget b WHERE b.link_to_event = e.event_id) AS total_budget, (SELECT COUNT(a.link_to_member) FROM attendance a WHERE a.link_to_event = e.event_id) AS attendee_count FROM event e ORDER BY e.event_name ASC, e.event_date ASC;",
+  "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "SELECT e.event_name, e.event_date, COALESCE((SELECT SUM(b.amount) FROM budget b WHERE b.link_to_event = e.event_id), 0) AS total_budgeted, (SELECT COUNT(DISTINCT a.link_to_member) FROM attendance a WHERE a.link_to_event = e.event_id) AS num_attendees FROM event e ORDER BY e.event_name ASC, e.event_date ASC",
+  "SELECT e.event_name, e.event_date, (SELECT SUM(b.amount) FROM budget b WHERE b.link_to_event = e.event_id) AS total_budgeted, (SELECT COUNT(DISTINCT a.link_to_member) FROM attendance a WHERE a.link_to_event = e.event_id) AS attendee_count FROM event e ORDER BY e.event_name ASC, e.event_date ASC"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT e.event_name, e.event_date, (SELECT SUM(b.amount) FROM budget b WHERE b.link_to_event = e.event_id) AS total_budgeted, (SELECT COUNT(DISTINCT a.link_to_member) FROM attendance a WHERE a.link_to_event = e.event_id) AS attendee_count FROM event e ORDER BY e.event_name ASC, e.event_date ASC",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "index": 2
+ },
+ "dr": {
+  "sql": "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 14
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 14
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1579
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.4
+ },
+ "dr_sc": {
+  "sql": "SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d2\" ON \"d2\".\"c1\" = \"event\".\"event_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT of the nested query in: `COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"_col_0\"` versus `COUNT(\"attendance\".\"link_to_member\") AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 245
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", (SELECT SUM(\"budget\".\"amount\") AS \"_col_0\" FROM \"budget\" AS \"budget\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\"), (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"_col_0\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 322
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", (SELECT SUM(\"budget\".\"amount\") AS \"_col_0\" FROM \"budget\" AS \"budget\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\"), (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"_col_0\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 13
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2784
+   }
+  ],
+  "calls": 1,
+  "seconds": 5.2
+ },
+ "pair": {
+  "sql": "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 13
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 13
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2960
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.0
+ },
+ "no_site": {
+  "sql": "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 15
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 15
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1928
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.0
+ },
+ "no_witness": {
+  "sql": "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   }
+  ],
+  "calls": 3,
+  "seconds": 6.0
+ },
+ "no_smt": {
+  "sql": "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 17
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 14
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 100
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 75
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2972
+   }
+  ],
+  "calls": 1,
+  "seconds": 5.1
+ },
+ "no_regression": {
+  "sql": "SELECT e.event_name, e.event_date, COALESCE(b.total_amount, 0) AS total_budgeted, COALESCE(a.attendee_count, 0) AS attendees FROM event e LEFT JOIN (SELECT link_to_event, SUM(amount) AS total_amount FROM budget GROUP BY link_to_event) b ON b.link_to_event = e.event_id LEFT JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id ORDER BY e.event_name ASC, e.event_date ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 13
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", \"event\".\"event_date\", COALESCE(\"d1\".\"c2\", 0), COALESCE(\"d2\".\"c2\", 0) FROM \"event\" AS \"event\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d1\" ON \"d1\".\"c1\" = \"ev",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2995
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.0
+ }
+}

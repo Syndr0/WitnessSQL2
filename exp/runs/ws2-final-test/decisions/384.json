@@ -1,0 +1,497 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.TG >= 200 AND (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - (strftime('%m-%d', p.Birthday) > '10-09')) > 50",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE l.TG >= 200 AND (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - (CASE WHEN strftime('%m-%d', p.Birthday) > '10-09' THEN 1 ELSE 0 END)) > 50",
+  "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE l.TG >= 200 AND p.Birthday < '1976-10-09'",
+  "SELECT COUNT(DISTINCT L.ID) AS patient_count FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE L.TG >= 200 AND P.Birthday < '1976-10-09'",
+  "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE l.TG >= 200 AND (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER)) - (strftime('%m-%d', '2026-10-09') < strftime('%m-%d', p.Birthday)) > 50"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.TG >= 200 AND (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - (strftime('%m-%d', p.Birthday) > '10-09')) > 50",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE l.TG >= 200 AND p.Birthday < '1976-10-09'",
+  "index": 2
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE l.TG >= 200 AND p.Birthday < '1976-10-09'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" < '1976-10-09'` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 5397059,
+       "Date": "1996-09-12",
+       "GOT": 64,
+       "GPT": 112,
+       "LDH": 954,
+       "ALP": 291,
+       "TP": 6.6,
+       "ALB": 4.1,
+       "UA": 7.8,
+       "UN": 23,
+       "CRE": 0.6,
+       "T-BIL": 0.4,
+       "T-CHO": 267,
+       "TG": 212,
+       "CPK": 17,
+       "GLU": 176,
+       "WBC": 7.1,
+       "RBC": 3.7,
+       "HGB": 13.3,
+       "HCT": 38.8,
+       "PLT": 230,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "-",
+       "IGG": null,
+       "IGA": null,
+       "IGM": null,
+       "CRP": "<0.2",
+       "RA": null,
+       "RF": null,
+       "C3": 79,
+       "C4": 25,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 5397059,
+       "SEX": "F",
+       "Birthday": "1976-01-14",
+       "Description": null,
+       "First Date": "1995-11-06",
+       "Admission": "",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 5027,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" < '1976-10-09'` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) > 50`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 586,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" < '1976-10-09'` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) - (STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\")) > 50`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 375,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"patient\".\"id\")` versus `COUNT(DISTINCT \"laboratory\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 168,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"laboratory\".\"id\") FROM \"laboratory\" AS \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 151,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 14.9
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 5042,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 13,
+       "TG": 201
+      }
+     ],
+     "patient": [
+      {
+       "ID": 13,
+       "Birthday": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '1",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2692,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '1",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 90458,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '1",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 4563,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 115.4
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" < '1976-10-09'` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" < '1976-10-09'` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) > 50`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) > 50` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") A",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) - (STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\")) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birth",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) - (STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\")) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 19.8
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE l.TG >= 200 AND p.Birthday < '1976-10-09'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" < '1976-10-09'` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 11,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09')) > 50) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 5397059,
+       "Date": "1996-09-12",
+       "GOT": 64,
+       "GPT": 112,
+       "LDH": 954,
+       "ALP": 291,
+       "TP": 6.6,
+       "ALB": 4.1,
+       "UA": 7.8,
+       "UN": 23,
+       "CRE": 0.6,
+       "T-BIL": 0.4,
+       "T-CHO": 267,
+       "TG": 212,
+       "CPK": 17,
+       "GLU": 176,
+       "WBC": 7.1,
+       "RBC": 3.7,
+       "HGB": 13.3,
+       "HCT": 38.8,
+       "PLT": 230,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "-",
+       "IGG": null,
+       "IGA": null,
+       "IGM": null,
+       "CRP": "<0.2",
+       "RA": null,
+       "RF": null,
+       "C3": 79,
+       "C4": 25,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 5397059,
+       "SEX": "F",
+       "Birthday": "1976-01-14",
+       "Description": null,
+       "First Date": "1995-11-06",
+       "Admission": "",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" < '1976-10-09'` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END)) > 50`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 9,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" < '1976-10-09'` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) - (STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\")) > 50`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"patient\".\"id\")` versus `COUNT(DISTINCT \"laboratory\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"tg\" >= 200 AND \"patient\".\"birthday\" < '1976-10-09') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SELECT COUNT(DISTINCT \"laboratory\".\"id\") FROM \"laboratory\" AS \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

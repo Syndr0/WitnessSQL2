@@ -1,0 +1,254 @@
+{
+ "candidates": [
+  "WITH totals AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), ranked AS (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM totals), mins AS (SELECT Segment, total FROM ranked WHERE rn = 1), p AS (SELECT (SELECT total FROM mins WHERE Segment = 'SME') AS sme, (SELECT total FROM mins WHERE Segment = 'LAM') AS lam, (SELECT total FROM mins WHERE Segment = 'KAM') AS kam) SELECT ROUND(sme - lam, 2) AS SME_minus_LAM, ROUND(lam - kam, 2) AS LAM_minus_KAM, ROUND(kam - sme, 2) AS KAM_minus_SME FROM p;",
+  "WITH t AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), r AS (SELECT Segment, CustomerID, total FROM (SELECT Segment, CustomerID, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM t) WHERE rn = 1), p AS (SELECT (SELECT total FROM r WHERE Segment = 'SME') AS sme, (SELECT total FROM r WHERE Segment = 'LAM') AS lam, (SELECT total FROM r WHERE Segment = 'KAM') AS kam) SELECT ROUND(sme - lam, 2) AS sme_minus_lam, ROUND(lam - kam, 2) AS lam_minus_kam, ROUND(kam - sme, 2) AS kam_minus_sme FROM p;",
+  "WITH t AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), r AS (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM t), m AS (SELECT Segment, total FROM r WHERE rn = 1) SELECT ROUND((SELECT total FROM m WHERE Segment = 'SME') - (SELECT total FROM m WHERE Segment = 'LAM'), 2), ROUND((SELECT total FROM m WHERE Segment = 'LAM') - (SELECT total FROM m WHERE Segment = 'KAM'), 2), ROUND((SELECT total FROM m WHERE Segment = 'KAM') - (SELECT total FROM m WHERE Segment = 'SME'), 2)",
+  "WITH t AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), r AS (SELECT Segment, total, CustomerID, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM t), m AS (SELECT Segment, total FROM r WHERE rn = 1) SELECT ROUND((SELECT total FROM m WHERE Segment = 'SME') - (SELECT total FROM m WHERE Segment = 'LAM'), 2) AS SME_minus_LAM, ROUND((SELECT total FROM m WHERE Segment = 'LAM') - (SELECT total FROM m WHERE Segment = 'KAM'), 2) AS LAM_minus_KAM, ROUND((SELECT total FROM m WHERE Segment = 'KAM') - (SELECT total FROM m WHERE Segment = 'SME'), 2) AS KAM_minus_SME",
+  "WITH t AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), r AS (SELECT Segment, total FROM (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM t) WHERE rn = 1) SELECT ROUND((SELECT total FROM r WHERE Segment = 'SME') - (SELECT total FROM r WHERE Segment = 'LAM'), 2) AS sme_minus_lam, ROUND((SELECT total FROM r WHERE Segment = 'LAM') - (SELECT total FROM r WHERE Segment = 'KAM'), 2) AS lam_minus_kam, ROUND((SELECT total FROM r WHERE Segment = 'KAM') - (SELECT total FROM r WHERE Segment = 'SME'), 2) AS kam_minus_sme"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH totals AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), ranked AS (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM totals), mins AS (SELECT Segment, total FROM ranked WHERE rn = 1), p AS (SELECT (SELECT total FROM mins WHERE Segment = 'SME') AS sme, (SELECT total FROM mins WHERE Segment = 'LAM') AS lam, (SELECT total FROM mins WHERE Segment = 'KAM') AS kam) SELECT ROUND(sme - lam, 2) AS SME_minus_LAM, ROUND(lam - kam, 2) AS LAM_minus_KAM, ROUND(kam - sme, 2) AS KAM_minus_SME FROM p;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH totals AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), ranked AS (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM totals), mins AS (SELECT Segment, total FROM ranked WHERE rn = 1), p AS (SELECT (SELECT total FROM mins WHERE Segment = 'SME') AS sme, (SELECT total FROM mins WHERE Segment = 'LAM') AS lam, (SELECT total FROM mins WHERE Segment = 'KAM') AS kam) SELECT ROUND(sme - lam, 2) AS SME_minus_LAM, ROUND(lam - kam, 2) AS LAM_minus_KAM, ROUND(kam - sme, 2) AS KAM_minus_SME FROM p;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH totals AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), ranked AS (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM totals), mins AS (SELECT Segment, total FROM ranked WHERE rn = 1), p AS (SELECT (SELECT total FROM mins WHERE Segment = 'SME') AS sme, (SELECT total FROM mins WHERE Segment = 'LAM') AS lam, (SELECT total FROM mins WHERE Segment = 'KAM') AS kam) SELECT ROUND(sme - lam, 2) AS SME_minus_LAM, ROUND(lam - kam, 2) AS LAM_minus_KAM, ROUND(kam - sme, 2) AS KAM_minus_SME FROM p;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 498,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 518,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 545,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 528,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.8
+ },
+ "pair": {
+  "sql": "WITH totals AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), ranked AS (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM totals), mins AS (SELECT Segment, total FROM ranked WHERE rn = 1), p AS (SELECT (SELECT total FROM mins WHERE Segment = 'SME') AS sme, (SELECT total FROM mins WHERE Segment = 'LAM') AS lam, (SELECT total FROM mins WHERE Segment = 'KAM') AS kam) SELECT ROUND(sme - lam, 2) AS SME_minus_LAM, ROUND(lam - kam, 2) AS LAM_minus_KAM, ROUND(kam - sme, 2) AS KAM_minus_SME FROM p;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 449,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 535,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 537,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 500,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.6
+ },
+ "no_witness": {
+  "sql": "WITH totals AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), ranked AS (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM totals), mins AS (SELECT Segment, total FROM ranked WHERE rn = 1), p AS (SELECT (SELECT total FROM mins WHERE Segment = 'SME') AS sme, (SELECT total FROM mins WHERE Segment = 'LAM') AS lam, (SELECT total FROM mins WHERE Segment = 'KAM') AS kam) SELECT ROUND(sme - lam, 2) AS SME_minus_LAM, ROUND(lam - kam, 2) AS LAM_minus_KAM, ROUND(kam - sme, 2) AS KAM_minus_SME FROM p;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"customers\".\"customerid\", \"customers\".\"segment\"), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c1\" ASC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" = 1), \"cte4\" AS (SELECT (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'SME') AS \"c1\", (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'LAM') AS \"c2\", (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'KAM') AS \"c3\") SELECT ROUND(\"cte4\".\"c1\" - \"cte4\".\"c2\", 2), ROUND(\"cte4\".\"c2\" - \"cte4\".\"c3\", 2), ROUND(\"cte4\".\"c3\" - \"cte4\".\"c1\", 2) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"customers\".\"customerid\", \"customers\".\"segment\"), \"cte2\" AS (SELECT \"d1\".\"c1\" AS \"c1\", \"d1\".\"c2\" AS \"c2\", \"d1\".\"c3\" AS \"c3\" FROM (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c1\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", ROW_NUMBER() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c1\" ASC) AS \"c4\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE \"d1\".\"c4\" = 1), \"cte3\" AS (SELECT (SELECT \"cte2\".\"c3\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'SME') AS \"c1\", (SELECT \"cte2\".\"c3\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'LAM') AS \"c2\", (SELECT \"cte2\".\"c3\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'KAM') AS \"c3\") SELECT ROUND(\"cte3\".\"c1\" - \"cte3\".\"c2\", 2), ROUND(\"cte3\".\"c2\" - \"cte3\".\"c3\", 2), ROUND(\"cte3\".\"c3\" - \"cte3\".\"c1\", 2) FROM \"cte3\" AS \"cte3\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"customers\".\"customerid\", \"customers\".\"segment\"), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c1\" ASC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" = 1), \"cte4\" AS (SELECT (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'SME') AS \"c1\", (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'LAM') AS \"c2\", (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'KAM') AS \"c3\") SELECT ROUND(\"cte4\".\"c1\" - \"cte4\".\"c2\", 2), ROUND(\"cte4\".\"c2\" - \"cte4\".\"c3\", 2), ROUND(\"cte4\".\"c3\" - \"cte4\".\"c1\", 2) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"customers\".\"customerid\", \"customers\".\"segment\"), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c1\" ASC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" = 1) SELECT ROUND((SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'SME') - (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'LAM'), 2), ROUND((SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'LAM') - (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'KAM'), 2), ROUND((SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'KAM') - (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'SME'), 2)",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"customers\".\"customerid\", \"customers\".\"segment\"), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c1\" ASC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" = 1), \"cte4\" AS (SELECT (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'SME') AS \"c1\", (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'LAM') AS \"c2\", (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'KAM') AS \"c3\") SELECT ROUND(\"cte4\".\"c1\" - \"cte4\".\"c2\", 2), ROUND(\"cte4\".\"c2\" - \"cte4\".\"c3\", 2), ROUND(\"cte4\".\"c3\" - \"cte4\".\"c1\", 2) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"customers\".\"customerid\", \"customers\".\"segment\"), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", \"cte1\".\"c1\" AS \"c3\", ROW_NUMBER() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c1\" ASC) AS \"c4\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c4\" = 1) SELECT ROUND((SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'SME') - (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'LAM'), 2), ROUND((SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'LAM') - (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'KAM'), 2), ROUND((SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'KAM') - (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'SME'), 2)",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"customers\".\"customerid\", \"customers\".\"segment\"), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c1\" ASC) AS \"c3\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c3\" = 1), \"cte4\" AS (SELECT (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'SME') AS \"c1\", (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'LAM') AS \"c2\", (SELECT \"cte3\".\"c2\" AS \"total\" FROM \"cte3\" AS \"cte3\" WHERE \"cte3\".\"c1\" = 'KAM') AS \"c3\") SELECT ROUND(\"cte4\".\"c1\" - \"cte4\".\"c2\", 2), ROUND(\"cte4\".\"c2\" - \"cte4\".\"c3\", 2), ROUND(\"cte4\".\"c3\" - \"cte4\".\"c1\", 2) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"customers\".\"customerid\", \"customers\".\"segment\"), \"cte2\" AS (SELECT \"d1\".\"c1\" AS \"c1\", \"d1\".\"c2\" AS \"c2\" FROM (SELECT \"cte1\".\"c2\" AS \"c1\", \"cte1\".\"c3\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"cte1\".\"c2\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c1\" ASC) AS \"c3\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE \"d1\".\"c3\" = 1) SELECT ROUND((SELECT \"cte2\".\"c2\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'SME') - (SELECT \"cte2\".\"c2\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'LAM'), 2), ROUND((SELECT \"cte2\".\"c2\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'LAM') - (SELECT \"cte2\".\"c2\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'KAM'), 2), ROUND((SELECT \"cte2\".\"c2\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'KAM') - (SELECT \"cte2\".\"c2\" AS \"total\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = 'SME'), 2)",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 10.2
+ },
+ "no_smt": {
+  "sql": "WITH totals AS (SELECT c.CustomerID, c.Segment, SUM(y.Consumption) AS total FROM customers c JOIN yearmonth y ON y.CustomerID = c.CustomerID WHERE c.Currency = 'CZK' AND c.Segment IN ('SME', 'LAM', 'KAM') AND y.Date LIKE '2013%' GROUP BY c.CustomerID, c.Segment), ranked AS (SELECT Segment, total, ROW_NUMBER() OVER (PARTITION BY Segment ORDER BY total ASC, CustomerID ASC) AS rn FROM totals), mins AS (SELECT Segment, total FROM ranked WHERE rn = 1), p AS (SELECT (SELECT total FROM mins WHERE Segment = 'SME') AS sme, (SELECT total FROM mins WHERE Segment = 'LAM') AS lam, (SELECT total FROM mins WHERE Segment = 'KAM') AS kam) SELECT ROUND(sme - lam, 2) AS SME_minus_LAM, ROUND(lam - kam, 2) AS LAM_minus_KAM, ROUND(kam - sme, 2) AS KAM_minus_SME FROM p;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 538,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 540,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 559,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"customers\".\"customerid\" AS \"c1\", \"customers\".\"segment\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"customers\" AS \"customers\" CROSS JOIN \"yearmonth\" AS \"yearmonth\" WHERE ((\"customers\".\"currency\" = 'CZK' AND \"customers\".\"segment\" IN ('SME', 'LAM', 'KAM')) AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 524,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.9
+ }
+}

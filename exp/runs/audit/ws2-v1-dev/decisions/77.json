@@ -1,0 +1,847 @@
+{
+ "candidates": [
+  "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "SELECT c.name FROM cards c JOIN sets s ON c.setCode = s.code WHERE s.name = 'Dark Ascension' AND c.keywords LIKE '%Flash%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE s2.name = 'Dark Ascension' AND c2.keywords LIKE '%Flash%') ORDER BY c.name ASC",
+  "WITH flash_dka AS (SELECT c.name, c.convertedManaCost FROM cards c JOIN sets s ON c.setCode = s.code WHERE s.name = 'Dark Ascension' AND (',' || c.keywords || ',') LIKE '%,Flash,%') SELECT name FROM flash_dka WHERE convertedManaCost = (SELECT MAX(convertedManaCost) FROM flash_dka) ORDER BY name;",
+  "WITH dka_flash AS (SELECT name, convertedManaCost FROM cards WHERE setCode = 'DKA' AND (',' || REPLACE(keywords, ', ', ',') || ',') LIKE '%,Flash,%') SELECT DISTINCT name FROM dka_flash WHERE convertedManaCost = (SELECT MAX(convertedManaCost) FROM dka_flash) ORDER BY name;",
+  "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = (SELECT s.code FROM sets s WHERE s.name = 'Dark Ascension') AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = c.setCode AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11180
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7230
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = (SELECT \"sets\".\"code\" AS \"code\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"name\" = 'Dark Ascension')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12283
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"cards_2\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = \"cards_2\".\"setcode\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1147
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14053
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"sets\".\"name\" = 'Dark Ascension' AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14378
+   },
+   {
+    "delta": "WHERE: `(',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 249
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 231
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"sets\" AS \"sets_2\" AND \"sets_2\".\"name\" = 'Dark Ascension'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10362
+   },
+   {
+    "delta": "WHERE of the nested query in: `(',' || REPLACE(\"cards_2\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards_2\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 278
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"cards_2\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 223
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 327
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 219
+   }
+  ],
+  "calls": 4,
+  "seconds": 82.2
+ },
+ "dr_sc": {
+  "sql": "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12245
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6925
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = (SELECT \"sets\".\"code\" AS \"code\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"name\" = 'Dark Ascension')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11770
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"cards_2\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = \"cards_2\".\"setcode\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1223
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14417
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"sets\".\"name\" = 'Dark Ascension' AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11474
+   },
+   {
+    "delta": "WHERE: `(',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 409
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 314
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"sets\" AS \"sets_2\" AND \"sets_2\".\"name\" = 'Dark Ascension'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12498
+   },
+   {
+    "delta": "WHERE of the nested query in: `(',' || REPLACE(\"cards_2\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards_2\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 238
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"cards_2\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 171
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 300
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 172
+   }
+  ],
+  "calls": 4,
+  "seconds": 73.5
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT \"cards\".\"name\" AS \"c1\", \"cards\".\"convertedmanacost\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"sets\".\"name\" = 'Dark Ascension' AND (',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%') AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 3869
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"name\" AS \"c1\", \"cards\".\"convertedmanacost\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"sets\".\"name\" = 'Dark Ascension' AND (',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%') AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT \"cte1\".\"c1\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9052
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"name\" AS \"c1\", \"cards\".\"convertedmanacost\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"sets\".\"name\" = 'Dark Ascension' AND (',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%') AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT \"cte1\".\"c1\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9564
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"name\" AS \"c1\", \"cards\".\"convertedmanacost\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"sets\".\"name\" = 'Dark Ascension' AND (',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%') AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT \"cte1\".\"c1\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 149
+   }
+  ],
+  "calls": 2,
+  "seconds": 35.6
+ },
+ "no_site": {
+  "sql": "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7903
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7092
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = (SELECT \"sets\".\"code\" AS \"code\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"name\" = 'Dark Ascension')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12386
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"cards_2\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = \"cards_2\".\"setcode\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 722
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11126
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"sets\".\"name\" = 'Dark Ascension' AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12941
+   },
+   {
+    "delta": "WHERE: `(',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 160
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 166
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"sets\" AS \"sets_2\" AND \"sets_2\".\"name\" = 'Dark Ascension'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11914
+   },
+   {
+    "delta": "WHERE of the nested query in: `(',' || REPLACE(\"cards_2\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards_2\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 181
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"cards_2\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 156
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 320
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 151
+   }
+  ],
+  "calls": 4,
+  "seconds": 72.5
+ },
+ "no_witness": {
+  "sql": "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = (SELECT \"sets\".\"code\" AS \"code\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"name\" = 'Dark Ascension')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"cards_2\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = \"cards_2\".\"setcode\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"sets\".\"name\" = 'Dark Ascension' AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 15.4
+ },
+ "no_smt": {
+  "sql": "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 195
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 184
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = (SELECT \"sets\".\"code\" AS \"code\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"name\" = 'Dark Ascension')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 244
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"cards_2\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = \"cards_2\".\"setcode\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 353
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 386
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"sets\".\"name\" = 'Dark Ascension' AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 211
+   },
+   {
+    "delta": "WHERE: `(',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 166
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 147
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"sets\" AS \"sets_2\" AND \"sets_2\".\"name\" = 'Dark Ascension'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 232
+   },
+   {
+    "delta": "WHERE of the nested query in: `(',' || REPLACE(\"cards_2\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards_2\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 173
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"cards_2\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 158
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 167
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 144
+   }
+  ],
+  "calls": 4,
+  "seconds": 3.4
+ },
+ "no_d0": {
+  "sql": "SELECT DISTINCT c.name FROM cards c WHERE c.setCode = 'DKA' AND (',' || REPLACE(c.keywords, ', ', ',') || ',') LIKE '%,Flash,%' AND c.convertedManaCost = (SELECT MAX(c2.convertedManaCost) FROM cards c2 WHERE c2.setCode = 'DKA' AND (',' || REPLACE(c2.keywords, ', ', ',') || ',') LIKE '%,Flash,%') ORDER BY c.name;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14409
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6196
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = (SELECT \"sets\".\"code\" AS \"code\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"name\" = 'Dark Ascension')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13619
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"cards_2\".\"setcode\" = 'DKA'` versus `\"cards\".\"setcode\" = \"cards_2\".\"setcode\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 488
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12473
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"sets\".\"name\" = 'Dark Ascension' AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14266
+   },
+   {
+    "delta": "WHERE: `(',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10060
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7914
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"sets\" AS \"sets_2\" AND \"sets_2\".\"name\" = 'Dark Ascension'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12501
+   },
+   {
+    "delta": "WHERE of the nested query in: `(',' || REPLACE(\"cards_2\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'` versus `\"cards_2\".\"keywords\" LIKE '%Flash%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12476
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"cards_2\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9699
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 218
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 4043
+   }
+  ],
+  "calls": 1,
+  "seconds": 128.9
+ },
+ "no_regression": {
+  "sql": "WITH \"cte1\" AS (SELECT \"cards\".\"name\" AS \"c1\", \"cards\".\"convertedmanacost\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"sets\".\"name\" = 'Dark Ascension' AND (',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%') AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"cards\".\"name\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"setcode\" = 'DKA' AND (',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%' AND \"cards\".\"convertedmanacost\" = (SELECT MAX(\"cards_2\".\"convertedmanacost\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 4095
+   },
+   {
+    "delta": "WHERE of the nested query cte: `(',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%'` versus `(',' || REPLACE(\"cards\".\"keywords\", ', ', ',') || ',') LIKE '%,Flash,%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11804
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"cards\".\"setcode\" = 'DKA'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 333
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"sets\" AS \"sets\" AND \"sets\".\"name\" = 'Dark Ascension' AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 117
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1310
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"name\" AS \"c1\", \"cards\".\"convertedmanacost\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"sets\".\"name\" = 'Dark Ascension' AND (',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%') AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT \"cte1\".\"c1\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10390
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"name\" AS \"c1\", \"cards\".\"convertedmanacost\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"sets\".\"name\" = 'Dark Ascension' AND (',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%') AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT \"cte1\".\"c1\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10477
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"cards\".\"name\" AS \"c1\", \"cards\".\"convertedmanacost\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"sets\".\"name\" = 'Dark Ascension' AND (',' || \"cards\".\"keywords\" || ',') LIKE '%,Flash,%') AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT \"cte1\".\"c1\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 155
+   }
+  ],
+  "calls": 4,
+  "seconds": 47.0
+ }
+}

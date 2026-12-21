@@ -1,0 +1,550 @@
+{
+ "candidates": [
+  "WITH latest AS (SELECT player_api_id, defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY player_api_id ORDER BY date DESC) AS rn FROM Player_Attributes WHERE defensive_work_rate IS NOT NULL AND defensive_work_rate <> '') SELECT ROUND(AVG(CAST(p.height AS REAL)), 2) AS avg_height_cm FROM Player p JOIN latest l ON l.player_api_id = p.player_api_id AND l.rn = 1 WHERE l.defensive_work_rate = 'medium' AND CAST(substr(p.birthday, 1, 4) AS INTEGER) BETWEEN 1990 AND 1995;",
+  "WITH latest AS (SELECT pa.player_api_id, pa.defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes pa WHERE pa.defensive_work_rate IS NOT NULL) SELECT ROUND(AVG(p.height * 1.0), 2) AS avg_height_cm FROM latest l JOIN Player p ON p.player_api_id = l.player_api_id WHERE l.rn = 1 AND l.defensive_work_rate = 'medium' AND p.birthday >= '1990-01-01' AND p.birthday < '1996-01-01';",
+  "WITH latest AS (SELECT pa.player_api_id, pa.defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes pa WHERE pa.defensive_work_rate IS NOT NULL) SELECT ROUND(AVG(p.height * 1.0), 2) AS avg_height_cm FROM latest l JOIN Player p ON p.player_api_id = l.player_api_id WHERE l.rn = 1 AND l.defensive_work_rate = 'medium' AND CAST(strftime('%Y', p.birthday) AS INTEGER) BETWEEN 1990 AND 1995;",
+  "WITH latest AS (SELECT player_api_id, defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY player_api_id ORDER BY date DESC, id DESC) AS rn FROM Player_Attributes WHERE defensive_work_rate IS NOT NULL AND defensive_work_rate <> '') SELECT ROUND(AVG(p.height), 2) AS average_height_cm FROM latest l JOIN Player p ON p.player_api_id = l.player_api_id WHERE l.rn = 1 AND l.defensive_work_rate = 'medium' AND CAST(substr(p.birthday, 1, 4) AS INTEGER) BETWEEN 1990 AND 1995;",
+  "WITH graded AS (SELECT pa.player_api_id, pa.defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes pa WHERE pa.defensive_work_rate IS NOT NULL AND TRIM(pa.defensive_work_rate) <> ''), latest AS (SELECT player_api_id, defensive_work_rate FROM graded WHERE rn = 1) SELECT ROUND(AVG(p.height * 1.0), 2) AS avg_height_cm FROM Player p JOIN latest l ON p.player_api_id = l.player_api_id WHERE LOWER(l.defensive_work_rate) = 'medium' AND CAST(SUBSTR(p.birthday, 1, 4) AS INTEGER) BETWEEN 1990 AND 1995;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH latest AS (SELECT player_api_id, defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY player_api_id ORDER BY date DESC) AS rn FROM Player_Attributes WHERE defensive_work_rate IS NOT NULL AND defensive_work_rate <> '') SELECT ROUND(AVG(CAST(p.height AS REAL)), 2) AS avg_height_cm FROM Player p JOIN latest l ON l.player_api_id = p.player_api_id AND l.rn = 1 WHERE l.defensive_work_rate = 'medium' AND CAST(substr(p.birthday, 1, 4) AS INTEGER) BETWEEN 1990 AND 1995;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH latest AS (SELECT player_api_id, defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY player_api_id ORDER BY date DESC) AS rn FROM Player_Attributes WHERE defensive_work_rate IS NOT NULL AND defensive_work_rate <> '') SELECT ROUND(AVG(CAST(p.height AS REAL)), 2) AS avg_height_cm FROM Player p JOIN latest l ON l.player_api_id = p.player_api_id AND l.rn = 1 WHERE l.defensive_work_rate = 'medium' AND CAST(substr(p.birthday, 1, 4) AS INTEGER) BETWEEN 1990 AND 1995;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH latest AS (SELECT player_api_id, defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY player_api_id ORDER BY date DESC) AS rn FROM Player_Attributes WHERE defensive_work_rate IS NOT NULL AND defensive_work_rate <> '') SELECT ROUND(AVG(CAST(p.height AS REAL)), 2) AS avg_height_cm FROM Player p JOIN latest l ON l.player_api_id = p.player_api_id AND l.rn = 1 WHERE l.defensive_work_rate = 'medium' AND CAST(substr(p.birthday, 1, 4) AS INTEGER) BETWEEN 1990 AND 1995;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995` versus `\"player\".\"birthday\" < '1996-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 407,
+    "cur": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND \"player\".\"birthday\" < '1996-01-01') AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "witness": {
+     "player": [
+      {
+       "id": 2,
+       "player_api_id": 155782,
+       "player_name": "Aaron Cresswell",
+       "player_fifa_api_id": 189615,
+       "birthday": "1989-12-15 00:00:00",
+       "height": 170,
+       "weight": 146
+      }
+     ],
+     "player_attributes": [
+      {
+       "id": 9,
+       "player_fifa_api_id": 189615,
+       "player_api_id": 155782,
+       "date": "2015-12-24 00:00:00",
+       "overall_rating": 73,
+       "potential": 75,
+       "preferred_foot": "left",
+       "attacking_work_rate": "high",
+       "defensive_work_rate": "medium",
+       "crossing": 79,
+       "finishing": 51,
+       "heading_accuracy": 57,
+       "short_passing": 70,
+       "volleys": 29,
+       "dribbling": 71,
+       "curve": 68,
+       "free_kick_accuracy": 69,
+       "long_passing": 68,
+       "ball_control": 70,
+       "acceleration": 79,
+       "sprint_speed": 78,
+       "agility": 78,
+       "reactions": 67,
+       "balance": 90,
+       "shot_power": 71,
+       "jumping": 84,
+       "stamina": 79,
+       "strength": 56,
+       "long_shots": 58,
+       "aggression": 67,
+       "interceptions": 66,
+       "positioning": 58,
+       "vision": 65,
+       "penalties": 59,
+       "marking": 76,
+       "standing_tackle": 75,
+       "sliding_tackle": 78,
+       "gk_diving": 14,
+       "gk_handling": 7,
+       "gk_kicking": 9,
+       "gk_positioning": 9,
+       "gk_reflexes": 12
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"player_attributes\".\"defensive_work_rate\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 394,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\"` versus `ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC)",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 382,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"player\".\"birthday\" >= '1990-01-01'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 356,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2)` versus `ROUND(AVG(\"player\".\"height\" * 1.0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 339,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 338,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995` versus `CAST(STRFTIME('%Y', \"player\".\"birthday\") AS INTEGER) BETWEEN 1990 AND 1995`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 360,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 372,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2)` versus `ROUND(AVG(\"player\".\"height\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 390,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 351,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 381,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 8.1
+ },
+ "pair": {
+  "sql": "WITH latest AS (SELECT player_api_id, defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY player_api_id ORDER BY date DESC) AS rn FROM Player_Attributes WHERE defensive_work_rate IS NOT NULL AND defensive_work_rate <> '') SELECT ROUND(AVG(CAST(p.height AS REAL)), 2) AS avg_height_cm FROM Player p JOIN latest l ON l.player_api_id = p.player_api_id AND l.rn = 1 WHERE l.defensive_work_rate = 'medium' AND CAST(substr(p.birthday, 1, 4) AS INTEGER) BETWEEN 1990 AND 1995;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 370,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 346,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 356,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 354,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.3
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995` versus `\"player\".\"birthday\" < '1996-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND \"player\".\"birthday\" < '1996-01-01') AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"player_attributes\".\"defensive_work_rate\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL) SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\"` versus `ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC)",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"player\".\"birthday\" >= '1990-01-01'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1) AND \"player\".\"birthday\" >= '1990-01-01'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2)` versus `ROUND(AVG(\"player\".\"height\" * 1.0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(\"player\".\"height\" * 1.0), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.8
+ },
+ "no_smt": {
+  "sql": "WITH latest AS (SELECT player_api_id, defensive_work_rate, ROW_NUMBER() OVER (PARTITION BY player_api_id ORDER BY date DESC) AS rn FROM Player_Attributes WHERE defensive_work_rate IS NOT NULL AND defensive_work_rate <> '') SELECT ROUND(AVG(CAST(p.height AS REAL)), 2) AS avg_height_cm FROM Player p JOIN latest l ON l.player_api_id = p.player_api_id AND l.rn = 1 WHERE l.defensive_work_rate = 'medium' AND CAST(substr(p.birthday, 1, 4) AS INTEGER) BETWEEN 1990 AND 1995;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995` versus `\"player\".\"birthday\" < '1996-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 396,
+    "cur": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995) AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "new": "WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE NOT \"player_attributes\".\"defensive_work_rate\" IS NULL AND \"player_attributes\".\"defensive_work_rate\" <> '') SELECT ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2) FROM \"player\" AS \"player\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE ((\"cte1\".\"c2\" = 'medium' AND \"player\".\"birthday\" < '1996-01-01') AND \"cte1\".\"c1\" = \"player\".\"player_api_id\") AND \"cte1\".\"c3\" = 1",
+    "witness": {
+     "player": [
+      {
+       "id": 2,
+       "player_api_id": 155782,
+       "player_name": "Aaron Cresswell",
+       "player_fifa_api_id": 189615,
+       "birthday": "1989-12-15 00:00:00",
+       "height": 170,
+       "weight": 146
+      }
+     ],
+     "player_attributes": [
+      {
+       "id": 9,
+       "player_fifa_api_id": 189615,
+       "player_api_id": 155782,
+       "date": "2015-12-24 00:00:00",
+       "overall_rating": 73,
+       "potential": 75,
+       "preferred_foot": "left",
+       "attacking_work_rate": "high",
+       "defensive_work_rate": "medium",
+       "crossing": 79,
+       "finishing": 51,
+       "heading_accuracy": 57,
+       "short_passing": 70,
+       "volleys": 29,
+       "dribbling": 71,
+       "curve": 68,
+       "free_kick_accuracy": 69,
+       "long_passing": 68,
+       "ball_control": 70,
+       "acceleration": 79,
+       "sprint_speed": 78,
+       "agility": 78,
+       "reactions": 67,
+       "balance": 90,
+       "shot_power": 71,
+       "jumping": 84,
+       "stamina": 79,
+       "strength": 56,
+       "long_shots": 58,
+       "aggression": 67,
+       "interceptions": 66,
+       "positioning": 58,
+       "vision": 65,
+       "penalties": 59,
+       "marking": 76,
+       "standing_tackle": 75,
+       "sliding_tackle": 78,
+       "gk_diving": 14,
+       "gk_handling": 7,
+       "gk_kicking": 9,
+       "gk_positioning": 9,
+       "gk_reflexes": 12
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"player_attributes\".\"defensive_work_rate\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 433,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\"` versus `ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC, \"player_attributes\".\"id\" DESC)",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 357,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"player\".\"birthday\" >= '1990-01-01'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 348,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2)` versus `ROUND(AVG(\"player\".\"height\" * 1.0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 353,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 340,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `CAST(SUBSTRING(\"player\".\"birthday\", 1, 4) AS INTEGER) BETWEEN 1990 AND 1995` versus `CAST(STRFTIME('%Y', \"player\".\"birthday\") AS INTEGER) BETWEEN 1990 AND 1995`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 374,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 345,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(CAST(\"player\".\"height\" AS REAL)), 2)` versus `ROUND(AVG(\"player\".\"height\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 355,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 356,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"player_attributes\".\"player_api_id\" AS \"c1\", \"player_attributes\".\"defensive_work_rate\" AS \"c2\", ROW_NUMBER() OVER (PARTITION BY \"player_attributes\".\"player_api_id\" ORDER BY \"player_attributes\".\"date\" DESC) AS \"c3\" FROM \"player_attributes\" AS \"player_attributes\" WHERE N",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 379,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 6.2
+ }
+}

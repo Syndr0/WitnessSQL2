@@ -1,0 +1,552 @@
+{
+ "candidates": [
+  "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / d.A12, 2) AS pct_change FROM district d WHERE d.district_id IN (SELECT a.district_id FROM account a JOIN loan l ON l.account_id = a.account_id WHERE l.status = 'D') AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0",
+  "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / NULLIF(d.A12, 0), 2) AS pct_change FROM district d WHERE d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.district_id IN (SELECT a.district_id FROM account a JOIN loan l ON l.account_id = a.account_id WHERE l.status = 'D')",
+  "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / d.A12, 2) AS pct_change FROM district d WHERE d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0 AND d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.status = 'D' AND a.district_id IS NOT NULL)",
+  "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / d.A12, 2) AS percentage_change FROM district d WHERE d.district_id IN (SELECT a.district_id FROM account a JOIN loan l ON l.account_id = a.account_id WHERE l.status = 'D') AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0",
+  "SELECT DISTINCT d.district_id, ROUND(100.0 * (d.A13 - d.A12) / d.A12, 2) AS pct_change FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status = 'D' AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / d.A12, 2) AS pct_change FROM district d WHERE d.district_id IN (SELECT a.district_id FROM account a JOIN loan l ON l.account_id = a.account_id WHERE l.status = 'D') AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / d.A12, 2) AS pct_change FROM district d WHERE d.district_id IN (SELECT a.district_id FROM account a JOIN loan l ON l.account_id = a.account_id WHERE l.status = 'D') AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / d.A12, 2) AS pct_change FROM district d WHERE d.district_id IN (SELECT a.district_id FROM account a JOIN loan l ON l.account_id = a.account_id WHERE l.status = 'D') AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"district\".\"a12\" <> 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 38,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE (\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL) AND NOT \"district\".\"a13\" IS NULL",
+    "witness": {
+     "account": [
+      {
+       "account_id": 3,
+       "district_id": 2,
+       "frequency": "",
+       "date": 0.0
+      }
+     ],
+     "district": [
+      {
+       "district_id": 2,
+       "A2": "",
+       "A3": "",
+       "A4": "",
+       "A5": "",
+       "A6": "",
+       "A7": "",
+       "A8": 0,
+       "A9": 0,
+       "A10": 0.0,
+       "A11": 0,
+       "A12": 0.0,
+       "A13": 0.0,
+       "A14": 0,
+       "A16": 0
+      }
+     ],
+     "loan": [
+      {
+       "account_id": 3,
+       "date": 0.0,
+       "amount": 0,
+       "duration": 0,
+       "payments": 0.0,
+       "status": "D"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2)` versus `ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 161,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 34,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"account\".\"district_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 182,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 172,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 12,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE (NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL) AND \"district\".\"a12\" <> 0",
+    "witness": {
+     "district": [
+      {
+       "district_id": 32,
+       "A2": "Ceska Lipa",
+       "A3": "north Bohemia",
+       "A4": "105058",
+       "A5": "32",
+       "A6": "19",
+       "A7": "7",
+       "A8": 2,
+       "A9": 10,
+       "A10": 81.0,
+       "A11": 9272,
+       "A12": 2.8,
+       "A13": 3.22,
+       "A14": 118,
+       "A15": 4340,
+       "A16": 4505
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"district_id\" = \"district\".\"district_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 253,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"loan\" AS \"loan\" AND \"loan\".\"status\" = 'D'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 244,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2)` versus `ROUND(100.0 * (\"district\".\"a13\" - \"district\".\"a12\") / \"district\".\"a12\", 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 148,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 156,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 393,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 6.3
+ },
+ "pair": {
+  "sql": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2) FROM \"district\" AS \"district\" WHERE NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 37,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2) FROM \"district\" AS \"district\" WHERE NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "witness": {
+     "account": [
+      {
+       "account_id": 3,
+       "district_id": 2,
+       "frequency": "",
+       "date": 0.0
+      }
+     ],
+     "district": [
+      {
+       "district_id": 2,
+       "A2": "",
+       "A3": "",
+       "A4": "",
+       "A5": "",
+       "A6": "",
+       "A7": "",
+       "A8": 0,
+       "A9": 0,
+       "A10": 0.0,
+       "A11": 0,
+       "A12": 0.0,
+       "A13": 0.0,
+       "A14": 0,
+       "A16": 0
+      }
+     ],
+     "loan": [
+      {
+       "account_id": 3,
+       "date": 0.0,
+       "amount": 0,
+       "duration": 0,
+       "payments": 0.0,
+       "status": "D"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2) FROM \"district\" AS \"district\" WHERE NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"distric",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2) FROM \"district\" AS \"district\" WHERE NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"distric",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 6.4
+ },
+ "no_witness": {
+  "sql": "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / d.A12, 2) AS pct_change FROM district d WHERE d.district_id IN (SELECT a.district_id FROM account a JOIN loan l ON l.account_id = a.account_id WHERE l.status = 'D') AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"district\".\"a12\" <> 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE (\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL) AND NOT \"district\".\"a13\" IS NULL",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2)` versus `ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2) FROM \"district\" AS \"district\" WHERE NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"account\".\"district_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE (\"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"account\".\"district_id\" IS NULL) AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0 AND \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"status\" = 'D' AND NOT \"account\".\"district_id\" IS NULL) AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE (NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL) AND \"district\".\"a12\" <> 0",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 14.3
+ },
+ "no_smt": {
+  "sql": "SELECT d.district_id, ROUND((d.A13 - d.A12) * 100.0 / d.A12, 2) AS pct_change FROM district d WHERE d.district_id IN (SELECT a.district_id FROM account a JOIN loan l ON l.account_id = a.account_id WHERE l.status = 'D') AND d.A12 IS NOT NULL AND d.A13 IS NOT NULL AND d.A12 <> 0",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"district\".\"a12\" <> 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2)` versus `ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / NULLIF(\"district\".\"a12\", 0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"account\".\"district_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 11,
+    "cur": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"status\" = 'D' AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL AND \"district\".\"a12\" <> 0",
+    "new": "SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE (NOT \"district\".\"a12\" IS NULL AND NOT \"district\".\"a13\" IS NULL) AND \"district\".\"a12\" <> 0",
+    "witness": {
+     "district": [
+      {
+       "district_id": 32,
+       "A2": "Ceska Lipa",
+       "A3": "north Bohemia",
+       "A4": "105058",
+       "A5": "32",
+       "A6": "19",
+       "A7": "7",
+       "A8": 2,
+       "A9": 10,
+       "A10": 81.0,
+       "A11": 9272,
+       "A12": 2.8,
+       "A13": 3.22,
+       "A14": 118,
+       "A15": 4340,
+       "A16": 4505
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"district_id\" = \"district\".\"district_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"loan\" AS \"loan\" AND \"loan\".\"status\" = 'D'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2)` versus `ROUND(100.0 * (\"district\".\"a13\" - \"district\".\"a12\") / \"district\".\"a12\", 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"district_id\", ROUND((\"district\".\"a13\" - \"district\".\"a12\") * 100.0 / \"district\".\"a12\", 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"account\" AS \"account\" CROSS JOIN \"loan\" AS \"loan\" WHERE \"loan\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.3
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "SELECT ROUND(AVG(s.weight_kg), 1) AS average_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0",
+  "SELECT ROUND(AVG(s.weight_kg), 1) AS average_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0",
+  "SELECT ROUND(AVG(s.weight_kg), 1) AS average_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0",
+  "SELECT ROUND(AVG(s.weight_kg), 1) AS average_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"` versus `SELECT R",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_d0": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 65
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"` versus `SELECT R",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 63
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "no_regression": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 80
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"` versus `SELECT R",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 71
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 65,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"` versus `SELECT R",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 68,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "dr_sc": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 62,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"` versus `SELECT R",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 80,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"` versus `SELECT R",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 69,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "no_site": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 72,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"` versus `SELECT R",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 89,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 1) AS average_weight_kg FROM superhero AS s JOIN colour AS c ON s.skin_colour_id = c.id WHERE c.colour = 'Green' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"` versus `SELECT R",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 1) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" WHERE ((\"colour\".\"colour\" = 'Green' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.0
+ }
+}

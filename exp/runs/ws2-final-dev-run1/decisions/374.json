@@ -1,0 +1,428 @@
+{
+ "candidates": [
+  "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "WITH lightest AS (SELECT MIN(weight_kg) AS w FROM superhero WHERE weight_kg > 0), hero_powers AS (SELECT s.id, COUNT(DISTINCT sp.power_name) AS cnt FROM superhero s LEFT JOIN hero_power hp ON hp.hero_id = s.id LEFT JOIN superpower sp ON sp.id = hp.power_id WHERE s.weight_kg = (SELECT w FROM lightest) GROUP BY s.id) SELECT COALESCE(MAX(cnt), 0) AS max_powers FROM hero_powers;",
+  "WITH lightest AS (SELECT MIN(weight_kg) AS w FROM superhero WHERE weight_kg > 0), counts AS (SELECT s.id, COUNT(DISTINCT sp.power_name) AS n FROM superhero s LEFT JOIN hero_power hp ON hp.hero_id = s.id LEFT JOIN superpower sp ON sp.id = hp.power_id WHERE s.weight_kg = (SELECT w FROM lightest) GROUP BY s.id) SELECT COALESCE(MAX(n), 0) FROM counts;",
+  "WITH m AS (SELECT MIN(weight_kg) AS w FROM superhero WHERE weight_kg IS NOT NULL AND weight_kg > 0), hp AS (SELECT s.id, COUNT(DISTINCT sp.power_name) AS c FROM superhero s LEFT JOIN hero_power hp ON hp.hero_id = s.id LEFT JOIN superpower sp ON sp.id = hp.power_id WHERE s.weight_kg = (SELECT w FROM m) GROUP BY s.id) SELECT COALESCE(MAX(c), 0) FROM hp;",
+  "WITH lightest AS (SELECT MIN(weight_kg) AS w FROM superhero WHERE weight_kg IS NOT NULL AND weight_kg > 0), hero_powers AS (SELECT h.id AS hero_id, COUNT(DISTINCT sp.power_name) AS power_count FROM superhero h LEFT JOIN hero_power hp ON hp.hero_id = h.id LEFT JOIN superpower sp ON sp.id = hp.power_id GROUP BY h.id) SELECT MAX(COALESCE(hp.power_count, 0)) AS max_powers FROM superhero s JOIN lightest l ON s.weight_kg = l.w LEFT JOIN hero_powers hp ON hp.hero_id = s.id;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19810,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22284,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 51,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE NOT \"superhero\".\"weight_kg\" IS NULL AND \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"superhero\".\"id\") SELECT MAX(COALESCE(\"cte2\".\"c2\", 0)) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"superhero\".\"id\" WHERE \"cte1\".\"c1\" = \"superhero\".\"weight_kg\"",
+    "witness": {
+     "superpower": [
+      {
+       "id": 165,
+       "power_name": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 42.2
+ },
+ "no_confirm": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19794,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21004,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 50,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE NOT \"superhero\".\"weight_kg\" IS NULL AND \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"superhero\".\"id\") SELECT MAX(COALESCE(\"cte2\".\"c2\", 0)) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"superhero\".\"id\" WHERE \"cte1\".\"c1\" = \"superhero\".\"weight_kg\"",
+    "witness": {
+     "superpower": [
+      {
+       "id": 165,
+       "power_name": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 40.9
+ },
+ "pair": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19589,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21068,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 52,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE NOT \"superhero\".\"weight_kg\" IS NULL AND \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"superhero\".\"id\") SELECT MAX(COALESCE(\"cte2\".\"c2\", 0)) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"superhero\".\"id\" WHERE \"cte1\".\"c1\" = \"superhero\".\"weight_kg\"",
+    "witness": {
+     "superpower": [
+      {
+       "id": 165,
+       "power_name": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 40.7
+ },
+ "no_site": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20911,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24123,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 55,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE NOT \"superhero\".\"weight_kg\" IS NULL AND \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"superhero\".\"id\") SELECT MAX(COALESCE(\"cte2\".\"c2\", 0)) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"superhero\".\"id\" WHERE \"cte1\".\"c1\" = \"superhero\".\"weight_kg\"",
+    "witness": {
+     "superpower": [
+      {
+       "id": 165,
+       "power_name": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 45.1
+ },
+ "no_witness": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"superhero\".\"weight_kg\" = (SELECT \"cte1\".\"c1\" AS \"w\" FROM \"cte1\" AS \"cte1\") GROUP BY \"superhero\".\"id\") SELECT COALESCE(MAX(\"cte2\".\"c2\"), 0) FROM \"cte2\" AS \"cte2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE NOT \"superhero\".\"weight_kg\" IS NULL AND \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"superhero\".\"weight_kg\" = (SELECT \"cte1\".\"c1\" AS \"w\" FROM \"cte1\" AS \"cte1\") GROUP BY \"superhero\".\"id\") SELECT COALESCE(MAX(\"cte2\".\"c2\"), 0) FROM \"cte2\" AS \"cte2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE NOT \"superhero\".\"weight_kg\" IS NULL AND \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"superhero\".\"id\") SELECT MAX(COALESCE(\"cte2\".\"c2\", 0)) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"superhero\".\"id\" WHERE \"cte1\".\"c1\" = \"superhero\".\"weight_kg\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.1
+ },
+ "no_smt": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 31,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19790,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20837,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 27,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE NOT \"superhero\".\"weight_kg\" IS NULL AND \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"superhero\".\"id\") SELECT MAX(COALESCE(\"cte2\".\"c2\", 0)) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"superhero\".\"id\" WHERE \"cte1\".\"c1\" = \"superhero\".\"weight_kg\"",
+    "witness": {
+     "superpower": [
+      {
+       "id": 165,
+       "power_name": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 40.7
+ },
+ "no_regression": {
+  "sql": "SELECT COALESCE(MAX(c.cnt), 0) FROM superhero s LEFT JOIN (SELECT hp.hero_id, COUNT(DISTINCT sp.power_name) AS cnt FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id GROUP BY hp.hero_id) c ON c.hero_id = s.id WHERE s.weight_kg > 0 AND s.weight_kg = (SELECT MIN(weight_kg) FROM superhero WHERE weight_kg > 0);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19778,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21364,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" G",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 60,
+    "cur": "SELECT COALESCE(MAX(\"d1\".\"c2\"), 0) FROM \"superhero\" AS \"superhero\" LEFT JOIN (SELECT \"hero_power\".\"hero_id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"hero_power\".\"hero_id\") AS \"d1\" ON \"d1\".\"c1\" = \"superhero\".\"id\" WHERE \"superhero\".\"weight_kg\" > 0 AND \"superhero\".\"weight_kg\" = (SELECT MIN(\"superhero_2\".\"weight_kg\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"weight_kg\" > 0)",
+    "new": "WITH \"cte1\" AS (SELECT MIN(\"superhero\".\"weight_kg\") AS \"c1\" FROM \"superhero\" AS \"superhero\" WHERE NOT \"superhero\".\"weight_kg\" IS NULL AND \"superhero\".\"weight_kg\" > 0), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(DISTINCT \"superpower\".\"power_name\") AS \"c2\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" LEFT JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" GROUP BY \"superhero\".\"id\") SELECT MAX(COALESCE(\"cte2\".\"c2\", 0)) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"superhero\".\"id\" WHERE \"cte1\".\"c1\" = \"superhero\".\"weight_kg\"",
+    "witness": {
+     "superpower": [
+      {
+       "id": 165,
+       "power_name": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 41.2
+ }
+}

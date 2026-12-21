@@ -1,0 +1,801 @@
+{
+ "candidates": [
+  "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "SELECT f.\"Low Grade\" AS lowest_grade FROM schools s JOIN frpm f ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END ASC LIMIT 1",
+  "SELECT f.\"Low Grade\" FROM frpm AS f JOIN schools AS s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END ASC LIMIT 1",
+  "SELECT f.\"Low Grade\" FROM schools s JOIN frpm f ON s.CDSCode = f.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN 0 WHEN f.\"Low Grade\" = 'K' THEN 1 ELSE 2 END, CAST(f.\"Low Grade\" AS INTEGER) LIMIT 1"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) EN",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 35
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"frpm\".\"low grade\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 39
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 35
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN 0 WHEN \"frpm\".\"low grade\" = 'K' THEN 1 ELSE 2 END, CAST(\"frpm\".\"low grade\" AS INTEG",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_d0": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) EN",
+    "slot": "order",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 190
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10244
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"frpm\".\"low grade\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 122
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 174
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10208
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN 0 WHEN \"frpm\".\"low grade\" = 'K' THEN 1 ELSE 2 END, CAST(\"frpm\".\"low grade\" AS INTEG",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10258
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10317
+   }
+  ],
+  "calls": 1,
+  "seconds": 41.6
+ },
+ "no_regression": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) EN",
+    "slot": "order",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 207
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10296
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"frpm\".\"low grade\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 183
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 210
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9690
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN 0 WHEN \"frpm\".\"low grade\" = 'K' THEN 1 ELSE 2 END, CAST(\"frpm\".\"low grade\" AS INTEG",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10435
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10299
+   }
+  ],
+  "calls": 2,
+  "seconds": 41.4
+ },
+ "dr": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) EN",
+    "slot": "order",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 211,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10241,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"frpm\".\"low grade\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 125,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"ncesdist\" = '0632640' AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Low Grade": null
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "NCESDist": "0632640",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 96,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 4721,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Low Grade": "(."
+      },
+      {
+       "CDSCode": "\"",
+       "Low Grade": ".."
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "\"",
+       "NCESDist": "0632640",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      },
+      {
+       "CDSCode": "",
+       "NCESDist": "0632640",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN 0 WHEN \"frpm\".\"low grade\" = 'K' THEN 1 ELSE 2 END, CAST(\"frpm\".\"low grade\" AS INTEG",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10245,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10199,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 38.5
+ },
+ "dr_sc": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) EN",
+    "slot": "order",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 194,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10221,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"frpm\".\"low grade\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 152,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"ncesdist\" = '0632640' AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Low Grade": null
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "NCESDist": "0632640",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 139,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10228,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN 0 WHEN \"frpm\".\"low grade\" = 'K' THEN 1 ELSE 2 END, CAST(\"frpm\".\"low grade\" AS INTEG",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10250,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10284,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 41.5
+ },
+ "pair": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8994,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 109,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"ncesdist\" = '0632640' AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END ASC LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Low Grade": null
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "NCESDist": "0632640",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9516,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10271,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 28.9
+ },
+ "no_site": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) EN",
+    "slot": "order",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 178,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10249,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"frpm\".\"low grade\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 151,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"ncesdist\" = '0632640' AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Low Grade": null
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "NCESDist": "0632640",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 133,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 3454,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "?",
+       "Low Grade": ""
+      },
+      {
+       "CDSCode": "",
+       "Low Grade": "-."
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "NCESDist": "0632640",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      },
+      {
+       "CDSCode": "?",
+       "NCESDist": "0632640",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN 0 WHEN \"frpm\".\"low grade\" = 'K' THEN 1 ELSE 2 END, CAST(\"frpm\".\"low grade\" AS INTEG",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10246,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10241,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 40.6
+ },
+ "no_witness": {
+  "sql": "SELECT f.\"Low Grade\" FROM frpm f JOIN schools s ON f.CDSCode = s.CDSCode WHERE s.NCESDist = '0632640' AND f.\"Low Grade\" IS NOT NULL ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) EN",
+    "slot": "order",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"frpm\".\"low grade\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"ncesdist\" = '0632640' AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"ncesdist\" = '0632640' AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 EL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1` versus `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN 0 WHEN \"frpm\".\"low grade\" = 'K' THEN 1 ELSE 2 END, CAST(\"frpm\".\"low grade\" AS INTEG",
+    "slot": "order",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END LIMIT 1",
+    "new": "SELECT \"frpm\".\"low grade\" FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"ncesdist\" = '0632640' AND NOT \"frpm\".\"low grade\" IS NULL) AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN 0 WHEN \"frpm\".\"low grade\" = 'K' THEN 1 ELSE 2 END, CAST(\"frpm\".\"low grade\" AS INTEGER) LIMIT 1",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.1
+ }
+}

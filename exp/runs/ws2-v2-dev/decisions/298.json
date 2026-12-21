@@ -1,0 +1,387 @@
+{
+ "candidates": [
+  "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement'",
+  "SELECT (SUM(CASE WHEN e.event_name LIKE '%Yearly Kickoff%' THEN b.amount END) * 1.0) / SUM(CASE WHEN e.event_name LIKE '%October Meeting%' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement' AND (e.event_name LIKE '%Yearly Kickoff%' OR e.event_name LIKE '%October Meeting%')",
+  "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget AS b JOIN event AS e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement'",
+  "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS advertisement_budget_ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6325,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END)` versus `(SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6314,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6061,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 18.7
+ },
+ "no_confirm": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6699,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END)` versus `(SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5959,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5548,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 18.2
+ },
+ "pair": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6472,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 6.5
+ },
+ "no_site": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6076,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END)` versus `(SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6851,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6060,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 19.0
+ },
+ "no_witness": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\"",
+    "new": "SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"budget\".\"category\" = 'Advertisement' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND (\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%')",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END)` versus `(SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\"",
+    "new": "SELECT (SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(CASE WHEN \"event\".\"event_name\" LIKE '%October Meeting%' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\"",
+    "new": "SELECT (SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(CASE WHEN \"event\".\"event_name\" LIKE '%October Meeting%' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"budget\".\"category\" = 'Advertisement' AND (\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%')) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END)` versus `(SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_d0": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6656,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END)` versus `(SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5901,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6075,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 18.6
+ },
+ "no_regression": {
+  "sql": "SELECT CAST(SUM(CASE WHEN e.event_name = 'Yearly Kickoff' THEN b.amount END) AS REAL) / SUM(CASE WHEN e.event_name = 'October Meeting' THEN b.amount END) AS ratio FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE b.category = 'Advertisement';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_name\" LIKE '%Yearly Kickoff%' OR \"event\".\"event_name\" LIKE '%October Meeting%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6453,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END)` versus `(SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 2842,
+    "cur": "SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\"",
+    "new": "SELECT (SUM(CASE WHEN \"event\".\"event_name\" LIKE '%Yearly Kickoff%' THEN \"budget\".\"amount\" END) * 1.0) / SUM(CASE WHEN \"event\".\"event_name\" LIKE '%October Meeting%' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "H",
+       "category": "Advertisement",
+       "amount": 0,
+       "link_to_event": " "
+      },
+      {
+       "budget_id": "",
+       "category": "Advertisement",
+       "amount": 1,
+       "link_to_event": ""
+      }
+     ],
+     "event": [
+      {
+       "event_id": " ",
+       "event_name": "@ yEArly KIcKOFf"
+      },
+      {
+       "event_id": "",
+       "event_name": "@OcTobEr meEtiNG"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN \"event\".\"event_name\" = 'Yearly Kickoff' THEN \"budget\".\"amount\" END) AS REAL) / SUM(CASE WHEN \"event\".\"event_name\" = 'October Meeting' THEN \"budget\".\"amount\" END) FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"budget\".\"category\" = 'Advertisement' AND ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6980,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 21.8
+ }
+}

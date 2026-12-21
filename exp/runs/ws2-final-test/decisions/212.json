@@ -1,0 +1,494 @@
+{
+ "candidates": [
+  "WITH prachatice_accounts AS (SELECT a.account_id, a.date, a.district_id FROM account a WHERE a.district_id = (SELECT d.district_id FROM district d WHERE d.A2 = 'Prachatice')), loan_totals AS (SELECT l.account_id, SUM(l.amount) AS total_borrowed FROM loan l GROUP BY l.account_id), counterparties AS (SELECT t.account_id, COUNT(DISTINCT t.account) AS cp_count FROM trans t WHERE t.operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND t.account IS NOT NULL GROUP BY t.account_id), households AS (SELECT pa.account_id, pa.date AS opening_date, lt.total_borrowed, COALESCE(cp.cp_count, 0) AS counterparty_count, hd.district_id AS home_district_id, CAST(hd.A4 AS INTEGER) AS home_population FROM prachatice_accounts pa JOIN loan_totals lt ON lt.account_id = pa.account_id JOIN disp dp ON dp.account_id = pa.account_id AND dp.type = 'OWNER' JOIN client c ON c.client_id = dp.client_id JOIN district hd ON hd.district_id = c.district_id LEFT JOIN counterparties cp ON cp.account_id = pa.account_id) SELECT h.account_id, h.opening_date, h.total_borrowed, h.counterparty_count, h.home_district_id, h.home_population, RANK() OVER (ORDER BY h.home_population DESC) AS population_rank FROM households h ORDER BY h.home_population DESC, h.account_id ASC;",
+  "WITH hh AS (SELECT a.account_id, a.date AS opening_date, (SELECT SUM(l.amount) FROM loan l WHERE l.account_id = a.account_id) AS total_borrowed, (SELECT COUNT(DISTINCT t.account) FROM trans t WHERE t.account_id = a.account_id AND t.operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND t.account IS NOT NULL) AS counterparties, c.district_id AS home_district_id, CAST(d.A4 AS INTEGER) AS population FROM account a JOIN disp o ON o.account_id = a.account_id AND o.type = 'OWNER' JOIN client c ON c.client_id = o.client_id JOIN district d ON d.district_id = c.district_id WHERE a.district_id IN (SELECT district_id FROM district WHERE A2 = 'Prachatice') AND EXISTS (SELECT 1 FROM loan l WHERE l.account_id = a.account_id)) SELECT account_id, opening_date, total_borrowed, counterparties, home_district_id, population, RANK() OVER (ORDER BY population DESC) AS rnk FROM hh ORDER BY population DESC, account_id ASC;",
+  "WITH pr AS (SELECT district_id FROM district WHERE A2 = 'Prachatice'), acc AS (SELECT a.account_id, a.date FROM account a WHERE a.district_id IN (SELECT district_id FROM pr) AND EXISTS (SELECT 1 FROM loan l WHERE l.account_id = a.account_id)), borrowed AS (SELECT account_id, SUM(amount) AS total FROM loan GROUP BY account_id), cp AS (SELECT account_id, COUNT(DISTINCT account) AS cnt FROM trans WHERE operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND account IS NOT NULL GROUP BY account_id), owner AS (SELECT d.account_id, c.district_id AS home_district FROM disp d JOIN client c ON c.client_id = d.client_id WHERE d.type = 'OWNER'), base AS (SELECT acc.account_id, acc.date, b.total, COALESCE(cp.cnt, 0) AS cnt, o.home_district, CAST(di.A4 AS INTEGER) AS pop FROM acc JOIN borrowed b ON b.account_id = acc.account_id JOIN owner o ON o.account_id = acc.account_id JOIN district di ON di.district_id = o.home_district LEFT JOIN cp ON cp.account_id = acc.account_id) SELECT account_id, date, total, cnt, home_district, pop, RANK() OVER (ORDER BY pop DESC) AS rnk FROM base ORDER BY pop DESC, account_id ASC",
+  "WITH pr AS (SELECT district_id FROM district WHERE A2 = 'Prachatice'), acc AS (SELECT a.account_id, a.date FROM account a WHERE a.district_id IN (SELECT district_id FROM pr) AND EXISTS (SELECT 1 FROM loan l WHERE l.account_id = a.account_id)), loans AS (SELECT account_id, SUM(amount) AS total_borrowed FROM loan GROUP BY account_id), cp AS (SELECT account_id, COUNT(DISTINCT account) AS cnt FROM trans WHERE operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND account IS NOT NULL GROUP BY account_id), owner AS (SELECT d.account_id, c.district_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE d.type = 'OWNER'), base AS (SELECT acc.account_id, acc.date, loans.total_borrowed, COALESCE(cp.cnt, 0) AS counterparties, o.district_id AS home_district, CAST(dist.A4 AS INTEGER) AS population FROM acc JOIN loans ON loans.account_id = acc.account_id LEFT JOIN cp ON cp.account_id = acc.account_id JOIN owner o ON o.account_id = acc.account_id JOIN district dist ON dist.district_id = o.district_id) SELECT account_id, date, total_borrowed, counterparties, home_district, population, RANK() OVER (ORDER BY population DESC) AS rank FROM base ORDER BY rank, account_id",
+  "WITH pr AS (SELECT district_id FROM district WHERE A2 = 'Prachatice'), borrow AS (SELECT account_id, SUM(amount) AS total_borrowed FROM loan GROUP BY account_id), cp AS (SELECT account_id, COUNT(DISTINCT account) AS cnt FROM trans WHERE operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND account IS NOT NULL GROUP BY account_id), base AS (SELECT a.account_id, a.date AS open_date, b.total_borrowed, COALESCE(cp.cnt, 0) AS cnt, c.district_id AS home_district, CAST(d.A4 AS INTEGER) AS population FROM account a JOIN borrow b ON b.account_id = a.account_id JOIN disp o ON o.account_id = a.account_id AND o.type = 'OWNER' JOIN client c ON c.client_id = o.client_id JOIN district d ON d.district_id = c.district_id LEFT JOIN cp ON cp.account_id = a.account_id WHERE a.district_id IN (SELECT district_id FROM pr)) SELECT account_id, open_date, total_borrowed, cnt, home_district, population, RANK() OVER (ORDER BY population DESC) AS rnk FROM base ORDER BY rnk, account_id;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH prachatice_accounts AS (SELECT a.account_id, a.date, a.district_id FROM account a WHERE a.district_id = (SELECT d.district_id FROM district d WHERE d.A2 = 'Prachatice')), loan_totals AS (SELECT l.account_id, SUM(l.amount) AS total_borrowed FROM loan l GROUP BY l.account_id), counterparties AS (SELECT t.account_id, COUNT(DISTINCT t.account) AS cp_count FROM trans t WHERE t.operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND t.account IS NOT NULL GROUP BY t.account_id), households AS (SELECT pa.account_id, pa.date AS opening_date, lt.total_borrowed, COALESCE(cp.cp_count, 0) AS counterparty_count, hd.district_id AS home_district_id, CAST(hd.A4 AS INTEGER) AS home_population FROM prachatice_accounts pa JOIN loan_totals lt ON lt.account_id = pa.account_id JOIN disp dp ON dp.account_id = pa.account_id AND dp.type = 'OWNER' JOIN client c ON c.client_id = dp.client_id JOIN district hd ON hd.district_id = c.district_id LEFT JOIN counterparties cp ON cp.account_id = pa.account_id) SELECT h.account_id, h.opening_date, h.total_borrowed, h.counterparty_count, h.home_district_id, h.home_population, RANK() OVER (ORDER BY h.home_population DESC) AS population_rank FROM households h ORDER BY h.home_population DESC, h.account_id ASC;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH prachatice_accounts AS (SELECT a.account_id, a.date, a.district_id FROM account a WHERE a.district_id = (SELECT d.district_id FROM district d WHERE d.A2 = 'Prachatice')), loan_totals AS (SELECT l.account_id, SUM(l.amount) AS total_borrowed FROM loan l GROUP BY l.account_id), counterparties AS (SELECT t.account_id, COUNT(DISTINCT t.account) AS cp_count FROM trans t WHERE t.operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND t.account IS NOT NULL GROUP BY t.account_id), households AS (SELECT pa.account_id, pa.date AS opening_date, lt.total_borrowed, COALESCE(cp.cp_count, 0) AS counterparty_count, hd.district_id AS home_district_id, CAST(hd.A4 AS INTEGER) AS home_population FROM prachatice_accounts pa JOIN loan_totals lt ON lt.account_id = pa.account_id JOIN disp dp ON dp.account_id = pa.account_id AND dp.type = 'OWNER' JOIN client c ON c.client_id = dp.client_id JOIN district hd ON hd.district_id = c.district_id LEFT JOIN counterparties cp ON cp.account_id = pa.account_id) SELECT h.account_id, h.opening_date, h.total_borrowed, h.counterparty_count, h.home_district_id, h.home_population, RANK() OVER (ORDER BY h.home_population DESC) AS population_rank FROM households h ORDER BY h.home_population DESC, h.account_id ASC;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH prachatice_accounts AS (SELECT a.account_id, a.date, a.district_id FROM account a WHERE a.district_id = (SELECT d.district_id FROM district d WHERE d.A2 = 'Prachatice')), loan_totals AS (SELECT l.account_id, SUM(l.amount) AS total_borrowed FROM loan l GROUP BY l.account_id), counterparties AS (SELECT t.account_id, COUNT(DISTINCT t.account) AS cp_count FROM trans t WHERE t.operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND t.account IS NOT NULL GROUP BY t.account_id), households AS (SELECT pa.account_id, pa.date AS opening_date, lt.total_borrowed, COALESCE(cp.cp_count, 0) AS counterparty_count, hd.district_id AS home_district_id, CAST(hd.A4 AS INTEGER) AS home_population FROM prachatice_accounts pa JOIN loan_totals lt ON lt.account_id = pa.account_id JOIN disp dp ON dp.account_id = pa.account_id AND dp.type = 'OWNER' JOIN client c ON c.client_id = dp.client_id JOIN district hd ON hd.district_id = c.district_id LEFT JOIN counterparties cp ON cp.account_id = pa.account_id) SELECT h.account_id, h.opening_date, h.total_borrowed, h.counterparty_count, h.home_district_id, h.home_population, RANK() OVER (ORDER BY h.home_population DESC) AS population_rank FROM households h ORDER BY h.home_population DESC, h.account_id ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 621,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 289,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 289,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"account\" AS \"account\" AND \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\") AND \"account\".\"account_id\" = \"cte2\".\"c1\" AND \"account\".\"account_id\" = \"disp\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 283,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "JOIN ... ON of the nested query cte: `\"cte1\".\"c1\" = \"cte3\".\"c1\"` versus `\"account\".\"account_id\" = \"cte3\".\"c1\"`",
+    "slot": "on:cte3",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\"` versus `\"district\".\"district_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\"` versus `\"account\".\"account_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c2\" AS \"c2\"` versus `\"account\".\"date\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"district\" AS \"district\" AND \"district\".\"a2\" = 'Prachatice'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 292,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"district\".\"district_id\" AS \"c5\"` versus `\"client\".\"district_id\" AS \"c5\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 308,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 306,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.7
+ },
+ "pair": {
+  "sql": "WITH prachatice_accounts AS (SELECT a.account_id, a.date, a.district_id FROM account a WHERE a.district_id = (SELECT d.district_id FROM district d WHERE d.A2 = 'Prachatice')), loan_totals AS (SELECT l.account_id, SUM(l.amount) AS total_borrowed FROM loan l GROUP BY l.account_id), counterparties AS (SELECT t.account_id, COUNT(DISTINCT t.account) AS cp_count FROM trans t WHERE t.operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND t.account IS NOT NULL GROUP BY t.account_id), households AS (SELECT pa.account_id, pa.date AS opening_date, lt.total_borrowed, COALESCE(cp.cp_count, 0) AS counterparty_count, hd.district_id AS home_district_id, CAST(hd.A4 AS INTEGER) AS home_population FROM prachatice_accounts pa JOIN loan_totals lt ON lt.account_id = pa.account_id JOIN disp dp ON dp.account_id = pa.account_id AND dp.type = 'OWNER' JOIN client c ON c.client_id = dp.client_id JOIN district hd ON hd.district_id = c.district_id LEFT JOIN counterparties cp ON cp.account_id = pa.account_id) SELECT h.account_id, h.opening_date, h.total_borrowed, h.counterparty_count, h.home_district_id, h.home_population, RANK() OVER (ORDER BY h.home_population DESC) AS population_rank FROM households h ORDER BY h.home_population DESC, h.account_id ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 709,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 276,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 302,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 266,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.4
+ },
+ "no_witness": {
+  "sql": "WITH prachatice_accounts AS (SELECT a.account_id, a.date, a.district_id FROM account a WHERE a.district_id = (SELECT d.district_id FROM district d WHERE d.A2 = 'Prachatice')), loan_totals AS (SELECT l.account_id, SUM(l.amount) AS total_borrowed FROM loan l GROUP BY l.account_id), counterparties AS (SELECT t.account_id, COUNT(DISTINCT t.account) AS cp_count FROM trans t WHERE t.operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND t.account IS NOT NULL GROUP BY t.account_id), households AS (SELECT pa.account_id, pa.date AS opening_date, lt.total_borrowed, COALESCE(cp.cp_count, 0) AS counterparty_count, hd.district_id AS home_district_id, CAST(hd.A4 AS INTEGER) AS home_population FROM prachatice_accounts pa JOIN loan_totals lt ON lt.account_id = pa.account_id JOIN disp dp ON dp.account_id = pa.account_id AND dp.type = 'OWNER' JOIN client c ON c.client_id = dp.client_id JOIN district hd ON hd.district_id = c.district_id LEFT JOIN counterparties cp ON cp.account_id = pa.account_id) SELECT h.account_id, h.opening_date, h.total_borrowed, h.counterparty_count, h.home_district_id, h.home_population, RANK() OVER (ORDER BY h.home_population DESC) AS population_rank FROM households h ORDER BY h.home_population DESC, h.account_id ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"district\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE (((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", (SELECT SUM(\"loan\".\"amount\") AS \"_col_0\" FROM \"loan\" AS \"loan\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\") AS \"c3\", (SELECT COUNT(DISTINCT \"trans\".\"account\") AS \"_col_0\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL) AS \"c4\", \"client\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"account\" AS \"account\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" WHERE ((((\"account\".\"district_id\" IN (SELECT \"district_2\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district_2\" WHERE \"district_2\".\"a2\" = 'Prachatice') AND EXISTS(SELECT 1 AS \"1\" FROM \"loan\" AS \"loan\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\")) AND \"account\".\"account_id\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\", \"cte1\".\"c5\", \"cte1\".\"c6\", RANK() OVER (ORDER BY \"cte1\".\"c6\" DESC) FROM \"cte1\" AS \"cte1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"district\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE (((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice'), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\") AND EXISTS(SELECT 1 AS \"1\" FROM \"loan\" AS \"loan\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\")), \"cte3\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte4\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte5\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte6\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\", \"cte3\".\"c2\" AS \"c3\", COALESCE(\"cte4\".\"c2\", 0) AS \"c4\", \"cte5\".\"c2\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte5\" AS \"cte5\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte2\".\"c1\" = \"cte4\".\"c1\" WHERE (\"cte2\".\"c1\" = \"cte3\".\"c1\" AND \"cte2\".\"c1\" = \"cte5\".\"c1\") AND \"cte5\".\"c2\" = \"district\".\"district_id\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", RANK() OVER (ORDER BY \"cte6\".\"c6\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"district\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE (((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice'), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\") AND EXISTS(SELECT 1 AS \"1\" FROM \"loan\" AS \"loan\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\")), \"cte3\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte4\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte5\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte6\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", \"cte2\".\"c2\" AS \"c2\", \"cte3\".\"c2\" AS \"c3\", COALESCE(\"cte4\".\"c2\", 0) AS \"c4\", \"cte5\".\"c2\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte2\".\"c1\" = \"cte4\".\"c1\" CROSS JOIN \"cte5\" AS \"cte5\" CROSS JOIN \"district\" AS \"district\" WHERE (\"cte2\".\"c1\" = \"cte3\".\"c1\" AND \"cte2\".\"c1\" = \"cte5\".\"c1\") AND \"cte5\".\"c2\" = \"district\".\"district_id\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", RANK() OVER (ORDER BY \"cte6\".\"c6\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"account\" AS \"account\" AND \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\") AND \"account\".\"account_id\" = \"cte2\".\"c1\" AND \"account\".\"account_id\" = \"disp\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"district\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE (((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"district\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" CROSS JOIN \"account\" AS \"account\" WHERE ((((((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\")) AND \"account\".\"account_id\" = \"cte2\".\"c1\") AND \"account\".\"account_id\" = \"disp\".\"account_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "JOIN ... ON of the nested query cte: `\"cte1\".\"c1\" = \"cte3\".\"c1\"` versus `\"account\".\"account_id\" = \"cte3\".\"c1\"`",
+    "slot": "on:cte3",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\"` versus `\"district\".\"district_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\"` versus `\"account\".\"account_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c2\" AS \"c2\"` versus `\"account\".\"date\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"district\" AS \"district\" AND \"district\".\"a2\" = 'Prachatice'`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"district\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE (((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice') AND \"district\".\"a2\" = 'Prachatice'), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"district\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE (((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"district\".\"district_id\" AS \"c5\"` versus `\"client\".\"district_id\" AS \"c5\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"district\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE (((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')), \"cte2\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" GROUP BY \"loan\".\"account_id\"), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(DISTINCT \"trans\".\"account\") AS \"c2\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"operation\" IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND NOT \"trans\".\"account\" IS NULL GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", COALESCE(\"cte3\".\"c2\", 0) AS \"c4\", \"client\".\"district_id\" AS \"c5\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c6\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE (((\"cte1\".\"c1\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"disp\".\"account_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district\".\"district_id\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\", \"cte4\".\"c3\", \"cte4\".\"c4\", \"cte4\".\"c5\", \"cte4\".\"c6\", RANK() OVER (ORDER BY \"cte4\".\"c6\" DESC) FROM \"cte4\" AS \"cte4\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 23.9
+ },
+ "no_smt": {
+  "sql": "WITH prachatice_accounts AS (SELECT a.account_id, a.date, a.district_id FROM account a WHERE a.district_id = (SELECT d.district_id FROM district d WHERE d.A2 = 'Prachatice')), loan_totals AS (SELECT l.account_id, SUM(l.amount) AS total_borrowed FROM loan l GROUP BY l.account_id), counterparties AS (SELECT t.account_id, COUNT(DISTINCT t.account) AS cp_count FROM trans t WHERE t.operation IN ('PREVOD Z UCTU', 'PREVOD NA UCET') AND t.account IS NOT NULL GROUP BY t.account_id), households AS (SELECT pa.account_id, pa.date AS opening_date, lt.total_borrowed, COALESCE(cp.cp_count, 0) AS counterparty_count, hd.district_id AS home_district_id, CAST(hd.A4 AS INTEGER) AS home_population FROM prachatice_accounts pa JOIN loan_totals lt ON lt.account_id = pa.account_id JOIN disp dp ON dp.account_id = pa.account_id AND dp.type = 'OWNER' JOIN client c ON c.client_id = dp.client_id JOIN district hd ON hd.district_id = c.district_id LEFT JOIN counterparties cp ON cp.account_id = pa.account_id) SELECT h.account_id, h.opening_date, h.total_borrowed, h.counterparty_count, h.home_district_id, h.home_population, RANK() OVER (ORDER BY h.home_population DESC) AS population_rank FROM households h ORDER BY h.home_population DESC, h.account_id ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 796,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 328,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 292,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"account\" AS \"account\" AND \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\") AND \"account\".\"account_id\" = \"cte2\".\"c1\" AND \"account\".\"account_id\" = \"disp\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 283,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "JOIN ... ON of the nested query cte: `\"cte1\".\"c1\" = \"cte3\".\"c1\"` versus `\"account\".\"account_id\" = \"cte3\".\"c1\"`",
+    "slot": "on:cte3",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\"` versus `\"district\".\"district_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\"` versus `\"account\".\"account_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c2\" AS \"c2\"` versus `\"account\".\"date\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"district\" AS \"district\" AND \"district\".\"a2\" = 'Prachatice'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 270,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"district\".\"district_id\" AS \"c5\"` versus `\"client\".\"district_id\" AS \"c5\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 264,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Prachatice')),",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 287,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.9
+ }
+}

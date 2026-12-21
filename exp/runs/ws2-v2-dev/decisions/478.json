@@ -1,0 +1,977 @@
+{
+ "candidates": [
+  "SELECT CAST(SUM(CASE WHEN LOWER(a.element) = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS fraction, m.label AS label FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label",
+  "SELECT CAST(SUM(CASE WHEN LOWER(a.element) = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS fraction, m.label AS label FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label",
+  "SELECT CAST(SUM(CASE WHEN a.element = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS hydrogen_fraction, m.label AS carcinogenicity_label FROM atom AS a JOIN molecule AS m ON a.molecule_id = m.molecule_id WHERE m.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label",
+  "SELECT CAST(SUM(CASE WHEN LOWER(a.element) = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS fraction, m.label AS label FROM molecule m LEFT JOIN atom a ON a.molecule_id = m.molecule_id WHERE m.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label",
+  "SELECT CAST(SUM(CASE WHEN LOWER(a.element) = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS hydrogen_fraction, m.label AS carcinogenicity_label FROM molecule m JOIN atom a ON a.molecule_id = m.molecule_id WHERE m.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT CAST(SUM(CASE WHEN LOWER(a.element) = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS fraction, m.label AS label FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT CAST(SUM(CASE WHEN LOWER(a.element) = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS fraction, m.label AS label FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = 'TR006'` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8362,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")` versus `CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3977,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5982,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_3",
+       "molecule_id": "TR001",
+       "element": "c"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9775,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 55,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `LEFT JOIN atom` versus `INNER JOIN atom`",
+    "slot": "from",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 185,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"mol",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 56,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 31.1
+ },
+ "no_confirm": {
+  "sql": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = 'TR006'` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8279,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")` versus `CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5735,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5462,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_3",
+       "molecule_id": "TR001",
+       "element": "c"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8600,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 56,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `LEFT JOIN atom` versus `INNER JOIN atom`",
+    "slot": "from",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 139,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"mol",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 70,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 28.4
+ },
+ "pair": {
+  "sql": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6486,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 98,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"mol",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 117,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 8.6
+ },
+ "no_site": {
+  "sql": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = 'TR006'` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8006,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")` versus `CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5749,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5135,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_3",
+       "molecule_id": "TR001",
+       "element": "c"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7882,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 54,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `LEFT JOIN atom` versus `INNER JOIN atom`",
+    "slot": "from",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 86,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"mol",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 95,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 27.1
+ },
+ "no_witness": {
+  "sql": "SELECT CAST(SUM(CASE WHEN LOWER(a.element) = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS fraction, m.label AS label FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = 'TR006'` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")` versus `CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT CAST(SUM(CASE WHEN LOWER(a.element) = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(a.atom_id) AS fraction, m.label AS label FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.molecule_id = 'TR006' GROUP BY m.molecule_id, m.label",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = 'TR006'` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")` versus `CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_3",
+       "molecule_id": "TR001",
+       "element": "c"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = 'TR006'` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8287,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")` versus `CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3495,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7330,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 73,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "",
+       "molecule_id": "9",
+       "element": "W"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "9",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8856,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 91,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `LEFT JOIN atom` versus `INNER JOIN atom`",
+    "slot": "from",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 53,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 53,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"mol",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 108,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 30.7
+ },
+ "no_regression": {
+  "sql": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = 'TR006'` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9278,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")` versus `CAST(SUM(CASE WHEN \"atom\".\"element\" = 'h' THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6881,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7438,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_3",
+       "molecule_id": "TR001",
+       "element": "c"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `\"molecule\".\"molecule_id\" = 'TR006'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8558,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 55,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `LEFT JOIN atom` versus `INNER JOIN atom`",
+    "slot": "from",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 75,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"mol",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 71,
+    "cur": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"molecule_id\" = 'TR006' GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "new": "SELECT CAST(SUM(CASE WHEN 'h' = LOWER(\"atom\".\"element\") THEN 1 ELSE 0 END) AS REAL) / COUNT(\"atom\".\"atom_id\"), \"molecule\".\"label\" FROM \"molecule\" AS \"molecule\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"molecule\".\"molecule_id\" = 'TR006' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"molecule\".\"molecule_id\", \"molecule\".\"label\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR006",
+       "label": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 37.4
+ }
+}

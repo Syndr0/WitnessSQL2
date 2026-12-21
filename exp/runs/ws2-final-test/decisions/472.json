@@ -1,0 +1,274 @@
+{
+ "candidates": [
+  "SELECT CAST(SUM(CASE WHEN m.molecule_id NOT IN (SELECT a.molecule_id FROM atom a WHERE a.element = 'f') THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS percentage FROM molecule m WHERE m.label = '+';",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN f.molecule_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m LEFT JOIN (SELECT DISTINCT molecule_id FROM atom WHERE LOWER(element) = 'f') f ON m.molecule_id = f.molecule_id WHERE m.label = '+'",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM atom a WHERE a.molecule_id = m.molecule_id AND LOWER(a.element) = 'f') THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m WHERE m.label = '+'",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN NOT EXISTS (SELECT 1 FROM atom a WHERE a.molecule_id = m.molecule_id AND LOWER(a.element) = 'f') THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m WHERE m.label = '+'",
+  "SELECT ROUND(100.0 * COUNT(CASE WHEN m.molecule_id NOT IN (SELECT a.molecule_id FROM atom a WHERE LOWER(a.element) = 'f' AND a.molecule_id IS NOT NULL) THEN 1 END) / COUNT(*), 2) AS percentage FROM molecule m WHERE m.label = '+'"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   0
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.molecule_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m LEFT JOIN (SELECT DISTINCT molecule_id FROM atom WHERE LOWER(element) = 'f') f ON m.molecule_id = f.molecule_id WHERE m.label = '+'",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.molecule_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m LEFT JOIN (SELECT DISTINCT molecule_id FROM atom WHERE LOWER(element) = 'f') f ON m.molecule_id = f.molecule_id WHERE m.label = '+'",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.molecule_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m LEFT JOIN (SELECT DISTINCT molecule_id FROM atom WHERE LOWER(element) = 'f') f ON m.molecule_id = f.molecule_id WHERE m.label = '+'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2900,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3701,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 15,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"label\" = '+'",
+    "new": "SELECT CAST(SUM(CASE WHEN NOT \"molecule\".\"molecule_id\" IN (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'f') THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) FROM \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '+'",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR450_6",
+       "molecule_id": "TR450",
+       "element": "f"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      },
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      },
+      {
+       "molecule_id": "TR450",
+       "label": "+"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 9.3
+ },
+ "pair": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.molecule_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m LEFT JOIN (SELECT DISTINCT molecule_id FROM atom WHERE LOWER(element) = 'f') f ON m.molecule_id = f.molecule_id WHERE m.label = '+'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3116,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3974,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 14,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"label\" = '+'",
+    "new": "SELECT CAST(SUM(CASE WHEN NOT \"molecule\".\"molecule_id\" IN (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'f') THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) FROM \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '+'",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR450_6",
+       "molecule_id": "TR450",
+       "element": "f"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      },
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      },
+      {
+       "molecule_id": "TR450",
+       "label": "+"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 7.2
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.molecule_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m LEFT JOIN (SELECT DISTINCT molecule_id FROM atom WHERE LOWER(element) = 'f') f ON m.molecule_id = f.molecule_id WHERE m.label = '+'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"label\" = '+'",
+    "new": "SELECT ROUND(100.0 * SUM(CASE WHEN NOT EXISTS(SELECT 1 AS \"1\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND 'f' = LOWER(\"atom\".\"element\")) THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '+'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"label\" = '+'",
+    "new": "SELECT ROUND(100.0 * COUNT(CASE WHEN NOT \"molecule\".\"molecule_id\" IN (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\") AND NOT \"atom\".\"molecule_id\" IS NULL) THEN 1 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '+'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"label\" = '+'",
+    "new": "SELECT CAST(SUM(CASE WHEN NOT \"molecule\".\"molecule_id\" IN (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'f') THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) FROM \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '+'",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 7.5
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN f.molecule_id IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM molecule m LEFT JOIN (SELECT DISTINCT molecule_id FROM atom WHERE LOWER(element) = 'f') f ON m.molecule_id = f.molecule_id WHERE m.label = '+'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 74,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 11,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"d1\".\"c1\" IS NULL THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"molecule\" AS \"molecule\" LEFT JOIN (SELECT DISTINCT \"atom\".\"molecule_id\" AS \"c1\" FROM \"atom\" AS \"atom\" WHERE 'f' = LOWER(\"atom\".\"element\")) AS \"d1\" ON \"d1\".\"c1\" = \"molecule\".\"molecule_id\" WHERE \"molecule\".\"label\" = '+'",
+    "new": "SELECT CAST(SUM(CASE WHEN NOT \"molecule\".\"molecule_id\" IN (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'f') THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) FROM \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '+'",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR450_6",
+       "molecule_id": "TR450",
+       "element": "f"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      },
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      },
+      {
+       "molecule_id": "TR450",
+       "label": "+"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

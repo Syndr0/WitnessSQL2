@@ -1,0 +1,254 @@
+{
+ "candidates": [
+  "WITH q AS (SELECT d.forename, d.surname, qu.q3, CAST(substr(qu.q3, 1, instr(qu.q3, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(qu.q3, instr(qu.q3, ':') + 1) AS REAL) * 1000) AS INTEGER) AS ms FROM qualifying qu JOIN drivers d ON d.driverId = qu.driverId WHERE d.nationality = 'Italian' AND qu.q3 IS NOT NULL AND qu.q3 <> '' AND instr(qu.q3, ':') > 0) SELECT DISTINCT forename, surname, q3 FROM q WHERE ms = (SELECT MIN(ms) FROM q);",
+  "WITH it AS (SELECT d.forename, d.surname, q.q3, CAST(substr(q.q3, 1, instr(q.q3, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(q.q3, instr(q.q3, ':') + 1) AS REAL) * 1000) AS INTEGER) AS ms FROM qualifying q JOIN drivers d ON q.driverId = d.driverId WHERE d.nationality = 'Italian' AND q.q3 IS NOT NULL AND q.q3 <> '' AND instr(q.q3, ':') > 0), best AS (SELECT MIN(ms) AS m FROM it) SELECT DISTINCT it.forename, it.surname, it.q3 FROM it JOIN best ON it.ms = best.m;",
+  "WITH q AS (SELECT d.forename, d.surname, qu.q3, CAST(substr(qu.q3, 1, instr(qu.q3, ':') - 1) AS REAL) * 60 + CAST(substr(qu.q3, instr(qu.q3, ':') + 1) AS REAL) AS secs FROM qualifying qu JOIN drivers d ON qu.driverId = d.driverId WHERE d.nationality = 'Italian' AND qu.q3 IS NOT NULL AND qu.q3 <> '' AND instr(qu.q3, ':') > 0), m AS (SELECT MIN(secs) AS mn FROM q) SELECT DISTINCT q.forename, q.surname, q.q3 FROM q, m WHERE q.secs = m.mn ORDER BY q.surname, q.forename;",
+  "SELECT DISTINCT d.forename, d.surname, q.q3 FROM qualifying q JOIN drivers d ON q.driverId = d.driverId WHERE d.nationality = 'Italian' AND q.q3 IS NOT NULL AND q.q3 <> '' AND q.q3 = (SELECT MIN(q2.q3) FROM qualifying q2 JOIN drivers d2 ON q2.driverId = d2.driverId WHERE d2.nationality = 'Italian' AND q2.q3 IS NOT NULL AND q2.q3 <> '')",
+  "WITH q3t AS (SELECT d.forename, d.surname, q.q3, CAST(substr(q.q3, 1, instr(q.q3, ':') - 1) AS INTEGER) * 60000 + CAST(REPLACE(substr(q.q3, instr(q.q3, ':') + 1), '.', '') AS INTEGER) AS ms FROM qualifying q JOIN drivers d ON q.driverId = d.driverId WHERE d.nationality = 'Italian' AND q.q3 IS NOT NULL AND q.q3 <> '' AND instr(q.q3, ':') > 0), best AS (SELECT MIN(ms) AS m FROM q3t) SELECT DISTINCT forename, surname, q3 FROM q3t WHERE ms = (SELECT m FROM best)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH q AS (SELECT d.forename, d.surname, qu.q3, CAST(substr(qu.q3, 1, instr(qu.q3, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(qu.q3, instr(qu.q3, ':') + 1) AS REAL) * 1000) AS INTEGER) AS ms FROM qualifying qu JOIN drivers d ON d.driverId = qu.driverId WHERE d.nationality = 'Italian' AND qu.q3 IS NOT NULL AND qu.q3 <> '' AND instr(qu.q3, ':') > 0) SELECT DISTINCT forename, surname, q3 FROM q WHERE ms = (SELECT MIN(ms) FROM q);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH q AS (SELECT d.forename, d.surname, qu.q3, CAST(substr(qu.q3, 1, instr(qu.q3, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(qu.q3, instr(qu.q3, ':') + 1) AS REAL) * 1000) AS INTEGER) AS ms FROM qualifying qu JOIN drivers d ON d.driverId = qu.driverId WHERE d.nationality = 'Italian' AND qu.q3 IS NOT NULL AND qu.q3 <> '' AND instr(qu.q3, ':') > 0) SELECT DISTINCT forename, surname, q3 FROM q WHERE ms = (SELECT MIN(ms) FROM q);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH q AS (SELECT d.forename, d.surname, qu.q3, CAST(substr(qu.q3, 1, instr(qu.q3, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(qu.q3, instr(qu.q3, ':') + 1) AS REAL) * 1000) AS INTEGER) AS ms FROM qualifying qu JOIN drivers d ON d.driverId = qu.driverId WHERE d.nationality = 'Italian' AND qu.q3 IS NOT NULL AND qu.q3 <> '' AND instr(qu.q3, ':') > 0) SELECT DISTINCT forename, surname, q3 FROM q WHERE ms = (SELECT MIN(ms) FROM q);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 423,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 125479,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 90756,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 139432,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 356.2
+ },
+ "pair": {
+  "sql": "WITH q AS (SELECT d.forename, d.surname, qu.q3, CAST(substr(qu.q3, 1, instr(qu.q3, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(qu.q3, instr(qu.q3, ':') + 1) AS REAL) * 1000) AS INTEGER) AS ms FROM qualifying qu JOIN drivers d ON d.driverId = qu.driverId WHERE d.nationality = 'Italian' AND qu.q3 IS NOT NULL AND qu.q3 <> '' AND instr(qu.q3, ':') > 0) SELECT DISTINCT forename, surname, q3 FROM q WHERE ms = (SELECT MIN(ms) FROM q);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 433,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 105783,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 81277,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 142614,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 330.2
+ },
+ "no_witness": {
+  "sql": "WITH q AS (SELECT d.forename, d.surname, qu.q3, CAST(substr(qu.q3, 1, instr(qu.q3, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(qu.q3, instr(qu.q3, ':') + 1) AS REAL) * 1000) AS INTEGER) AS ms FROM qualifying qu JOIN drivers d ON d.driverId = qu.driverId WHERE d.nationality = 'Italian' AND qu.q3 IS NOT NULL AND qu.q3 <> '' AND instr(qu.q3, ':') > 0) SELECT DISTINCT forename, surname, q3 FROM q WHERE ms = (SELECT MIN(ms) FROM q);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) * 1000) AS INTEGER) AS \"c4\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"drivers\".\"nationality\" = 'Italian' AND NOT \"qualifying\".\"q3\" IS NULL) AND \"qualifying\".\"q3\" <> '') AND INSTR(\"qualifying\".\"q3\", ':') > 0) AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" = (SELECT MIN(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) * 1000) AS INTEGER) AS \"c4\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"drivers\".\"nationality\" = 'Italian' AND NOT \"qualifying\".\"q3\" IS NULL) AND \"qualifying\".\"q3\" <> '') AND INSTR(\"qualifying\".\"q3\", ':') > 0) AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"), \"cte2\" AS (SELECT MIN(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) * 1000) AS INTEGER) AS \"c4\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"drivers\".\"nationality\" = 'Italian' AND NOT \"qualifying\".\"q3\" IS NULL) AND \"qualifying\".\"q3\" <> '') AND INSTR(\"qualifying\".\"q3\", ':') > 0) AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" = (SELECT MIN(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS REAL) * 60 + CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) AS \"c4\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"drivers\".\"nationality\" = 'Italian' AND NOT \"qualifying\".\"q3\" IS NULL) AND \"qualifying\".\"q3\" <> '') AND INSTR(\"qualifying\".\"q3\", ':') > 0) AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"), \"cte2\" AS (SELECT MIN(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) * 1000) AS INTEGER) AS \"c4\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"drivers\".\"nationality\" = 'Italian' AND NOT \"qualifying\".\"q3\" IS NULL) AND \"qualifying\".\"q3\" <> '') AND INSTR(\"qualifying\".\"q3\", ':') > 0) AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" = (SELECT MIN(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT DISTINCT \"drivers\".\"forename\", \"drivers\".\"surname\", \"qualifying\".\"q3\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"drivers\".\"nationality\" = 'Italian' AND NOT \"qualifying\".\"q3\" IS NULL) AND \"qualifying\".\"q3\" <> '') AND \"qualifying\".\"q3\" = (SELECT MIN(\"qualifying_2\".\"q3\") AS \"_col_0\" FROM \"qualifying\" AS \"qualifying_2\" JOIN \"drivers\" AS \"drivers_2\" ON \"drivers_2\".\"driverid\" = \"qualifying_2\".\"driverid\" WHERE \"drivers_2\".\"nationality\" = 'Italian' AND NOT \"qualifying_2\".\"q3\" IS NULL AND \"qualifying_2\".\"q3\" <> '')) AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) * 1000) AS INTEGER) AS \"c4\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"drivers\".\"nationality\" = 'Italian' AND NOT \"qualifying\".\"q3\" IS NULL) AND \"qualifying\".\"q3\" <> '') AND INSTR(\"qualifying\".\"q3\", ':') > 0) AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" = (SELECT MIN(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(REPLACE(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1), '.', '') AS INTEGER) AS \"c4\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"drivers\".\"nationality\" = 'Italian' AND NOT \"qualifying\".\"q3\" IS NULL) AND \"qualifying\".\"q3\" <> '') AND INSTR(\"qualifying\".\"q3\", ':') > 0) AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"), \"cte2\" AS (SELECT MIN(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" = (SELECT \"cte2\".\"c1\" AS \"m\" FROM \"cte2\" AS \"cte2\")",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 13.8
+ },
+ "no_smt": {
+  "sql": "WITH q AS (SELECT d.forename, d.surname, qu.q3, CAST(substr(qu.q3, 1, instr(qu.q3, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(qu.q3, instr(qu.q3, ':') + 1) AS REAL) * 1000) AS INTEGER) AS ms FROM qualifying qu JOIN drivers d ON d.driverId = qu.driverId WHERE d.nationality = 'Italian' AND qu.q3 IS NOT NULL AND qu.q3 <> '' AND instr(qu.q3, ':') > 0) SELECT DISTINCT forename, surname, q3 FROM q WHERE ms = (SELECT MIN(ms) FROM q);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"qualifying\".\"q3\" AS \"c3\", CAST(SUBSTRING(\"qualifying\".\"q3\", 1, INSTR(\"qualifying\".\"q3\", ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(SUBSTRING(\"qualifying\".\"q3\", INSTR(\"qualifying\".\"q3\", ':') + 1) AS REAL) ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 35,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

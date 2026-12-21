@@ -1,0 +1,266 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT a.atom_id) AS atom_count FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT at.molecule_id FROM atom at WHERE at.element IN ('p', 'br'))",
+  "SELECT COUNT(*) AS atom_count FROM atom WHERE molecule_id IN (SELECT molecule_id FROM bond WHERE bond_type = '#') AND molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) IN ('p', 'br'))",
+  "SELECT COUNT(*) AS atom_count FROM atom WHERE molecule_id IN (SELECT molecule_id FROM bond WHERE bond_type = '#') AND molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) IN ('p', 'br'))",
+  "SELECT COUNT(DISTINCT a.atom_id) * 1.0 AS atom_count FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT at.molecule_id FROM atom at WHERE at.element IN ('p', 'br'))",
+  "SELECT COUNT(*) FROM atom WHERE molecule_id IN (SELECT molecule_id FROM bond WHERE bond_type = '#') AND molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) IN ('p', 'br'))"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT a.atom_id) AS atom_count FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT at.molecule_id FROM atom at WHERE at.element IN ('p', 'br'))",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT a.atom_id) AS atom_count FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT at.molecule_id FROM atom at WHERE at.element IN ('p', 'br'))",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT a.atom_id) AS atom_count FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT at.molecule_id FROM atom at WHERE at.element IN ('p', 'br'))",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"atom_2\".\"element\" IN ('p', 'br')` versus `LOWER(\"atom_2\".\"element\") IN ('p', 'br')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10132,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"atom\".\"atom_id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 111,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3826,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"atom\".\"atom_id\")` versus `COUNT(DISTINCT \"atom\".\"atom_id\") * 1.0`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 117,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 88,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 14.3
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT a.atom_id) AS atom_count FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT at.molecule_id FROM atom at WHERE at.element IN ('p', 'br'))",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4120,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 93,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 4.2
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT a.atom_id) AS atom_count FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT at.molecule_id FROM atom at WHERE at.element IN ('p', 'br'))",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"atom_2\".\"element\" IN ('p', 'br')` versus `LOWER(\"atom_2\".\"element\") IN ('p', 'br')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE \"atom_2\".\"element\" IN ('p', 'br'))",
+    "new": "SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE LOWER(\"atom_2\".\"element\") IN ('p', 'br'))",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"atom\".\"atom_id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE \"atom_2\".\"element\" IN ('p', 'br'))",
+    "new": "SELECT COUNT(*) FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE \"atom_2\".\"element\" IN ('p', 'br'))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE \"atom_2\".\"element\" IN ('p', 'br'))",
+    "new": "SELECT COUNT(*) FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE LOWER(\"atom_2\".\"element\") IN ('p', 'br'))",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"atom\".\"atom_id\")` versus `COUNT(DISTINCT \"atom\".\"atom_id\") * 1.0`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE \"atom_2\".\"element\" IN ('p', 'br'))",
+    "new": "SELECT COUNT(DISTINCT \"atom\".\"atom_id\") * 1.0 FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE \"atom_2\".\"element\" IN ('p', 'br'))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE \"atom_2\".\"element\" IN ('p', 'br'))",
+    "new": "SELECT COUNT(DISTINCT \"atom\".\"atom_id\") * 1.0 FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" WHERE \"atom_2\".\"element\" IN ('p', 'br'))",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.2
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT a.atom_id) AS atom_count FROM atom a WHERE a.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#') AND a.molecule_id IN (SELECT at.molecule_id FROM atom at WHERE at.element IN ('p', 'br'))",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"atom_2\".\"element\" IN ('p', 'br')` versus `LOWER(\"atom_2\".\"element\") IN ('p', 'br')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"atom\".\"atom_id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"atom\".\"atom_id\")` versus `COUNT(DISTINCT \"atom\".\"atom_id\") * 1.0`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"atom\".\"atom_id\") FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" IN (SELECT \"bond\".\"molecule_id\" AS \"molecule_id\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '#') AND \"atom\".\"molecule_id\" IN (SELECT \"atom_2\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

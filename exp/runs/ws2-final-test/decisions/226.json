@@ -1,0 +1,754 @@
+{
+ "candidates": [
+  "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS transaction_count FROM district d JOIN account a ON a.district_id = d.district_id JOIN trans t ON t.account_id = a.account_id AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') WHERE d.A3 = 'north Moravia' GROUP BY d.district_id, d.A2 ORDER BY transaction_count DESC, branch_name ASC LIMIT 3;",
+  "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS transaction_count FROM trans t JOIN account a ON t.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE LOWER(TRIM(d.A3)) = 'north moravia' AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') GROUP BY d.district_id, d.A2 ORDER BY transaction_count DESC, branch_name ASC LIMIT 3",
+  "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS transaction_count FROM trans t JOIN account a ON t.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE d.A3 = 'north Moravia' AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') GROUP BY d.district_id, d.A2 ORDER BY transaction_count DESC, branch_name ASC LIMIT 3;",
+  "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS cnt FROM district d LEFT JOIN account a ON a.district_id = d.district_id LEFT JOIN trans t ON t.account_id = a.account_id AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') WHERE LOWER(TRIM(d.A3)) = 'north moravia' GROUP BY d.district_id, d.A2 ORDER BY cnt DESC, branch_name ASC LIMIT 3;",
+  "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS cnt FROM trans t JOIN account a ON t.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE d.A3 = 'north Moravia' AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') GROUP BY d.district_id, d.A2 ORDER BY cnt DESC, branch_name ASC LIMIT 3;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS transaction_count FROM district d JOIN account a ON a.district_id = d.district_id JOIN trans t ON t.account_id = a.account_id AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') WHERE d.A3 = 'north Moravia' GROUP BY d.district_id, d.A2 ORDER BY transaction_count DESC, branch_name ASC LIMIT 3;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS transaction_count FROM district d JOIN account a ON a.district_id = d.district_id JOIN trans t ON t.account_id = a.account_id AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') WHERE d.A3 = 'north Moravia' GROUP BY d.district_id, d.A2 ORDER BY transaction_count DESC, branch_name ASC LIMIT 3;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" LEFT JOIN \"account\" AS \"account\" ON \"account\".\"district_id\" = \"district\".\"district_id\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"date\" <= '1998-10-14' AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) WHERE 'north moravia' = LOWER(TRIM(\"district\".\"a3\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"district\".\"a3\" = 'north Moravia'` versus `'north moravia' = LOWER(TRIM(\"district\".\"a3\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 60787,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18960,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 73805,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"account\".\"district_id\" = \"district\".\"district_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1435,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": {
+     "account": [
+      {
+       "account_id": 1,
+       "district_id": 18,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1995-03-24"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 18,
+       "A2": "Pisek",
+       "A3": "south Bohemia",
+       "A4": "70699",
+       "A5": "60",
+       "A6": "13",
+       "A7": "2",
+       "A8": 1,
+       "A9": 4,
+       "A10": 65.3,
+       "A11": 8968,
+       "A12": 2.8,
+       "A13": 3.35,
+       "A14": 131,
+       "A15": 1740,
+       "A16": 1910
+      },
+      {
+       "district_id": 67,
+       "A2": "Bruntal",
+       "A3": "north Moravia",
+       "A4": "106054",
+       "A5": "38",
+       "A6": "25",
+       "A7": "6",
+       "A8": 2,
+       "A9": 6,
+       "A10": 63.1,
+       "A11": 8110,
+       "A12": 5.7,
+       "A13": 6.55,
+       "A14": 109,
+       "A15": 3244,
+       "A16": 3079
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 6,
+       "account_id": 1,
+       "date": "1995-05-13",
+       "type": "PRIJEM",
+       "operation": "PREVOD Z UCTU",
+       "amount": 3679,
+       "balance": 20977,
+       "k_symbol": null,
+       "bank": "AB",
+       "account": 41403269
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"account\".\"account_id\" = \"trans\".\"account_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"trans\".\"date\" <= '1998-10-14'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 492,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": {
+     "account": [
+      {
+       "account_id": 34,
+       "district_id": 67,
+       "frequency": "POPLATEK TYDNE",
+       "date": "1993-09-17"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 67,
+       "A2": "Bruntal",
+       "A3": "north Moravia",
+       "A4": "106054",
+       "A5": "38",
+       "A6": "25",
+       "A7": "6",
+       "A8": 2,
+       "A9": 6,
+       "A10": 63.1,
+       "A11": 8110,
+       "A12": 5.7,
+       "A13": 6.55,
+       "A14": 109,
+       "A15": 3244,
+       "A16": 3079
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 9678,
+       "account_id": 34,
+       "date": "1998-12-11",
+       "type": "PRIJEM",
+       "operation": "PREVOD Z UCTU",
+       "amount": 47768,
+       "balance": 89749,
+       "k_symbol": null,
+       "bank": "EF",
+       "account": 2569228
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 969,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14' GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": {
+     "account": [
+      {
+       "account_id": 34,
+       "district_id": 67,
+       "frequency": "POPLATEK TYDNE",
+       "date": "1993-09-17"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 67,
+       "A2": "Bruntal",
+       "A3": "north Moravia",
+       "A4": "106054",
+       "A5": "38",
+       "A6": "25",
+       "A7": "6",
+       "A8": 2,
+       "A9": 6,
+       "A10": 63.1,
+       "A11": 8110,
+       "A12": 5.7,
+       "A13": 6.55,
+       "A14": 109,
+       "A15": 3244,
+       "A16": 3079
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 9765,
+       "account_id": 34,
+       "date": "1994-03-08",
+       "type": "VYDAJ",
+       "operation": "PREVOD NA UCET",
+       "amount": 502,
+       "balance": 52927,
+       "k_symbol": "SIPO",
+       "bank": "GH",
+       "account": 19993174
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `INNER JOIN account` versus `LEFT JOIN account`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4836,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: `INNER JOIN trans` versus `LEFT JOIN trans`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 74251,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 5215,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" LEFT JOIN \"account\" AS \"account\" ON \"account\".\"district_id\" = \"district\".\"district_id\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"date\" <= '1998-10-14' AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) WHERE 'north moravia' = LOWER(TRIM(\"district\".\"a3\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": {
+     "district": [
+      {
+       "district_id": 71,
+       "A2": "Znojmo",
+       "A3": "north Moravia",
+       "A4": "",
+       "A5": "",
+       "A6": "",
+       "A7": "",
+       "A8": 0,
+       "A9": 0,
+       "A10": 0.0,
+       "A11": 0,
+       "A13": 0.0,
+       "A14": 0,
+       "A16": 0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 5,
+  "seconds": 258.6
+ },
+ "pair": {
+  "sql": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" LEFT JOIN \"account\" AS \"account\" ON \"account\".\"district_id\" = \"district\".\"district_id\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"date\" <= '1998-10-14' AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) WHERE 'north moravia' = LOWER(TRIM(\"district\".\"a3\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21689,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 77166,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 4171,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" LEFT JOIN \"account\" AS \"account\" ON \"account\".\"district_id\" = \"district\".\"district_id\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"date\" <= '1998-10-14' AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) WHERE 'north moravia' = LOWER(TRIM(\"district\".\"a3\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": {
+     "district": [
+      {
+       "district_id": 71,
+       "A2": "Znojmo",
+       "A3": "north Moravia",
+       "A4": "",
+       "A5": "",
+       "A6": "",
+       "A7": "",
+       "A8": 0,
+       "A9": 0,
+       "A10": 0.0,
+       "A11": 0,
+       "A13": 0.0,
+       "A14": 0,
+       "A16": 0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 103.9
+ },
+ "no_witness": {
+  "sql": "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS transaction_count FROM district d JOIN account a ON a.district_id = d.district_id JOIN trans t ON t.account_id = a.account_id AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') WHERE d.A3 = 'north Moravia' GROUP BY d.district_id, d.A2 ORDER BY transaction_count DESC, branch_name ASC LIMIT 3;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"district\".\"a3\" = 'north Moravia'` versus `'north moravia' = LOWER(TRIM(\"district\".\"a3\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((('north moravia' = LOWER(TRIM(\"district\".\"a3\")) AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"trans\" AS \"trans\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE ((('north moravia' = LOWER(TRIM(\"district\".\"a3\")) AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))) AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"trans\" AS \"trans\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))) AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"account\".\"district_id\" = \"district\".\"district_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"account\".\"account_id\" = \"trans\".\"account_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"trans\".\"date\" <= '1998-10-14'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14' GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.5
+ },
+ "no_smt": {
+  "sql": "SELECT d.A2 AS branch_name, COUNT(t.trans_id) AS transaction_count FROM district d JOIN account a ON a.district_id = d.district_id JOIN trans t ON t.account_id = a.account_id AND t.date <= '1998-10-14' AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') WHERE d.A3 = 'north Moravia' GROUP BY d.district_id, d.A2 ORDER BY transaction_count DESC, branch_name ASC LIMIT 3;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"district\".\"a3\" = 'north Moravia'` versus `'north moravia' = LOWER(TRIM(\"district\".\"a3\"))`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1365,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 903,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 846,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"account\".\"district_id\" = \"district\".\"district_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1284,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": {
+     "account": [
+      {
+       "account_id": 1,
+       "district_id": 18,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1995-03-24"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 18,
+       "A2": "Pisek",
+       "A3": "south Bohemia",
+       "A4": "70699",
+       "A5": "60",
+       "A6": "13",
+       "A7": "2",
+       "A8": 1,
+       "A9": 4,
+       "A10": 65.3,
+       "A11": 8968,
+       "A12": 2.8,
+       "A13": 3.35,
+       "A14": 131,
+       "A15": 1740,
+       "A16": 1910
+      },
+      {
+       "district_id": 67,
+       "A2": "Bruntal",
+       "A3": "north Moravia",
+       "A4": "106054",
+       "A5": "38",
+       "A6": "25",
+       "A7": "6",
+       "A8": 2,
+       "A9": 6,
+       "A10": 63.1,
+       "A11": 8110,
+       "A12": 5.7,
+       "A13": 6.55,
+       "A14": 109,
+       "A15": 3244,
+       "A16": 3079
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 6,
+       "account_id": 1,
+       "date": "1995-05-13",
+       "type": "PRIJEM",
+       "operation": "PREVOD Z UCTU",
+       "amount": 3679,
+       "balance": 20977,
+       "k_symbol": null,
+       "bank": "AB",
+       "account": 41403269
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"account\".\"account_id\" = \"trans\".\"account_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"trans\".\"date\" <= '1998-10-14'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 483,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": {
+     "account": [
+      {
+       "account_id": 34,
+       "district_id": 67,
+       "frequency": "POPLATEK TYDNE",
+       "date": "1993-09-17"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 67,
+       "A2": "Bruntal",
+       "A3": "north Moravia",
+       "A4": "106054",
+       "A5": "38",
+       "A6": "25",
+       "A7": "6",
+       "A8": 2,
+       "A9": 6,
+       "A10": 63.1,
+       "A11": 8110,
+       "A12": 5.7,
+       "A13": 6.55,
+       "A14": 109,
+       "A15": 3244,
+       "A16": 3079
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 9678,
+       "account_id": 34,
+       "date": "1998-12-11",
+       "type": "PRIJEM",
+       "operation": "PREVOD Z UCTU",
+       "amount": 47768,
+       "balance": 89749,
+       "k_symbol": null,
+       "bank": "EF",
+       "account": 2569228
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 896,
+    "cur": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14') AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "new": "SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE ((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\") AND \"trans\".\"date\" <= '1998-10-14' GROUP BY \"district\".\"district_id\", \"district\".\"a2\" ORDER BY COUNT(\"trans\".\"trans_id\") DESC, \"district\".\"a2\" ASC LIMIT 3",
+    "witness": {
+     "account": [
+      {
+       "account_id": 34,
+       "district_id": 67,
+       "frequency": "POPLATEK TYDNE",
+       "date": "1993-09-17"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 67,
+       "A2": "Bruntal",
+       "A3": "north Moravia",
+       "A4": "106054",
+       "A5": "38",
+       "A6": "25",
+       "A7": "6",
+       "A8": 2,
+       "A9": 6,
+       "A10": 63.1,
+       "A11": 8110,
+       "A12": 5.7,
+       "A13": 6.55,
+       "A14": 109,
+       "A15": 3244,
+       "A16": 3079
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 9765,
+       "account_id": 34,
+       "date": "1994-03-08",
+       "type": "VYDAJ",
+       "operation": "PREVOD NA UCET",
+       "amount": 502,
+       "balance": 52927,
+       "k_symbol": "SIPO",
+       "bank": "GH",
+       "account": 19993174
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `INNER JOIN account` versus `LEFT JOIN account`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1326,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: `INNER JOIN trans` versus `LEFT JOIN trans`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1416,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"district\".\"a2\", COUNT(\"trans\".\"trans_id\") FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"trans\" AS \"trans\" WHERE (((\"district\".\"a3\" = 'north Moravia' AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"trans\".\"account_id\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1416,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 16.1
+ }
+}

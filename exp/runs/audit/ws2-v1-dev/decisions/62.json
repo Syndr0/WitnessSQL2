@@ -1,0 +1,498 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT c.name) AS brawl_commander_promo_creatures FROM cards AS c WHERE c.isPromo = 1 AND c.types LIKE '%Creature%' AND c.leadershipSkills LIKE '%brawl%'",
+  "SELECT COUNT(DISTINCT name) FROM cards WHERE isPromo = 1 AND types LIKE '%Creature%' AND leadershipSkills LIKE '%brawl%'",
+  "SELECT COUNT(DISTINCT c.name) AS brawl_commander_promo_creatures FROM cards AS c JOIN legalities AS l ON l.uuid = c.uuid WHERE c.isPromo = 1 AND c.type LIKE '%Legendary%' AND c.type LIKE '%Creature%' AND l.format = 'brawl' AND l.status = 'Legal'",
+  "SELECT COUNT(DISTINCT c.name) FROM cards c JOIN legalities l ON l.uuid = c.uuid WHERE c.isPromo = 1 AND c.types LIKE '%Creature%' AND l.format = 'brawl' AND l.status = 'Legal' AND c.leadershipSkills LIKE '%''brawl'': true%'",
+  "SELECT COUNT(DISTINCT name) AS brawl_promo_creature_commanders FROM cards WHERE isPromo = 1 AND types LIKE '%Creature%' AND leadershipSkills LIKE '%brawl%'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2
+  ],
+  [
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT c.name) AS brawl_commander_promo_creatures FROM cards AS c WHERE c.isPromo = 1 AND c.types LIKE '%Creature%' AND c.leadershipSkills LIKE '%brawl%'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT c.name) AS brawl_commander_promo_creatures FROM cards AS c JOIN legalities AS l ON l.uuid = c.uuid WHERE c.isPromo = 1 AND c.type LIKE '%Legendary%' AND c.type LIKE '%Creature%' AND l.format = 'brawl' AND l.status = 'Legal'",
+  "index": 2
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"types\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%brawl%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 183
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Legendary%'` versus `\"cards\".\"types\" LIKE '%Creature%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 221
+   },
+   {
+    "delta": "FROM: only one version has `\"legalities\" AS \"legalities\" AND \"legalities\".\"format\" = 'brawl' AND \"legalities\".\"status\" = 'Legal' AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 193
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 561
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%''brawl'': true%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 209
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1370
+   }
+  ],
+  "calls": 5,
+  "seconds": 25.4
+ },
+ "dr_sc": {
+  "sql": "SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"types\" LIKE '%Creature%') AND \"cards\".\"leadershipskills\" LIKE '%brawl%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"legalities\" AS \"legalities\" AND \"legalities\".\"format\" = 'brawl' AND \"legalities\".\"status\" = 'Legal' AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 354
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"leadershipskills\" LIKE '%brawl%'` versus `\"cards\".\"type\" LIKE '%Creature%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 283
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"types\" LIKE '%Creature%'` versus `\"cards\".\"type\" LIKE '%Legendary%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 291
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"types\" LIKE '%Creature%') AND \"cards\".\"leadershipskills\" LIKE '%brawl%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal'",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 5216
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"leadershipskills\" LIKE '%brawl%'` versus `\"cards\".\"leadershipskills\" LIKE '%''brawl'': true%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 163
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"types\" LIKE '%Creature%') AND \"cards\".\"leadershipskills\" LIKE '%brawl%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal'",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 288
+   }
+  ],
+  "calls": 4,
+  "seconds": 22.1
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"types\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 195
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 352
+   }
+  ],
+  "calls": 2,
+  "seconds": 10.2
+ },
+ "no_site": {
+  "sql": "SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"types\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%brawl%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 222
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Legendary%'` versus `\"cards\".\"types\" LIKE '%Creature%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 319
+   },
+   {
+    "delta": "FROM: only one version has `\"legalities\" AS \"legalities\" AND \"legalities\".\"format\" = 'brawl' AND \"legalities\".\"status\" = 'Legal' AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 403
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 224
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%''brawl'': true%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 297
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1072
+   }
+  ],
+  "calls": 5,
+  "seconds": 21.4
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"types\" LIKE '%Creature%') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%brawl%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Legendary%'` versus `\"cards\".\"types\" LIKE '%Creature%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "FROM: only one version has `\"legalities\" AS \"legalities\" AND \"legalities\".\"format\" = 'brawl' AND \"legalities\".\"status\" = 'Legal' AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   },
+   {
+    "delta": "FROM: only one version has `\"legalities\" AS \"legalities\" AND \"legalities\".\"format\" = 'brawl' AND \"legalities\".\"status\" = 'Legal' AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"leadershipskills\" LIKE '%brawl%'` versus `\"cards\".\"leadershipskills\" LIKE '%''brawl'': true%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 20.5
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%brawl%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 172
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Legendary%'` versus `\"cards\".\"types\" LIKE '%Creature%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 147
+   },
+   {
+    "delta": "FROM: only one version has `\"legalities\" AS \"legalities\" AND \"legalities\".\"format\" = 'brawl' AND \"legalities\".\"status\" = 'Legal' AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 114
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 128
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%''brawl'': true%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 176
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 351
+   }
+  ],
+  "calls": 4,
+  "seconds": 1.4
+ },
+ "no_d0": {
+  "sql": "SELECT COUNT(DISTINCT c.name) AS brawl_commander_promo_creatures FROM cards AS c JOIN legalities AS l ON l.uuid = c.uuid WHERE c.isPromo = 1 AND c.type LIKE '%Legendary%' AND c.type LIKE '%Creature%' AND l.format = 'brawl' AND l.status = 'Legal'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%brawl%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8789
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Legendary%'` versus `\"cards\".\"types\" LIKE '%Creature%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1664
+   },
+   {
+    "delta": "FROM: only one version has `\"legalities\" AS \"legalities\" AND \"legalities\".\"format\" = 'brawl' AND \"legalities\".\"status\" = 'Legal' AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7835
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10559
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%''brawl'': true%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8489
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8115
+   }
+  ],
+  "calls": 1,
+  "seconds": 50.1
+ },
+ "no_regression": {
+  "sql": "SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"types\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%brawl%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 309
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Legendary%'` versus `\"cards\".\"types\" LIKE '%Creature%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 364
+   },
+   {
+    "delta": "FROM: only one version has `\"legalities\" AS \"legalities\" AND \"legalities\".\"format\" = 'brawl' AND \"legalities\".\"status\" = 'Legal' AND \"cards\".\"uuid\" = \"legalities\".\"uuid\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 206
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"type\" LIKE '%Creature%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\" = 'Legal') AND \"ca",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 197
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"type\" LIKE '%Creature%'` versus `\"cards\".\"leadershipskills\" LIKE '%''brawl'': true%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 465
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"name\") FROM \"cards\" AS \"cards\" CROSS JOIN \"legalities\" AS \"legalities\" WHERE ((((\"cards\".\"ispromo\" = 1 AND \"cards\".\"type\" LIKE '%Legendary%') AND \"cards\".\"leadershipskills\" LIKE '%''brawl'': true%') AND \"legalities\".\"format\" = 'brawl') AND \"legalities\".\"status\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1160
+   }
+  ],
+  "calls": 6,
+  "seconds": 8.7
+ }
+}

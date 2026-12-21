@@ -1,0 +1,366 @@
+{
+ "candidates": [
+  "SELECT sc.School AS school_name, sc.Phone AS phone, sc.Website AS website, ss.AvgScrRead AS avg_sat_reading, ss.AvgScrMath AS avg_sat_math, ss.AvgScrWrite AS avg_sat_writing, sc.Charter AS charter_school, f.\"Enrollment (K-12)\" AS enrollment_k12_2014_2015, ROUND(f.\"Percent (%) Eligible FRPM (K-12)\" * 100.0, 2) AS pct_frpm_eligible_k12, (SELECT MAX(s2.AvgScrMath) FROM satscores s2 JOIN schools sc2 ON s2.cds = sc2.CDSCode WHERE sc2.StatusType = 'Active' AND s2.NumTstTakr >= 10) - ss.AvgScrMath AS math_gap_below_highest FROM schools sc JOIN satscores ss ON ss.cds = sc.CDSCode LEFT JOIN frpm f ON f.CDSCode = sc.CDSCode AND f.\"Academic Year\" = '2014-2015' WHERE sc.CDSCode = '7618040113118';",
+  "WITH top AS (SELECT MAX(ss.AvgScrMath) AS m FROM satscores ss JOIN schools sc ON sc.CDSCode = ss.cds WHERE sc.StatusType = 'Active' AND ss.NumTstTakr >= 10) SELECT s.School, s.Phone, s.Website, ss.AvgScrRead, ss.AvgScrMath, ss.AvgScrWrite, CASE WHEN s.Charter = 1 THEN 1 ELSE 0 END AS is_charter, f.[Enrollment (K-12)], ROUND(f.[Percent (%) Eligible FRPM (K-12)] * 100.0, 2) AS frpm_pct, top.m AS highest_avg_math, top.m - ss.AvgScrMath AS math_gap FROM schools s LEFT JOIN satscores ss ON ss.cds = s.CDSCode LEFT JOIN frpm f ON f.CDSCode = s.CDSCode AND f.[Academic Year] = '2014-2015', top WHERE s.CDSCode = '7618040113118'",
+  "WITH top AS (SELECT MAX(s.AvgScrMath) AS maxm FROM satscores s JOIN schools sc ON sc.CDSCode = s.cds WHERE sc.StatusType = 'Active' AND s.NumTstTakr >= 10) SELECT sc.School AS school_name, sc.Phone AS phone, sc.Website AS website, sat.AvgScrRead AS avg_sat_reading, sat.AvgScrMath AS avg_sat_math, sat.AvgScrWrite AS avg_sat_writing, sc.Charter AS charter_school, f.[Enrollment (K-12)] AS k12_enrollment_2014_2015, ROUND(f.[Percent (%) Eligible FRPM (K-12)] * 100.0, 2) AS frpm_percent, (SELECT maxm FROM top) AS highest_avg_sat_math, (SELECT maxm FROM top) - sat.AvgScrMath AS points_below_highest FROM schools sc LEFT JOIN satscores sat ON sat.cds = sc.CDSCode LEFT JOIN frpm f ON f.CDSCode = sc.CDSCode AND f.[Academic Year] = '2014-2015' WHERE sc.CDSCode = '7618040113118';",
+  "SELECT s.School AS school_name, s.Phone AS phone, s.Website AS website, sat.AvgScrRead AS avg_sat_reading, sat.AvgScrMath AS avg_sat_math, sat.AvgScrWrite AS avg_sat_writing, s.Charter AS charter_school, f.[Enrollment (K-12)] AS k12_enrollment_2014_2015, ROUND(f.[Percent (%) Eligible FRPM (K-12)] * 100.0, 2) AS frpm_percent, (SELECT MAX(sc2.AvgScrMath) FROM satscores sc2 JOIN schools sch2 ON sch2.CDSCode = sc2.cds WHERE sch2.StatusType = 'Active' AND sc2.NumTstTakr >= 10) AS highest_active_school_avg_math, (SELECT MAX(sc2.AvgScrMath) FROM satscores sc2 JOIN schools sch2 ON sch2.CDSCode = sc2.cds WHERE sch2.StatusType = 'Active' AND sc2.NumTstTakr >= 10) - sat.AvgScrMath AS math_gap_from_highest FROM schools s LEFT JOIN satscores sat ON sat.cds = s.CDSCode LEFT JOIN frpm f ON f.CDSCode = s.CDSCode AND f.[Academic Year] = '2014-2015' WHERE s.CDSCode = '7618040113118'",
+  "SELECT s.School, s.Phone, s.Website, sat.AvgScrRead, sat.AvgScrMath, sat.AvgScrWrite, s.Charter, f.`Enrollment (K-12)`, ROUND(f.`Percent (%) Eligible FRPM (K-12)` * 100.0, 2) AS `FRPM Percent`, (SELECT MAX(sa.AvgScrMath) FROM satscores sa JOIN schools sc ON sc.CDSCode = sa.cds WHERE sc.StatusType = 'Active' AND sa.NumTstTakr >= 10) AS max_math, (SELECT MAX(sa.AvgScrMath) FROM satscores sa JOIN schools sc ON sc.CDSCode = sa.cds WHERE sc.StatusType = 'Active' AND sa.NumTstTakr >= 10) - sat.AvgScrMath AS math_gap FROM schools s LEFT JOIN satscores sat ON sat.cds = s.CDSCode LEFT JOIN frpm f ON f.CDSCode = s.CDSCode AND f.`Academic Year` = '2014-2015' WHERE s.CDSCode = '7618040113118'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT sc.School AS school_name, sc.Phone AS phone, sc.Website AS website, ss.AvgScrRead AS avg_sat_reading, ss.AvgScrMath AS avg_sat_math, ss.AvgScrWrite AS avg_sat_writing, sc.Charter AS charter_school, f.\"Enrollment (K-12)\" AS enrollment_k12_2014_2015, ROUND(f.\"Percent (%) Eligible FRPM (K-12)\" * 100.0, 2) AS pct_frpm_eligible_k12, (SELECT MAX(s2.AvgScrMath) FROM satscores s2 JOIN schools sc2 ON s2.cds = sc2.CDSCode WHERE sc2.StatusType = 'Active' AND s2.NumTstTakr >= 10) - ss.AvgScrMath AS math_gap_below_highest FROM schools sc JOIN satscores ss ON ss.cds = sc.CDSCode LEFT JOIN frpm f ON f.CDSCode = sc.CDSCode AND f.\"Academic Year\" = '2014-2015' WHERE sc.CDSCode = '7618040113118';",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT sc.School AS school_name, sc.Phone AS phone, sc.Website AS website, ss.AvgScrRead AS avg_sat_reading, ss.AvgScrMath AS avg_sat_math, ss.AvgScrWrite AS avg_sat_writing, sc.Charter AS charter_school, f.\"Enrollment (K-12)\" AS enrollment_k12_2014_2015, ROUND(f.\"Percent (%) Eligible FRPM (K-12)\" * 100.0, 2) AS pct_frpm_eligible_k12, (SELECT MAX(s2.AvgScrMath) FROM satscores s2 JOIN schools sc2 ON s2.cds = sc2.CDSCode WHERE sc2.StatusType = 'Active' AND s2.NumTstTakr >= 10) - ss.AvgScrMath AS math_gap_below_highest FROM schools sc JOIN satscores ss ON ss.cds = sc.CDSCode LEFT JOIN frpm f ON f.CDSCode = sc.CDSCode AND f.\"Academic Year\" = '2014-2015' WHERE sc.CDSCode = '7618040113118';",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmat",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 320,
+    "cur": "SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmath\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" CROSS JOIN \"schools\" AS \"schools_2\" WHERE (\"schools_2\".\"statustype\" = 'Active' AND \"satscores_2\".\"numtsttakr\" >= 10) AND \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\") - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' WHERE \"schools\".\"cdscode\" = '7618040113118' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "7618040113118",
+       "StatusType": "Pending",
+       "County": "",
+       "District": "",
+       "School": null,
+       "Phone": null,
+       "Website": null,
+       "Charter": 0,
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END` versus `\"schools\".\"charter\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 291,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "7618040113118",
+       "StatusType": "Merged",
+       "County": "",
+       "District": "",
+       "School": null,
+       "Phone": null,
+       "Website": null,
+       "Charter": 2,
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\"` versus `(SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7571,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\" - \"satscores\".\"avgscrmath\"` versus `(SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\") - \"satscores\".\"avgscrmath\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7296,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 321,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 306,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 25.9
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmat",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 315,
+    "cur": "SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmath\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" CROSS JOIN \"schools\" AS \"schools_2\" WHERE (\"schools_2\".\"statustype\" = 'Active' AND \"satscores_2\".\"numtsttakr\" >= 10) AND \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\") - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' WHERE \"schools\".\"cdscode\" = '7618040113118' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "7618040113118",
+       "StatusType": "Pending",
+       "County": "",
+       "District": "",
+       "School": null,
+       "Phone": null,
+       "Website": null,
+       "Charter": 0,
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 262,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\"), (SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\") - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "7618040113118",
+       "StatusType": "Merged",
+       "County": "",
+       "District": "",
+       "School": null,
+       "Phone": null,
+       "Website": null,
+       "Charter": 2,
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 333,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 4.1
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmat",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmath\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" CROSS JOIN \"schools\" AS \"schools_2\" WHERE (\"schools_2\".\"statustype\" = 'Active' AND \"satscores_2\".\"numtsttakr\" >= 10) AND \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\") - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' WHERE \"schools\".\"cdscode\" = '7618040113118' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END` versus `\"schools\".\"charter\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\"` versus `(SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\"), \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\" - \"satscores\".\"avgscrmath\"` versus `(SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\") - \"satscores\".\"avgscrmath\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", (SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\") - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", CASE WHEN \"schools\".\"charter\" = 1 THEN 1 ELSE 0 END, \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), \"cte1\".\"c1\", \"cte1\".\"c1\" - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"satscores\".\"avgscrmath\") AS \"c1\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"satscores\".\"numtsttakr\" >= 10) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\"), (SELECT \"cte1\".\"c1\" AS \"maxm\" FROM \"cte1\" AS \"cte1\") - \"satscores\".\"avgscrmath\" FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" LEFT JOIN \"frpm\" AS \"frpm\" ON \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" AND \"frpm\".\"academic year\" = '2014-2015' WHERE \"schools\".\"cdscode\" = '7618040113118'",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 20.3
+ },
+ "no_smt": {
+  "sql": "SELECT sc.School AS school_name, sc.Phone AS phone, sc.Website AS website, ss.AvgScrRead AS avg_sat_reading, ss.AvgScrMath AS avg_sat_math, ss.AvgScrWrite AS avg_sat_writing, sc.Charter AS charter_school, f.\"Enrollment (K-12)\" AS enrollment_k12_2014_2015, ROUND(f.\"Percent (%) Eligible FRPM (K-12)\" * 100.0, 2) AS pct_frpm_eligible_k12, (SELECT MAX(s2.AvgScrMath) FROM satscores s2 JOIN schools sc2 ON s2.cds = sc2.CDSCode WHERE sc2.StatusType = 'Active' AND s2.NumTstTakr >= 10) - ss.AvgScrMath AS math_gap_below_highest FROM schools sc JOIN satscores ss ON ss.cds = sc.CDSCode LEFT JOIN frpm f ON f.CDSCode = sc.CDSCode AND f.\"Academic Year\" = '2014-2015' WHERE sc.CDSCode = '7618040113118';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmat",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmat",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: `INNER JOIN satscores` versus `LEFT JOIN satscores`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"satscores\".\"cds\" = \"schools\".\"cdscode\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmath\") AS",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", \"schools\".\"phone\", \"schools\".\"website\", \"satscores\".\"avgscrread\", \"satscores\".\"avgscrmath\", \"satscores\".\"avgscrwrite\", \"schools\".\"charter\", \"frpm\".\"enrollment (k-12)\", ROUND(\"frpm\".\"percent (%) eligible frpm (k-12)\" * 100.0, 2), (SELECT MAX(\"satscores_2\".\"avgscrmat",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

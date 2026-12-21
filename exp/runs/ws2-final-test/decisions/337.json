@@ -1,0 +1,148 @@
+{
+ "candidates": [
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS marvel_percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180;",
+  "SELECT CAST(SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) AS percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS marvel_percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS marvel_percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS marvel_percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS marvel_percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `CAST(SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 99,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"height_cm\" BETWEEN 150 AND 180` versus ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 95,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ },
+ "pair": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS marvel_percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"height_cm\" BETWEEN 150 AND 180` versus ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 95,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS marvel_percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `CAST(SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"height_cm\" BETWEEN 150 AND 180",
+    "new": "SELECT CAST(SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"height_cm\" BETWEEN 150 AND 180",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"height_cm\" BETWEEN 150 AND 180` versus ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"height_cm\" BETWEEN 150 AND 180",
+    "new": "SELECT CAST(SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"height_cm\" BETWEEN 150 AND 180",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 3.2
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) AS marvel_percentage FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.height_cm BETWEEN 150 AND 180;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `CAST(SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"height_cm\" BETWEEN 150 AND 180` versus ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "candidates": [
+  "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT DISTINCT m.first_name, m.last_name, m.phone FROM member m JOIN expense e ON e.link_to_member = m.member_id WHERE e.cost > (SELECT AVG(cost) FROM expense)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

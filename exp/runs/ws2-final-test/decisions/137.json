@@ -1,0 +1,265 @@
+{
+ "candidates": [
+  "WITH ca_users AS (SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA' OR Location LIKE '%, CA %' OR Location LIKE '% CA' OR Location LIKE '% CA,%' OR Location LIKE '%California%') SELECT Id, DisplayName, Views, Reputation FROM ca_users WHERE Views = (SELECT MAX(Views) FROM ca_users)",
+  "SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA %' OR Location = 'CA' AND Views = (SELECT MAX(Views) FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA %' OR Location = 'CA')",
+  "SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA,%' AND Views = (SELECT MAX(Views) FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA,%')",
+  "SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA %' OR Location = 'CA' AND Views = (SELECT MAX(Views) FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA %' OR Location = 'CA')",
+  "SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA %' OR Location = 'CA' AND Views = (SELECT MAX(Views) FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA %' OR Location = 'CA')"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   0
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA %' OR Location = 'CA' AND Views = (SELECT MAX(Views) FROM users WHERE Location LIKE '%, CA%' OR Location LIKE '%California%' OR Location LIKE '% CA' OR Location LIKE '% CA %' OR Location = 'CA')",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "WITH ca_users AS (SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA' OR Location LIKE '%, CA %' OR Location LIKE '% CA' OR Location LIKE '% CA,%' OR Location LIKE '%California%') SELECT Id, DisplayName, Views, Reputation FROM ca_users WHERE Views = (SELECT MAX(Views) FROM ca_users)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH ca_users AS (SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA' OR Location LIKE '%, CA %' OR Location LIKE '% CA' OR Location LIKE '% CA,%' OR Location LIKE '%California%') SELECT Id, DisplayName, Views, Reputation FROM ca_users WHERE Views = (SELECT MAX(Views) FROM ca_users)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '%",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 48,
+    "cur": "WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA,%' OR \"users\".\"location\" LIKE '%California%') SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"users\".\"id\", \"users\".\"displayname\", \"users\".\"views\", \"users\".\"reputation\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA%' OR \"users\".\"location\" LIKE '%California%' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA %' OR \"users\".\"location\" = 'CA' AND \"users\".\"views\" = (SELECT MAX(\"users_2\".\"views\") AS \"_col_0\" FROM \"users\" AS \"users_2\" WHERE \"users_2\".\"location\" LIKE '%, CA%' OR \"users_2\".\"location\" LIKE '%California%' OR \"users_2\".\"location\" LIKE '% CA' OR \"users_2\".\"location\" LIKE '% CA %' OR \"users_2\".\"location\" = 'CA')",
+    "witness": {
+     "users": [
+      {
+       "Id": 346,
+       "Reputation": 101,
+       "CreationDate": "2010-07-26 21:17:49.0",
+       "DisplayName": "Jared Updike",
+       "LastAccessDate": "2010-07-28 21:36:36.0",
+       "WebsiteUrl": "http://www.updike.org/",
+       "Location": "Los Angeles, CA",
+       "AboutMe": "C# developer by day, Haskell, Python, C++, Scheme developer by night. Wannabe Cocoa programmer... someday.",
+       "Views": 0,
+       "UpVotes": 4,
+       "DownVotes": 0,
+       "AccountId": 1849,
+       "Age": 33,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 397,
+       "Reputation": 101,
+       "CreationDate": "2010-07-27 03:05:34.0",
+       "DisplayName": "Andriyev",
+       "LastAccessDate": "2011-07-13 04:15:22.0",
+       "WebsiteUrl": null,
+       "Location": "Burbank, CA",
+       "AboutMe": null,
+       "Views": 7,
+       "UpVotes": 2,
+       "DownVotes": 0,
+       "AccountId": 26483,
+       "Age": null,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '%",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 51,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.9
+ },
+ "pair": {
+  "sql": "WITH ca_users AS (SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA' OR Location LIKE '%, CA %' OR Location LIKE '% CA' OR Location LIKE '% CA,%' OR Location LIKE '%California%') SELECT Id, DisplayName, Views, Reputation FROM ca_users WHERE Views = (SELECT MAX(Views) FROM ca_users)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '%",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 46,
+    "cur": "WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA,%' OR \"users\".\"location\" LIKE '%California%') SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"users\".\"id\", \"users\".\"displayname\", \"users\".\"views\", \"users\".\"reputation\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA%' OR \"users\".\"location\" LIKE '%California%' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA %' OR \"users\".\"location\" = 'CA' AND \"users\".\"views\" = (SELECT MAX(\"users_2\".\"views\") AS \"_col_0\" FROM \"users\" AS \"users_2\" WHERE \"users_2\".\"location\" LIKE '%, CA%' OR \"users_2\".\"location\" LIKE '%California%' OR \"users_2\".\"location\" LIKE '% CA' OR \"users_2\".\"location\" LIKE '% CA %' OR \"users_2\".\"location\" = 'CA')",
+    "witness": {
+     "users": [
+      {
+       "Id": 346,
+       "Reputation": 101,
+       "CreationDate": "2010-07-26 21:17:49.0",
+       "DisplayName": "Jared Updike",
+       "LastAccessDate": "2010-07-28 21:36:36.0",
+       "WebsiteUrl": "http://www.updike.org/",
+       "Location": "Los Angeles, CA",
+       "AboutMe": "C# developer by day, Haskell, Python, C++, Scheme developer by night. Wannabe Cocoa programmer... someday.",
+       "Views": 0,
+       "UpVotes": 4,
+       "DownVotes": 0,
+       "AccountId": 1849,
+       "Age": 33,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 397,
+       "Reputation": 101,
+       "CreationDate": "2010-07-27 03:05:34.0",
+       "DisplayName": "Andriyev",
+       "LastAccessDate": "2011-07-13 04:15:22.0",
+       "WebsiteUrl": null,
+       "Location": "Burbank, CA",
+       "AboutMe": null,
+       "Views": 7,
+       "UpVotes": 2,
+       "DownVotes": 0,
+       "AccountId": 26483,
+       "Age": null,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '%",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 48,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ },
+ "no_witness": {
+  "sql": "WITH ca_users AS (SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA' OR Location LIKE '%, CA %' OR Location LIKE '% CA' OR Location LIKE '% CA,%' OR Location LIKE '%California%') SELECT Id, DisplayName, Views, Reputation FROM ca_users WHERE Views = (SELECT MAX(Views) FROM ca_users)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '%",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA,%' OR \"users\".\"location\" LIKE '%California%') SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"users\".\"id\", \"users\".\"displayname\", \"users\".\"views\", \"users\".\"reputation\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA%' OR \"users\".\"location\" LIKE '%California%' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA %' OR \"users\".\"location\" = 'CA' AND \"users\".\"views\" = (SELECT MAX(\"users_2\".\"views\") AS \"_col_0\" FROM \"users\" AS \"users_2\" WHERE \"users_2\".\"location\" LIKE '%, CA%' OR \"users_2\".\"location\" LIKE '%California%' OR \"users_2\".\"location\" LIKE '% CA' OR \"users_2\".\"location\" LIKE '% CA %' OR \"users_2\".\"location\" = 'CA')",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '%",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA,%' OR \"users\".\"location\" LIKE '%California%') SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"users\".\"id\", \"users\".\"displayname\", \"users\".\"views\", \"users\".\"reputation\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA%' OR \"users\".\"location\" LIKE '%California%' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA,%' AND \"users\".\"views\" = (SELECT MAX(\"users_2\".\"views\") AS \"_col_0\" FROM \"users\" AS \"users_2\" WHERE \"users_2\".\"location\" LIKE '%, CA%' OR \"users_2\".\"location\" LIKE '%California%' OR \"users_2\".\"location\" LIKE '% CA' OR \"users_2\".\"location\" LIKE '% CA,%')",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.1
+ },
+ "no_smt": {
+  "sql": "WITH ca_users AS (SELECT Id, DisplayName, Views, Reputation FROM users WHERE Location LIKE '%, CA' OR Location LIKE '%, CA %' OR Location LIKE '% CA' OR Location LIKE '% CA,%' OR Location LIKE '%California%') SELECT Id, DisplayName, Views, Reputation FROM ca_users WHERE Views = (SELECT MAX(Views) FROM ca_users)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '%",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 48,
+    "cur": "WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA,%' OR \"users\".\"location\" LIKE '%California%') SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"users\".\"id\", \"users\".\"displayname\", \"users\".\"views\", \"users\".\"reputation\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA%' OR \"users\".\"location\" LIKE '%California%' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '% CA %' OR \"users\".\"location\" = 'CA' AND \"users\".\"views\" = (SELECT MAX(\"users_2\".\"views\") AS \"_col_0\" FROM \"users\" AS \"users_2\" WHERE \"users_2\".\"location\" LIKE '%, CA%' OR \"users_2\".\"location\" LIKE '%California%' OR \"users_2\".\"location\" LIKE '% CA' OR \"users_2\".\"location\" LIKE '% CA %' OR \"users_2\".\"location\" = 'CA')",
+    "witness": {
+     "users": [
+      {
+       "Id": 346,
+       "Reputation": 101,
+       "CreationDate": "2010-07-26 21:17:49.0",
+       "DisplayName": "Jared Updike",
+       "LastAccessDate": "2010-07-28 21:36:36.0",
+       "WebsiteUrl": "http://www.updike.org/",
+       "Location": "Los Angeles, CA",
+       "AboutMe": "C# developer by day, Haskell, Python, C++, Scheme developer by night. Wannabe Cocoa programmer... someday.",
+       "Views": 0,
+       "UpVotes": 4,
+       "DownVotes": 0,
+       "AccountId": 1849,
+       "Age": 33,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 397,
+       "Reputation": 101,
+       "CreationDate": "2010-07-27 03:05:34.0",
+       "DisplayName": "Andriyev",
+       "LastAccessDate": "2011-07-13 04:15:22.0",
+       "WebsiteUrl": null,
+       "Location": "Burbank, CA",
+       "AboutMe": null,
+       "Views": 7,
+       "UpVotes": 2,
+       "DownVotes": 0,
+       "AccountId": 26483,
+       "Age": null,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", \"users\".\"views\" AS \"c3\", \"users\".\"reputation\" AS \"c4\" FROM \"users\" AS \"users\" WHERE \"users\".\"location\" LIKE '%, CA' OR \"users\".\"location\" LIKE '%, CA %' OR \"users\".\"location\" LIKE '% CA' OR \"users\".\"location\" LIKE '%",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 47,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

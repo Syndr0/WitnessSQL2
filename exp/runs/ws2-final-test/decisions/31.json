@@ -1,0 +1,310 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) AS num_open_high_schools_zero_sat_takers FROM schools AS sc LEFT JOIN satscores AS sat ON sat.cds = sc.CDSCode WHERE sc.StatusType = 'Active' AND sc.EILName = 'High School' AND sc.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "SELECT COUNT(*) FROM schools s LEFT JOIN satscores sat ON sat.cds = s.CDSCode WHERE s.StatusType = 'Active' AND s.EILName = 'High School' AND s.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "SELECT COUNT(*) AS zero_sat_test_takers_open_high_schools FROM schools s LEFT JOIN satscores sat ON sat.cds = s.CDSCode WHERE s.StatusType = 'Active' AND s.EILName = 'High School' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "SELECT COUNT(*) AS zero_sat_test_takers_open_public_high_schools FROM schools AS s LEFT JOIN satscores AS sat ON sat.cds = s.CDSCode WHERE s.StatusType = 'Active' AND s.EILName = 'High School' AND s.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "SELECT COUNT(*) AS zero_sat_test_takers_open_public_high_schools FROM schools s LEFT JOIN satscores sat ON sat.cds = s.CDSCode WHERE s.StatusType = 'Active' AND s.EILName = 'High School' AND s.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   3,
+   4
+  ],
+  [
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) AS num_open_high_schools_zero_sat_takers FROM schools AS sc LEFT JOIN satscores AS sat ON sat.cds = sc.CDSCode WHERE sc.StatusType = 'Active' AND sc.EILName = 'High School' AND sc.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) AS num_open_high_schools_zero_sat_takers FROM schools AS sc LEFT JOIN satscores AS sat ON sat.cds = sc.CDSCode WHERE sc.StatusType = 'Active' AND sc.EILName = 'High School' AND sc.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) AS num_open_high_schools_zero_sat_takers FROM schools AS sc LEFT JOIN satscores AS sat ON sat.cds = sc.CDSCode WHERE sc.StatusType = 'Active' AND sc.EILName = 'High School' AND sc.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"soctype\" LIKE '%(Public)%'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 20,
+    "cur": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "new": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School') AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "01740390195040",
+       "NCESDist": "0600088",
+       "NCESSchool": "10734",
+       "StatusType": "Active",
+       "County": "Alameda",
+       "District": "East Bay Regional Occupational Agency (ROP)",
+       "School": "East Bay Regional Occupation Center/Agency (ROC/P)",
+       "Street": "1900 Third Street, Room 23",
+       "StreetAbr": "1900 Third St., Rm. 23",
+       "City": "Alameda",
+       "Zip": "94501-1851",
+       "State": "CA",
+       "MailStreet": "1900 Third Street, Room 23",
+       "MailStrAbr": "1900 Third St., Rm. 23",
+       "MailCity": "Alameda",
+       "MailZip": "94501-1851",
+       "MailState": "CA",
+       "Phone": "(510) 879-3037",
+       "Ext": null,
+       "Website": null,
+       "OpenDate": "1980-07-01",
+       "ClosedDate": null,
+       "Charter": 0,
+       "CharterNum": null,
+       "FundingType": null,
+       "DOC": "98",
+       "DOCType": "Regional Occupation Center/Program (ROC/P)",
+       "SOC": "98",
+       "SOCType": "ROC/ROP",
+       "EdOpsCode": null,
+       "EdOpsName": null,
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": null,
+       "Virtual": null,
+       "Magnet": null,
+       "Latitude": 37.778623,
+       "Longitude": -122.28788,
+       "AdmFName1": "Brigitte",
+       "AdmLName1": "Marshall",
+       "AdmEmail1": "brigitte.marshall@alameda.k12.ca.us",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2015-03-24"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)`",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.1
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) AS num_open_high_schools_zero_sat_takers FROM schools AS sc LEFT JOIN satscores AS sat ON sat.cds = sc.CDSCode WHERE sc.StatusType = 'Active' AND sc.EILName = 'High School' AND sc.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)`",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 12,
+    "cur": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "new": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "01612590119859",
+       "NCESDist": "0628050",
+       "NCESSchool": "12506",
+       "StatusType": "Active",
+       "County": "Alameda",
+       "District": "Oakland Unified",
+       "School": "Gateway to College at Laney College",
+       "Street": "900 Fallon Street",
+       "StreetAbr": "900 Fallon St.",
+       "City": "Oakland",
+       "Zip": "94607-4808",
+       "State": "CA",
+       "MailStreet": "900 Fallon Street",
+       "MailStrAbr": "900 Fallon St.",
+       "MailCity": "Oakland",
+       "MailZip": "94607-4808",
+       "MailState": "CA",
+       "Phone": "(510) 464-3592",
+       "Ext": null,
+       "Website": "www.elaney.org/wp/gateway",
+       "OpenDate": "2009-08-20",
+       "ClosedDate": null,
+       "Charter": 0,
+       "CharterNum": null,
+       "FundingType": null,
+       "DOC": "54",
+       "DOCType": "Unified School District",
+       "SOC": "63",
+       "SOCType": "Alternative Schools of Choice",
+       "EdOpsCode": "ALTSOC",
+       "EdOpsName": "Alternative School of Choice",
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": "9-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 37.797155,
+       "Longitude": -122.26377,
+       "AdmFName1": "Rogeair",
+       "AdmLName1": "Purnell",
+       "AdmEmail1": "rpurnell@peralta.edu",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2015-06-18"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.3
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) AS num_open_high_schools_zero_sat_takers FROM schools AS sc LEFT JOIN satscores AS sat ON sat.cds = sc.CDSCode WHERE sc.StatusType = 'Active' AND sc.EILName = 'High School' AND sc.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"soctype\" LIKE '%(Public)%'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "new": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School') AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)`",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "new": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 3.4
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) AS num_open_high_schools_zero_sat_takers FROM schools AS sc LEFT JOIN satscores AS sat ON sat.cds = sc.CDSCode WHERE sc.StatusType = 'Active' AND sc.EILName = 'High School' AND sc.SOCType LIKE '%(Public)%' AND COALESCE(sat.NumTstTakr, 0) = 0",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"soctype\" LIKE '%(Public)%'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 10,
+    "cur": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "new": "SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE (\"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School') AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "01740390195040",
+       "NCESDist": "0600088",
+       "NCESSchool": "10734",
+       "StatusType": "Active",
+       "County": "Alameda",
+       "District": "East Bay Regional Occupational Agency (ROP)",
+       "School": "East Bay Regional Occupation Center/Agency (ROC/P)",
+       "Street": "1900 Third Street, Room 23",
+       "StreetAbr": "1900 Third St., Rm. 23",
+       "City": "Alameda",
+       "Zip": "94501-1851",
+       "State": "CA",
+       "MailStreet": "1900 Third Street, Room 23",
+       "MailStrAbr": "1900 Third St., Rm. 23",
+       "MailCity": "Alameda",
+       "MailZip": "94501-1851",
+       "MailState": "CA",
+       "Phone": "(510) 879-3037",
+       "Ext": null,
+       "Website": null,
+       "OpenDate": "1980-07-01",
+       "ClosedDate": null,
+       "Charter": 0,
+       "CharterNum": null,
+       "FundingType": null,
+       "DOC": "98",
+       "DOCType": "Regional Occupation Center/Program (ROC/P)",
+       "SOC": "98",
+       "SOCType": "ROC/ROP",
+       "EdOpsCode": null,
+       "EdOpsName": null,
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": null,
+       "Virtual": null,
+       "Magnet": null,
+       "Latitude": 37.778623,
+       "Longitude": -122.28788,
+       "AdmFName1": "Brigitte",
+       "AdmLName1": "Marshall",
+       "AdmEmail1": "brigitte.marshall@alameda.k12.ca.us",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2015-03-24"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"statustype\" = 'Active' AND \"schools\".\"eilname\" = 'High School' AND \"schools\".\"soctype\" LIKE '%(Public)%' AND 0 = COALESCE(\"satscores\".\"numtsttakr\", 0)`",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.0
+ }
+}

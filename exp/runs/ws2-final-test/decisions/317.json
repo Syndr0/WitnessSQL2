@@ -1,0 +1,821 @@
+{
+ "candidates": [
+  "WITH chip_budgets AS (SELECT DISTINCT b.budget_id, b.amount, b.link_to_event FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%chip%'), event_max AS (SELECT c.link_to_event, MAX(c.amount) AS max_amt FROM chip_budgets c GROUP BY c.link_to_event) SELECT ev.event_name FROM event_max m JOIN event ev ON ev.event_id = m.link_to_event WHERE m.max_amt = (SELECT MAX(max_amt) FROM event_max);",
+  "WITH chip_lines AS (SELECT link_to_event, amount FROM budget WHERE LOWER(category) LIKE '%chip%'), event_max AS (SELECT link_to_event, MAX(amount) AS max_amount FROM chip_lines GROUP BY link_to_event) SELECT e.event_name FROM event e JOIN event_max m ON e.event_id = m.link_to_event WHERE m.max_amount = (SELECT MAX(max_amount) FROM event_max);",
+  "WITH chip_events AS (SELECT DISTINCT b.link_to_event AS event_id FROM expense x JOIN budget b ON x.link_to_budget = b.budget_id WHERE LOWER(x.expense_description) LIKE '%chip%'), event_max AS (SELECT b.link_to_event AS event_id, MAX(b.amount) AS max_amount FROM budget b JOIN chip_events c ON b.link_to_event = c.event_id GROUP BY b.link_to_event) SELECT e.event_name FROM event_max m JOIN event e ON e.event_id = m.event_id WHERE m.max_amount = (SELECT MAX(max_amount) FROM event_max);",
+  "WITH chip_events AS (SELECT DISTINCT link_to_event FROM budget WHERE LOWER(category) LIKE '%chip%' AND spent > 0), ev_max AS (SELECT b.link_to_event, MAX(b.amount) AS max_amt FROM budget b JOIN chip_events c ON b.link_to_event = c.link_to_event GROUP BY b.link_to_event) SELECT e.event_name FROM ev_max m JOIN event e ON e.event_id = m.link_to_event WHERE m.max_amt = (SELECT MAX(max_amt) FROM ev_max)",
+  "WITH chip_events AS (SELECT link_to_event, MAX(amount) AS max_amt FROM budget WHERE LOWER(category) LIKE '%chip%' AND spent > 0 AND link_to_event IS NOT NULL GROUP BY link_to_event) SELECT e.event_name FROM event e JOIN chip_events c ON e.event_id = c.link_to_event WHERE c.max_amt = (SELECT MAX(max_amt) FROM chip_events);"
+ ],
+ "clusters": [
+  [
+   1,
+   3,
+   4
+  ],
+  [
+   0,
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "WITH chip_lines AS (SELECT link_to_event, amount FROM budget WHERE LOWER(category) LIKE '%chip%'), event_max AS (SELECT link_to_event, MAX(amount) AS max_amount FROM chip_lines GROUP BY link_to_event) SELECT e.event_name FROM event e JOIN event_max m ON e.event_id = m.link_to_event WHERE m.max_amount = (SELECT MAX(max_amount) FROM event_max);",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "WITH chip_budgets AS (SELECT DISTINCT b.budget_id, b.amount, b.link_to_event FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%chip%'), event_max AS (SELECT c.link_to_event, MAX(c.amount) AS max_amt FROM chip_budgets c GROUP BY c.link_to_event) SELECT ev.event_name FROM event_max m JOIN event ev ON ev.event_id = m.link_to_event WHERE m.max_amt = (SELECT MAX(max_amt) FROM event_max);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH chip_budgets AS (SELECT DISTINCT b.budget_id, b.amount, b.link_to_event FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%chip%'), event_max AS (SELECT c.link_to_event, MAX(c.amount) AS max_amt FROM chip_budgets c GROUP BY c.link_to_event) SELECT ev.event_name FROM event_max m JOIN event ev ON ev.event_id = m.link_to_event WHERE m.max_amt = (SELECT MAX(max_amt) FROM event_max);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `LOWER(\"budget\".\"category\") LIKE '%chip%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 44,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE (LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND LOWER(\"budget\".\"category\") LIKE '%chip%'), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recpalswlVDIbuLLu",
+       "expense_description": "Water, cookies, chips",
+       "expense_date": "2019-11-19",
+       "cost": 59.73,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "reczf4LoOK6z7oOec"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\"` versus `\"budget\".\"link_to_event\" AS \"c1\", \"budget\".\"amount\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c3\" AS \"c1\"` versus `\"cte1\".\"c1\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 66,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"expense\" AS \"expense\" AND LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 61,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"budget\" AS \"budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recr60T1tLsfdICV8",
+       "category": "Food",
+       "spent": 154.34,
+       "remaining": 0.659999999999997,
+       "amount": 155,
+       "event_status": "Closed",
+       "link_to_event": "recEVTik3MlqbvLFi"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recEVTik3MlqbvLFi",
+       "event_name": "October Speaker",
+       "event_date": "2019-10-22T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte1\".\"c3\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1561,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1406,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 54,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"budget\" AS \"budget\" AND \"budget\".\"link_to_event\" = \"cte1\".\"c1\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 44,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte1\".\"c3\"` versus `\"budget\".\"link_to_event\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\"` versus `\"budget\".\"link_to_event\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c3\" AS \"c1\"` versus `\"budget\".\"link_to_event\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `MAX(\"cte1\".\"c2\") AS \"c2\"` versus `MAX(\"budget\".\"amount\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"budget\".\"spent\" > 0`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7157,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 46,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 43,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11451,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 26.4
+ },
+ "pair": {
+  "sql": "WITH chip_budgets AS (SELECT DISTINCT b.budget_id, b.amount, b.link_to_event FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%chip%'), event_max AS (SELECT c.link_to_event, MAX(c.amount) AS max_amt FROM chip_budgets c GROUP BY c.link_to_event) SELECT ev.event_name FROM event_max m JOIN event ev ON ev.event_id = m.link_to_event WHERE m.max_amt = (SELECT MAX(max_amt) FROM event_max);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 50,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", \"budget\".\"amount\" AS \"c2\" FROM \"budget\" AS \"budget\" WHERE LOWER(\"budget\".\"category\") LIKE '%chip%'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c1\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recpalswlVDIbuLLu",
+       "expense_description": "Water, cookies, chips",
+       "expense_date": "2019-11-19",
+       "cost": 59.73,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "reczf4LoOK6z7oOec"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 44,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 39,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10194,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 12.6
+ },
+ "no_witness": {
+  "sql": "WITH chip_budgets AS (SELECT DISTINCT b.budget_id, b.amount, b.link_to_event FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%chip%'), event_max AS (SELECT c.link_to_event, MAX(c.amount) AS max_amt FROM chip_budgets c GROUP BY c.link_to_event) SELECT ev.event_name FROM event_max m JOIN event ev ON ev.event_id = m.link_to_event WHERE m.max_amt = (SELECT MAX(max_amt) FROM event_max);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `LOWER(\"budget\".\"category\") LIKE '%chip%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE (LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND LOWER(\"budget\".\"category\") LIKE '%chip%'), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\"` versus `\"budget\".\"link_to_event\" AS \"c1\", \"budget\".\"amount\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c3\" AS \"c1\"` versus `\"cte1\".\"c1\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"expense\" AS \"expense\" AND LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"budget\" AS \"budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte1\".\"c3\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c1\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", \"budget\".\"amount\" AS \"c2\" FROM \"budget\" AS \"budget\" WHERE LOWER(\"budget\".\"category\") LIKE '%chip%'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c1\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.6
+ },
+ "no_smt": {
+  "sql": "WITH chip_budgets AS (SELECT DISTINCT b.budget_id, b.amount, b.link_to_event FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%chip%'), event_max AS (SELECT c.link_to_event, MAX(c.amount) AS max_amt FROM chip_budgets c GROUP BY c.link_to_event) SELECT ev.event_name FROM event_max m JOIN event ev ON ev.event_id = m.link_to_event WHERE m.max_amt = (SELECT MAX(max_amt) FROM event_max);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `LOWER(\"budget\".\"category\") LIKE '%chip%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 34,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE (LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND LOWER(\"budget\".\"category\") LIKE '%chip%'), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recpalswlVDIbuLLu",
+       "expense_description": "Water, cookies, chips",
+       "expense_date": "2019-11-19",
+       "cost": 59.73,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "reczf4LoOK6z7oOec"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\"` versus `\"budget\".\"link_to_event\" AS \"c1\", \"budget\".\"amount\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c3\" AS \"c1\"` versus `\"cte1\".\"c1\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 40,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"expense\" AS \"expense\" AND LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 52,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"budget\" AS \"budget\"), \"cte2\" AS (SELECT \"cte1\".\"c3\" AS \"c1\", MAX(\"cte1\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c3\") SELECT \"event\".\"event_name\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"event\" AS \"event\" WHERE \"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\") AND \"cte2\".\"c1\" = \"event\".\"event_id\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recr60T1tLsfdICV8",
+       "category": "Food",
+       "spent": 154.34,
+       "remaining": 0.659999999999997,
+       "amount": 155,
+       "event_status": "Closed",
+       "link_to_event": "recEVTik3MlqbvLFi"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recEVTik3MlqbvLFi",
+       "event_name": "October Speaker",
+       "event_date": "2019-10-22T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte1\".\"c3\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 36,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"budget\" AS \"budget\" AND \"budget\".\"link_to_event\" = \"cte1\".\"c1\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 39,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte1\".\"c3\"` versus `\"budget\".\"link_to_event\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\"` versus `\"budget\".\"link_to_event\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c3\" AS \"c1\"` versus `\"budget\".\"link_to_event\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `MAX(\"cte1\".\"c2\") AS \"c2\"` versus `MAX(\"budget\".\"amount\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"budget\".\"spent\" > 0`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 35,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"budget\".\"budget_id\" AS \"c1\", \"budget\".\"amount\" AS \"c2\", \"budget\".\"link_to_event\" AS \"c3\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%chip%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budge",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.5
+ }
+}

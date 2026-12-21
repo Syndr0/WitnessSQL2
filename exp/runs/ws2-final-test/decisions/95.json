@@ -1,0 +1,146 @@
+{
+ "candidates": [
+  "SELECT c.type AS type, COUNT(DISTINCT c.id) AS card_count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY card_count DESC, c.type ASC;",
+  "SELECT c.type AS type, COUNT(*) AS count FROM cards AS c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data AS f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY count DESC, type ASC;",
+  "SELECT c.type, COUNT(*) AS count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY count DESC, c.type ASC;",
+  "SELECT c.type, COUNT(*) AS count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY count DESC, c.type ASC;",
+  "SELECT c.type, COUNT(*) AS count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY count DESC, c.type ASC"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT c.type AS type, COUNT(DISTINCT c.id) AS card_count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY card_count DESC, c.type ASC;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT c.type AS type, COUNT(DISTINCT c.id) AS card_count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY card_count DESC, c.type ASC;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT c.type AS type, COUNT(DISTINCT c.id) AS card_count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY card_count DESC, c.type ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 354,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"type\", COUNT(DISTINCT \"cards\".\"id\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" = 'Azorius' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"type\"` versus `SELECT \"cards\".\"type\", COUNT(*) FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 307,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.7
+ },
+ "pair": {
+  "sql": "SELECT c.type AS type, COUNT(DISTINCT c.id) AS card_count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY card_count DESC, c.type ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"cards\".\"type\", COUNT(DISTINCT \"cards\".\"id\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" = 'Azorius' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"type\"` versus `SELECT \"cards\".\"type\", COUNT(*) FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 285,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_witness": {
+  "sql": "SELECT c.type AS type, COUNT(DISTINCT c.id) AS card_count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY card_count DESC, c.type ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"cards\".\"type\", COUNT(DISTINCT \"cards\".\"id\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" = 'Azorius' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"type\"",
+    "new": "SELECT \"cards\".\"type\", COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" = 'Azorius' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"type\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"type\", COUNT(DISTINCT \"cards\".\"id\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" = 'Azorius' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"type\"` versus `SELECT \"cards\".\"type\", COUNT(*) FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"cards\".\"type\", COUNT(DISTINCT \"cards\".\"id\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" = 'Azorius' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"type\"",
+    "new": "SELECT \"cards\".\"type\", COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" = 'Azorius' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"type\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 3.1
+ },
+ "no_smt": {
+  "sql": "SELECT c.type AS type, COUNT(DISTINCT c.id) AS card_count FROM cards c WHERE c.watermark = 'Azorius' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid) GROUP BY c.type ORDER BY card_count DESC, c.type ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 87,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"type\", COUNT(DISTINCT \"cards\".\"id\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"watermark\" = 'Azorius' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\") GROUP BY \"cards\".\"type\"` versus `SELECT \"cards\".\"type\", COUNT(*) FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 107,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ }
+}

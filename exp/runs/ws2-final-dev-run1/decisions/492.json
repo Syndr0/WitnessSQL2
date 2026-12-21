@@ -1,0 +1,875 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h');",
+  "SELECT COUNT(DISTINCT b.bond_id) AS hydrogen_bond_count FROM bond b JOIN connected c ON c.bond_id = b.bond_id JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE b.molecule_id IN (SELECT molecule_id FROM atom WHERE UPPER(element) = 'Y') AND (UPPER(a1.element) = 'H' OR UPPER(a2.element) = 'H');",
+  "SELECT COUNT(DISTINCT c.bond_id) FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE UPPER(element) = 'Y') AND (UPPER(a1.element) = 'H' OR UPPER(a2.element) = 'H')",
+  "SELECT COUNT(DISTINCT c.bond_id) FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\"))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 33,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR004_20",
+       "molecule_id": "TR004",
+       "element": "h"
+      },
+      {
+       "atom_id": "TR004_8",
+       "molecule_id": "TR004",
+       "element": "c"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR004_8_20",
+       "molecule_id": "TR004",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR004_20",
+       "atom_id2": "TR004_8",
+       "bond_id": "TR004_8_20"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR004",
+       "label": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"bond_id\")` versus `COUNT(DISTINCT \"bond\".\"bond_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20513,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")` versus `'H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8569,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11860,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'y' = LOWER(\"atom_3\".\"element\")` versus `'Y' = UPPER(\"atom_3\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3546,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8400,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 53.0
+ },
+ "no_confirm": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\"))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 33,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR004_20",
+       "molecule_id": "TR004",
+       "element": "h"
+      },
+      {
+       "atom_id": "TR004_8",
+       "molecule_id": "TR004",
+       "element": "c"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR004_8_20",
+       "molecule_id": "TR004",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR004_20",
+       "atom_id2": "TR004_8",
+       "bond_id": "TR004_8_20"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR004",
+       "label": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"bond_id\")` versus `COUNT(DISTINCT \"bond\".\"bond_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20345,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")` versus `'H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8666,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12031,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'y' = LOWER(\"atom_3\".\"element\")` versus `'Y' = UPPER(\"atom_3\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3738,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8702,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 53.6
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12460,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8597,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 21.1
+ },
+ "no_site": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\"))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 33,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR004_20",
+       "molecule_id": "TR004",
+       "element": "h"
+      },
+      {
+       "atom_id": "TR004_8",
+       "molecule_id": "TR004",
+       "element": "c"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR004_8_20",
+       "molecule_id": "TR004",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR004_20",
+       "atom_id2": "TR004_8",
+       "bond_id": "TR004_8_20"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR004",
+       "label": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"bond_id\")` versus `COUNT(DISTINCT \"bond\".\"bond_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21002,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")` versus `'H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8805,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12312,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'y' = LOWER(\"atom_3\".\"element\")` versus `'Y' = UPPER(\"atom_3\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3665,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8619,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 54.5
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\"))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"bond_id\")` versus `COUNT(DISTINCT \"bond\".\"bond_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" CROSS JOIN \"bond\" AS \"bond\" WHERE ((((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") AND \"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\"))) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")` versus `'H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"bond\".\"bond_id\") FROM \"bond\" AS \"bond\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (((\"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND ('H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\"))) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'y' = LOWER(\"atom_3\".\"element\")` versus `'Y' = UPPER(\"atom_3\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND ('H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.1
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\"))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 34,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR004_20",
+       "molecule_id": "TR004",
+       "element": "h"
+      },
+      {
+       "atom_id": "TR004_8",
+       "molecule_id": "TR004",
+       "element": "c"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR004_8_20",
+       "molecule_id": "TR004",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR004_20",
+       "atom_id2": "TR004_8",
+       "bond_id": "TR004_8_20"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR004",
+       "label": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"bond_id\")` versus `COUNT(DISTINCT \"bond\".\"bond_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 42,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")` versus `'H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 39,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'y' = LOWER(\"atom_3\".\"element\")` versus `'Y' = UPPER(\"atom_3\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 38,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 35,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.3
+ },
+ "no_d0": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\"))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5097,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"bond_id\")` versus `COUNT(DISTINCT \"bond\".\"bond_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20521,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")` versus `'H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8732,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12128,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'y' = LOWER(\"atom_3\".\"element\")` versus `'Y' = UPPER(\"atom_3\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3616,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8750,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 58.9
+ },
+ "no_regression": {
+  "sql": "SELECT COUNT(DISTINCT c.bond_id) AS hydrogen_bond_count FROM connected c JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE a1.molecule_id IN (SELECT molecule_id FROM atom WHERE LOWER(element) = 'y') AND (LOWER(a1.element) = 'h' OR LOWER(a2.element) = 'h')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\"))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 34,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\"))) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "new": "SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (('h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")) AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR004_20",
+       "molecule_id": "TR004",
+       "element": "h"
+      },
+      {
+       "atom_id": "TR004_8",
+       "molecule_id": "TR004",
+       "element": "c"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR004_8_20",
+       "molecule_id": "TR004",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR004_20",
+       "atom_id2": "TR004_8",
+       "bond_id": "TR004_8_20"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR004",
+       "label": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"bond_id\")` versus `COUNT(DISTINCT \"bond\".\"bond_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"bond\" AS \"bond\" AND \"bond\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'Y' = UPPER(\"atom_3\".\"element\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21163,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'h' = LOWER(\"atom\".\"element\") OR 'h' = LOWER(\"atom_2\".\"element\")` versus `'H' = UPPER(\"atom\".\"element\") OR 'H' = UPPER(\"atom_2\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9134,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12612,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'y' = LOWER(\"atom_3\".\"element\")` versus `'Y' = UPPER(\"atom_3\".\"element\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3663,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"bond_id\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE ((\"atom\".\"molecule_id\" IN (SELECT \"atom_3\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom_3\" WHERE 'y' = LOWER(\"atom_3\".\"element\")) AND ('h' = LOW",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8481,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 55.2
+ }
+}

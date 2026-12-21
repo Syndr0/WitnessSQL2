@@ -1,0 +1,316 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) AS num_female_admitted_patients FROM Patient WHERE SEX = 'F' AND \"First Date\" BETWEEN '1998-01-01' AND '1998-12-31' AND Admission = '+'",
+  "SELECT COUNT(DISTINCT p.ID) AS female_admitted_patients_1998 FROM Patient p WHERE p.SEX = 'F' AND p.Admission = '+' AND p.\"First Date\" BETWEEN '1998-01-01' AND '1998-12-31';",
+  "SELECT COUNT(*) AS count FROM Patient WHERE SEX = 'F' AND Admission = '+' AND \"First Date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.\"First Date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+  "SELECT COUNT(*) AS female_admitted_patients_1998 FROM Patient WHERE SEX = 'F' AND Admission = '+' AND \"First Date\" BETWEEN '1998-01-01' AND '1998-12-31';"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   4
+  ],
+  [
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) AS num_female_admitted_patients FROM Patient WHERE SEX = 'F' AND \"First Date\" BETWEEN '1998-01-01' AND '1998-12-31' AND Admission = '+'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.\"First Date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+  "index": 3
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.\"First Date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 3,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE (\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" = '+') AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "witness": {
+     "patient": [
+      {
+       "ID": 5766000,
+       "SEX": "F",
+       "Birthday": "1950-01-23",
+       "Description": "1998-03-24",
+       "First Date": "1998-02-27",
+       "Admission": "+(",
+       "Diagnosis": "RA susp"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"patient\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 93,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"f",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 3,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"a",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 3,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.0
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.\"First Date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"f",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 3,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "new": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31' AND \"patient\".\"admission\" = '+'",
+    "witness": {
+     "patient": [
+      {
+       "ID": 5766000,
+       "SEX": "F",
+       "Birthday": "1950-01-23",
+       "Description": "1998-03-24",
+       "First Date": "1998-02-27",
+       "Admission": "+(",
+       "Diagnosis": "RA susp"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"a",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.9
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.\"First Date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE (\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" = '+') AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"patient\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "new": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"f",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "new": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31' AND \"patient\".\"admission\" = '+'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" = '+' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"a",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "new": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" = '+' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 11.0
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.\"First Date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 6,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE (\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" = '+') AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'",
+    "witness": {
+     "patient": [
+      {
+       "ID": 5766000,
+       "SEX": "F",
+       "Birthday": "1950-01-23",
+       "Description": "1998-03-24",
+       "First Date": "1998-02-27",
+       "Admission": "+(",
+       "Diagnosis": "RA susp"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"patient\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"f",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 2,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 2,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%' AND \"patient\".\"first date\" BETWEEN '1998-01-01' AND '1998-12-31'` versus `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" = 'F' AND \"patient\".\"a",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ }
+}

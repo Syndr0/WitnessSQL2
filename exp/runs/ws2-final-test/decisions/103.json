@@ -1,0 +1,420 @@
+{
+ "candidates": [
+  "SELECT s.code, s.releaseDate FROM sets s WHERE s.releaseDate >= '2020-01-01' AND s.releaseDate < '2021-01-01' AND NOT EXISTS (SELECT 1 FROM set_translations st WHERE st.setCode = s.code AND st.language = 'Spanish')",
+  "SELECT s.code, s.releaseDate FROM sets s WHERE substr(s.releaseDate, 1, 4) = '2020' AND NOT EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Spanish' AND t.translation IS NOT NULL AND t.translation <> '')",
+  "SELECT s.code, s.releaseDate FROM sets s WHERE strftime('%Y', s.releaseDate) = '2020' AND NOT EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Spanish');",
+  "SELECT s.code, s.releaseDate FROM sets s WHERE s.releaseDate >= '2020-01-01' AND s.releaseDate < '2021-01-01' AND NOT EXISTS (SELECT 1 FROM set_translations st WHERE st.setCode = s.code AND st.language = 'Spanish')",
+  "SELECT s.code, s.releaseDate FROM sets s WHERE s.releaseDate >= '2020-01-01' AND s.releaseDate < '2021-01-01' AND NOT EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Spanish');"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT s.code, s.releaseDate FROM sets s WHERE s.releaseDate >= '2020-01-01' AND s.releaseDate < '2021-01-01' AND NOT EXISTS (SELECT 1 FROM set_translations st WHERE st.setCode = s.code AND st.language = 'Spanish')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT s.code, s.releaseDate FROM sets s WHERE substr(s.releaseDate, 1, 4) = '2020' AND NOT EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Spanish' AND t.translation IS NOT NULL AND t.translation <> '')",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT s.code, s.releaseDate FROM sets s WHERE substr(s.releaseDate, 1, 4) = '2020' AND NOT EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Spanish' AND t.translation IS NOT NULL AND t.translation <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4)` versus `\"sets\".\"releasedate\" < '2021-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 30,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"releasedate\" < '2021-01-01' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "witness": {
+     "sets": [
+      {
+       "id": 47,
+       "baseSetSize": 302,
+       "block": null,
+       "booster": null,
+       "code": "CEI",
+       "isFoilOnly": 0,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 1,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "CEI",
+       "mcmId": null,
+       "mcmIdExtras": null,
+       "mcmName": null,
+       "mtgoCode": null,
+       "name": "Intl. Collectors\u2019 Edition",
+       "parentCode": null,
+       "releaseDate": "1993-12-10",
+       "tcgplayerGroupId": 1527,
+       "totalSetSize": 302,
+       "type": "memorabilia"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"sets\".\"releasedate\" >= '2020-01-01'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 213,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE ('2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')) AND \"sets\".\"releasedate\" >= '2020-01-01'",
+    "witness": {
+     "sets": [
+      {
+       "id": 0,
+       "code": "",
+       "releaseDate": "2020"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"set_translations\".\"translation\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 289,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"set_translations\".\"translation\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 182,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE (\"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish') AND NOT \"set_translations\".\"translation\" IS NULL)",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "language": "Spanish",
+       "setCode": "",
+       "translation": ""
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "code": "",
+       "releaseDate": "2020"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 10895,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4)` versus `'2020' = STRFTIME('%Y', \"sets\".\"releasedate\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2518,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3833,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 25.8
+ },
+ "pair": {
+  "sql": "SELECT s.code, s.releaseDate FROM sets s WHERE substr(s.releaseDate, 1, 4) = '2020' AND NOT EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Spanish' AND t.translation IS NOT NULL AND t.translation <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 12376,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"releasedate\" >= '2020-01-01' AND \"sets\".\"releasedate\" < '2021-01-01' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish')",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "language": "Spanish",
+       "setCode": "WTH",
+       "translation": null
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "code": "WTH",
+       "releaseDate": "2020-09-25"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4053,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 18.9
+ },
+ "no_witness": {
+  "sql": "SELECT s.code, s.releaseDate FROM sets s WHERE substr(s.releaseDate, 1, 4) = '2020' AND NOT EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Spanish' AND t.translation IS NOT NULL AND t.translation <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4)` versus `\"sets\".\"releasedate\" < '2021-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"releasedate\" < '2021-01-01' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"sets\".\"releasedate\" >= '2020-01-01'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE ('2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')) AND \"sets\".\"releasedate\" >= '2020-01-01'",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"set_translations\".\"translation\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE (\"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish') AND \"set_translations\".\"translation\" <> '')",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"set_translations\".\"translation\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE (\"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish') AND NOT \"set_translations\".\"translation\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"releasedate\" >= '2020-01-01' AND \"sets\".\"releasedate\" < '2021-01-01' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish')",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4)` versus `'2020' = STRFTIME('%Y', \"sets\".\"releasedate\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = STRFTIME('%Y', \"sets\".\"releasedate\") AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 14.0
+ },
+ "no_smt": {
+  "sql": "SELECT s.code, s.releaseDate FROM sets s WHERE substr(s.releaseDate, 1, 4) = '2020' AND NOT EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Spanish' AND t.translation IS NOT NULL AND t.translation <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4)` versus `\"sets\".\"releasedate\" < '2021-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 35,
+    "cur": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "new": "SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"releasedate\" < '2021-01-01' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')",
+    "witness": {
+     "sets": [
+      {
+       "id": 47,
+       "baseSetSize": 302,
+       "block": null,
+       "booster": null,
+       "code": "CEI",
+       "isFoilOnly": 0,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 1,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "CEI",
+       "mcmId": null,
+       "mcmIdExtras": null,
+       "mcmName": null,
+       "mtgoCode": null,
+       "name": "Intl. Collectors\u2019 Edition",
+       "parentCode": null,
+       "releaseDate": "1993-12-10",
+       "tcgplayerGroupId": 1527,
+       "totalSetSize": 302,
+       "type": "memorabilia"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"sets\".\"releasedate\" >= '2020-01-01'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"set_translations\".\"translation\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"set_translations\".\"translation\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4)` versus `'2020' = STRFTIME('%Y', \"sets\".\"releasedate\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"code\", \"sets\".\"releasedate\" FROM \"sets\" AS \"sets\" WHERE '2020' = SUBSTRING(\"sets\".\"releasedate\", 1, 4) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Spanish' ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

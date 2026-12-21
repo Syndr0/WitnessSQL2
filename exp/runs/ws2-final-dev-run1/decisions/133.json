@@ -1,0 +1,1485 @@
+{
+ "candidates": [
+  "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "SELECT SUM(u.Reputation) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'",
+  "SELECT SUM(u.Reputation) FROM posts p INNER JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'",
+  "SELECT SUM(u.Reputation) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'",
+  "SELECT SUM(u.Reputation) AS combined_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND p.Tags LIKE '%<r>%')"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT SUM(u.Reputation) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1563,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" CROSS JOIN \"posts\" AS \"posts\" WHERE ((\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL) AND \"posts\".\"score\" = 10) AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": {
+     "posts": [
+      {
+       "Id": 34325,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 34328,
+       "CreaionDate": "2012-08-14 21:28:44.0",
+       "Score": 10,
+       "ViewCount": 1525,
+       "Body": "<p>I would like to fit a linear model (lm) where the residuals variance is clearly dependent on the explanatory variable.</p>\n\n<p>The way I know to do this is by using glm with the Gamma family to model the variance, and then put its inverse into the weights in the lm function (example: <a href=\"http://nitro.biosci.arizona.edu/r/chapter31.pdf\">http://nitro.biosci.arizona.edu/r/chapter31.pdf</a>)</p>\n\n<p>I was wondering: </p>\n\n<ul>\n<li>Is this the only technique?  </li>\n<li>What other approaches are relevant?</li>\n<li>What R packages/functions relevant to this type of modelling? (other then glm, lm)</li>\n</ul>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2012-08-15 18:01:02.0",
+       "Title": "Regression modelling with unequal variance",
+       "Tags": "<r><generalized-linear-model><linear-model><heteroscedasticity>",
+       "AnswerCount": 3,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 930,
+       "LastEditDate": "2012-08-14 22:30:49.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 41851,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 50703,
+       "CreaionDate": "2012-11-04 11:51:59.0",
+       "Score": 10,
+       "ViewCount": 178,
+       "Body": "<p>I just came across this great analysis which is both interesting and beautiful visually:</p>\n\n<p><a href=\"http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html\">http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html</a></p>\n\n<p>I am curious how such a \"path tree\" can be constructed using R.  What data and algorithm does one need to construct such a path tree?</p>\n\n<p>Thanks.</p>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2013-02-23 18:01:03.0",
+       "Title": "How to calculate \"Paths to the White House\" using R?",
+       "Tags": "<r><data-visualization><politics>",
+       "AnswerCount": 1,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 919,
+       "LastEditDate": "2013-02-23 18:01:03.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 253,
+       "Reputation": 5309,
+       "CreationDate": "2010-07-21 07:53:50.0",
+       "DisplayName": "Tal Galili",
+       "LastAccessDate": "2014-09-02 14:18:16.0",
+       "WebsiteUrl": "http://www.r-statistics.com",
+       "Location": "Israel",
+       "AboutMe": "Statistics, blogging, and the hope for a happy long life.",
+       "Views": 1147,
+       "UpVotes": 1160,
+       "DownVotes": 5,
+       "AccountId": 93886,
+       "Age": 33,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 919,
+       "Reputation": 87393,
+       "CreationDate": "2010-08-13 15:29:47.0",
+       "DisplayName": "whuber",
+       "LastAccessDate": "2014-09-14 00:51:49.0",
+       "WebsiteUrl": "http://www.quantdec.com",
+       "Location": "Northeastern US",
+       "AboutMe": "<p>Consultant (environmental and spatial stats a specialty), expert witness, and teacher.  I can be reached through (outdated but still valid) links posted <a href=\"http://www.quantdec.com/quals/quals.htm\" rel=\"nofollow\">on my web site</a>.</p>\n\n<p>Twitter: @WilliamAHuber  // ASA-P website: <a href=\"http://amstatphilly.org/\" rel=\"nofollow\">http://amstatphilly.org/</a></p>\n\n<hr>\n\n<blockquote>\n  <p>Why waste time learning, when ignorance is instantaneous?</p>\n</blockquote>\n\n<p><em>--T(iger) Hobbes.</em></p>\n\n<blockquote>\n  <p>For any complex problem there is a simple solution.  And it's always wrong.</p>\n</blockquote>\n\n<p>--[Mis?]attributed to H.L. Mencken by Dava Sobel, <em>Longitude</em>.</p>\n",
+       "Views": 20932,
+       "UpVotes": 11273,
+       "DownVotes": 779,
+       "AccountId": 449752,
+       "Age": 14,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 930,
+       "Reputation": 31170,
+       "CreationDate": "2010-08-13 20:50:47.0",
+       "DisplayName": "chl",
+       "LastAccessDate": "2014-09-13 20:53:41.0",
+       "WebsiteUrl": "http://www.aliquote.org",
+       "Location": "Paris, France",
+       "AboutMe": "<p>Biostatistics/Psychometrics consulting, bohemian scientist. </p>\n\n<p>Also on <a href=\"http://www.linkedin.com/in/christophelalanne\" rel=\"nofollow\">linkedin</a> and <a href=\"http://twitter.com/chlalanne\" rel=\"nofollow\">twitter</a>, but check my <a href=\"http://www.aliquote.org\" rel=\"nofollow\">website</a> for more information.</p>\n",
+       "Views": 5529,
+       "UpVotes": 10523,
+       "DownVotes": 214,
+       "AccountId": 184175,
+       "Age": 40,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 57,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\"",
+    "witness": {
+     "users": [
+      {
+       "Id": 23,
+       "Reputation": 308,
+       "CreationDate": "2010-07-19 19:09:16.0",
+       "DisplayName": "Jay Stevens",
+       "LastAccessDate": "2014-08-11 19:51:32.0",
+       "WebsiteUrl": "http://www.centerlinescores.com",
+       "Location": null,
+       "AboutMe": "<p>I design and build Grant and Program management web apps for SAIC by day and I design and build the best place to find US dressage scores  online for horse shows by night.  The first computers I programmed on were an IBM 8088 and an Apple 2.  I graduated in 1986 to a Mac-Plus... </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one people use.)</em></p>\n</blockquote>\n\n<p>... then I upgraded to dual floppy drives (Chuck Yeager Flight Simulator required it), then upgraded to a 40 MB HD (all my MIDI programming demanded it).  I was then seduced by the PC-dark side </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one that has software to run on it.)</em></p>\n</blockquote>\n\n<p>In 1990, I discovered SAS, SPSS and Statistics.  So while I'm a .NET geekarchitect today, I'm also a kick-butt SAS-Ninja-Shadow-Warrior as well.</p>\n",
+       "Views": 52,
+       "UpVotes": 34,
+       "DownVotes": 1,
+       "AccountId": 21565,
+       "Age": 46,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 106,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 283,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": {
+     "posts": [
+      {
+       "Id": 0,
+       "Score": 10,
+       "OwnerUserId": 6,
+       "Tags": ",<R>"
+      }
+     ],
+     "users": [
+      {
+       "Id": 6,
+       "Reputation": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 347,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 318,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 3.9
+ },
+ "no_confirm": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1547,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" CROSS JOIN \"posts\" AS \"posts\" WHERE ((\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL) AND \"posts\".\"score\" = 10) AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": {
+     "posts": [
+      {
+       "Id": 34325,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 34328,
+       "CreaionDate": "2012-08-14 21:28:44.0",
+       "Score": 10,
+       "ViewCount": 1525,
+       "Body": "<p>I would like to fit a linear model (lm) where the residuals variance is clearly dependent on the explanatory variable.</p>\n\n<p>The way I know to do this is by using glm with the Gamma family to model the variance, and then put its inverse into the weights in the lm function (example: <a href=\"http://nitro.biosci.arizona.edu/r/chapter31.pdf\">http://nitro.biosci.arizona.edu/r/chapter31.pdf</a>)</p>\n\n<p>I was wondering: </p>\n\n<ul>\n<li>Is this the only technique?  </li>\n<li>What other approaches are relevant?</li>\n<li>What R packages/functions relevant to this type of modelling? (other then glm, lm)</li>\n</ul>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2012-08-15 18:01:02.0",
+       "Title": "Regression modelling with unequal variance",
+       "Tags": "<r><generalized-linear-model><linear-model><heteroscedasticity>",
+       "AnswerCount": 3,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 930,
+       "LastEditDate": "2012-08-14 22:30:49.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 41851,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 50703,
+       "CreaionDate": "2012-11-04 11:51:59.0",
+       "Score": 10,
+       "ViewCount": 178,
+       "Body": "<p>I just came across this great analysis which is both interesting and beautiful visually:</p>\n\n<p><a href=\"http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html\">http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html</a></p>\n\n<p>I am curious how such a \"path tree\" can be constructed using R.  What data and algorithm does one need to construct such a path tree?</p>\n\n<p>Thanks.</p>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2013-02-23 18:01:03.0",
+       "Title": "How to calculate \"Paths to the White House\" using R?",
+       "Tags": "<r><data-visualization><politics>",
+       "AnswerCount": 1,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 919,
+       "LastEditDate": "2013-02-23 18:01:03.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 253,
+       "Reputation": 5309,
+       "CreationDate": "2010-07-21 07:53:50.0",
+       "DisplayName": "Tal Galili",
+       "LastAccessDate": "2014-09-02 14:18:16.0",
+       "WebsiteUrl": "http://www.r-statistics.com",
+       "Location": "Israel",
+       "AboutMe": "Statistics, blogging, and the hope for a happy long life.",
+       "Views": 1147,
+       "UpVotes": 1160,
+       "DownVotes": 5,
+       "AccountId": 93886,
+       "Age": 33,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 919,
+       "Reputation": 87393,
+       "CreationDate": "2010-08-13 15:29:47.0",
+       "DisplayName": "whuber",
+       "LastAccessDate": "2014-09-14 00:51:49.0",
+       "WebsiteUrl": "http://www.quantdec.com",
+       "Location": "Northeastern US",
+       "AboutMe": "<p>Consultant (environmental and spatial stats a specialty), expert witness, and teacher.  I can be reached through (outdated but still valid) links posted <a href=\"http://www.quantdec.com/quals/quals.htm\" rel=\"nofollow\">on my web site</a>.</p>\n\n<p>Twitter: @WilliamAHuber  // ASA-P website: <a href=\"http://amstatphilly.org/\" rel=\"nofollow\">http://amstatphilly.org/</a></p>\n\n<hr>\n\n<blockquote>\n  <p>Why waste time learning, when ignorance is instantaneous?</p>\n</blockquote>\n\n<p><em>--T(iger) Hobbes.</em></p>\n\n<blockquote>\n  <p>For any complex problem there is a simple solution.  And it's always wrong.</p>\n</blockquote>\n\n<p>--[Mis?]attributed to H.L. Mencken by Dava Sobel, <em>Longitude</em>.</p>\n",
+       "Views": 20932,
+       "UpVotes": 11273,
+       "DownVotes": 779,
+       "AccountId": 449752,
+       "Age": 14,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 930,
+       "Reputation": 31170,
+       "CreationDate": "2010-08-13 20:50:47.0",
+       "DisplayName": "chl",
+       "LastAccessDate": "2014-09-13 20:53:41.0",
+       "WebsiteUrl": "http://www.aliquote.org",
+       "Location": "Paris, France",
+       "AboutMe": "<p>Biostatistics/Psychometrics consulting, bohemian scientist. </p>\n\n<p>Also on <a href=\"http://www.linkedin.com/in/christophelalanne\" rel=\"nofollow\">linkedin</a> and <a href=\"http://twitter.com/chlalanne\" rel=\"nofollow\">twitter</a>, but check my <a href=\"http://www.aliquote.org\" rel=\"nofollow\">website</a> for more information.</p>\n",
+       "Views": 5529,
+       "UpVotes": 10523,
+       "DownVotes": 214,
+       "AccountId": 184175,
+       "Age": 40,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 55,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\"",
+    "witness": {
+     "users": [
+      {
+       "Id": 23,
+       "Reputation": 308,
+       "CreationDate": "2010-07-19 19:09:16.0",
+       "DisplayName": "Jay Stevens",
+       "LastAccessDate": "2014-08-11 19:51:32.0",
+       "WebsiteUrl": "http://www.centerlinescores.com",
+       "Location": null,
+       "AboutMe": "<p>I design and build Grant and Program management web apps for SAIC by day and I design and build the best place to find US dressage scores  online for horse shows by night.  The first computers I programmed on were an IBM 8088 and an Apple 2.  I graduated in 1986 to a Mac-Plus... </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one people use.)</em></p>\n</blockquote>\n\n<p>... then I upgraded to dual floppy drives (Chuck Yeager Flight Simulator required it), then upgraded to a 40 MB HD (all my MIDI programming demanded it).  I was then seduced by the PC-dark side </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one that has software to run on it.)</em></p>\n</blockquote>\n\n<p>In 1990, I discovered SAS, SPSS and Statistics.  So while I'm a .NET geekarchitect today, I'm also a kick-butt SAS-Ninja-Shadow-Warrior as well.</p>\n",
+       "Views": 52,
+       "UpVotes": 34,
+       "DownVotes": 1,
+       "AccountId": 21565,
+       "Age": 46,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 108,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 268,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": {
+     "posts": [
+      {
+       "Id": 0,
+       "Score": 10,
+       "OwnerUserId": 6,
+       "Tags": ",<R>"
+      }
+     ],
+     "users": [
+      {
+       "Id": 6,
+       "Reputation": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 340,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 315,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 3.9
+ },
+ "pair": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%')",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 107,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"posts\" AS \"posts\" CROSS JOIN \"users\" AS \"users\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": {
+     "posts": [
+      {
+       "Id": 2455,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 2456,
+       "CreaionDate": "2010-09-08 00:31:39.0",
+       "Score": 10,
+       "ViewCount": 2740,
+       "Body": "<p>Age pyramid looks like this:\n<img src=\"http://i.stack.imgur.com/GtBSK.png\" alt=\"alt text\"><br>\nI would like to make something similar, namely a 2 barplots (not histograms) with same categories, rotated vertically and extending to both sides as in pyramid.<br>\nIs it a simple way to do this in R?<br>\nIt would be also nice to control the colour of each bar.</p>\n",
+       "OwnerUserId": 88,
+       "LasActivityDate": "2013-02-02 19:26:45.0",
+       "Title": "How to make age pyramid like plot in R?",
+       "Tags": "<r><data-visualization>",
+       "AnswerCount": 1,
+       "CommentCount": 0,
+       "FavoriteCount": 8,
+       "LastEditorUserId": null,
+       "LastEditDate": null,
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 12763,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": null,
+       "CreaionDate": "2011-07-07 11:35:55.0",
+       "Score": 10,
+       "ViewCount": 649,
+       "Body": "<p>I need to fit a generalized Gaussian distribution to a 7-dim cloud of points containing quite a significant number of outliers with high leverage. Do you know any good R package for this job?</p>\n",
+       "OwnerUserId": 88,
+       "LasActivityDate": "2013-08-08 16:52:36.0",
+       "Title": "Robust multivariate Gaussian fit in R",
+       "Tags": "<r><distributions>",
+       "AnswerCount": 2,
+       "CommentCount": 1,
+       "FavoriteCount": 0,
+       "LastEditorUserId": null,
+       "LastEditDate": null,
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 88,
+       "Reputation": 14082,
+       "CreationDate": "2010-07-19 19:35:37.0",
+       "DisplayName": "mbq",
+       "LastAccessDate": "2014-09-13 10:26:43.0",
+       "WebsiteUrl": "https://mbq.me",
+       "Location": "Warsaw, Poland",
+       "AboutMe": "<p><img src=\"http://i.stack.imgur.com/CG296.png\" alt=\"\"></p>\n",
+       "Views": 3320,
+       "UpVotes": 4235,
+       "DownVotes": 126,
+       "AccountId": 154667,
+       "Age": 28,
+       "ProfileImageUrl": "http://i.stack.imgur.com/ILcTf.png"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 241,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%')",
+    "witness": {
+     "posts": [
+      {
+       "Id": 0,
+       "Score": 10,
+       "OwnerUserId": 6,
+       "Tags": "<R>"
+      }
+     ],
+     "users": [
+      {
+       "Id": 6,
+       "Reputation": 0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.4
+ },
+ "no_site": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%')",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1558,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" CROSS JOIN \"posts\" AS \"posts\" WHERE ((\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL) AND \"posts\".\"score\" = 10) AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": {
+     "posts": [
+      {
+       "Id": 34325,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 34328,
+       "CreaionDate": "2012-08-14 21:28:44.0",
+       "Score": 10,
+       "ViewCount": 1525,
+       "Body": "<p>I would like to fit a linear model (lm) where the residuals variance is clearly dependent on the explanatory variable.</p>\n\n<p>The way I know to do this is by using glm with the Gamma family to model the variance, and then put its inverse into the weights in the lm function (example: <a href=\"http://nitro.biosci.arizona.edu/r/chapter31.pdf\">http://nitro.biosci.arizona.edu/r/chapter31.pdf</a>)</p>\n\n<p>I was wondering: </p>\n\n<ul>\n<li>Is this the only technique?  </li>\n<li>What other approaches are relevant?</li>\n<li>What R packages/functions relevant to this type of modelling? (other then glm, lm)</li>\n</ul>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2012-08-15 18:01:02.0",
+       "Title": "Regression modelling with unequal variance",
+       "Tags": "<r><generalized-linear-model><linear-model><heteroscedasticity>",
+       "AnswerCount": 3,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 930,
+       "LastEditDate": "2012-08-14 22:30:49.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 41851,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 50703,
+       "CreaionDate": "2012-11-04 11:51:59.0",
+       "Score": 10,
+       "ViewCount": 178,
+       "Body": "<p>I just came across this great analysis which is both interesting and beautiful visually:</p>\n\n<p><a href=\"http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html\">http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html</a></p>\n\n<p>I am curious how such a \"path tree\" can be constructed using R.  What data and algorithm does one need to construct such a path tree?</p>\n\n<p>Thanks.</p>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2013-02-23 18:01:03.0",
+       "Title": "How to calculate \"Paths to the White House\" using R?",
+       "Tags": "<r><data-visualization><politics>",
+       "AnswerCount": 1,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 919,
+       "LastEditDate": "2013-02-23 18:01:03.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 253,
+       "Reputation": 5309,
+       "CreationDate": "2010-07-21 07:53:50.0",
+       "DisplayName": "Tal Galili",
+       "LastAccessDate": "2014-09-02 14:18:16.0",
+       "WebsiteUrl": "http://www.r-statistics.com",
+       "Location": "Israel",
+       "AboutMe": "Statistics, blogging, and the hope for a happy long life.",
+       "Views": 1147,
+       "UpVotes": 1160,
+       "DownVotes": 5,
+       "AccountId": 93886,
+       "Age": 33,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 919,
+       "Reputation": 87393,
+       "CreationDate": "2010-08-13 15:29:47.0",
+       "DisplayName": "whuber",
+       "LastAccessDate": "2014-09-14 00:51:49.0",
+       "WebsiteUrl": "http://www.quantdec.com",
+       "Location": "Northeastern US",
+       "AboutMe": "<p>Consultant (environmental and spatial stats a specialty), expert witness, and teacher.  I can be reached through (outdated but still valid) links posted <a href=\"http://www.quantdec.com/quals/quals.htm\" rel=\"nofollow\">on my web site</a>.</p>\n\n<p>Twitter: @WilliamAHuber  // ASA-P website: <a href=\"http://amstatphilly.org/\" rel=\"nofollow\">http://amstatphilly.org/</a></p>\n\n<hr>\n\n<blockquote>\n  <p>Why waste time learning, when ignorance is instantaneous?</p>\n</blockquote>\n\n<p><em>--T(iger) Hobbes.</em></p>\n\n<blockquote>\n  <p>For any complex problem there is a simple solution.  And it's always wrong.</p>\n</blockquote>\n\n<p>--[Mis?]attributed to H.L. Mencken by Dava Sobel, <em>Longitude</em>.</p>\n",
+       "Views": 20932,
+       "UpVotes": 11273,
+       "DownVotes": 779,
+       "AccountId": 449752,
+       "Age": 14,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 930,
+       "Reputation": 31170,
+       "CreationDate": "2010-08-13 20:50:47.0",
+       "DisplayName": "chl",
+       "LastAccessDate": "2014-09-13 20:53:41.0",
+       "WebsiteUrl": "http://www.aliquote.org",
+       "Location": "Paris, France",
+       "AboutMe": "<p>Biostatistics/Psychometrics consulting, bohemian scientist. </p>\n\n<p>Also on <a href=\"http://www.linkedin.com/in/christophelalanne\" rel=\"nofollow\">linkedin</a> and <a href=\"http://twitter.com/chlalanne\" rel=\"nofollow\">twitter</a>, but check my <a href=\"http://www.aliquote.org\" rel=\"nofollow\">website</a> for more information.</p>\n",
+       "Views": 5529,
+       "UpVotes": 10523,
+       "DownVotes": 214,
+       "AccountId": 184175,
+       "Age": 40,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 55,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\"",
+    "witness": {
+     "users": [
+      {
+       "Id": 23,
+       "Reputation": 308,
+       "CreationDate": "2010-07-19 19:09:16.0",
+       "DisplayName": "Jay Stevens",
+       "LastAccessDate": "2014-08-11 19:51:32.0",
+       "WebsiteUrl": "http://www.centerlinescores.com",
+       "Location": null,
+       "AboutMe": "<p>I design and build Grant and Program management web apps for SAIC by day and I design and build the best place to find US dressage scores  online for horse shows by night.  The first computers I programmed on were an IBM 8088 and an Apple 2.  I graduated in 1986 to a Mac-Plus... </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one people use.)</em></p>\n</blockquote>\n\n<p>... then I upgraded to dual floppy drives (Chuck Yeager Flight Simulator required it), then upgraded to a 40 MB HD (all my MIDI programming demanded it).  I was then seduced by the PC-dark side </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one that has software to run on it.)</em></p>\n</blockquote>\n\n<p>In 1990, I discovered SAS, SPSS and Statistics.  So while I'm a .NET geekarchitect today, I'm also a kick-butt SAS-Ninja-Shadow-Warrior as well.</p>\n",
+       "Views": 52,
+       "UpVotes": 34,
+       "DownVotes": 1,
+       "AccountId": 21565,
+       "Age": 46,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 110,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 278,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": {
+     "posts": [
+      {
+       "Id": 0,
+       "Score": 10,
+       "OwnerUserId": 6,
+       "Tags": ",<R>"
+      }
+     ],
+     "users": [
+      {
+       "Id": 6,
+       "Reputation": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 380,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 245,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%')",
+    "witness": {
+     "posts": [
+      {
+       "Id": 0,
+       "Score": 10,
+       "OwnerUserId": 6,
+       "Tags": "<R>"
+      }
+     ],
+     "users": [
+      {
+       "Id": 6,
+       "Reputation": 0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 4.0
+ },
+ "no_witness": {
+  "sql": "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" CROSS JOIN \"posts\" AS \"posts\" WHERE ((\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL) AND \"posts\".\"score\" = 10) AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"posts\" AS \"posts\" CROSS JOIN \"users\" AS \"users\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%')",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 1.2
+ },
+ "no_smt": {
+  "sql": "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1628,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" CROSS JOIN \"posts\" AS \"posts\" WHERE ((\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL) AND \"posts\".\"score\" = 10) AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": {
+     "posts": [
+      {
+       "Id": 34325,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 34328,
+       "CreaionDate": "2012-08-14 21:28:44.0",
+       "Score": 10,
+       "ViewCount": 1525,
+       "Body": "<p>I would like to fit a linear model (lm) where the residuals variance is clearly dependent on the explanatory variable.</p>\n\n<p>The way I know to do this is by using glm with the Gamma family to model the variance, and then put its inverse into the weights in the lm function (example: <a href=\"http://nitro.biosci.arizona.edu/r/chapter31.pdf\">http://nitro.biosci.arizona.edu/r/chapter31.pdf</a>)</p>\n\n<p>I was wondering: </p>\n\n<ul>\n<li>Is this the only technique?  </li>\n<li>What other approaches are relevant?</li>\n<li>What R packages/functions relevant to this type of modelling? (other then glm, lm)</li>\n</ul>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2012-08-15 18:01:02.0",
+       "Title": "Regression modelling with unequal variance",
+       "Tags": "<r><generalized-linear-model><linear-model><heteroscedasticity>",
+       "AnswerCount": 3,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 930,
+       "LastEditDate": "2012-08-14 22:30:49.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 41851,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 50703,
+       "CreaionDate": "2012-11-04 11:51:59.0",
+       "Score": 10,
+       "ViewCount": 178,
+       "Body": "<p>I just came across this great analysis which is both interesting and beautiful visually:</p>\n\n<p><a href=\"http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html\">http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html</a></p>\n\n<p>I am curious how such a \"path tree\" can be constructed using R.  What data and algorithm does one need to construct such a path tree?</p>\n\n<p>Thanks.</p>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2013-02-23 18:01:03.0",
+       "Title": "How to calculate \"Paths to the White House\" using R?",
+       "Tags": "<r><data-visualization><politics>",
+       "AnswerCount": 1,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 919,
+       "LastEditDate": "2013-02-23 18:01:03.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 253,
+       "Reputation": 5309,
+       "CreationDate": "2010-07-21 07:53:50.0",
+       "DisplayName": "Tal Galili",
+       "LastAccessDate": "2014-09-02 14:18:16.0",
+       "WebsiteUrl": "http://www.r-statistics.com",
+       "Location": "Israel",
+       "AboutMe": "Statistics, blogging, and the hope for a happy long life.",
+       "Views": 1147,
+       "UpVotes": 1160,
+       "DownVotes": 5,
+       "AccountId": 93886,
+       "Age": 33,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 919,
+       "Reputation": 87393,
+       "CreationDate": "2010-08-13 15:29:47.0",
+       "DisplayName": "whuber",
+       "LastAccessDate": "2014-09-14 00:51:49.0",
+       "WebsiteUrl": "http://www.quantdec.com",
+       "Location": "Northeastern US",
+       "AboutMe": "<p>Consultant (environmental and spatial stats a specialty), expert witness, and teacher.  I can be reached through (outdated but still valid) links posted <a href=\"http://www.quantdec.com/quals/quals.htm\" rel=\"nofollow\">on my web site</a>.</p>\n\n<p>Twitter: @WilliamAHuber  // ASA-P website: <a href=\"http://amstatphilly.org/\" rel=\"nofollow\">http://amstatphilly.org/</a></p>\n\n<hr>\n\n<blockquote>\n  <p>Why waste time learning, when ignorance is instantaneous?</p>\n</blockquote>\n\n<p><em>--T(iger) Hobbes.</em></p>\n\n<blockquote>\n  <p>For any complex problem there is a simple solution.  And it's always wrong.</p>\n</blockquote>\n\n<p>--[Mis?]attributed to H.L. Mencken by Dava Sobel, <em>Longitude</em>.</p>\n",
+       "Views": 20932,
+       "UpVotes": 11273,
+       "DownVotes": 779,
+       "AccountId": 449752,
+       "Age": 14,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 930,
+       "Reputation": 31170,
+       "CreationDate": "2010-08-13 20:50:47.0",
+       "DisplayName": "chl",
+       "LastAccessDate": "2014-09-13 20:53:41.0",
+       "WebsiteUrl": "http://www.aliquote.org",
+       "Location": "Paris, France",
+       "AboutMe": "<p>Biostatistics/Psychometrics consulting, bohemian scientist. </p>\n\n<p>Also on <a href=\"http://www.linkedin.com/in/christophelalanne\" rel=\"nofollow\">linkedin</a> and <a href=\"http://twitter.com/chlalanne\" rel=\"nofollow\">twitter</a>, but check my <a href=\"http://www.aliquote.org\" rel=\"nofollow\">website</a> for more information.</p>\n",
+       "Views": 5529,
+       "UpVotes": 10523,
+       "DownVotes": 214,
+       "AccountId": 184175,
+       "Age": 40,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 57,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\"",
+    "witness": {
+     "users": [
+      {
+       "Id": 23,
+       "Reputation": 308,
+       "CreationDate": "2010-07-19 19:09:16.0",
+       "DisplayName": "Jay Stevens",
+       "LastAccessDate": "2014-08-11 19:51:32.0",
+       "WebsiteUrl": "http://www.centerlinescores.com",
+       "Location": null,
+       "AboutMe": "<p>I design and build Grant and Program management web apps for SAIC by day and I design and build the best place to find US dressage scores  online for horse shows by night.  The first computers I programmed on were an IBM 8088 and an Apple 2.  I graduated in 1986 to a Mac-Plus... </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one people use.)</em></p>\n</blockquote>\n\n<p>... then I upgraded to dual floppy drives (Chuck Yeager Flight Simulator required it), then upgraded to a 40 MB HD (all my MIDI programming demanded it).  I was then seduced by the PC-dark side </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one that has software to run on it.)</em></p>\n</blockquote>\n\n<p>In 1990, I discovered SAS, SPSS and Statistics.  So while I'm a .NET geekarchitect today, I'm also a kick-butt SAS-Ninja-Shadow-Warrior as well.</p>\n",
+       "Views": 52,
+       "UpVotes": 34,
+       "DownVotes": 1,
+       "AccountId": 21565,
+       "Age": 46,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 109,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 233,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 243,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 219,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 3.7
+ },
+ "no_d0": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 3557,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" CROSS JOIN \"posts\" AS \"posts\" WHERE ((\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL) AND \"posts\".\"score\" = 10) AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": {
+     "posts": [
+      {
+       "Id": 58,
+       "Score": 10,
+       "OwnerUserId": 60,
+       "Tags": "<r>Wc@J"
+      },
+      {
+       "Id": 59,
+       "Score": 10,
+       "OwnerUserId": 60,
+       "Tags": "<r>>"
+      }
+     ],
+     "users": [
+      {
+       "Id": 60,
+       "Reputation": 6606
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 119,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\"",
+    "witness": {
+     "users": [
+      {
+       "Id": 3158,
+       "Reputation": 118
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 135,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 93,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": {
+     "posts": [
+      {
+       "Id": 0,
+       "Score": 10,
+       "OwnerUserId": 6,
+       "Tags": ",<R>"
+      }
+     ],
+     "users": [
+      {
+       "Id": 6,
+       "Reputation": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 164,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 159,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 5.5
+ },
+ "no_regression": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1540,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" CROSS JOIN \"posts\" AS \"posts\" WHERE ((\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL) AND \"posts\".\"score\" = 10) AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": {
+     "posts": [
+      {
+       "Id": 34325,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 34328,
+       "CreaionDate": "2012-08-14 21:28:44.0",
+       "Score": 10,
+       "ViewCount": 1525,
+       "Body": "<p>I would like to fit a linear model (lm) where the residuals variance is clearly dependent on the explanatory variable.</p>\n\n<p>The way I know to do this is by using glm with the Gamma family to model the variance, and then put its inverse into the weights in the lm function (example: <a href=\"http://nitro.biosci.arizona.edu/r/chapter31.pdf\">http://nitro.biosci.arizona.edu/r/chapter31.pdf</a>)</p>\n\n<p>I was wondering: </p>\n\n<ul>\n<li>Is this the only technique?  </li>\n<li>What other approaches are relevant?</li>\n<li>What R packages/functions relevant to this type of modelling? (other then glm, lm)</li>\n</ul>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2012-08-15 18:01:02.0",
+       "Title": "Regression modelling with unequal variance",
+       "Tags": "<r><generalized-linear-model><linear-model><heteroscedasticity>",
+       "AnswerCount": 3,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 930,
+       "LastEditDate": "2012-08-14 22:30:49.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 41851,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 50703,
+       "CreaionDate": "2012-11-04 11:51:59.0",
+       "Score": 10,
+       "ViewCount": 178,
+       "Body": "<p>I just came across this great analysis which is both interesting and beautiful visually:</p>\n\n<p><a href=\"http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html\">http://www.nytimes.com/interactive/2012/11/02/us/politics/paths-to-the-white-house.html</a></p>\n\n<p>I am curious how such a \"path tree\" can be constructed using R.  What data and algorithm does one need to construct such a path tree?</p>\n\n<p>Thanks.</p>\n",
+       "OwnerUserId": 253,
+       "LasActivityDate": "2013-02-23 18:01:03.0",
+       "Title": "How to calculate \"Paths to the White House\" using R?",
+       "Tags": "<r><data-visualization><politics>",
+       "AnswerCount": 1,
+       "CommentCount": 4,
+       "FavoriteCount": 1,
+       "LastEditorUserId": 919,
+       "LastEditDate": "2013-02-23 18:01:03.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 253,
+       "Reputation": 5309,
+       "CreationDate": "2010-07-21 07:53:50.0",
+       "DisplayName": "Tal Galili",
+       "LastAccessDate": "2014-09-02 14:18:16.0",
+       "WebsiteUrl": "http://www.r-statistics.com",
+       "Location": "Israel",
+       "AboutMe": "Statistics, blogging, and the hope for a happy long life.",
+       "Views": 1147,
+       "UpVotes": 1160,
+       "DownVotes": 5,
+       "AccountId": 93886,
+       "Age": 33,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 919,
+       "Reputation": 87393,
+       "CreationDate": "2010-08-13 15:29:47.0",
+       "DisplayName": "whuber",
+       "LastAccessDate": "2014-09-14 00:51:49.0",
+       "WebsiteUrl": "http://www.quantdec.com",
+       "Location": "Northeastern US",
+       "AboutMe": "<p>Consultant (environmental and spatial stats a specialty), expert witness, and teacher.  I can be reached through (outdated but still valid) links posted <a href=\"http://www.quantdec.com/quals/quals.htm\" rel=\"nofollow\">on my web site</a>.</p>\n\n<p>Twitter: @WilliamAHuber  // ASA-P website: <a href=\"http://amstatphilly.org/\" rel=\"nofollow\">http://amstatphilly.org/</a></p>\n\n<hr>\n\n<blockquote>\n  <p>Why waste time learning, when ignorance is instantaneous?</p>\n</blockquote>\n\n<p><em>--T(iger) Hobbes.</em></p>\n\n<blockquote>\n  <p>For any complex problem there is a simple solution.  And it's always wrong.</p>\n</blockquote>\n\n<p>--[Mis?]attributed to H.L. Mencken by Dava Sobel, <em>Longitude</em>.</p>\n",
+       "Views": 20932,
+       "UpVotes": 11273,
+       "DownVotes": 779,
+       "AccountId": 449752,
+       "Age": 14,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 930,
+       "Reputation": 31170,
+       "CreationDate": "2010-08-13 20:50:47.0",
+       "DisplayName": "chl",
+       "LastAccessDate": "2014-09-13 20:53:41.0",
+       "WebsiteUrl": "http://www.aliquote.org",
+       "Location": "Paris, France",
+       "AboutMe": "<p>Biostatistics/Psychometrics consulting, bohemian scientist. </p>\n\n<p>Also on <a href=\"http://www.linkedin.com/in/christophelalanne\" rel=\"nofollow\">linkedin</a> and <a href=\"http://twitter.com/chlalanne\" rel=\"nofollow\">twitter</a>, but check my <a href=\"http://www.aliquote.org\" rel=\"nofollow\">website</a> for more information.</p>\n",
+       "Views": 5529,
+       "UpVotes": 10523,
+       "DownVotes": 214,
+       "AccountId": 184175,
+       "Age": 40,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 55,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\"",
+    "witness": {
+     "users": [
+      {
+       "Id": 23,
+       "Reputation": 308,
+       "CreationDate": "2010-07-19 19:09:16.0",
+       "DisplayName": "Jay Stevens",
+       "LastAccessDate": "2014-08-11 19:51:32.0",
+       "WebsiteUrl": "http://www.centerlinescores.com",
+       "Location": null,
+       "AboutMe": "<p>I design and build Grant and Program management web apps for SAIC by day and I design and build the best place to find US dressage scores  online for horse shows by night.  The first computers I programmed on were an IBM 8088 and an Apple 2.  I graduated in 1986 to a Mac-Plus... </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one people use.)</em></p>\n</blockquote>\n\n<p>... then I upgraded to dual floppy drives (Chuck Yeager Flight Simulator required it), then upgraded to a 40 MB HD (all my MIDI programming demanded it).  I was then seduced by the PC-dark side </p>\n\n<blockquote>\n  <p><em>(What's the most powerful computer in the world?  The one that has software to run on it.)</em></p>\n</blockquote>\n\n<p>In 1990, I discovered SAS, SPSS and Statistics.  So while I'm a .NET geekarchitect today, I'm also a kick-butt SAS-Ninja-Shadow-Warrior as well.</p>\n",
+       "Views": 52,
+       "UpVotes": 34,
+       "DownVotes": 1,
+       "AccountId": 21565,
+       "Age": 46,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 109,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"posts\" AS \"posts\" CROSS JOIN \"users\" AS \"users\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"",
+    "witness": {
+     "posts": [
+      {
+       "Id": 2455,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 2456,
+       "CreaionDate": "2010-09-08 00:31:39.0",
+       "Score": 10,
+       "ViewCount": 2740,
+       "Body": "<p>Age pyramid looks like this:\n<img src=\"http://i.stack.imgur.com/GtBSK.png\" alt=\"alt text\"><br>\nI would like to make something similar, namely a 2 barplots (not histograms) with same categories, rotated vertically and extending to both sides as in pyramid.<br>\nIs it a simple way to do this in R?<br>\nIt would be also nice to control the colour of each bar.</p>\n",
+       "OwnerUserId": 88,
+       "LasActivityDate": "2013-02-02 19:26:45.0",
+       "Title": "How to make age pyramid like plot in R?",
+       "Tags": "<r><data-visualization>",
+       "AnswerCount": 1,
+       "CommentCount": 0,
+       "FavoriteCount": 8,
+       "LastEditorUserId": null,
+       "LastEditDate": null,
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 12763,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": null,
+       "CreaionDate": "2011-07-07 11:35:55.0",
+       "Score": 10,
+       "ViewCount": 649,
+       "Body": "<p>I need to fit a generalized Gaussian distribution to a 7-dim cloud of points containing quite a significant number of outliers with high leverage. Do you know any good R package for this job?</p>\n",
+       "OwnerUserId": 88,
+       "LasActivityDate": "2013-08-08 16:52:36.0",
+       "Title": "Robust multivariate Gaussian fit in R",
+       "Tags": "<r><distributions>",
+       "AnswerCount": 2,
+       "CommentCount": 1,
+       "FavoriteCount": 0,
+       "LastEditorUserId": null,
+       "LastEditDate": null,
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 88,
+       "Reputation": 14082,
+       "CreationDate": "2010-07-19 19:35:37.0",
+       "DisplayName": "mbq",
+       "LastAccessDate": "2014-09-13 10:26:43.0",
+       "WebsiteUrl": "https://mbq.me",
+       "Location": "Warsaw, Poland",
+       "AboutMe": "<p><img src=\"http://i.stack.imgur.com/CG296.png\" alt=\"\"></p>\n",
+       "Views": 3320,
+       "UpVotes": 4235,
+       "DownVotes": 126,
+       "AccountId": 154667,
+       "Age": 28,
+       "ProfileImageUrl": "http://i.stack.imgur.com/ILcTf.png"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 299,
+    "cur": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "new": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+    "witness": {
+     "posts": [
+      {
+       "Id": 0,
+       "Score": 10,
+       "OwnerUserId": 6,
+       "Tags": ",<R>"
+      }
+     ],
+     "users": [
+      {
+       "Id": 6,
+       "Reputation": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 388,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 415,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 4.0
+ }
+}

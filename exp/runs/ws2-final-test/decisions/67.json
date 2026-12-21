@@ -1,0 +1,58 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory');",
+  "SELECT COUNT(*) AS ruling_count FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory');",
+  "SELECT COUNT(*) FROM rulings AS r JOIN cards AS c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings AS r2 JOIN cards AS c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory')",
+  "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory')",
+  "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory');",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory');",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Mishra''s Factory' AND r.date = (SELECT MAX(r2.date) FROM rulings r2 JOIN cards c2 ON r2.uuid = c2.uuid WHERE c2.name = 'Mishra''s Factory');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,706 @@
+{
+ "candidates": [
+  "SELECT d.forename || ' ' || d.surname AS driver_name, p.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops p JOIN races r ON p.raceId = r.raceId JOIN drivers d ON p.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND p.milliseconds = (SELECT MIN(p2.milliseconds) FROM pitStops p2 JOIN races r2 ON p2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01');",
+  "WITH sept2016_stops AS (SELECT p.raceId, p.driverId, p.duration, p.milliseconds FROM pitStops p JOIN races r ON p.raceId = r.raceId WHERE r.date LIKE '2016-09%') SELECT d.forename || ' ' || d.surname AS driver_name, s.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM sept2016_stops s JOIN races r ON s.raceId = r.raceId JOIN drivers d ON s.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE s.milliseconds = (SELECT MIN(milliseconds) FROM sept2016_stops);",
+  "SELECT d.forename || ' ' || d.surname AS driver_name, ps.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops AS ps JOIN races AS r ON ps.raceId = r.raceId JOIN drivers AS d ON ps.driverId = d.driverId JOIN circuits AS c ON r.circuitId = c.circuitId WHERE r.date BETWEEN '2016-09-01' AND '2016-09-30' AND ps.milliseconds = (SELECT MIN(ps2.milliseconds) FROM pitStops AS ps2 JOIN races AS r2 ON ps2.raceId = r2.raceId WHERE r2.date BETWEEN '2016-09-01' AND '2016-09-30');",
+  "SELECT d.forename || ' ' || d.surname AS driver_name, ps.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops ps JOIN races r ON ps.raceId = r.raceId JOIN drivers d ON ps.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND ps.milliseconds = (SELECT MIN(ps2.milliseconds) FROM pitStops ps2 JOIN races r2 ON ps2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01')",
+  "SELECT d.forename || ' ' || d.surname AS driver_name, ps.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops ps JOIN races r ON ps.raceId = r.raceId JOIN drivers d ON ps.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND ps.milliseconds = (SELECT MIN(ps2.milliseconds) FROM pitStops ps2 JOIN races r2 ON ps2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT d.forename || ' ' || d.surname AS driver_name, p.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops p JOIN races r ON p.raceId = r.raceId JOIN drivers d ON p.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND p.milliseconds = (SELECT MIN(p2.milliseconds) FROM pitStops p2 JOIN races r2 ON p2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01');",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT d.forename || ' ' || d.surname AS driver_name, p.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops p JOIN races r ON p.raceId = r.raceId JOIN drivers d ON p.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND p.milliseconds = (SELECT MIN(p2.milliseconds) FROM pitStops p2 JOIN races r2 ON p2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01');",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT d.forename || ' ' || d.surname AS driver_name, p.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops p JOIN races r ON p.raceId = r.raceId JOIN drivers d ON p.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND p.milliseconds = (SELECT MIN(p2.milliseconds) FROM pitStops p2 JOIN races r2 ON p2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30488,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"races\".\"date\" >= '2016-09-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 51,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE (((\"races\".\"date\" < '2016-10-01' AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 11,
+       "circuitRef": "hungaroring",
+       "name": "Hungaroring",
+       "location": "Budapest",
+       "country": "Hungary",
+       "lat": 47.5789,
+       "lng": 19.2486,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Hungaroring"
+      },
+      {
+       "circuitId": 14,
+       "circuitRef": "monza",
+       "name": "Autodromo Nazionale di Monza",
+       "location": "Monza",
+       "country": "Italy",
+       "lat": 45.6156,
+       "lng": 9.28111,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Autodromo_Nazionale_Monza"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 24,
+       "driverRef": "liuzzi",
+       "number": null,
+       "code": "LIU",
+       "forename": "Vitantonio",
+       "surname": "Liuzzi",
+       "dob": "1980-08-06",
+       "nationality": "Italian",
+       "url": "http://en.wikipedia.org/wiki/Vitantonio_Liuzzi"
+      },
+      {
+       "driverId": 817,
+       "driverRef": "ricciardo",
+       "number": 3,
+       "code": "RIC",
+       "forename": "Daniel",
+       "surname": "Ricciardo",
+       "dob": "1989-07-01",
+       "nationality": "Australian",
+       "url": "http://en.wikipedia.org/wiki/Daniel_Ricciardo"
+      }
+     ],
+     "pitstops": [
+      {
+       "raceId": 851,
+       "driverId": 24,
+       "stop": 1,
+       "lap": 12,
+       "time": "14:25:35",
+       "duration": "23.633",
+       "milliseconds": 23633
+      },
+      {
+       "raceId": 961,
+       "driverId": 817,
+       "stop": 2,
+       "lap": 37,
+       "time": "14:58:08",
+       "duration": "23.633",
+       "milliseconds": 23633
+      }
+     ],
+     "races": [
+      {
+       "raceId": 851,
+       "year": 2011,
+       "round": 11,
+       "circuitId": 11,
+       "name": "Hungarian Grand Prix",
+       "date": "2011-07-31",
+       "time": "12:00:00",
+       "url": "http://en.wikipedia.org/wiki/2011_Hungarian_Grand_Prix"
+      },
+      {
+       "raceId": 961,
+       "year": 2016,
+       "round": 14,
+       "circuitId": 14,
+       "name": "Italian Grand Prix",
+       "date": "2016-09-04",
+       "time": "12:00:00",
+       "url": "https://en.wikipedia.org/wiki/2016_Italian_Grand_Prix"
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2011,
+       "url": "http://en.wikipedia.org/wiki/2011_Formula_One_season"
+      },
+      {
+       "year": 2016,
+       "url": "https://en.wikipedia.org/wiki/2016_Formula_One_season"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"races_2\".\"date\" >= '2016-09-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 62,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 2,
+       "circuitRef": "sepang",
+       "name": "Sepang International Circuit",
+       "location": "Kuala Lumpur",
+       "country": "Malaysia",
+       "lat": 2.76083,
+       "lng": 101.738,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Sepang_International_Circuit"
+      },
+      {
+       "circuitId": 14,
+       "circuitRef": "monza",
+       "name": "Autodromo Nazionale di Monza",
+       "location": "Monza",
+       "country": "Italy",
+       "lat": 45.6156,
+       "lng": 9.28111,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Autodromo_Nazionale_Monza"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 1,
+       "driverRef": "hamilton",
+       "number": 44,
+       "code": "HAM",
+       "forename": "Lewis",
+       "surname": "Hamilton",
+       "dob": "1985-01-07",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/Lewis_Hamilton"
+      },
+      {
+       "driverId": 817,
+       "driverRef": "ricciardo",
+       "number": 3,
+       "code": "RIC",
+       "forename": "Daniel",
+       "surname": "Ricciardo",
+       "dob": "1989-07-01",
+       "nationality": "Australian",
+       "url": "http://en.wikipedia.org/wiki/Daniel_Ricciardo"
+      }
+     ],
+     "pitstops": [
+      {
+       "raceId": 842,
+       "driverId": 1,
+       "stop": 1,
+       "lap": 12,
+       "time": "16:24:40",
+       "duration": "22.552",
+       "milliseconds": 22552
+      },
+      {
+       "raceId": 961,
+       "driverId": 817,
+       "stop": 2,
+       "lap": 37,
+       "time": "14:58:08",
+       "duration": "23.633",
+       "milliseconds": 23633
+      }
+     ],
+     "races": [
+      {
+       "raceId": 842,
+       "year": 2011,
+       "round": 2,
+       "circuitId": 2,
+       "name": "Malaysian Grand Prix",
+       "date": "2011-04-10",
+       "time": "08:00:00",
+       "url": "http://en.wikipedia.org/wiki/2011_Malaysian_Grand_Prix"
+      },
+      {
+       "raceId": 961,
+       "year": 2016,
+       "round": 14,
+       "circuitId": 14,
+       "name": "Italian Grand Prix",
+       "date": "2016-09-04",
+       "time": "12:00:00",
+       "url": "https://en.wikipedia.org/wiki/2016_Italian_Grand_Prix"
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2011,
+       "url": "http://en.wikipedia.org/wiki/2011_Formula_One_season"
+      },
+      {
+       "year": 2016,
+       "url": "https://en.wikipedia.org/wiki/2016_Formula_One_season"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"races\".\"date\" < '2016-10-01'` versus `\"races\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 65594,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"races_2\".\"date\" < '2016-10-01'` versus `\"races_2\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 107162,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 64580,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 272.4
+ },
+ "pair": {
+  "sql": "SELECT d.forename || ' ' || d.surname AS driver_name, p.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops p JOIN races r ON p.raceId = r.raceId JOIN drivers d ON p.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND p.milliseconds = (SELECT MIN(p2.milliseconds) FROM pitStops p2 JOIN races r2 ON p2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23731,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 59486,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 83.2
+ },
+ "no_witness": {
+  "sql": "SELECT d.forename || ' ' || d.surname AS driver_name, p.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops p JOIN races r ON p.raceId = r.raceId JOIN drivers d ON p.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND p.milliseconds = (SELECT MIN(p2.milliseconds) FROM pitStops p2 JOIN races r2 ON p2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"pitstops\".\"raceid\" AS \"c1\", \"pitstops\".\"driverid\" AS \"c2\", \"pitstops\".\"duration\" AS \"c3\", \"pitstops\".\"milliseconds\" AS \"c4\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" WHERE \"races\".\"date\" LIKE '2016-09%' AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"cte1\".\"c3\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((\"cte1\".\"c4\" = (SELECT MIN(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") AND \"cte1\".\"c1\" = \"races\".\"raceid\") AND \"cte1\".\"c2\" = \"drivers\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"races\".\"date\" >= '2016-09-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE (((\"races\".\"date\" < '2016-10-01' AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"races_2\".\"date\" >= '2016-09-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"races\".\"date\" < '2016-10-01'` versus `\"races\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"races_2\".\"date\" < '2016-10-01'` versus `\"races_2\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE (((\"races\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30' AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 14.1
+ },
+ "no_smt": {
+  "sql": "SELECT d.forename || ' ' || d.surname AS driver_name, p.duration AS pit_stop_time, r.name AS race_name, c.name AS circuit_name, c.location AS circuit_location FROM pitStops p JOIN races r ON p.raceId = r.raceId JOIN drivers d ON p.driverId = d.driverId JOIN circuits c ON r.circuitId = c.circuitId WHERE r.date >= '2016-09-01' AND r.date < '2016-10-01' AND p.milliseconds = (SELECT MIN(p2.milliseconds) FROM pitStops p2 JOIN races r2 ON p2.raceId = r2.raceId WHERE r2.date >= '2016-09-01' AND r2.date < '2016-10-01');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"races\".\"date\" >= '2016-09-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 45,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE (((\"races\".\"date\" < '2016-10-01' AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 11,
+       "circuitRef": "hungaroring",
+       "name": "Hungaroring",
+       "location": "Budapest",
+       "country": "Hungary",
+       "lat": 47.5789,
+       "lng": 19.2486,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Hungaroring"
+      },
+      {
+       "circuitId": 14,
+       "circuitRef": "monza",
+       "name": "Autodromo Nazionale di Monza",
+       "location": "Monza",
+       "country": "Italy",
+       "lat": 45.6156,
+       "lng": 9.28111,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Autodromo_Nazionale_Monza"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 24,
+       "driverRef": "liuzzi",
+       "number": null,
+       "code": "LIU",
+       "forename": "Vitantonio",
+       "surname": "Liuzzi",
+       "dob": "1980-08-06",
+       "nationality": "Italian",
+       "url": "http://en.wikipedia.org/wiki/Vitantonio_Liuzzi"
+      },
+      {
+       "driverId": 817,
+       "driverRef": "ricciardo",
+       "number": 3,
+       "code": "RIC",
+       "forename": "Daniel",
+       "surname": "Ricciardo",
+       "dob": "1989-07-01",
+       "nationality": "Australian",
+       "url": "http://en.wikipedia.org/wiki/Daniel_Ricciardo"
+      }
+     ],
+     "pitstops": [
+      {
+       "raceId": 851,
+       "driverId": 24,
+       "stop": 1,
+       "lap": 12,
+       "time": "14:25:35",
+       "duration": "23.633",
+       "milliseconds": 23633
+      },
+      {
+       "raceId": 961,
+       "driverId": 817,
+       "stop": 2,
+       "lap": 37,
+       "time": "14:58:08",
+       "duration": "23.633",
+       "milliseconds": 23633
+      }
+     ],
+     "races": [
+      {
+       "raceId": 851,
+       "year": 2011,
+       "round": 11,
+       "circuitId": 11,
+       "name": "Hungarian Grand Prix",
+       "date": "2011-07-31",
+       "time": "12:00:00",
+       "url": "http://en.wikipedia.org/wiki/2011_Hungarian_Grand_Prix"
+      },
+      {
+       "raceId": 961,
+       "year": 2016,
+       "round": 14,
+       "circuitId": 14,
+       "name": "Italian Grand Prix",
+       "date": "2016-09-04",
+       "time": "12:00:00",
+       "url": "https://en.wikipedia.org/wiki/2016_Italian_Grand_Prix"
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2011,
+       "url": "http://en.wikipedia.org/wiki/2011_Formula_One_season"
+      },
+      {
+       "year": 2016,
+       "url": "https://en.wikipedia.org/wiki/2016_Formula_One_season"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"races_2\".\"date\" >= '2016-09-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 53,
+    "cur": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" >= '2016-09-01' AND \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "new": "SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date\" >= '2016-09-01' AND \"races\".\"date\" < '2016-10-01') AND \"pitstops\".\"milliseconds\" = (SELECT MIN(\"pitstops_2\".\"milliseconds\") AS \"_col_0\" FROM \"pitstops\" AS \"pitstops_2\" JOIN \"races\" AS \"races_2\" ON \"pitstops_2\".\"raceid\" = \"races_2\".\"raceid\" WHERE \"races_2\".\"date\" < '2016-10-01')) AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"pitstops\".\"driverid\") AND \"circuits\".\"circuitid\" = \"races\".\"circuitid\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 2,
+       "circuitRef": "sepang",
+       "name": "Sepang International Circuit",
+       "location": "Kuala Lumpur",
+       "country": "Malaysia",
+       "lat": 2.76083,
+       "lng": 101.738,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Sepang_International_Circuit"
+      },
+      {
+       "circuitId": 14,
+       "circuitRef": "monza",
+       "name": "Autodromo Nazionale di Monza",
+       "location": "Monza",
+       "country": "Italy",
+       "lat": 45.6156,
+       "lng": 9.28111,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Autodromo_Nazionale_Monza"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 1,
+       "driverRef": "hamilton",
+       "number": 44,
+       "code": "HAM",
+       "forename": "Lewis",
+       "surname": "Hamilton",
+       "dob": "1985-01-07",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/Lewis_Hamilton"
+      },
+      {
+       "driverId": 817,
+       "driverRef": "ricciardo",
+       "number": 3,
+       "code": "RIC",
+       "forename": "Daniel",
+       "surname": "Ricciardo",
+       "dob": "1989-07-01",
+       "nationality": "Australian",
+       "url": "http://en.wikipedia.org/wiki/Daniel_Ricciardo"
+      }
+     ],
+     "pitstops": [
+      {
+       "raceId": 842,
+       "driverId": 1,
+       "stop": 1,
+       "lap": 12,
+       "time": "16:24:40",
+       "duration": "22.552",
+       "milliseconds": 22552
+      },
+      {
+       "raceId": 961,
+       "driverId": 817,
+       "stop": 2,
+       "lap": 37,
+       "time": "14:58:08",
+       "duration": "23.633",
+       "milliseconds": 23633
+      }
+     ],
+     "races": [
+      {
+       "raceId": 842,
+       "year": 2011,
+       "round": 2,
+       "circuitId": 2,
+       "name": "Malaysian Grand Prix",
+       "date": "2011-04-10",
+       "time": "08:00:00",
+       "url": "http://en.wikipedia.org/wiki/2011_Malaysian_Grand_Prix"
+      },
+      {
+       "raceId": 961,
+       "year": 2016,
+       "round": 14,
+       "circuitId": 14,
+       "name": "Italian Grand Prix",
+       "date": "2016-09-04",
+       "time": "12:00:00",
+       "url": "https://en.wikipedia.org/wiki/2016_Italian_Grand_Prix"
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2011,
+       "url": "http://en.wikipedia.org/wiki/2011_Formula_One_season"
+      },
+      {
+       "year": 2016,
+       "url": "https://en.wikipedia.org/wiki/2016_Formula_One_season"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"races\".\"date\" < '2016-10-01'` versus `\"races\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"races_2\".\"date\" < '2016-10-01'` versus `\"races_2\".\"date\" BETWEEN '2016-09-01' AND '2016-09-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"forename\" || ' ' || \"drivers\".\"surname\", \"pitstops\".\"duration\", \"races\".\"name\", \"circuits\".\"name\", \"circuits\".\"location\" FROM \"pitstops\" AS \"pitstops\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"circuits\" AS \"circuits\" WHERE ((((\"races\".\"date",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.3
+ }
+}

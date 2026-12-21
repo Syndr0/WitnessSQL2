@@ -1,0 +1,58 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT s.code) AS num_sets FROM sets AS s JOIN set_translations AS t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian'",
+  "SELECT COUNT(DISTINCT s.code) FROM sets AS s JOIN set_translations AS t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian'",
+  "SELECT COUNT(DISTINCT s.code) FROM sets s JOIN set_translations t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian';",
+  "SELECT COUNT(DISTINCT s.code) FROM sets AS s INNER JOIN set_translations AS st ON st.setCode = s.code WHERE s.block = 'Ice Age' AND st.language = 'Italian'",
+  "SELECT COUNT(DISTINCT s.code) AS italian_translated_ice_age_sets FROM sets AS s JOIN set_translations AS st ON st.setCode = s.code WHERE s.block = 'Ice Age' AND st.language = 'Italian';"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT s.code) AS num_sets FROM sets AS s JOIN set_translations AS t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT s.code) AS num_sets FROM sets AS s JOIN set_translations AS t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT s.code) AS num_sets FROM sets AS s JOIN set_translations AS t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT s.code) AS num_sets FROM sets AS s JOIN set_translations AS t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT s.code) AS num_sets FROM sets AS s JOIN set_translations AS t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT s.code) AS num_sets FROM sets AS s JOIN set_translations AS t ON t.setCode = s.code WHERE s.block = 'Ice Age' AND t.language = 'Italian'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

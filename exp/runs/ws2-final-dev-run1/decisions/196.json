@@ -1,0 +1,554 @@
+{
+ "candidates": [
+  "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "WITH top_district AS (SELECT district_id FROM district WHERE LOWER(A3) LIKE '%south bohemia%' ORDER BY CAST(A4 AS INTEGER) DESC LIMIT 1) SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client c WHERE c.district_id = (SELECT district_id FROM top_district)",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1)",
+  "WITH top_district AS (SELECT district_id FROM district WHERE LOWER(A3) LIKE '%south bohemia%' ORDER BY CAST(A4 AS INTEGER) DESC LIMIT 1) SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client c JOIN top_district t ON c.district_id = t.district_id",
+  "SELECT ROUND(CAST(SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) LIKE '%south bohemia%' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 99873,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 105879,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'south bohemia' = LOWER(\"district\".\"a3\")` versus `LOWER(\"district\".\"a3\") LIKE '%south bohemia%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 103559,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 71,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 104522,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 413.9
+ },
+ "no_confirm": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 102992,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 104663,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'south bohemia' = LOWER(\"district\".\"a3\")` versus `LOWER(\"district\".\"a3\") LIKE '%south bohemia%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 104479,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 88,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 103280,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 415.5
+ },
+ "pair": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 101829,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 98800,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 99938,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 300.6
+ },
+ "no_site": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 99965,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 100521,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'south bohemia' = LOWER(\"district\".\"a3\")` versus `LOWER(\"district\".\"a3\") LIKE '%south bohemia%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 102022,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 72,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 100552,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 403.2
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1)",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\" FROM \"district\" AS \"district\" WHERE LOWER(\"district\".\"a3\") LIKE '%south bohemia%' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1) SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1)",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\" FROM \"district\" AS \"district\" WHERE LOWER(\"district\".\"a3\") LIKE '%south bohemia%' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1) SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"client\".\"district_id\" = \"cte1\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'south bohemia' = LOWER(\"district\".\"a3\")` versus `LOWER(\"district\".\"a3\") LIKE '%south bohemia%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1)",
+    "new": "SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE LOWER(\"district\".\"a3\") LIKE '%south bohemia%' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1)",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1)",
+    "new": "SELECT ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1)",
+    "new": "SELECT ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE LOWER(\"district\".\"a3\") LIKE '%south bohemia%' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 1)",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'south bohemia' = LOWER(\"district\".\"a3\")` versus `LOWER(\"district\".\"a3\") LIKE '%south bohemia%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 103808,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 98425,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'south bohemia' = LOWER(\"district\".\"a3\")` versus `LOWER(\"district\".\"a3\") LIKE '%south bohemia%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 99040,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 72,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 101474,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 402.9
+ },
+ "no_regression": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN c.gender = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) AS male_percentage FROM client AS c WHERE c.district_id = (SELECT d.district_id FROM district AS d WHERE LOWER(d.A3) = 'south bohemia' ORDER BY CAST(d.A4 AS INTEGER) DESC LIMIT 1);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 101298,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 104738,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `'south bohemia' = LOWER(\"district\".\"a3\")` versus `LOWER(\"district\".\"a3\") LIKE '%south bohemia%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 101949,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 74,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"client\".\"gender\" = 'M' THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"client\" AS \"client\" WHERE \"client\".\"district_id\" = (SELECT \"district\".\"district_id\" AS \"district_id\" FROM \"district\" AS \"district\" WHERE 'south bohemia' = LOWER(\"district\".\"a3\") ORDER BY CAST(\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 105076,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 413.2
+ }
+}

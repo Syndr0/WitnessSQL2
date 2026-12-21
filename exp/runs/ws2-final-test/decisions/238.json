@@ -1,0 +1,732 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "SELECT ROUND(AVG(d.A11), 2) AS avg_salary FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.amount < 100000 AND l.status = 'C'",
+  "SELECT ROUND(AVG(d.A11), 2) AS avg_salary FROM (SELECT DISTINCT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C') x JOIN district d ON d.district_id = x.district_id;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   4
+  ],
+  [
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2071,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"district_id\" = \"district\".\"district_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 87,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 440,
+       "district_id": 29,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-12-22"
+      },
+      {
+       "account_id": 1869,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-06-14"
+      },
+      {
+       "account_id": 1906,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-08-01"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 1,
+       "A2": "Hl.m. Praha",
+       "A3": "Prague",
+       "A4": "1204953",
+       "A5": "0",
+       "A6": "0",
+       "A7": "0",
+       "A8": 1,
+       "A9": 1,
+       "A10": 100.0,
+       "A11": 12541,
+       "A12": 0.2,
+       "A13": 0.43,
+       "A14": 167,
+       "A15": 85677,
+       "A16": 99107
+      },
+      {
+       "district_id": 29,
+       "A2": "Rokycany",
+       "A3": "west Bohemia",
+       "A4": "45714",
+       "A5": "52",
+       "A6": "10",
+       "A7": "5",
+       "A8": 1,
+       "A9": 6,
+       "A10": 55.6,
+       "A11": 8843,
+       "A12": 2.8,
+       "A13": 3.6,
+       "A14": 113,
+       "A15": 818,
+       "A16": 888
+      }
+     ],
+     "loan": [
+      {
+       "loan_id": 5061,
+       "account_id": 440,
+       "date": "1998-03-13",
+       "amount": 84288,
+       "duration": 48,
+       "payments": 1756.0,
+       "status": "C"
+      },
+      {
+       "loan_id": 5343,
+       "account_id": 1906,
+       "date": "1997-10-08",
+       "amount": 44952,
+       "duration": 24,
+       "payments": 1873.0,
+       "status": "C"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\"",
+    "witness": {
+     "district": [
+      {
+       "district_id": 75,
+       "A2": "Prerov",
+       "A3": "north Moravia",
+       "A4": "138032",
+       "A5": "67",
+       "A6": "30",
+       "A7": "4",
+       "A8": 2,
+       "A9": 5,
+       "A10": 64.6,
+       "A11": 8819,
+       "A12": 5.3,
+       "A13": 5.66,
+       "A14": 99,
+       "A15": 4063,
+       "A16": 4505
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"loan\" AS \"loan\" AND \"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1047,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 74,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 1776,
+       "district_id": 36,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1997-07-27"
+      },
+      {
+       "account_id": 1869,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-06-14"
+      },
+      {
+       "account_id": 1906,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-08-01"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 1,
+       "A2": "Hl.m. Praha",
+       "A3": "Prague",
+       "A4": "1204953",
+       "A5": "0",
+       "A6": "0",
+       "A7": "0",
+       "A8": 1,
+       "A9": 1,
+       "A10": 100.0,
+       "A11": 12541,
+       "A12": 0.2,
+       "A13": 0.43,
+       "A14": 167,
+       "A15": 85677,
+       "A16": 99107
+      },
+      {
+       "district_id": 36,
+       "A2": "Liberec",
+       "A3": "north Bohemia",
+       "A4": "159617",
+       "A5": "29",
+       "A6": "19",
+       "A7": "8",
+       "A8": 1,
+       "A9": 9,
+       "A10": 85.2,
+       "A11": 9198,
+       "A12": 3.3,
+       "A13": 4.28,
+       "A14": 131,
+       "A15": 5796,
+       "A16": 6132
+      }
+     ],
+     "loan": [
+      {
+       "loan_id": 5313,
+       "account_id": 1776,
+       "date": "1998-05-27",
+       "amount": 43200,
+       "duration": 24,
+       "payments": 1800.0,
+       "status": "C"
+      },
+      {
+       "loan_id": 5332,
+       "account_id": 1869,
+       "date": "1998-01-29",
+       "amount": 37944,
+       "duration": 36,
+       "payments": 1054.0,
+       "status": "C"
+      },
+      {
+       "loan_id": 5343,
+       "account_id": 1906,
+       "date": "1997-10-08",
+       "amount": 44952,
+       "duration": 24,
+       "payments": 1873.0,
+       "status": "C"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 12.6
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1996,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 69,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 1776,
+       "district_id": 36,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1997-07-27"
+      },
+      {
+       "account_id": 1869,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-06-14"
+      },
+      {
+       "account_id": 1906,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-08-01"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 1,
+       "A2": "Hl.m. Praha",
+       "A3": "Prague",
+       "A4": "1204953",
+       "A5": "0",
+       "A6": "0",
+       "A7": "0",
+       "A8": 1,
+       "A9": 1,
+       "A10": 100.0,
+       "A11": 12541,
+       "A12": 0.2,
+       "A13": 0.43,
+       "A14": 167,
+       "A15": 85677,
+       "A16": 99107
+      },
+      {
+       "district_id": 36,
+       "A2": "Liberec",
+       "A3": "north Bohemia",
+       "A4": "159617",
+       "A5": "29",
+       "A6": "19",
+       "A7": "8",
+       "A8": 1,
+       "A9": 9,
+       "A10": 85.2,
+       "A11": 9198,
+       "A12": 3.3,
+       "A13": 4.28,
+       "A14": 131,
+       "A15": 5796,
+       "A16": 6132
+      }
+     ],
+     "loan": [
+      {
+       "loan_id": 5313,
+       "account_id": 1776,
+       "date": "1998-05-27",
+       "amount": 43200,
+       "duration": 24,
+       "payments": 1800.0,
+       "status": "C"
+      },
+      {
+       "loan_id": 5332,
+       "account_id": 1869,
+       "date": "1998-01-29",
+       "amount": 37944,
+       "duration": 36,
+       "payments": 1054.0,
+       "status": "C"
+      },
+      {
+       "loan_id": 5343,
+       "account_id": 1906,
+       "date": "1997-10-08",
+       "amount": 44952,
+       "duration": 24,
+       "payments": 1873.0,
+       "status": "C"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.1
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM (SELECT DISTINCT \"account\".\"district_id\" AS \"c1\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AS \"d1\" CROSS JOIN \"district\" AS \"district\" WHERE \"d1\".\"c1\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"district_id\" = \"district\".\"district_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"loan\" AS \"loan\" AND \"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C'`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" CROSS JOIN \"loan\" AS \"loan\" WHERE (\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"loan\".\"amount\" < 100000) AND \"loan\".\"status\" = 'C'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 11.1
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(d.A11), 2) AS avg_district_salary FROM district d WHERE d.district_id IN (SELECT a.district_id FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.amount < 100000 AND l.status = 'C')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"district_id\" = \"district\".\"district_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 86,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" CROSS JOIN \"account\" AS \"account\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 440,
+       "district_id": 29,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-12-22"
+      },
+      {
+       "account_id": 1869,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-06-14"
+      },
+      {
+       "account_id": 1906,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-08-01"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 1,
+       "A2": "Hl.m. Praha",
+       "A3": "Prague",
+       "A4": "1204953",
+       "A5": "0",
+       "A6": "0",
+       "A7": "0",
+       "A8": 1,
+       "A9": 1,
+       "A10": 100.0,
+       "A11": 12541,
+       "A12": 0.2,
+       "A13": 0.43,
+       "A14": 167,
+       "A15": 85677,
+       "A16": 99107
+      },
+      {
+       "district_id": 29,
+       "A2": "Rokycany",
+       "A3": "west Bohemia",
+       "A4": "45714",
+       "A5": "52",
+       "A6": "10",
+       "A7": "5",
+       "A8": 1,
+       "A9": 6,
+       "A10": 55.6,
+       "A11": 8843,
+       "A12": 2.8,
+       "A13": 3.6,
+       "A14": 113,
+       "A15": 818,
+       "A16": 888
+      }
+     ],
+     "loan": [
+      {
+       "loan_id": 5061,
+       "account_id": 440,
+       "date": "1998-03-13",
+       "amount": 84288,
+       "duration": 48,
+       "payments": 1756.0,
+       "status": "C"
+      },
+      {
+       "loan_id": 5343,
+       "account_id": 1906,
+       "date": "1997-10-08",
+       "amount": 44952,
+       "duration": 24,
+       "payments": 1873.0,
+       "status": "C"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 5,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\"",
+    "witness": {
+     "district": [
+      {
+       "district_id": 75,
+       "A2": "Prerov",
+       "A3": "north Moravia",
+       "A4": "138032",
+       "A5": "67",
+       "A6": "30",
+       "A7": "4",
+       "A8": 2,
+       "A9": 5,
+       "A10": 64.6,
+       "A11": 8819,
+       "A12": 5.3,
+       "A13": 5.66,
+       "A14": 99,
+       "A15": 4063,
+       "A16": 4505
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"loan\" AS \"loan\" AND \"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 70,
+    "cur": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"account\".\"district_id\" AS \"district_id\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\")",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"loan\".\"amount\" < 100000 AND \"loan\".\"status\" = 'C') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 1776,
+       "district_id": 36,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1997-07-27"
+      },
+      {
+       "account_id": 1869,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-06-14"
+      },
+      {
+       "account_id": 1906,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1996-08-01"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 1,
+       "A2": "Hl.m. Praha",
+       "A3": "Prague",
+       "A4": "1204953",
+       "A5": "0",
+       "A6": "0",
+       "A7": "0",
+       "A8": 1,
+       "A9": 1,
+       "A10": 100.0,
+       "A11": 12541,
+       "A12": 0.2,
+       "A13": 0.43,
+       "A14": 167,
+       "A15": 85677,
+       "A16": 99107
+      },
+      {
+       "district_id": 36,
+       "A2": "Liberec",
+       "A3": "north Bohemia",
+       "A4": "159617",
+       "A5": "29",
+       "A6": "19",
+       "A7": "8",
+       "A8": 1,
+       "A9": 9,
+       "A10": 85.2,
+       "A11": 9198,
+       "A12": 3.3,
+       "A13": 4.28,
+       "A14": 131,
+       "A15": 5796,
+       "A16": 6132
+      }
+     ],
+     "loan": [
+      {
+       "loan_id": 5313,
+       "account_id": 1776,
+       "date": "1998-05-27",
+       "amount": 43200,
+       "duration": 24,
+       "payments": 1800.0,
+       "status": "C"
+      },
+      {
+       "loan_id": 5332,
+       "account_id": 1869,
+       "date": "1998-01-29",
+       "amount": 37944,
+       "duration": 36,
+       "payments": 1054.0,
+       "status": "C"
+      },
+      {
+       "loan_id": 5343,
+       "account_id": 1906,
+       "date": "1997-10-08",
+       "amount": 44952,
+       "duration": 24,
+       "payments": 1873.0,
+       "status": "C"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.2
+ }
+}

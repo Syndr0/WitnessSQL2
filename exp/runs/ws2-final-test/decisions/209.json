@@ -1,0 +1,290 @@
+{
+ "candidates": [
+  "WITH qualifying AS (SELECT DISTINCT c.client_id, c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON dc.district_id = c.district_id WHERE dc.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)), home_districts AS (SELECT DISTINCT district_id FROM qualifying) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM home_districts h JOIN district dist ON dist.district_id = h.district_id;",
+  "SELECT ROUND(AVG(d.A11), 2) FROM district d WHERE d.district_id IN (SELECT c.district_id FROM client c JOIN disp di ON di.client_id = c.client_id AND di.type = 'OWNER' JOIN district cd ON cd.district_id = c.district_id WHERE cd.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = di.account_id))",
+  "WITH qualifying AS (SELECT DISTINCT c.client_id, c.district_id, d.account_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dt ON dt.district_id = c.district_id WHERE dt.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM card cd JOIN disp d2 ON cd.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)), client_districts AS (SELECT DISTINCT district_id FROM qualifying) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM client_districts cd JOIN district dist ON dist.district_id = cd.district_id;",
+  "SELECT ROUND(AVG(di.A11), 2) AS average_salary FROM district di WHERE di.district_id IN (SELECT c.district_id FROM disp d JOIN client c ON c.client_id = d.client_id JOIN district cd ON cd.district_id = c.district_id WHERE d.type = 'OWNER' AND cd.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM card cr JOIN disp d2 ON d2.disp_id = cr.disp_id WHERE d2.account_id = d.account_id))",
+  "WITH qualified AS (SELECT DISTINCT c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON dc.district_id = c.district_id AND dc.A3 = 'central Bohemia' WHERE NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM district dist WHERE dist.district_id IN (SELECT district_id FROM qualified)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH qualifying AS (SELECT DISTINCT c.client_id, c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON dc.district_id = c.district_id WHERE dc.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)), home_districts AS (SELECT DISTINCT district_id FROM qualifying) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM home_districts h JOIN district dist ON dist.district_id = h.district_id;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH qualifying AS (SELECT DISTINCT c.client_id, c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON dc.district_id = c.district_id WHERE dc.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)), home_districts AS (SELECT DISTINCT district_id FROM qualifying) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM home_districts h JOIN district dist ON dist.district_id = h.district_id;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH qualifying AS (SELECT DISTINCT c.client_id, c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON dc.district_id = c.district_id WHERE dc.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)), home_districts AS (SELECT DISTINCT district_id FROM qualifying) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM home_districts h JOIN district dist ON dist.district_id = h.district_id;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 48949,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\"` versus `\"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\", \"disp\".\"account_id\" AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 43699,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 47442,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 37546,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 41076,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 221.9
+ },
+ "pair": {
+  "sql": "WITH qualifying AS (SELECT DISTINCT c.client_id, c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON dc.district_id = c.district_id WHERE dc.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)), home_districts AS (SELECT DISTINCT district_id FROM qualifying) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM home_districts h JOIN district dist ON dist.district_id = h.district_id;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 47127,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 50132,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 43076,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 46898,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 190.0
+ },
+ "no_witness": {
+  "sql": "WITH qualifying AS (SELECT DISTINCT c.client_id, c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON dc.district_id = c.district_id WHERE dc.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)), home_districts AS (SELECT DISTINCT district_id FROM qualifying) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM home_districts h JOIN district dist ON dist.district_id = h.district_id;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"card\" AS \"card\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"district\" AS \"district\" WHERE \"cte2\".\"c1\" = \"district\".\"district_id\"",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"client\".\"district_id\" AS \"district_id\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district_2\" WHERE (((\"district_2\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"card\" AS \"card\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district_2\".\"district_id\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\"` versus `\"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\", \"disp\".\"account_id\" AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"card\" AS \"card\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"district\" AS \"district\" WHERE \"cte2\".\"c1\" = \"district\".\"district_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\", \"disp\".\"account_id\" AS \"c3\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"card\" AS \"card\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"district\" AS \"district\" WHERE \"cte2\".\"c1\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"card\" AS \"card\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"district\" AS \"district\" WHERE \"cte2\".\"c1\" = \"district\".\"district_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\", \"disp\".\"account_id\" AS \"c3\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"card\" AS \"card\" JOIN \"disp\" AS \"disp_2\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"district\" AS \"district\" WHERE \"cte2\".\"c1\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"card\" AS \"card\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"district\" AS \"district\" WHERE \"cte2\".\"c1\" = \"district\".\"district_id\"",
+    "new": "SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"client\".\"district_id\" AS \"district_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"district\" AS \"district_2\" WHERE (((\"disp\".\"type\" = 'OWNER' AND \"district_2\".\"a3\" = 'central Bohemia') AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"card\" AS \"card\" JOIN \"disp\" AS \"disp_2\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"client\".\"district_id\" = \"district_2\".\"district_id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"card\" AS \"card\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\")) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT DISTINCT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"district\" AS \"district\" WHERE \"cte2\".\"c1\" = \"district\".\"district_id\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"district_id\" AS \"c1\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"card\" AS \"card\" ON \"card\".\"disp_id\" = \"disp_2\".\"disp_id\" WHERE \"disp\".\"account_id\" = \"disp_2\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"disp\".\"type\" = 'OWNER') AND \"client\".\"district_id\" = \"district\".\"district_id\") AND \"district\".\"a3\" = 'central Bohemia') SELECT ROUND(AVG(\"district\".\"a11\"), 2) FROM \"district\" AS \"district\" WHERE \"district\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\")",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 20.3
+ },
+ "no_smt": {
+  "sql": "WITH qualifying AS (SELECT DISTINCT c.client_id, c.district_id FROM client c JOIN disp d ON d.client_id = c.client_id AND d.type = 'OWNER' JOIN district dc ON dc.district_id = c.district_id WHERE dc.A3 = 'central Bohemia' AND NOT EXISTS (SELECT 1 FROM disp d2 JOIN card k ON k.disp_id = d2.disp_id WHERE d2.account_id = d.account_id)), home_districts AS (SELECT DISTINCT district_id FROM qualifying) SELECT ROUND(AVG(dist.A11), 2) AS avg_district_salary FROM home_districts h JOIN district dist ON dist.district_id = h.district_id;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2469,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\"` versus `\"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\", \"disp\".\"account_id\" AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1477,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1438,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2301,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"client\".\"client_id\" AS \"c1\", \"client\".\"district_id\" AS \"c2\" FROM \"client\" AS \"client\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"district\".\"a3\" = 'central Bohemia' AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"disp\" AS \"disp_2\" JOIN \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2439,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 13.1
+ }
+}

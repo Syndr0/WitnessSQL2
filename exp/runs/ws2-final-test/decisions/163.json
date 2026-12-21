@@ -1,0 +1,1507 @@
+{
+ "candidates": [
+  "WITH wins AS (SELECT t.team_long_name AS team, COUNT(*) AS w FROM Match m JOIN League l ON m.league_id = l.id JOIN Team t ON t.team_api_id = m.away_team_api_id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT team FROM wins WHERE w = (SELECT MAX(w) FROM wins);",
+  "WITH away_wins AS (SELECT m.away_team_api_id AS team_api_id, COUNT(*) AS wins FROM Match m JOIN League l ON m.league_id = l.id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id), max_wins AS (SELECT MAX(wins) AS mw FROM away_wins) SELECT t.team_long_name FROM away_wins aw JOIN max_wins mw ON aw.wins = mw.mw JOIN Team t ON t.team_api_id = aw.team_api_id;",
+  "WITH away_wins AS (SELECT m.away_team_api_id AS team_api_id, COUNT(*) AS wins FROM Match m JOIN League l ON m.league_id = l.id WHERE l.name = 'Scotland Premier League' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT t.team_long_name FROM away_wins aw JOIN Team t ON t.team_api_id = aw.team_api_id WHERE aw.wins = (SELECT MAX(wins) FROM away_wins);",
+  "WITH wins AS (SELECT m.away_team_api_id AS team_id, COUNT(*) AS w FROM Match m JOIN League l ON m.league_id = l.id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT t.team_long_name FROM wins JOIN Team t ON t.team_api_id = wins.team_id WHERE wins.w = (SELECT MAX(w) FROM wins);",
+  "WITH w AS (SELECT m.away_team_api_id AS tid, COUNT(*) AS wins FROM Match m JOIN League l ON m.league_id = l.id WHERE l.name = 'Scotland Premier League' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id), mx AS (SELECT MAX(wins) AS mw FROM w) SELECT t.team_long_name FROM w JOIN mx ON w.wins = mx.mw JOIN Team t ON t.team_api_id = w.tid;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH wins AS (SELECT t.team_long_name AS team, COUNT(*) AS w FROM Match m JOIN League l ON m.league_id = l.id JOIN Team t ON t.team_api_id = m.away_team_api_id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT team FROM wins WHERE w = (SELECT MAX(w) FROM wins);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH wins AS (SELECT t.team_long_name AS team, COUNT(*) AS w FROM Match m JOIN League l ON m.league_id = l.id JOIN Team t ON t.team_api_id = m.away_team_api_id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT team FROM wins WHERE w = (SELECT MAX(w) FROM wins);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH wins AS (SELECT t.team_long_name AS team, COUNT(*) AS w FROM Match m JOIN League l ON m.league_id = l.id JOIN Team t ON t.team_api_id = m.away_team_api_id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT team FROM wins WHERE w = (SELECT MAX(w) FROM wins);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 16147,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"away_team_api_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" WHERE ((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\" GROUP BY \"match\".\"away_team_api_id\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c2\") AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT \"team\".\"team_long_name\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"team\" AS \"team\" WHERE \"cte1\".\"c2\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"",
+    "witness": {
+     "league": [
+      {
+       "id": 21,
+       "name": "SCoTPREMiER"
+      }
+     ],
+     "match": [
+      {
+       "id": 14,
+       "league_id": 21,
+       "season": "2009/2010",
+       "match_api_id": 17,
+       "away_team_api_id": null,
+       "home_team_goal": 2,
+       "away_team_goal": 3
+      },
+      {
+       "id": 15,
+       "league_id": 21,
+       "season": "2009/2010",
+       "match_api_id": 18,
+       "away_team_api_id": 20,
+       "home_team_goal": 2,
+       "away_team_goal": 3
+      },
+      {
+       "id": 16,
+       "league_id": 21,
+       "season": "2009/2010",
+       "match_api_id": 19,
+       "away_team_api_id": null,
+       "home_team_goal": 0,
+       "away_team_goal": 1
+      }
+     ],
+     "team": [
+      {
+       "id": 0,
+       "team_api_id": 20,
+       "team_long_name": ")"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"team\".\"team_long_name\" AS \"c1\"` versus `\"match\".\"away_team_api_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1568,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"away_team_api_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 19694,
+       "name": "Scotland"
+      }
+     ],
+     "league": [
+      {
+       "id": 19694,
+       "country_id": 19694,
+       "name": "Scotland Premier League"
+      }
+     ],
+     "match": [
+      {
+       "id": 19988,
+       "country_id": 19694,
+       "league_id": 19694,
+       "season": "2009/2010",
+       "stage": 2,
+       "date": "2009-08-22 00:00:00",
+       "match_api_id": 658737,
+       "home_team_api_id": 8596,
+       "away_team_api_id": 10251,
+       "home_team_goal": 1,
+       "away_team_goal": 3,
+       "home_player_X1": 1,
+       "home_player_X2": 2,
+       "home_player_X3": 4,
+       "home_player_X4": 6,
+       "home_player_X5": 8,
+       "home_player_X6": 2,
+       "home_player_X7": 4,
+       "home_player_X8": 6,
+       "home_player_X9": 8,
+       "home_player_X10": 4,
+       "home_player_X11": 6,
+       "away_player_X1": 1,
+       "away_player_X2": 2,
+       "away_player_X3": 4,
+       "away_player_X4": 6,
+       "away_player_X5": 8,
+       "away_player_X6": 3,
+       "away_player_X7": 5,
+       "away_player_X8": 7,
+       "away_player_X9": 5,
+       "away_player_X10": 4,
+       "away_player_X11": 6,
+       "home_player_Y1": 1,
+       "home_player_Y2": 3,
+       "home_player_Y3": 3,
+       "home_player_Y4": 3,
+       "home_player_Y5": 3,
+       "home_player_Y6": 7,
+       "home_player_Y7": 7,
+       "home_player_Y8": 7,
+       "home_player_Y9": 7,
+       "home_player_Y10": 10,
+       "home_player_Y11": 10,
+       "away_player_Y1": 1,
+       "away_player_Y2": 3,
+       "away_player_Y3": 3,
+       "away_player_Y4": 3,
+       "away_player_Y5": 3,
+       "away_player_Y6": 5,
+       "away_player_Y7": 5,
+       "away_player_Y8": 5,
+       "away_player_Y9": 8,
+       "away_player_Y10": 10,
+       "away_player_Y11": 10,
+       "home_player_1": 43230,
+       "home_player_2": 32553,
+       "home_player_3": 35500,
+       "home_player_4": 32556,
+       "home_player_5": 29049,
+       "home_player_6": 37240,
+       "home_player_7": 23335,
+       "home_player_8": 23254,
+       "home_player_9": 95335,
+       "home_player_10": 155122,
+       "home_player_11": 49562,
+       "away_player_1": 25199,
+       "away_player_2": 32969,
+       "away_player_3": 34654,
+       "away_player_4": 32622,
+       "away_player_5": 112123,
+       "away_player_6": 23765,
+       "away_player_7": 32831,
+       "away_player_8": 34447,
+       "away_player_9": 39660,
+       "away_player_10": 32706,
+       "away_player_11": 38614,
+       "goal": null,
+       "shoton": null,
+       "shotoff": null,
+       "foulcommit": null,
+       "card": null,
+       "cross": null,
+       "corner": null,
+       "possession": null,
+       "B365H": 2.6,
+       "B365D": 3.3,
+       "B365A": 2.63,
+       "BWH": 2.5,
+       "BWD": 3.25,
+       "BWA": 2.5,
+       "IWH": 2.5,
+       "IWD": 3.0,
+       "IWA": 2.5,
+       "LBH": 2.8,
+       "LBD": 3.3,
+       "LBA": 2.5,
+       "PSH": null,
+       "PSD": null,
+       "PSA": null,
+       "WHH": 2.38,
+       "WHD": 3.1,
+       "WHA": 2.62,
+       "SJH": 2.5,
+       "SJD": 3.4,
+       "SJA": 2.63,
+       "VCH": 2.5,
+       "VCD": 3.2,
+       "VCA": 2.6,
+       "GBH": 2.5,
+       "GBD": 3.2,
+       "GBA": 2.6,
+       "BSH": 2.5,
+       "BSD": 3.25,
+       "BSA": 2.62
+      }
+     ],
+     "player": [
+      {
+       "id": 419,
+       "player_api_id": 155122,
+       "player_name": "Alex MacDonald",
+       "player_fifa_api_id": 189163,
+       "birthday": "1990-04-14 00:00:00",
+       "height": 170,
+       "weight": 159
+      },
+      {
+       "id": 856,
+       "player_api_id": 38614,
+       "player_name": "Anthony Stokes",
+       "player_fifa_api_id": 167705,
+       "birthday": "1988-07-25 00:00:00",
+       "height": 180,
+       "weight": 157
+      },
+      {
+       "id": 1394,
+       "player_api_id": 35500,
+       "player_name": "Brian McLean",
+       "player_fifa_api_id": 164771,
+       "birthday": "1985-02-28 00:00:00",
+       "height": 187,
+       "weight": 174
+      },
+      {
+       "id": 1475,
+       "player_api_id": 23254,
+       "player_name": "Burton O'Brien",
+       "player_fifa_api_id": 139550,
+       "birthday": "1981-06-10 00:00:00",
+       "height": 177,
+       "weight": 163
+      },
+      {
+       "id": 1520,
+       "player_api_id": 49562,
+       "player_name": "Carl Finnigan",
+       "player_fifa_api_id": 172210,
+       "birthday": "1986-10-01 00:00:00",
+       "height": 180,
+       "weight": 163
+      },
+      {
+       "id": 1710,
+       "player_api_id": 32622,
+       "player_name": "Chris Hogg",
+       "player_fifa_api_id": 164768,
+       "birthday": "1985-03-12 00:00:00",
+       "height": 182,
+       "weight": 174
+      },
+      {
+       "id": 1897,
+       "player_api_id": 32706,
+       "player_name": "Colin Nish",
+       "player_fifa_api_id": 6799,
+       "birthday": "1981-03-07 00:00:00",
+       "height": 190,
+       "weight": 176
+      },
+      {
+       "id": 2288,
+       "player_api_id": 32553,
+       "player_name": "Darren Barr",
+       "player_fifa_api_id": 161651,
+       "birthday": "1985-03-17 00:00:00",
+       "height": 180,
+       "weight": 143
+      },
+      {
+       "id": 2427,
+       "player_api_id": 32969,
+       "player_name": "David van Zanten",
+       "player_fifa_api_id": 138564,
+       "birthday": "1982-05-08 00:00:00",
+       "height": 177,
+       "weight": 159
+      },
+      {
+       "id": 2578,
+       "player_api_id": 39660,
+       "player_name": "Derek Riordan",
+       "player_fifa_api_id": 49043,
+       "birthday": "1983-01-16 00:00:00",
+       "height": 182,
+       "weight": 143
+      },
+      {
+       "id": 4516,
+       "player_api_id": 23335,
+       "player_name": "Jackie McNamara",
+       "player_fifa_api_id": 4173,
+       "birthday": "1973-10-24 00:00:00",
+       "height": 175,
+       "weight": 143
+      },
+      {
+       "id": 5113,
+       "player_api_id": 34447,
+       "player_name": "John Rankin",
+       "player_fifa_api_id": 139643,
+       "birthday": "1983-06-27 00:00:00",
+       "height": 172,
+       "weight": 172
+      },
+      {
+       "id": 5770,
+       "player_api_id": 32831,
+       "player_name": "Kevin McBride",
+       "player_fifa_api_id": 155884,
+       "birthday": "1981-06-14 00:00:00",
+       "height": 177,
+       "weight": 141
+      },
+      {
+       "id": 6889,
+       "player_api_id": 32556,
+       "player_name": "Mark Twaddle",
+       "player_fifa_api_id": 170630,
+       "birthday": "1986-08-27 00:00:00",
+       "height": 185,
+       "weight": 150
+      },
+      {
+       "id": 8337,
+       "player_api_id": 23765,
+       "player_name": "Patrick Cregg",
+       "player_fifa_api_id": 167695,
+       "birthday": "1986-02-21 00:00:00",
+       "height": 175,
+       "weight": 143
+      },
+      {
+       "id": 8394,
+       "player_api_id": 112123,
+       "player_name": "Paul Hanlon",
+       "player_fifa_api_id": 189110,
+       "birthday": "1990-01-01 00:00:00",
+       "height": 185,
+       "weight": 141
+      },
+      {
+       "id": 9046,
+       "player_api_id": 43230,
+       "player_name": "Robert Olejnik",
+       "player_fifa_api_id": 178485,
+       "birthday": "1986-11-26 00:00:00",
+       "height": 187,
+       "weight": 183
+      },
+      {
+       "id": 9344,
+       "player_api_id": 95335,
+       "player_name": "Ryan Flynn",
+       "player_fifa_api_id": 186126,
+       "birthday": "1988-09-04 00:00:00",
+       "height": 170,
+       "weight": 132
+      },
+      {
+       "id": 9527,
+       "player_api_id": 37240,
+       "player_name": "Scott Arfield",
+       "player_fifa_api_id": 178287,
+       "birthday": "1988-11-01 00:00:00",
+       "height": 177,
+       "weight": 154
+      },
+      {
+       "id": 9877,
+       "player_api_id": 34654,
+       "player_name": "Souleymane Bamba",
+       "player_fifa_api_id": 172425,
+       "birthday": "1985-01-13 00:00:00",
+       "height": 190,
+       "weight": 190
+      },
+      {
+       "id": 10252,
+       "player_api_id": 29049,
+       "player_name": "Thomas Scobbie",
+       "player_fifa_api_id": 173987,
+       "birthday": "1988-03-31 00:00:00",
+       "height": 182,
+       "weight": 154
+      },
+      {
+       "id": 11004,
+       "player_api_id": 25199,
+       "player_name": "Yves Makaba-Makalamby",
+       "player_fifa_api_id": 152552,
+       "birthday": "1986-01-31 00:00:00",
+       "height": 198,
+       "weight": 212
+      }
+     ],
+     "team": [
+      {
+       "id": 39387,
+       "team_api_id": 8596,
+       "team_fifa_api_id": 79,
+       "team_long_name": "Falkirk",
+       "team_short_name": "FAL"
+      },
+      {
+       "id": 39392,
+       "team_api_id": 10251,
+       "team_fifa_api_id": 81,
+       "team_long_name": "Hibernian",
+       "team_short_name": "HIB"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"team\" AS \"team\" AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 1535,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\"` versus `\"team\".\"team_long_name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"league\".\"name\" LIKE '%Scot%Premier%'` versus `\"league\".\"name\" = 'Scotland Premier League'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 257,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 220,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 36946,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 227,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 62.8
+ },
+ "pair": {
+  "sql": "WITH wins AS (SELECT t.team_long_name AS team, COUNT(*) AS w FROM Match m JOIN League l ON m.league_id = l.id JOIN Team t ON t.team_api_id = m.away_team_api_id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT team FROM wins WHERE w = (SELECT MAX(w) FROM wins);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 14186,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"away_team_api_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" WHERE ((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\" GROUP BY \"match\".\"away_team_api_id\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c2\") AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT \"team\".\"team_long_name\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"team\" AS \"team\" WHERE \"cte1\".\"c2\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"",
+    "witness": {
+     "league": [
+      {
+       "id": 21,
+       "name": "SCoTPREMiER"
+      }
+     ],
+     "match": [
+      {
+       "id": 14,
+       "league_id": 21,
+       "season": "2009/2010",
+       "match_api_id": 17,
+       "away_team_api_id": null,
+       "home_team_goal": 2,
+       "away_team_goal": 3
+      },
+      {
+       "id": 15,
+       "league_id": 21,
+       "season": "2009/2010",
+       "match_api_id": 18,
+       "away_team_api_id": 20,
+       "home_team_goal": 2,
+       "away_team_goal": 3
+      },
+      {
+       "id": 16,
+       "league_id": 21,
+       "season": "2009/2010",
+       "match_api_id": 19,
+       "away_team_api_id": null,
+       "home_team_goal": 0,
+       "away_team_goal": 1
+      }
+     ],
+     "team": [
+      {
+       "id": 0,
+       "team_api_id": 20,
+       "team_long_name": ")"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 428,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 39540,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 317,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 55.0
+ },
+ "no_witness": {
+  "sql": "WITH wins AS (SELECT t.team_long_name AS team, COUNT(*) AS w FROM Match m JOIN League l ON m.league_id = l.id JOIN Team t ON t.team_api_id = m.away_team_api_id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT team FROM wins WHERE w = (SELECT MAX(w) FROM wins);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"away_team_api_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" WHERE ((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\" GROUP BY \"match\".\"away_team_api_id\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c2\") AS \"c1\" FROM \"cte1\" AS \"cte1\") SELECT \"team\".\"team_long_name\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"team\" AS \"team\" WHERE \"cte1\".\"c2\" = \"cte2\".\"c1\" AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"team\".\"team_long_name\" AS \"c1\"` versus `\"match\".\"away_team_api_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"away_team_api_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"team\" AS \"team\" AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"team\" AS \"team\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\"` versus `\"team\".\"team_long_name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"league\".\"name\" LIKE '%Scot%Premier%'` versus `\"league\".\"name\" = 'Scotland Premier League'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" = 'Scotland Premier League' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"away_team_api_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" WHERE ((\"league\".\"name\" = 'Scotland Premier League' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"team\".\"team_long_name\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"team\" AS \"team\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.3
+ },
+ "no_smt": {
+  "sql": "WITH wins AS (SELECT t.team_long_name AS team, COUNT(*) AS w FROM Match m JOIN League l ON m.league_id = l.id JOIN Team t ON t.team_api_id = m.away_team_api_id WHERE l.name LIKE '%Scot%Premier%' AND m.season = '2009/2010' AND m.away_team_goal > m.home_team_goal GROUP BY m.away_team_api_id) SELECT team FROM wins WHERE w = (SELECT MAX(w) FROM wins);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 205,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"team\".\"team_long_name\" AS \"c1\"` versus `\"match\".\"away_team_api_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1870,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"match\".\"away_team_api_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "country": [
+      {
+       "id": 19694,
+       "name": "Scotland"
+      }
+     ],
+     "league": [
+      {
+       "id": 19694,
+       "country_id": 19694,
+       "name": "Scotland Premier League"
+      }
+     ],
+     "match": [
+      {
+       "id": 19988,
+       "country_id": 19694,
+       "league_id": 19694,
+       "season": "2009/2010",
+       "stage": 2,
+       "date": "2009-08-22 00:00:00",
+       "match_api_id": 658737,
+       "home_team_api_id": 8596,
+       "away_team_api_id": 10251,
+       "home_team_goal": 1,
+       "away_team_goal": 3,
+       "home_player_X1": 1,
+       "home_player_X2": 2,
+       "home_player_X3": 4,
+       "home_player_X4": 6,
+       "home_player_X5": 8,
+       "home_player_X6": 2,
+       "home_player_X7": 4,
+       "home_player_X8": 6,
+       "home_player_X9": 8,
+       "home_player_X10": 4,
+       "home_player_X11": 6,
+       "away_player_X1": 1,
+       "away_player_X2": 2,
+       "away_player_X3": 4,
+       "away_player_X4": 6,
+       "away_player_X5": 8,
+       "away_player_X6": 3,
+       "away_player_X7": 5,
+       "away_player_X8": 7,
+       "away_player_X9": 5,
+       "away_player_X10": 4,
+       "away_player_X11": 6,
+       "home_player_Y1": 1,
+       "home_player_Y2": 3,
+       "home_player_Y3": 3,
+       "home_player_Y4": 3,
+       "home_player_Y5": 3,
+       "home_player_Y6": 7,
+       "home_player_Y7": 7,
+       "home_player_Y8": 7,
+       "home_player_Y9": 7,
+       "home_player_Y10": 10,
+       "home_player_Y11": 10,
+       "away_player_Y1": 1,
+       "away_player_Y2": 3,
+       "away_player_Y3": 3,
+       "away_player_Y4": 3,
+       "away_player_Y5": 3,
+       "away_player_Y6": 5,
+       "away_player_Y7": 5,
+       "away_player_Y8": 5,
+       "away_player_Y9": 8,
+       "away_player_Y10": 10,
+       "away_player_Y11": 10,
+       "home_player_1": 43230,
+       "home_player_2": 32553,
+       "home_player_3": 35500,
+       "home_player_4": 32556,
+       "home_player_5": 29049,
+       "home_player_6": 37240,
+       "home_player_7": 23335,
+       "home_player_8": 23254,
+       "home_player_9": 95335,
+       "home_player_10": 155122,
+       "home_player_11": 49562,
+       "away_player_1": 25199,
+       "away_player_2": 32969,
+       "away_player_3": 34654,
+       "away_player_4": 32622,
+       "away_player_5": 112123,
+       "away_player_6": 23765,
+       "away_player_7": 32831,
+       "away_player_8": 34447,
+       "away_player_9": 39660,
+       "away_player_10": 32706,
+       "away_player_11": 38614,
+       "goal": null,
+       "shoton": null,
+       "shotoff": null,
+       "foulcommit": null,
+       "card": null,
+       "cross": null,
+       "corner": null,
+       "possession": null,
+       "B365H": 2.6,
+       "B365D": 3.3,
+       "B365A": 2.63,
+       "BWH": 2.5,
+       "BWD": 3.25,
+       "BWA": 2.5,
+       "IWH": 2.5,
+       "IWD": 3.0,
+       "IWA": 2.5,
+       "LBH": 2.8,
+       "LBD": 3.3,
+       "LBA": 2.5,
+       "PSH": null,
+       "PSD": null,
+       "PSA": null,
+       "WHH": 2.38,
+       "WHD": 3.1,
+       "WHA": 2.62,
+       "SJH": 2.5,
+       "SJD": 3.4,
+       "SJA": 2.63,
+       "VCH": 2.5,
+       "VCD": 3.2,
+       "VCA": 2.6,
+       "GBH": 2.5,
+       "GBD": 3.2,
+       "GBA": 2.6,
+       "BSH": 2.5,
+       "BSD": 3.25,
+       "BSA": 2.62
+      }
+     ],
+     "player": [
+      {
+       "id": 419,
+       "player_api_id": 155122,
+       "player_name": "Alex MacDonald",
+       "player_fifa_api_id": 189163,
+       "birthday": "1990-04-14 00:00:00",
+       "height": 170,
+       "weight": 159
+      },
+      {
+       "id": 856,
+       "player_api_id": 38614,
+       "player_name": "Anthony Stokes",
+       "player_fifa_api_id": 167705,
+       "birthday": "1988-07-25 00:00:00",
+       "height": 180,
+       "weight": 157
+      },
+      {
+       "id": 1394,
+       "player_api_id": 35500,
+       "player_name": "Brian McLean",
+       "player_fifa_api_id": 164771,
+       "birthday": "1985-02-28 00:00:00",
+       "height": 187,
+       "weight": 174
+      },
+      {
+       "id": 1475,
+       "player_api_id": 23254,
+       "player_name": "Burton O'Brien",
+       "player_fifa_api_id": 139550,
+       "birthday": "1981-06-10 00:00:00",
+       "height": 177,
+       "weight": 163
+      },
+      {
+       "id": 1520,
+       "player_api_id": 49562,
+       "player_name": "Carl Finnigan",
+       "player_fifa_api_id": 172210,
+       "birthday": "1986-10-01 00:00:00",
+       "height": 180,
+       "weight": 163
+      },
+      {
+       "id": 1710,
+       "player_api_id": 32622,
+       "player_name": "Chris Hogg",
+       "player_fifa_api_id": 164768,
+       "birthday": "1985-03-12 00:00:00",
+       "height": 182,
+       "weight": 174
+      },
+      {
+       "id": 1897,
+       "player_api_id": 32706,
+       "player_name": "Colin Nish",
+       "player_fifa_api_id": 6799,
+       "birthday": "1981-03-07 00:00:00",
+       "height": 190,
+       "weight": 176
+      },
+      {
+       "id": 2288,
+       "player_api_id": 32553,
+       "player_name": "Darren Barr",
+       "player_fifa_api_id": 161651,
+       "birthday": "1985-03-17 00:00:00",
+       "height": 180,
+       "weight": 143
+      },
+      {
+       "id": 2427,
+       "player_api_id": 32969,
+       "player_name": "David van Zanten",
+       "player_fifa_api_id": 138564,
+       "birthday": "1982-05-08 00:00:00",
+       "height": 177,
+       "weight": 159
+      },
+      {
+       "id": 2578,
+       "player_api_id": 39660,
+       "player_name": "Derek Riordan",
+       "player_fifa_api_id": 49043,
+       "birthday": "1983-01-16 00:00:00",
+       "height": 182,
+       "weight": 143
+      },
+      {
+       "id": 4516,
+       "player_api_id": 23335,
+       "player_name": "Jackie McNamara",
+       "player_fifa_api_id": 4173,
+       "birthday": "1973-10-24 00:00:00",
+       "height": 175,
+       "weight": 143
+      },
+      {
+       "id": 5113,
+       "player_api_id": 34447,
+       "player_name": "John Rankin",
+       "player_fifa_api_id": 139643,
+       "birthday": "1983-06-27 00:00:00",
+       "height": 172,
+       "weight": 172
+      },
+      {
+       "id": 5770,
+       "player_api_id": 32831,
+       "player_name": "Kevin McBride",
+       "player_fifa_api_id": 155884,
+       "birthday": "1981-06-14 00:00:00",
+       "height": 177,
+       "weight": 141
+      },
+      {
+       "id": 6889,
+       "player_api_id": 32556,
+       "player_name": "Mark Twaddle",
+       "player_fifa_api_id": 170630,
+       "birthday": "1986-08-27 00:00:00",
+       "height": 185,
+       "weight": 150
+      },
+      {
+       "id": 8337,
+       "player_api_id": 23765,
+       "player_name": "Patrick Cregg",
+       "player_fifa_api_id": 167695,
+       "birthday": "1986-02-21 00:00:00",
+       "height": 175,
+       "weight": 143
+      },
+      {
+       "id": 8394,
+       "player_api_id": 112123,
+       "player_name": "Paul Hanlon",
+       "player_fifa_api_id": 189110,
+       "birthday": "1990-01-01 00:00:00",
+       "height": 185,
+       "weight": 141
+      },
+      {
+       "id": 9046,
+       "player_api_id": 43230,
+       "player_name": "Robert Olejnik",
+       "player_fifa_api_id": 178485,
+       "birthday": "1986-11-26 00:00:00",
+       "height": 187,
+       "weight": 183
+      },
+      {
+       "id": 9344,
+       "player_api_id": 95335,
+       "player_name": "Ryan Flynn",
+       "player_fifa_api_id": 186126,
+       "birthday": "1988-09-04 00:00:00",
+       "height": 170,
+       "weight": 132
+      },
+      {
+       "id": 9527,
+       "player_api_id": 37240,
+       "player_name": "Scott Arfield",
+       "player_fifa_api_id": 178287,
+       "birthday": "1988-11-01 00:00:00",
+       "height": 177,
+       "weight": 154
+      },
+      {
+       "id": 9877,
+       "player_api_id": 34654,
+       "player_name": "Souleymane Bamba",
+       "player_fifa_api_id": 172425,
+       "birthday": "1985-01-13 00:00:00",
+       "height": 190,
+       "weight": 190
+      },
+      {
+       "id": 10252,
+       "player_api_id": 29049,
+       "player_name": "Thomas Scobbie",
+       "player_fifa_api_id": 173987,
+       "birthday": "1988-03-31 00:00:00",
+       "height": 182,
+       "weight": 154
+      },
+      {
+       "id": 11004,
+       "player_api_id": 25199,
+       "player_name": "Yves Makaba-Makalamby",
+       "player_fifa_api_id": 152552,
+       "birthday": "1986-01-31 00:00:00",
+       "height": 198,
+       "weight": 212
+      }
+     ],
+     "team": [
+      {
+       "id": 39387,
+       "team_api_id": 8596,
+       "team_fifa_api_id": 79,
+       "team_long_name": "Falkirk",
+       "team_short_name": "FAL"
+      },
+      {
+       "id": 39392,
+       "team_api_id": 10251,
+       "team_fifa_api_id": 81,
+       "team_long_name": "Hibernian",
+       "team_short_name": "HIB"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"team\" AS \"team\" AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 2109,
+    "cur": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_goal\") AND \"league\".\"id\" = \"match\".\"league_id\") AND \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\" GROUP BY \"match\".\"away_team_api_id\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"team\" AS \"team\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") AND \"cte1\".\"c1\" = \"team\".\"team_api_id\"",
+    "witness": {
+     "country": [
+      {
+       "id": 19694,
+       "name": "Scotland"
+      }
+     ],
+     "league": [
+      {
+       "id": 19694,
+       "country_id": 19694,
+       "name": "Scotland Premier League"
+      }
+     ],
+     "match": [
+      {
+       "id": 19988,
+       "country_id": 19694,
+       "league_id": 19694,
+       "season": "2009/2010",
+       "stage": 2,
+       "date": "2009-08-22 00:00:00",
+       "match_api_id": 658737,
+       "home_team_api_id": 8596,
+       "away_team_api_id": 10251,
+       "home_team_goal": 1,
+       "away_team_goal": 3,
+       "home_player_X1": 1,
+       "home_player_X2": 2,
+       "home_player_X3": 4,
+       "home_player_X4": 6,
+       "home_player_X5": 8,
+       "home_player_X6": 2,
+       "home_player_X7": 4,
+       "home_player_X8": 6,
+       "home_player_X9": 8,
+       "home_player_X10": 4,
+       "home_player_X11": 6,
+       "away_player_X1": 1,
+       "away_player_X2": 2,
+       "away_player_X3": 4,
+       "away_player_X4": 6,
+       "away_player_X5": 8,
+       "away_player_X6": 3,
+       "away_player_X7": 5,
+       "away_player_X8": 7,
+       "away_player_X9": 5,
+       "away_player_X10": 4,
+       "away_player_X11": 6,
+       "home_player_Y1": 1,
+       "home_player_Y2": 3,
+       "home_player_Y3": 3,
+       "home_player_Y4": 3,
+       "home_player_Y5": 3,
+       "home_player_Y6": 7,
+       "home_player_Y7": 7,
+       "home_player_Y8": 7,
+       "home_player_Y9": 7,
+       "home_player_Y10": 10,
+       "home_player_Y11": 10,
+       "away_player_Y1": 1,
+       "away_player_Y2": 3,
+       "away_player_Y3": 3,
+       "away_player_Y4": 3,
+       "away_player_Y5": 3,
+       "away_player_Y6": 5,
+       "away_player_Y7": 5,
+       "away_player_Y8": 5,
+       "away_player_Y9": 8,
+       "away_player_Y10": 10,
+       "away_player_Y11": 10,
+       "home_player_1": 43230,
+       "home_player_2": 32553,
+       "home_player_3": 35500,
+       "home_player_4": 32556,
+       "home_player_5": 29049,
+       "home_player_6": 37240,
+       "home_player_7": 23335,
+       "home_player_8": 23254,
+       "home_player_9": 95335,
+       "home_player_10": 155122,
+       "home_player_11": 49562,
+       "away_player_1": 25199,
+       "away_player_2": 32969,
+       "away_player_3": 34654,
+       "away_player_4": 32622,
+       "away_player_5": 112123,
+       "away_player_6": 23765,
+       "away_player_7": 32831,
+       "away_player_8": 34447,
+       "away_player_9": 39660,
+       "away_player_10": 32706,
+       "away_player_11": 38614,
+       "goal": null,
+       "shoton": null,
+       "shotoff": null,
+       "foulcommit": null,
+       "card": null,
+       "cross": null,
+       "corner": null,
+       "possession": null,
+       "B365H": 2.6,
+       "B365D": 3.3,
+       "B365A": 2.63,
+       "BWH": 2.5,
+       "BWD": 3.25,
+       "BWA": 2.5,
+       "IWH": 2.5,
+       "IWD": 3.0,
+       "IWA": 2.5,
+       "LBH": 2.8,
+       "LBD": 3.3,
+       "LBA": 2.5,
+       "PSH": null,
+       "PSD": null,
+       "PSA": null,
+       "WHH": 2.38,
+       "WHD": 3.1,
+       "WHA": 2.62,
+       "SJH": 2.5,
+       "SJD": 3.4,
+       "SJA": 2.63,
+       "VCH": 2.5,
+       "VCD": 3.2,
+       "VCA": 2.6,
+       "GBH": 2.5,
+       "GBD": 3.2,
+       "GBA": 2.6,
+       "BSH": 2.5,
+       "BSD": 3.25,
+       "BSA": 2.62
+      }
+     ],
+     "player": [
+      {
+       "id": 419,
+       "player_api_id": 155122,
+       "player_name": "Alex MacDonald",
+       "player_fifa_api_id": 189163,
+       "birthday": "1990-04-14 00:00:00",
+       "height": 170,
+       "weight": 159
+      },
+      {
+       "id": 856,
+       "player_api_id": 38614,
+       "player_name": "Anthony Stokes",
+       "player_fifa_api_id": 167705,
+       "birthday": "1988-07-25 00:00:00",
+       "height": 180,
+       "weight": 157
+      },
+      {
+       "id": 1394,
+       "player_api_id": 35500,
+       "player_name": "Brian McLean",
+       "player_fifa_api_id": 164771,
+       "birthday": "1985-02-28 00:00:00",
+       "height": 187,
+       "weight": 174
+      },
+      {
+       "id": 1475,
+       "player_api_id": 23254,
+       "player_name": "Burton O'Brien",
+       "player_fifa_api_id": 139550,
+       "birthday": "1981-06-10 00:00:00",
+       "height": 177,
+       "weight": 163
+      },
+      {
+       "id": 1520,
+       "player_api_id": 49562,
+       "player_name": "Carl Finnigan",
+       "player_fifa_api_id": 172210,
+       "birthday": "1986-10-01 00:00:00",
+       "height": 180,
+       "weight": 163
+      },
+      {
+       "id": 1710,
+       "player_api_id": 32622,
+       "player_name": "Chris Hogg",
+       "player_fifa_api_id": 164768,
+       "birthday": "1985-03-12 00:00:00",
+       "height": 182,
+       "weight": 174
+      },
+      {
+       "id": 1897,
+       "player_api_id": 32706,
+       "player_name": "Colin Nish",
+       "player_fifa_api_id": 6799,
+       "birthday": "1981-03-07 00:00:00",
+       "height": 190,
+       "weight": 176
+      },
+      {
+       "id": 2288,
+       "player_api_id": 32553,
+       "player_name": "Darren Barr",
+       "player_fifa_api_id": 161651,
+       "birthday": "1985-03-17 00:00:00",
+       "height": 180,
+       "weight": 143
+      },
+      {
+       "id": 2427,
+       "player_api_id": 32969,
+       "player_name": "David van Zanten",
+       "player_fifa_api_id": 138564,
+       "birthday": "1982-05-08 00:00:00",
+       "height": 177,
+       "weight": 159
+      },
+      {
+       "id": 2578,
+       "player_api_id": 39660,
+       "player_name": "Derek Riordan",
+       "player_fifa_api_id": 49043,
+       "birthday": "1983-01-16 00:00:00",
+       "height": 182,
+       "weight": 143
+      },
+      {
+       "id": 4516,
+       "player_api_id": 23335,
+       "player_name": "Jackie McNamara",
+       "player_fifa_api_id": 4173,
+       "birthday": "1973-10-24 00:00:00",
+       "height": 175,
+       "weight": 143
+      },
+      {
+       "id": 5113,
+       "player_api_id": 34447,
+       "player_name": "John Rankin",
+       "player_fifa_api_id": 139643,
+       "birthday": "1983-06-27 00:00:00",
+       "height": 172,
+       "weight": 172
+      },
+      {
+       "id": 5770,
+       "player_api_id": 32831,
+       "player_name": "Kevin McBride",
+       "player_fifa_api_id": 155884,
+       "birthday": "1981-06-14 00:00:00",
+       "height": 177,
+       "weight": 141
+      },
+      {
+       "id": 6889,
+       "player_api_id": 32556,
+       "player_name": "Mark Twaddle",
+       "player_fifa_api_id": 170630,
+       "birthday": "1986-08-27 00:00:00",
+       "height": 185,
+       "weight": 150
+      },
+      {
+       "id": 8337,
+       "player_api_id": 23765,
+       "player_name": "Patrick Cregg",
+       "player_fifa_api_id": 167695,
+       "birthday": "1986-02-21 00:00:00",
+       "height": 175,
+       "weight": 143
+      },
+      {
+       "id": 8394,
+       "player_api_id": 112123,
+       "player_name": "Paul Hanlon",
+       "player_fifa_api_id": 189110,
+       "birthday": "1990-01-01 00:00:00",
+       "height": 185,
+       "weight": 141
+      },
+      {
+       "id": 9046,
+       "player_api_id": 43230,
+       "player_name": "Robert Olejnik",
+       "player_fifa_api_id": 178485,
+       "birthday": "1986-11-26 00:00:00",
+       "height": 187,
+       "weight": 183
+      },
+      {
+       "id": 9344,
+       "player_api_id": 95335,
+       "player_name": "Ryan Flynn",
+       "player_fifa_api_id": 186126,
+       "birthday": "1988-09-04 00:00:00",
+       "height": 170,
+       "weight": 132
+      },
+      {
+       "id": 9527,
+       "player_api_id": 37240,
+       "player_name": "Scott Arfield",
+       "player_fifa_api_id": 178287,
+       "birthday": "1988-11-01 00:00:00",
+       "height": 177,
+       "weight": 154
+      },
+      {
+       "id": 9877,
+       "player_api_id": 34654,
+       "player_name": "Souleymane Bamba",
+       "player_fifa_api_id": 172425,
+       "birthday": "1985-01-13 00:00:00",
+       "height": 190,
+       "weight": 190
+      },
+      {
+       "id": 10252,
+       "player_api_id": 29049,
+       "player_name": "Thomas Scobbie",
+       "player_fifa_api_id": 173987,
+       "birthday": "1988-03-31 00:00:00",
+       "height": 182,
+       "weight": 154
+      },
+      {
+       "id": 11004,
+       "player_api_id": 25199,
+       "player_name": "Yves Makaba-Makalamby",
+       "player_fifa_api_id": 152552,
+       "birthday": "1986-01-31 00:00:00",
+       "height": 198,
+       "weight": 212
+      }
+     ],
+     "team": [
+      {
+       "id": 39387,
+       "team_api_id": 8596,
+       "team_fifa_api_id": 79,
+       "team_long_name": "Falkirk",
+       "team_short_name": "FAL"
+      },
+      {
+       "id": 39392,
+       "team_api_id": 10251,
+       "team_fifa_api_id": 81,
+       "team_long_name": "Hibernian",
+       "team_short_name": "HIB"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\"` versus `\"team\".\"team_long_name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"league\".\"name\" LIKE '%Scot%Premier%'` versus `\"league\".\"name\" = 'Scotland Premier League'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 161,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 133,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 149,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"team\".\"team_long_name\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"league\" AS \"league\" CROSS JOIN \"team\" AS \"team\" WHERE (((\"league\".\"name\" LIKE '%Scot%Premier%' AND \"match\".\"season\" = '2009/2010') AND \"match\".\"away_team_goal\" > \"match\".\"home_team_go",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 135,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 7.2
+ }
+}

@@ -1,0 +1,368 @@
+{
+ "candidates": [
+  "SELECT AVG(s.height_cm) AS avg_height_cm FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id AND hp.power_id NOT IN (SELECT hp2.power_id FROM hero_power hp2 JOIN superhero s2 ON hp2.hero_id = s2.id JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'DC Comics'));",
+  "SELECT AVG(s.height_cm) AS average_height_cm FROM superhero AS s JOIN publisher AS p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm IS NOT NULL AND s.height_cm > 0 AND EXISTS (SELECT 1 FROM hero_power AS hp WHERE hp.hero_id = s.id AND hp.power_id IS NOT NULL AND hp.power_id NOT IN (SELECT hp2.power_id FROM hero_power AS hp2 JOIN superhero AS s2 ON hp2.hero_id = s2.id JOIN publisher AS p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'DC Comics' AND hp2.power_id IS NOT NULL));",
+  "WITH dc_powers AS (SELECT DISTINCT hp.power_id AS power_id FROM hero_power hp JOIN superhero s ON s.id = hp.hero_id JOIN publisher p ON p.id = s.publisher_id WHERE p.publisher_name = 'DC Comics' AND hp.power_id IS NOT NULL), marvel_heroes AS (SELECT s.id AS id, s.height_cm AS height_cm FROM superhero s JOIN publisher p ON p.id = s.publisher_id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm IS NOT NULL AND s.height_cm > 0) SELECT AVG(m.height_cm) AS average_height_cm FROM marvel_heroes m WHERE EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = m.id AND hp.power_id NOT IN (SELECT power_id FROM dc_powers))",
+  "SELECT AVG(s.height_cm) AS avg_height_cm FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm IS NOT NULL AND s.height_cm > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id AND hp.power_id IS NOT NULL AND hp.power_id NOT IN (SELECT hp2.power_id FROM hero_power hp2 JOIN superhero s2 ON hp2.hero_id = s2.id JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'DC Comics' AND hp2.power_id IS NOT NULL));",
+  "WITH dc_powers AS (SELECT DISTINCT hp.power_id FROM hero_power hp JOIN superhero s ON s.id = hp.hero_id JOIN publisher p ON p.id = s.publisher_id WHERE p.publisher_name = 'DC Comics'), marvel_heroes AS (SELECT s.id, s.height_cm FROM superhero s JOIN publisher p ON p.id = s.publisher_id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm IS NOT NULL AND s.height_cm > 0) SELECT AVG(m.height_cm) AS average_height_cm FROM marvel_heroes m WHERE EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = m.id AND hp.power_id NOT IN (SELECT power_id FROM dc_powers WHERE power_id IS NOT NULL));"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT AVG(s.height_cm) AS avg_height_cm FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id AND hp.power_id NOT IN (SELECT hp2.power_id FROM hero_power hp2 JOIN superhero s2 ON hp2.hero_id = s2.id JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'DC Comics'));",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT AVG(s.height_cm) AS avg_height_cm FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id AND hp.power_id NOT IN (SELECT hp2.power_id FROM hero_power hp2 JOIN superhero s2 ON hp2.hero_id = s2.id JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'DC Comics'));",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE (\"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND NOT \"hero_power_2\".\"power_id\" IS NULL)) AND NOT \"hero_power\".\"power_id\" IS NULL)) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"height_cm\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 6661,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"hero_power\".\"power_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 86,
+    "cur": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics'))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE (\"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics')) AND NOT \"hero_power\".\"power_id\" IS NULL)) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": {
+     "hero_power": [
+      {
+       "hero_id": 14,
+       "power_id": null
+      }
+     ],
+     "publisher": [
+      {
+       "id": 15,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 14,
+       "publisher_id": 15,
+       "height_cm": 1
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in/in: only one version has `NOT \"hero_power_2\".\"power_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1069,
+    "cur": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE (\"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics')) AND NOT \"hero_power\".\"power_id\" IS NULL)) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE (\"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND NOT \"hero_power_2\".\"power_id\" IS NULL)) AND NOT \"hero_power\".\"power_id\" IS NULL)) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": {
+     "hero_power": [
+      {
+       "hero_id": 18,
+       "power_id": null
+      },
+      {
+       "hero_id": 19,
+       "power_id": 16
+      }
+     ],
+     "publisher": [
+      {
+       "id": 20,
+       "publisher_name": "DC Comics"
+      },
+      {
+       "id": 21,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 18,
+       "publisher_id": 20,
+       "height_cm": 0
+      },
+      {
+       "id": 19,
+       "publisher_id": 21,
+       "height_cm": 2
+      }
+     ],
+     "superpower": [
+      {
+       "id": 16
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE (\"hero_power\".\"hero_id\" = \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 8833,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE (\"hero_power\".\"hero_id\" = \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 97,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE (\"hero_power\".\"hero_id\" = \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 92,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 27.3
+ },
+ "pair": {
+  "sql": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND NOT \"superhero\".\"height_cm\" IS NULL) AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IS NULL AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND NOT \"hero_power_2\".\"power_id\" IS NULL))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"super",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 107,
+    "cur": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics'))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND NOT \"superhero\".\"height_cm\" IS NULL) AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IS NULL AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND NOT \"hero_power_2\".\"power_id\" IS NULL))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": {
+     "hero_power": [
+      {
+       "hero_id": 14,
+       "power_id": null
+      }
+     ],
+     "publisher": [
+      {
+       "id": 15,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 14,
+       "publisher_id": 15,
+       "height_cm": 1
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND NOT \"superhero\".\"height_cm\" IS NULL) AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_po",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 118,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND NOT \"superhero\".\"height_cm\" IS NULL) AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_po",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 113,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 6.7
+ },
+ "no_witness": {
+  "sql": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND NOT \"hero_power_2\".\"power_id\" IS NULL))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"height_cm\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics'))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics'))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\") AND NOT \"superhero\".\"height_cm\" IS NULL",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"hero_power\".\"power_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics'))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE (\"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics')) AND NOT \"hero_power\".\"power_id\" IS NULL)) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in/in: only one version has `NOT \"hero_power_2\".\"power_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics'))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND NOT \"hero_power_2\".\"power_id\" IS NULL))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"super",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND NOT \"hero_power_2\".\"power_id\" IS NULL))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND NOT \"superhero\".\"height_cm\" IS NULL) AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND NOT \"hero_power\".\"power_id\" IS NULL AND NOT \"hero_power\".\"power_id\" IN (SELECT \"hero_power_2\".\"power_id\" AS \"power_id\" FROM \"hero_power\" AS \"hero_power_2\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_power_2\".\"hero_id\" = \"superhero_2\".\"id\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND NOT \"hero_power_2\".\"power_id\" IS NULL))) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 15.5
+ },
+ "no_smt": {
+  "sql": "SELECT AVG(s.height_cm) AS avg_height_cm FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Marvel Comics' AND s.height_cm > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id AND hp.power_id NOT IN (SELECT hp2.power_id FROM hero_power hp2 JOIN superhero s2 ON hp2.hero_id = s2.id JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'DC Comics'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"height_cm\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 31,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"hero_power\".\"power_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in/in: only one version has `NOT \"hero_power_2\".\"power_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"super",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"super",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 44,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(\"superhero\".\"height_cm\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Marvel Comics' AND \"superhero\".\"height_cm\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"super",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 40,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ }
+}

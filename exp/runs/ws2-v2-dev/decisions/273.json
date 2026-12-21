@@ -1,0 +1,90 @@
+{
+ "candidates": [
+  "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON d.driverId = r.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON d.driverId = r.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_confirm": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_site": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_d0": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_regression": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'Peter' AND r.position = 1) AS peter_winners, (SELECT COUNT(DISTINCT r.driverId) FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE d.forename = 'John' AND r.position = 1) AS john_winners",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

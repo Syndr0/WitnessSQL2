@@ -1,0 +1,55 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes AS pa WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium') AND pa.date = (SELECT MAX(pa2.date) FROM Player_Attributes AS pa2 WHERE pa2.player_api_id = pa.player_api_id AND date(pa2.date) <= '2015-01-01');",
+  "WITH latest AS (SELECT player_api_id, MAX(date) AS d FROM Player_Attributes WHERE date(date) <= '2015-01-01' GROUP BY player_api_id) SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.d WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium');",
+  "SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium') AND pa.date = (SELECT MAX(pa2.date) FROM Player_Attributes pa2 WHERE pa2.player_api_id = pa.player_api_id AND pa2.date <= '2015-01-01 00:00:00')",
+  "WITH latest AS (SELECT player_api_id, MAX(date) AS d FROM Player_Attributes WHERE date(date) <= '2015-01-01' GROUP BY player_api_id) SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.d WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium');",
+  "SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa WHERE pa.date = (SELECT MAX(p2.date) FROM Player_Attributes p2 WHERE p2.player_api_id = pa.player_api_id AND date(p2.date) <= '2015-01-01') AND pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium')"
+ ],
+ "clusters": [
+  [
+   1,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "WITH latest AS (SELECT player_api_id, MAX(date) AS d FROM Player_Attributes WHERE date(date) <= '2015-01-01' GROUP BY player_api_id) SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.d WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium');",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "WITH latest AS (SELECT player_api_id, MAX(date) AS d FROM Player_Attributes WHERE date(date) <= '2015-01-01' GROUP BY player_api_id) SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.d WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium');",
+  "index": 1
+ },
+ "dr": {
+  "sql": "WITH latest AS (SELECT player_api_id, MAX(date) AS d FROM Player_Attributes WHERE date(date) <= '2015-01-01' GROUP BY player_api_id) SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.d WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "WITH latest AS (SELECT player_api_id, MAX(date) AS d FROM Player_Attributes WHERE date(date) <= '2015-01-01' GROUP BY player_api_id) SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.d WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "WITH latest AS (SELECT player_api_id, MAX(date) AS d FROM Player_Attributes WHERE date(date) <= '2015-01-01' GROUP BY player_api_id) SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.d WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "WITH latest AS (SELECT player_api_id, MAX(date) AS d FROM Player_Attributes WHERE date(date) <= '2015-01-01' GROUP BY player_api_id) SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.d WHERE pa.preferred_foot = 'left' AND pa.attacking_work_rate IN ('low', 'medium');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

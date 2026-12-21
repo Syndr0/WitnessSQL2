@@ -1,0 +1,146 @@
+{
+ "candidates": [
+  "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS humanities_social_sciences_members, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS other_members FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS members_in_humanities_and_social_sciences, SUM(CASE WHEN mj.college IS NULL OR mj.college <> 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS members_not_in_humanities_and_social_sciences FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS members_in_humanities_and_social_sciences, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS members_not_in_humanities_and_social_sciences FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id;",
+  "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS in_humanities_and_social_sciences, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS not_in_humanities_and_social_sciences FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS humanities_social_sciences_members, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS other_members FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS humanities_social_sciences_members, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS other_members FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS humanities_social_sciences_members, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS other_members FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS humanities_social_sciences_members, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS other_members FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END)` versus `SUM(CASE WHEN \"major\".\"college\" IS NULL OR \"major\".\"college\" <> 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 285,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END), SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) FROM \"member\" AS \"member\" LEFT JOIN \"major\" AS \"major\" ON \"major\".\"major_id\" = \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 300,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.6
+ },
+ "pair": {
+  "sql": "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS humanities_social_sciences_members, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS other_members FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END), SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) FROM \"member\" AS \"member\" LEFT JOIN \"major\" AS \"major\" ON \"major\".\"major_id\" = \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 287,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_witness": {
+  "sql": "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS humanities_social_sciences_members, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS other_members FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END)` versus `SUM(CASE WHEN \"major\".\"college\" IS NULL OR \"major\".\"college\" <> 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END), SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) FROM \"member\" AS \"member\" LEFT JOIN \"major\" AS \"major\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\"",
+    "new": "SELECT SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END), SUM(CASE WHEN \"major\".\"college\" IS NULL OR \"major\".\"college\" <> 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) FROM \"member\" AS \"member\" LEFT JOIN \"major\" AS \"major\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END), SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) FROM \"member\" AS \"member\" LEFT JOIN \"major\" AS \"major\" ON \"major\".\"major_id\" = \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END), SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) FROM \"member\" AS \"member\" LEFT JOIN \"major\" AS \"major\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\"",
+    "new": "SELECT SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END), SUM(CASE WHEN \"major\".\"college\" IS NULL OR \"major\".\"college\" <> 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) FROM \"member\" AS \"member\" LEFT JOIN \"major\" AS \"major\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 2.0
+ },
+ "no_smt": {
+  "sql": "SELECT SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END) AS humanities_social_sciences_members, SUM(CASE WHEN mj.college = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) AS other_members FROM member m LEFT JOIN major mj ON m.link_to_major = mj.major_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END)` versus `SUM(CASE WHEN \"major\".\"college\" IS NULL OR \"major\".\"college\" <> 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 1 ELSE 0 END), SUM(CASE WHEN \"major\".\"college\" = 'College of Humanities and Social Sciences' THEN 0 ELSE 1 END) FROM \"member\" AS \"member\" LEFT JOIN \"major\" AS \"major\" ON \"major\".\"major_id\" = \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

@@ -1,0 +1,326 @@
+{
+ "candidates": [
+  "WITH college_name AS (SELECT college FROM major WHERE department = 'Electrical and Computer Engineering Department' LIMIT 1), depts AS (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM college_name)) SELECT d.department AS department, COALESCE(SUM(i.amount), 0) AS total_dues FROM depts d LEFT JOIN major m ON m.department = d.department LEFT JOIN member mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY d.department",
+  "SELECT m.department AS department, COALESCE(SUM(i.amount), 0) AS total_dues FROM major m LEFT JOIN member mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' WHERE m.college = (SELECT m2.college FROM major m2 WHERE m2.department LIKE '%Electrical and Computer Engineering%' LIMIT 1) GROUP BY m.department",
+  "WITH ece_college AS (SELECT college FROM major WHERE department LIKE '%Electrical and Computer Engineering%' LIMIT 1), college_depts AS (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM ece_college)) SELECT cd.department AS department, COALESCE(SUM(i.amount), 0.0) AS total_dues FROM college_depts cd LEFT JOIN major mj ON mj.department = cd.department LEFT JOIN member mb ON mb.link_to_major = mj.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY cd.department;",
+  "SELECT d.department, COALESCE(SUM(i.amount), 0) AS total_dues FROM (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM major WHERE department LIKE '%Electrical and Computer Engineering%' LIMIT 1)) d LEFT JOIN major mj ON mj.department = d.department LEFT JOIN member mb ON mb.link_to_major = mj.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY d.department",
+  "SELECT d.department, COALESCE((SELECT SUM(i.amount) FROM income i JOIN member mm ON i.link_to_member = mm.member_id JOIN major mj ON mm.link_to_major = mj.major_id WHERE mj.department = d.department AND i.source = 'Dues' AND mm.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mm.member_id)), 0) AS total_dues FROM (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM major WHERE department LIKE '%Electrical and Computer Engineering%' LIMIT 1)) d;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH college_name AS (SELECT college FROM major WHERE department = 'Electrical and Computer Engineering Department' LIMIT 1), depts AS (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM college_name)) SELECT d.department AS department, COALESCE(SUM(i.amount), 0) AS total_dues FROM depts d LEFT JOIN major m ON m.department = d.department LEFT JOIN member mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY d.department",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH college_name AS (SELECT college FROM major WHERE department = 'Electrical and Computer Engineering Department' LIMIT 1), depts AS (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM college_name)) SELECT d.department AS department, COALESCE(SUM(i.amount), 0) AS total_dues FROM depts d LEFT JOIN major m ON m.department = d.department LEFT JOIN member mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY d.department",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH college_name AS (SELECT college FROM major WHERE department = 'Electrical and Computer Engineering Department' LIMIT 1), depts AS (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM college_name)) SELECT d.department AS department, COALESCE(SUM(i.amount), 0) AS total_dues FROM depts d LEFT JOIN major m ON m.department = d.department LEFT JOIN member mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY d.department",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1716,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"major\".\"department\" = 'Electrical and Computer Engineering Department'` versus `\"major\".\"department\" LIKE '%Electrical and Computer Engineering%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3394,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COALESCE(SUM(\"income\".\"amount\"), 0)` versus `COALESCE(SUM(\"income\".\"amount\"), 0.0)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3089,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3210,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3239,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1145,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 15.9
+ },
+ "pair": {
+  "sql": "WITH college_name AS (SELECT college FROM major WHERE department = 'Electrical and Computer Engineering Department' LIMIT 1), depts AS (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM college_name)) SELECT d.department AS department, COALESCE(SUM(i.amount), 0) AS total_dues FROM depts d LEFT JOIN major m ON m.department = d.department LEFT JOIN member mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY d.department",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1660,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3195,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3291,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1205,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 9.4
+ },
+ "no_witness": {
+  "sql": "WITH college_name AS (SELECT college FROM major WHERE department = 'Electrical and Computer Engineering Department' LIMIT 1), depts AS (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM college_name)) SELECT d.department AS department, COALESCE(SUM(i.amount), 0) AS total_dues FROM depts d LEFT JOIN major m ON m.department = d.department LEFT JOIN member mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY d.department",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "new": "SELECT \"major\".\"department\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM \"major\" AS \"major\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' WHERE \"major\".\"college\" = (SELECT \"major_2\".\"college\" AS \"college\" FROM \"major\" AS \"major_2\" WHERE \"major_2\".\"department\" LIKE '%Electrical and Computer Engineering%' LIMIT 1) GROUP BY \"major\".\"department\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"major\".\"department\" = 'Electrical and Computer Engineering Department'` versus `\"major\".\"department\" LIKE '%Electrical and Computer Engineering%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" LIKE '%Electrical and Computer Engineering%' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COALESCE(SUM(\"income\".\"amount\"), 0)` versus `COALESCE(SUM(\"income\".\"amount\"), 0.0)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0.0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" LIKE '%Electrical and Computer Engineering%' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0.0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "new": "SELECT \"d1\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"major_2\".\"college\" AS \"college\" FROM \"major\" AS \"major_2\" WHERE \"major_2\".\"department\" LIKE '%Electrical and Computer Engineering%' LIMIT 1)) AS \"d1\" LEFT JOIN \"major\" AS \"major\" ON \"d1\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"d1\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"college\" FROM \"cte1\" AS \"cte1\")) SELECT \"cte2\".\"c1\", COALESCE(SUM(\"income\".\"amount\"), 0) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"major\" AS \"major\" ON \"cte2\".\"c1\" = \"major\".\"department\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" AND \"member\".\"position\" = 'Member' AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\") LEFT JOIN \"income\" AS \"income\" ON \"income\".\"link_to_member\" = \"member\".\"member_id\" AND \"income\".\"source\" = 'Dues' GROUP BY \"cte2\".\"c1\"",
+    "new": "SELECT \"d1\".\"c1\", COALESCE((SELECT SUM(\"income\".\"amount\") AS \"_col_0\" FROM \"income\" AS \"income\" CROSS JOIN \"member\" AS \"member\" CROSS JOIN \"major\" AS \"major\" WHERE ((((\"d1\".\"c1\" = \"major\".\"department\" AND \"income\".\"source\" = 'Dues') AND \"member\".\"position\" = 'Member') AND EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_member\" = \"member\".\"member_id\")) AND \"income\".\"link_to_member\" = \"member\".\"member_id\") AND \"major\".\"major_id\" = \"member\".\"link_to_major\"), 0) FROM (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"major_2\".\"college\" AS \"college\" FROM \"major\" AS \"major_2\" WHERE \"major_2\".\"department\" LIKE '%Electrical and Computer Engineering%' LIMIT 1)) AS \"d1\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 21.6
+ },
+ "no_smt": {
+  "sql": "WITH college_name AS (SELECT college FROM major WHERE department = 'Electrical and Computer Engineering Department' LIMIT 1), depts AS (SELECT DISTINCT department FROM major WHERE college = (SELECT college FROM college_name)) SELECT d.department AS department, COALESCE(SUM(i.amount), 0) AS total_dues FROM depts d LEFT JOIN major m ON m.department = d.department LEFT JOIN member mb ON mb.link_to_major = m.major_id AND mb.position = 'Member' AND EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_member = mb.member_id) LEFT JOIN income i ON i.link_to_member = mb.member_id AND i.source = 'Dues' GROUP BY d.department",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"major\".\"department\" = 'Electrical and Computer Engineering Department'` versus `\"major\".\"department\" LIKE '%Electrical and Computer Engineering%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COALESCE(SUM(\"income\".\"amount\"), 0)` versus `COALESCE(SUM(\"income\".\"amount\"), 0.0)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 48,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"college\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"department\" = 'Electrical and Computer Engineering Department' LIMIT 1), \"cte2\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = (SELECT \"cte1\".\"c1\" AS \"c",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ }
+}

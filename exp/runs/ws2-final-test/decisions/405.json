@@ -1,0 +1,556 @@
+{
+ "candidates": [
+  "SELECT AVG(1.0 * (1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER))) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE l.\"U-PRO\" IN ('3+', '4+') OR (l.\"U-PRO\" GLOB '[0-9]*' AND CAST(l.\"U-PRO\" AS INTEGER) >= 300))",
+  "SELECT AVG(1999.0 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE l.\"U-PRO\" IN ('3+', '4+') OR (l.\"U-PRO\" GLOB '[0-9]*' AND CAST(l.\"U-PRO\" AS INTEGER) >= 300));",
+  "SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age_1999 FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE l.\"U-PRO\" IN ('3+', '4+', '+++', '++++') OR (l.\"U-PRO\" GLOB '[0-9]*' AND CAST(l.\"U-PRO\" AS REAL) >= 300))",
+  "SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE TRIM(l.\"U-PRO\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(l.\"U-PRO\") GLOB '[0-9]*' AND CAST(TRIM(l.\"U-PRO\") AS INTEGER) >= 300));",
+  "SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE l.\"U-PRO\" IN ('3+', '4+') OR (l.\"U-PRO\" GLOB '[0-9]*' AND CAST(l.\"U-PRO\" AS INTEGER) >= 300));"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   4
+  ],
+  [
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT AVG(1.0 * (1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER))) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE l.\"U-PRO\" IN ('3+', '4+') OR (l.\"U-PRO\" GLOB '[0-9]*' AND CAST(l.\"U-PRO\" AS INTEGER) >= 300))",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE TRIM(l.\"U-PRO\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(l.\"U-PRO\") GLOB '[0-9]*' AND CAST(TRIM(l.\"U-PRO\") AS INTEGER) >= 300));",
+  "index": 3
+ },
+ "dr": {
+  "sql": "SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE TRIM(l.\"U-PRO\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(l.\"U-PRO\") GLOB '[0-9]*' AND CAST(TRIM(l.\"U-PRO\") AS INTEGER) >= 300));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300)` versus `\"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"labor",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 17,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"laboratory\".\"u-pro\" AS INTEGER) >= 300))",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 1185720,
+       "Date": "1983-01-06",
+       "GOT": 27,
+       "GPT": 28,
+       "LDH": 175,
+       "ALP": 76,
+       "TP": 7.0,
+       "ALB": 4.0,
+       "UA": 4.4,
+       "UN": 14,
+       "CRE": 0.9,
+       "T-BIL": 0.5,
+       "T-CHO": 233,
+       "TG": 47,
+       "CPK": null,
+       "GLU": null,
+       "WBC": 6.4,
+       "RBC": 4.7,
+       "HGB": 13.5,
+       "HCT": 42.3,
+       "PLT": 215,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "3",
+       "IGG": null,
+       "IGA": null,
+       "IGM": null,
+       "CRP": "-",
+       "RA": "-",
+       "RF": null,
+       "C3": null,
+       "C4": null,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 1185720,
+       "SEX": "F",
+       "Birthday": "1953-10-12",
+       "Description": "1996-12-03",
+       "First Date": "1978-05-01",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))` versus `AVG(1.0 * (1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 31,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))` versus `AVG(1999.0 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300)` versus `\"laboratory\".\"u-pro\" IN ('3+', '4+', '+++', '++++') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' ",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 45,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 31,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.8
+ },
+ "pair": {
+  "sql": "SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE TRIM(l.\"U-PRO\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(l.\"U-PRO\") GLOB '[0-9]*' AND CAST(TRIM(l.\"U-PRO\") AS INTEGER) >= 300));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 32,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1.0 * (1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"laboratory\".\"u-pro\" AS INTEGER) >= 300))",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 1185720,
+       "Date": "1981-03-23",
+       "GOT": 16,
+       "GPT": 13,
+       "LDH": 166,
+       "ALP": 70,
+       "TP": 5.9,
+       "ALB": 3.1,
+       "UA": 5.2,
+       "UN": 20,
+       "CRE": 0.9,
+       "T-BIL": 0.4,
+       "T-CHO": 376,
+       "TG": 139,
+       "CPK": null,
+       "GLU": null,
+       "WBC": null,
+       "RBC": null,
+       "HGB": null,
+       "HCT": null,
+       "PLT": null,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "4",
+       "IGG": null,
+       "IGA": null,
+       "IGM": null,
+       "CRP": "-",
+       "RA": null,
+       "RF": null,
+       "C3": null,
+       "C4": null,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 1185720,
+       "SEX": "F",
+       "Birthday": "1953-10-12",
+       "Description": "1996-12-03",
+       "First Date": "1978-05-01",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 39,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 34,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 31,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.4
+ },
+ "no_witness": {
+  "sql": "SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE TRIM(l.\"U-PRO\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(l.\"U-PRO\") GLOB '[0-9]*' AND CAST(TRIM(l.\"U-PRO\") AS INTEGER) >= 300));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300)` versus `\"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"labor",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"laboratory\".\"u-pro\" AS INTEGER) >= 300))",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))` versus `AVG(1.0 * (1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1.0 * (1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1.0 * (1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"laboratory\".\"u-pro\" AS INTEGER) >= 300))",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))` versus `AVG(1999.0 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1999.0 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1999.0 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"laboratory\".\"u-pro\" AS INTEGER) >= 300))",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300)` versus `\"laboratory\".\"u-pro\" IN ('3+', '4+', '+++', '++++') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' ",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"u-pro\" IN ('3+', '4+', '+++', '++++') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"laboratory\".\"u-pro\" AS REAL) >= 300))",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 19.8
+ },
+ "no_smt": {
+  "sql": "SELECT AVG(1999 - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS average_age FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l WHERE TRIM(l.\"U-PRO\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(l.\"U-PRO\") GLOB '[0-9]*' AND CAST(TRIM(l.\"U-PRO\") AS INTEGER) >= 300));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300)` versus `\"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"labor",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 18,
+    "cur": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300))",
+    "new": "SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"u-pro\" IN ('3+', '4+') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' AND CAST(\"laboratory\".\"u-pro\" AS INTEGER) >= 300))",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 1185720,
+       "Date": "1983-01-06",
+       "GOT": 27,
+       "GPT": 28,
+       "LDH": 175,
+       "ALP": 76,
+       "TP": 7.0,
+       "ALB": 4.0,
+       "UA": 4.4,
+       "UN": 14,
+       "CRE": 0.9,
+       "T-BIL": 0.5,
+       "T-CHO": 233,
+       "TG": 47,
+       "CPK": null,
+       "GLU": null,
+       "WBC": 6.4,
+       "RBC": 4.7,
+       "HGB": 13.5,
+       "HCT": 42.3,
+       "PLT": 215,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "3",
+       "IGG": null,
+       "IGA": null,
+       "IGM": null,
+       "CRP": "-",
+       "RA": "-",
+       "RF": null,
+       "C3": null,
+       "C4": null,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 1185720,
+       "SEX": "F",
+       "Birthday": "1953-10-12",
+       "Description": "1996-12-03",
+       "First Date": "1978-05-01",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))` versus `AVG(1.0 * (1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))` versus `AVG(1999.0 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 45,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-pro\") GLOB '[0-9]*' AND CAST(TRIM(\"laboratory\".\"u-pro\") AS INTEGER) >= 300)` versus `\"laboratory\".\"u-pro\" IN ('3+', '4+', '+++', '++++') OR (\"laboratory\".\"u-pro\" GLOB '[0-9]*' ",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT AVG(1999 - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE TRIM(\"laboratory\".\"u-pro\") IN ('3', '4', '3+', '4+', '+++', '++++') OR (TRIM(\"laboratory\".\"u-",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.3
+ }
+}

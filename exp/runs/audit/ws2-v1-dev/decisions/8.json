@@ -1,0 +1,406 @@
+{
+ "candidates": [
+  "WITH s AS (SELECT AdmEmail1, AdmEmail2, AdmEmail3 FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND DOCType LIKE '%Unified%' AND SOCType = 'Intermediate/Middle Schools (Public)' AND OpenDate BETWEEN '2009-01-01' AND '2010-12-31'), e AS (SELECT AdmEmail1 AS email FROM s UNION ALL SELECT AdmEmail2 FROM s UNION ALL SELECT AdmEmail3 FROM s) SELECT DISTINCT email FROM e WHERE email IS NOT NULL AND TRIM(email) <> ''",
+  "WITH filtered AS (SELECT AdmEmail1, AdmEmail2, AdmEmail3 FROM schools WHERE (City = 'San Bernardino' OR County = 'San Bernardino') AND SOCType = 'Intermediate/Middle Schools (Public)' AND DOCType = 'Unified School District' AND OpenDate BETWEEN '2009-01-01' AND '2010-12-31') SELECT DISTINCT email FROM (SELECT AdmEmail1 AS email FROM filtered UNION ALL SELECT AdmEmail2 FROM filtered UNION ALL SELECT AdmEmail3 FROM filtered) WHERE email IS NOT NULL AND TRIM(email) <> ''",
+  "SELECT AdmEmail1 AS email FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND SOCType = 'Intermediate/Middle Schools (Public)' AND DOCType = 'Unified School District' AND strftime('%Y', OpenDate) IN ('2009', '2010') AND AdmEmail1 IS NOT NULL UNION SELECT AdmEmail2 AS email FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND SOCType = 'Intermediate/Middle Schools (Public)' AND DOCType = 'Unified School District' AND strftime('%Y', OpenDate) IN ('2009', '2010') AND AdmEmail2 IS NOT NULL UNION SELECT AdmEmail3 AS email FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND SOCType = 'Intermediate/Middle Schools (Public)' AND DOCType = 'Unified School District' AND strftime('%Y', OpenDate) IN ('2009', '2010') AND AdmEmail3 IS NOT NULL",
+  "WITH target AS (SELECT * FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND DOCType LIKE '%Unified%' AND SOCType LIKE '%Public%' AND (SOCType LIKE '%Intermediate%' OR SOCType LIKE '%Middle%') AND strftime('%Y', OpenDate) IN ('2009', '2010')) SELECT DISTINCT email FROM (SELECT AdmEmail1 AS email FROM target UNION ALL SELECT AdmEmail2 FROM target UNION ALL SELECT AdmEmail3 FROM target) WHERE email IS NOT NULL AND TRIM(email) <> '';",
+  "SELECT AdmEmail1 AS email FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND SOCType = 'Intermediate/Middle Schools (Public)' AND DOCType = 'Unified School District' AND strftime('%Y', OpenDate) IN ('2009', '2010') AND AdmEmail1 IS NOT NULL AND AdmEmail1 <> '' UNION SELECT AdmEmail2 AS email FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND SOCType = 'Intermediate/Middle Schools (Public)' AND DOCType = 'Unified School District' AND strftime('%Y', OpenDate) IN ('2009', '2010') AND AdmEmail2 IS NOT NULL AND AdmEmail2 <> '' UNION SELECT AdmEmail3 AS email FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND SOCType = 'Intermediate/Middle Schools (Public)' AND DOCType = 'Unified School District' AND strftime('%Y', OpenDate) IN ('2009', '2010') AND AdmEmail3 IS NOT NULL AND AdmEmail3 <> ''"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "WITH s AS (SELECT AdmEmail1, AdmEmail2, AdmEmail3 FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND DOCType LIKE '%Unified%' AND SOCType = 'Intermediate/Middle Schools (Public)' AND OpenDate BETWEEN '2009-01-01' AND '2010-12-31'), e AS (SELECT AdmEmail1 AS email FROM s UNION ALL SELECT AdmEmail2 FROM s UNION ALL SELECT AdmEmail3 FROM s) SELECT DISTINCT email FROM e WHERE email IS NOT NULL AND TRIM(email) <> ''",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH s AS (SELECT AdmEmail1, AdmEmail2, AdmEmail3 FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND DOCType LIKE '%Unified%' AND SOCType = 'Intermediate/Middle Schools (Public)' AND OpenDate BETWEEN '2009-01-01' AND '2010-12-31'), e AS (SELECT AdmEmail1 AS email FROM s UNION ALL SELECT AdmEmail2 FROM s UNION ALL SELECT AdmEmail3 FROM s) SELECT DISTINCT email FROM e WHERE email IS NOT NULL AND TRIM(email) <> ''",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"city\" = 'San Bernardino' OR \"schools\".\"county\" = 'San Bernardino') AND \"schools\".\"soctype\" = 'Intermediate/Middle Schools (Public)' AND \"schools\".\"doctype\" = 'Unified School District' AND \"schools\".\"opendate\" BETWEEN '2009-01-01' AND '2010-12-31') SELECT DISTINCT \"d1\".\"c1\" FROM (SELECT \"cte1\".\"c1\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE NOT \"d1\".\"c1\" IS NULL AND '' <> TRIM(\"d1\".\"c1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 533
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12930
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 493
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 25
+   }
+  ],
+  "calls": 1,
+  "seconds": 14.0
+ },
+ "dr_sc": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"city\" = 'San Bernardino' OR \"schools\".\"county\" = 'San Bernardino') AND \"schools\".\"soctype\" = 'Intermediate/Middle Schools (Public)' AND \"schools\".\"doctype\" = 'Unified School District' AND \"schools\".\"opendate\" BETWEEN '2009-01-01' AND '2010-12-31') SELECT DISTINCT \"d1\".\"c1\" FROM (SELECT \"cte1\".\"c1\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE NOT \"d1\".\"c1\" IS NULL AND '' <> TRIM(\"d1\".\"c1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 544
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12903
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 490
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 24
+   }
+  ],
+  "calls": 1,
+  "seconds": 14.0
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"city\" = 'San Bernardino' OR \"schools\".\"county\" = 'San Bernardino') AND \"schools\".\"soctype\" = 'Intermediate/Middle Schools (Public)' AND \"schools\".\"doctype\" = 'Unified School District' AND \"schools\".\"opendate\" BETWEEN '2009-01-01' AND '2010-12-31') SELECT DISTINCT \"d1\".\"c1\" FROM (SELECT \"cte1\".\"c1\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE NOT \"d1\".\"c1\" IS NULL AND '' <> TRIM(\"d1\".\"c1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 571
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12882
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 561
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 26
+   }
+  ],
+  "calls": 1,
+  "seconds": 14.1
+ },
+ "no_site": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"city\" = 'San Bernardino' OR \"schools\".\"county\" = 'San Bernardino') AND \"schools\".\"soctype\" = 'Intermediate/Middle Schools (Public)' AND \"schools\".\"doctype\" = 'Unified School District' AND \"schools\".\"opendate\" BETWEEN '2009-01-01' AND '2010-12-31') SELECT DISTINCT \"d1\".\"c1\" FROM (SELECT \"cte1\".\"c1\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE NOT \"d1\".\"c1\" IS NULL AND '' <> TRIM(\"d1\".\"c1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 564
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12962
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 764
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 28
+   }
+  ],
+  "calls": 1,
+  "seconds": 14.4
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"ncesdist\" AS \"c2\", \"schools\".\"ncesschool\" AS \"c3\", \"schools\".\"statustype\" AS \"c4\", \"schools\".\"county\" AS \"c5\", \"schools\".\"district\" AS \"c6\", \"schools\".\"school\" AS \"c7\", \"schools\".\"street\" AS \"c8\", \"schools\".\"streetabr\" AS \"c9\", \"schools\".\"city\" AS \"c10\", \"schools\".\"zip\" AS \"c11\", \"schools\".\"state\" AS \"c12\", \"schools\".\"mailstreet\" AS \"c13\", \"schools\".\"mailstrabr\" AS \"c14\", \"schools\".\"mailcity\" AS \"c15\", \"schools\".\"mailzip\" AS \"c16\", \"schools\".\"mailstate\" AS \"c17\", \"schools\".\"phone\" AS \"c18\", \"schools\".\"ext\" AS \"c19\", \"schools\".\"website\" AS \"c20\", \"schools\".\"opendate\" AS \"c21\", \"schools\".\"closeddate\" AS \"c22\", \"schools\".\"charter\" AS \"c23\", \"schools\".\"charternum\" AS \"c24\", \"schools\".\"fundingtype\" AS \"c25\", \"schools\".\"doc\" AS \"c26\", \"schools\".\"doctype\" AS \"c27\", \"schools\".\"soc\" AS \"c28\", \"schools\".\"soctype\" AS \"c29\", \"schools\".\"edopscode\" AS \"c30\", \"schools\".\"edopsname\" AS \"c31\", \"schools\".\"eilcode\" AS \"c32\", \"schools\".\"eilname\" AS \"c33\", \"schools\".\"gsoffered\" AS \"c34\", \"schools\".\"gsserved\" AS \"c35\", \"schools\".\"virtual\" AS \"c36\", \"schools\".\"magnet\" AS \"c37\", \"schools\".\"latitude\" AS \"c38\", \"schools\".\"longitude\" AS \"c39\", \"schools\".\"admfname1\" AS \"c40\", \"schools\".\"admlname1\" AS \"c41\", \"schools\".\"admemail1\" AS \"c42\", \"schools\".\"admfname2\" AS \"c43\", \"schools\".\"admlname2\" AS \"c44\", \"schools\".\"admemail2\" AS \"c45\", \"schools\".\"admfname3\" AS \"c46\", \"schools\".\"admlname3\" AS \"c47\", \"schools\".\"admemail3\" AS \"c48\", \"schools\".\"lastupdate\" AS \"c49\" FROM \"schools\" AS \"schools\" WHERE ((((\"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino') AND \"schools\".\"doctype\" LIKE '%Unified%') AND \"schools\".\"soctype\" LIKE '%Public%') AND \"schools\".\"soctype\" = 'Intermediate/Middle Schools (Public)') AND STRFTIME('%Y', \"schools\".\"opendate\") IN ('2009', '2010')) SELECT DISTINCT \"d1\".\"c1\" FROM (SELECT \"cte1\".\"c42\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c45\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c48\" AS \"c1\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE NOT \"d1\".\"c1\" IS NULL AND '' <> TRIM(\"d1\".\"c1\")",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"cdscode\" AS \"c1\", \"schools\".\"ncesdist\" AS \"c2\", \"schools\".\"ncesschool\" AS \"c3\", \"schools\".\"statustype\" AS \"c4\", \"schools\".\"county\" AS \"c5\", \"schools\".\"district\" AS \"c6\", \"schools\".\"school\" AS \"c7\", \"schools\".\"street\" AS \"c8\", \"schools\".\"streetabr\" AS \"c9\", \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query cte: `STRFTIME('%Y', \"schools\".\"opendate\") IN ('2009', '2010')` versus `\"schools\".\"opendate\" BETWEEN '2009-01-01' AND '2010-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"schools\".\"soctype\" LIKE '%Intermediate%' OR \"schools\".\"soctype\" LIKE '%Middle%'` versus `\"schools\".\"soctype\" = 'Intermediate/Middle Schools (Public)'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"schools\".\"doctype\" LIKE '%Unified%'` versus `\"schools\".\"doctype\" = 'Unified School District'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 21.7
+ },
+ "no_smt": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"city\" = 'San Bernardino' OR \"schools\".\"county\" = 'San Bernardino') AND \"schools\".\"soctype\" = 'Intermediate/Middle Schools (Public)' AND \"schools\".\"doctype\" = 'Unified School District' AND \"schools\".\"opendate\" BETWEEN '2009-01-01' AND '2010-12-31') SELECT DISTINCT \"d1\".\"c1\" FROM (SELECT \"cte1\".\"c1\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE NOT \"d1\".\"c1\" IS NULL AND '' <> TRIM(\"d1\".\"c1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 45
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 51
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 40
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 26
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ },
+ "no_d0": {
+  "sql": "WITH s AS (SELECT AdmEmail1, AdmEmail2, AdmEmail3 FROM schools WHERE City = 'San Bernardino' AND County = 'San Bernardino' AND DOCType LIKE '%Unified%' AND SOCType = 'Intermediate/Middle Schools (Public)' AND OpenDate BETWEEN '2009-01-01' AND '2010-12-31'), e AS (SELECT AdmEmail1 AS email FROM s UNION ALL SELECT AdmEmail2 FROM s UNION ALL SELECT AdmEmail3 FROM s) SELECT DISTINCT email FROM e WHERE email IS NOT NULL AND TRIM(email) <> ''",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 594
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13013
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 549
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 499
+   }
+  ],
+  "calls": 0,
+  "seconds": 14.8
+ },
+ "no_regression": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"city\" = 'San Bernardino' OR \"schools\".\"county\" = 'San Bernardino') AND \"schools\".\"soctype\" = 'Intermediate/Middle Schools (Public)' AND \"schools\".\"doctype\" = 'Unified School District' AND \"schools\".\"opendate\" BETWEEN '2009-01-01' AND '2010-12-31') SELECT DISTINCT \"d1\".\"c1\" FROM (SELECT \"cte1\".\"c1\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c2\" AS \"c1\" FROM \"cte1\" AS \"cte1\" UNION ALL SELECT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\") AS \"d1\" WHERE NOT \"d1\".\"c1\" IS NULL AND '' <> TRIM(\"d1\".\"c1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 545
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13061
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 816
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"admemail1\" AS \"c1\", \"schools\".\"admemail2\" AS \"c2\", \"schools\".\"admemail3\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE \"schools\".\"city\" = 'San Bernardino' AND \"schools\".\"county\" = 'San Bernardino' AND \"schools\".\"doctype\" LIKE '%Unified%' AND \"schools\".\"soctype\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 45
+   }
+  ],
+  "calls": 1,
+  "seconds": 14.6
+ }
+}

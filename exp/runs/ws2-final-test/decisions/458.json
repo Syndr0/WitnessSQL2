@@ -1,0 +1,254 @@
+{
+ "candidates": [
+  "SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' UNION ALL SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'M'",
+  "SELECT p.SEX AS sex, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.SEX IN ('F', 'M') AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID) GROUP BY p.SEX ORDER BY CASE p.SEX WHEN 'F' THEN 1 ELSE 2 END;",
+  "SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p INNER JOIN Laboratory AS l ON l.ID = p.ID WHERE p.SEX IN ('F', 'M') GROUP BY p.SEX ORDER BY p.SEX",
+  "SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l) AND p.SEX IN ('F', 'M') GROUP BY p.SEX ORDER BY p.SEX",
+  "SELECT p.SEX AS sex, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.ID IN (SELECT l.ID FROM Laboratory l) AND p.SEX IN ('F', 'M') GROUP BY p.SEX ORDER BY p.SEX ASC"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' UNION ALL SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'M'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' UNION ALL SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'M'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 34,
+    "cur": "SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'M' AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"",
+    "witness": {}
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4,
+    "cur": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') GROUP BY \"patient\".\"sex\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 213279,
+       "SEX": "F",
+       "Birthday": "1973-03-12",
+       "Description": "1991-08-13",
+       "First Date": "1980-01-03",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory\" AND \"laboratory\".\"id\" = \"patient\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 190,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"` versus `SELECT \"patient\".\"sex\", COUNT(DISTIN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 175,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")` versus `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 79,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"` versus `SELECT \"patient\".\"sex\", COUNT(DISTIN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 61,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 8.0
+ },
+ "pair": {
+  "sql": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 25,
+    "cur": "SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'M' AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"",
+    "witness": {}
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"` versus `SELECT \"patient\".\"sex\", COUNT(DISTIN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 182,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"` versus `SELECT \"patient\".\"sex\", COUNT(DISTIN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 78,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.3
+ },
+ "no_witness": {
+  "sql": "SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' UNION ALL SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'M'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'M' AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") GROUP BY \"patient\".\"sex\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'M' AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" IN ('F', 'M') AND \"laboratory\".\"id\" = \"patient\".\"id\" GROUP BY \"patient\".\"sex\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'M' AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\") AND \"patient\".\"sex\" IN ('F', 'M') GROUP BY \"patient\".\"sex\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 7.6
+ },
+ "no_smt": {
+  "sql": "SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' UNION ALL SELECT p.SEX AS SEX, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p INNER JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'M'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") AS \"patient_count\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE \"patient\".\"sex\" = 'F' AND \"laboratory\".\"id\" = \"patient\".\"id\" UNION ALL SELECT \"patient\".\"sex\" AS \"sex\", COUNT(DISTINCT \"patient\".\"id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

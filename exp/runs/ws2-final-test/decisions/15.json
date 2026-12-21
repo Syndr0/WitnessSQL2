@@ -1,0 +1,463 @@
+{
+ "candidates": [
+  "WITH sb AS (SELECT sc.sname AS school_name, s.Phone AS phone, sc.NumGE1500 AS ge1500 FROM satscores sc JOIN schools s ON s.CDSCode = sc.cds WHERE s.DOCType LIKE '%Statewide Benefit%') SELECT school_name, phone FROM sb WHERE ge1500 = (SELECT MAX(ge1500) FROM sb)",
+  "SELECT s.School, s.Phone FROM schools s JOIN satscores sat ON sat.cds = s.CDSCode WHERE s.FundingType = 'Statewide Benefit Charter' AND sat.NumGE1500 = (SELECT MAX(sat2.NumGE1500) FROM satscores sat2 JOIN schools s2 ON sat2.cds = s2.CDSCode WHERE s2.FundingType = 'Statewide Benefit Charter')",
+  "SELECT sc.School, sc.Phone FROM satscores s JOIN schools sc ON s.cds = sc.CDSCode WHERE sc.DOCType LIKE '%Statewide Benefit%' AND s.NumGE1500 = (SELECT MAX(s2.NumGE1500) FROM satscores s2 JOIN schools sc2 ON s2.cds = sc2.CDSCode WHERE sc2.DOCType LIKE '%Statewide Benefit%');",
+  "SELECT s.sname AS school_name, sc.Phone AS phone FROM satscores s JOIN schools sc ON s.cds = sc.CDSCode WHERE sc.DOCType LIKE '%Statewide Benefit%' AND s.NumGE1500 = (SELECT MAX(s2.NumGE1500) FROM satscores s2 JOIN schools sc2 ON s2.cds = sc2.CDSCode WHERE sc2.DOCType LIKE '%Statewide Benefit%')",
+  "SELECT s.School, s.Phone FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.DOCType LIKE '%Statewide Benefit%' AND t.NumGE1500 = (SELECT MAX(t2.NumGE1500) FROM satscores t2 JOIN schools s2 ON t2.cds = s2.CDSCode WHERE s2.DOCType LIKE '%Statewide Benefit%')"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "WITH sb AS (SELECT sc.sname AS school_name, s.Phone AS phone, sc.NumGE1500 AS ge1500 FROM satscores sc JOIN schools s ON s.CDSCode = sc.cds WHERE s.DOCType LIKE '%Statewide Benefit%') SELECT school_name, phone FROM sb WHERE ge1500 = (SELECT MAX(ge1500) FROM sb)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH sb AS (SELECT sc.sname AS school_name, s.Phone AS phone, sc.NumGE1500 AS ge1500 FROM satscores sc JOIN schools s ON s.CDSCode = sc.cds WHERE s.DOCType LIKE '%Statewide Benefit%') SELECT school_name, phone FROM sb WHERE ge1500 = (SELECT MAX(ge1500) FROM sb)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH sb AS (SELECT sc.sname AS school_name, s.Phone AS phone, sc.NumGE1500 AS ge1500 FROM satscores sc JOIN schools s ON s.CDSCode = sc.cds WHERE s.DOCType LIKE '%Statewide Benefit%') SELECT school_name, phone FROM sb WHERE ge1500 = (SELECT MAX(ge1500) FROM sb)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 236,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 233,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 252,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 17,
+    "cur": "WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"schools\".\"school\", \"schools\".\"phone\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"fundingtype\" = 'Statewide Benefit Charter' AND \"satscores\".\"numge1500\" = (SELECT MAX(\"satscores_2\".\"numge1500\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" JOIN \"schools\" AS \"schools_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"fundingtype\" = 'Statewide Benefit Charter')) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "37764710114694",
+       "rtype": "S",
+       "sname": "High Tech High North County",
+       "dname": "SBC - High Tech High",
+       "cname": "San Diego",
+       "enroll12": 129,
+       "NumTstTakr": 112,
+       "AvgScrRead": 516,
+       "AvgScrMath": 503,
+       "AvgScrWrite": 511,
+       "NumGE1500": 56
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "37764710114694",
+       "NCESDist": "0601322",
+       "NCESSchool": "12064",
+       "StatusType": "Active",
+       "County": "San Diego",
+       "District": "SBC - High Tech High",
+       "School": "High Tech High North County",
+       "Street": "1420 San Marcos Boulevard",
+       "StreetAbr": "1420 San Marcos Blvd.",
+       "City": "San Marcos",
+       "Zip": "92078-4017",
+       "State": "CA",
+       "MailStreet": "2861 Womble Road",
+       "MailStrAbr": "2861 Womble Rd.",
+       "MailCity": "San Diego",
+       "MailZip": "92106-6025",
+       "MailState": "CA",
+       "Phone": "(619) 243-5014",
+       "Ext": null,
+       "Website": "www.hightechhigh.org",
+       "OpenDate": "2007-09-10",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "0756",
+       "FundingType": "Directly funded",
+       "DOC": "03",
+       "DOCType": "Statewide Benefit Charter",
+       "SOC": "66",
+       "SOCType": "High Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": "9-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 33.131486,
+       "Longitude": -117.20153,
+       "AdmFName1": "Isaac",
+       "AdmLName1": "Jones",
+       "AdmEmail1": "ijones@hightechhigh.org",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2015-06-18"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.0
+ },
+ "pair": {
+  "sql": "WITH sb AS (SELECT sc.sname AS school_name, s.Phone AS phone, sc.NumGE1500 AS ge1500 FROM satscores sc JOIN schools s ON s.CDSCode = sc.cds WHERE s.DOCType LIKE '%Statewide Benefit%') SELECT school_name, phone FROM sb WHERE ge1500 = (SELECT MAX(ge1500) FROM sb)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 216,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 216,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 251,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 19,
+    "cur": "WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"schools\".\"school\", \"schools\".\"phone\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"fundingtype\" = 'Statewide Benefit Charter' AND \"satscores\".\"numge1500\" = (SELECT MAX(\"satscores_2\".\"numge1500\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" JOIN \"schools\" AS \"schools_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"fundingtype\" = 'Statewide Benefit Charter')) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "37764710114694",
+       "rtype": "S",
+       "sname": "High Tech High North County",
+       "dname": "SBC - High Tech High",
+       "cname": "San Diego",
+       "enroll12": 129,
+       "NumTstTakr": 112,
+       "AvgScrRead": 516,
+       "AvgScrMath": 503,
+       "AvgScrWrite": 511,
+       "NumGE1500": 56
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "37764710114694",
+       "NCESDist": "0601322",
+       "NCESSchool": "12064",
+       "StatusType": "Active",
+       "County": "San Diego",
+       "District": "SBC - High Tech High",
+       "School": "High Tech High North County",
+       "Street": "1420 San Marcos Boulevard",
+       "StreetAbr": "1420 San Marcos Blvd.",
+       "City": "San Marcos",
+       "Zip": "92078-4017",
+       "State": "CA",
+       "MailStreet": "2861 Womble Road",
+       "MailStrAbr": "2861 Womble Rd.",
+       "MailCity": "San Diego",
+       "MailZip": "92106-6025",
+       "MailState": "CA",
+       "Phone": "(619) 243-5014",
+       "Ext": null,
+       "Website": "www.hightechhigh.org",
+       "OpenDate": "2007-09-10",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "0756",
+       "FundingType": "Directly funded",
+       "DOC": "03",
+       "DOCType": "Statewide Benefit Charter",
+       "SOC": "66",
+       "SOCType": "High Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": "9-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 33.131486,
+       "Longitude": -117.20153,
+       "AdmFName1": "Isaac",
+       "AdmLName1": "Jones",
+       "AdmEmail1": "ijones@hightechhigh.org",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2015-06-18"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.7
+ },
+ "no_witness": {
+  "sql": "WITH sb AS (SELECT sc.sname AS school_name, s.Phone AS phone, sc.NumGE1500 AS ge1500 FROM satscores sc JOIN schools s ON s.CDSCode = sc.cds WHERE s.DOCType LIKE '%Statewide Benefit%') SELECT school_name, phone FROM sb WHERE ge1500 = (SELECT MAX(ge1500) FROM sb)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"schools\".\"school\", \"schools\".\"phone\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"numge1500\" = (SELECT MAX(\"satscores_2\".\"numge1500\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" JOIN \"schools\" AS \"schools_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"doctype\" LIKE '%Statewide Benefit%')) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"satscores\".\"sname\", \"schools\".\"phone\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"numge1500\" = (SELECT MAX(\"satscores_2\".\"numge1500\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" JOIN \"schools\" AS \"schools_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"doctype\" LIKE '%Statewide Benefit%')) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"schools\".\"school\", \"schools\".\"phone\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"numge1500\" = (SELECT MAX(\"satscores_2\".\"numge1500\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" JOIN \"schools\" AS \"schools_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"doctype\" LIKE '%Statewide Benefit%')) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"schools\".\"school\", \"schools\".\"phone\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"fundingtype\" = 'Statewide Benefit Charter' AND \"satscores\".\"numge1500\" = (SELECT MAX(\"satscores_2\".\"numge1500\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" JOIN \"schools\" AS \"schools_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"fundingtype\" = 'Statewide Benefit Charter')) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 16.4
+ },
+ "no_smt": {
+  "sql": "WITH sb AS (SELECT sc.sname AS school_name, s.Phone AS phone, sc.NumGE1500 AS ge1500 FROM satscores sc JOIN schools s ON s.CDSCode = sc.cds WHERE s.DOCType LIKE '%Statewide Benefit%') SELECT school_name, phone FROM sb WHERE ge1500 = (SELECT MAX(ge1500) FROM sb)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 65,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 19,
+    "cur": "WITH \"cte1\" AS (SELECT \"satscores\".\"sname\" AS \"c1\", \"schools\".\"phone\" AS \"c2\", \"satscores\".\"numge1500\" AS \"c3\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE \"schools\".\"doctype\" LIKE '%Statewide Benefit%' AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"schools\".\"school\", \"schools\".\"phone\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"fundingtype\" = 'Statewide Benefit Charter' AND \"satscores\".\"numge1500\" = (SELECT MAX(\"satscores_2\".\"numge1500\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" JOIN \"schools\" AS \"schools_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"fundingtype\" = 'Statewide Benefit Charter')) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "37764710114694",
+       "rtype": "S",
+       "sname": "High Tech High North County",
+       "dname": "SBC - High Tech High",
+       "cname": "San Diego",
+       "enroll12": 129,
+       "NumTstTakr": 112,
+       "AvgScrRead": 516,
+       "AvgScrMath": 503,
+       "AvgScrWrite": 511,
+       "NumGE1500": 56
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "37764710114694",
+       "NCESDist": "0601322",
+       "NCESSchool": "12064",
+       "StatusType": "Active",
+       "County": "San Diego",
+       "District": "SBC - High Tech High",
+       "School": "High Tech High North County",
+       "Street": "1420 San Marcos Boulevard",
+       "StreetAbr": "1420 San Marcos Blvd.",
+       "City": "San Marcos",
+       "Zip": "92078-4017",
+       "State": "CA",
+       "MailStreet": "2861 Womble Road",
+       "MailStrAbr": "2861 Womble Rd.",
+       "MailCity": "San Diego",
+       "MailZip": "92106-6025",
+       "MailState": "CA",
+       "Phone": "(619) 243-5014",
+       "Ext": null,
+       "Website": "www.hightechhigh.org",
+       "OpenDate": "2007-09-10",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "0756",
+       "FundingType": "Directly funded",
+       "DOC": "03",
+       "DOCType": "Statewide Benefit Charter",
+       "SOC": "66",
+       "SOCType": "High Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": "9-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 33.131486,
+       "Longitude": -117.20153,
+       "AdmFName1": "Isaac",
+       "AdmLName1": "Jones",
+       "AdmEmail1": "ijones@hightechhigh.org",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2015-06-18"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

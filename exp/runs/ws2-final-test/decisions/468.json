@@ -1,0 +1,588 @@
+{
+ "candidates": [
+  "WITH single_mols AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-'), oxygen_counts AS (SELECT molecule_id, COUNT(*) AS cnt FROM atom WHERE LOWER(element) = 'o' GROUP BY molecule_id) SELECT ROUND(AVG(COALESCE(o.cnt, 0) * 1.0), 4) AS avg_oxygen_per_molecule FROM single_mols s LEFT JOIN oxygen_counts o ON s.molecule_id = o.molecule_id;",
+  "WITH single_mols AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-'), oxy_counts AS (SELECT s.molecule_id, COUNT(a.atom_id) AS oxygen_count FROM single_mols s LEFT JOIN atom a ON a.molecule_id = s.molecule_id AND a.element = 'o' GROUP BY s.molecule_id) SELECT ROUND(AVG(oxygen_count * 1.0), 4) AS avg_oxygen_per_molecule FROM oxy_counts;",
+  "WITH sb AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-'), oc AS (SELECT molecule_id, COUNT(*) AS cnt FROM atom WHERE element = 'o' GROUP BY molecule_id) SELECT ROUND(AVG(COALESCE(oc.cnt, 0) * 1.0), 4) AS avg_oxygen_per_molecule FROM sb LEFT JOIN oc ON sb.molecule_id = oc.molecule_id",
+  "SELECT ROUND(AVG(1.0 * COALESCE(oc.cnt, 0)), 4) AS avg_oxygen_per_molecule FROM (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-') AS m LEFT JOIN (SELECT molecule_id, COUNT(*) AS cnt FROM atom WHERE LOWER(element) = 'o' GROUP BY molecule_id) AS oc ON m.molecule_id = oc.molecule_id",
+  "SELECT ROUND(AVG(oc), 4) AS average_oxygen_atoms FROM (SELECT m.molecule_id, (SELECT COUNT(*) FROM atom a WHERE a.molecule_id = m.molecule_id AND a.element = 'o') AS oc FROM molecule m WHERE EXISTS (SELECT 1 FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type = '-'))"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH single_mols AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-'), oxygen_counts AS (SELECT molecule_id, COUNT(*) AS cnt FROM atom WHERE LOWER(element) = 'o' GROUP BY molecule_id) SELECT ROUND(AVG(COALESCE(o.cnt, 0) * 1.0), 4) AS avg_oxygen_per_molecule FROM single_mols s LEFT JOIN oxygen_counts o ON s.molecule_id = o.molecule_id;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH single_mols AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-'), oxygen_counts AS (SELECT molecule_id, COUNT(*) AS cnt FROM atom WHERE LOWER(element) = 'o' GROUP BY molecule_id) SELECT ROUND(AVG(COALESCE(o.cnt, 0) * 1.0), 4) AS avg_oxygen_per_molecule FROM single_mols s LEFT JOIN oxygen_counts o ON s.molecule_id = o.molecule_id;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(\"d1\".\"c2\"), 4) FROM (SELECT \"molecule\".\"molecule_id\" AS \"c1\", (SELECT COUNT(*) AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"atom\".\"element\" = 'o') AS \"c2\" FROM \"molecule\" AS \"molecule\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" = '-')) AS \"d1\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 59,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_11",
+       "molecule_id": "TR001",
+       "element": "o"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR000_2_5",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      },
+      {
+       "bond_id": "TR001_1_12",
+       "molecule_id": "TR001",
+       "bond_type": "-"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      },
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `'o' = LOWER(\"atom\".\"element\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 21,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_4",
+       "molecule_id": "TR001",
+       "element": "c"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR001_5_8",
+       "molecule_id": "TR001",
+       "bond_type": "-"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"atom\".\"molecule_id\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"atom\".\"molecule_id\" AS \"c1\"` versus `\"cte1\".\"c1\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4)` versus `ROUND(AVG(\"cte2\".\"c2\" * 1.0), 4)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(*) AS \"c2\"` versus `COUNT(\"atom\".\"atom_id\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 98,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9320,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `'o' = LOWER(\"atom\".\"element\")` versus `\"atom\".\"element\" = 'o'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3163,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3140,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 106,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 200,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 4) FROM (SELECT \"molecule\".\"molecule_id\" AS \"c1\", (SELECT COUNT(*) AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"atom\".\"element\" = 'o') AS \"c2\" FROM \"molecule\" AS \"molecule\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" = '-')) AS \"d1\"",
+    "witness": {
+     "bond": [
+      {
+       "bond_id": "",
+       "molecule_id": null,
+       "bond_type": "-"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 4,
+  "seconds": 27.3
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(\"d1\".\"c2\"), 4) FROM (SELECT \"molecule\".\"molecule_id\" AS \"c1\", (SELECT COUNT(*) AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"atom\".\"element\" = 'o') AS \"c2\" FROM \"molecule\" AS \"molecule\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" = '-')) AS \"d1\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9232,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2932,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 107,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 198,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 4) FROM (SELECT \"molecule\".\"molecule_id\" AS \"c1\", (SELECT COUNT(*) AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"atom\".\"element\" = 'o') AS \"c2\" FROM \"molecule\" AS \"molecule\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" = '-')) AS \"d1\"",
+    "witness": {
+     "bond": [
+      {
+       "bond_id": "",
+       "molecule_id": null,
+       "bond_type": "-"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 12.6
+ },
+ "no_witness": {
+  "sql": "WITH single_mols AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-'), oxygen_counts AS (SELECT molecule_id, COUNT(*) AS cnt FROM atom WHERE LOWER(element) = 'o' GROUP BY molecule_id) SELECT ROUND(AVG(COALESCE(o.cnt, 0) * 1.0), 4) AS avg_oxygen_per_molecule FROM single_mols s LEFT JOIN oxygen_counts o ON s.molecule_id = o.molecule_id;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `'o' = LOWER(\"atom\".\"element\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"atom\".\"molecule_id\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"atom\".\"molecule_id\" AS \"c1\"` versus `\"cte1\".\"c1\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4)` versus `ROUND(AVG(\"cte2\".\"c2\" * 1.0), 4)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(\"cte2\".\"c2\" * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(*) AS \"c2\"` versus `COUNT(\"atom\".\"atom_id\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(\"atom\".\"atom_id\") AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"atom\".\"atom_id\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"atom\" AS \"atom\" ON \"atom\".\"molecule_id\" = \"cte1\".\"c1\" AND \"atom\".\"element\" = 'o' GROUP BY \"cte1\".\"c1\") SELECT ROUND(AVG(\"cte2\".\"c2\" * 1.0), 4) FROM \"cte2\" AS \"cte2\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `'o' = LOWER(\"atom\".\"element\")` versus `\"atom\".\"element\" = 'o'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'o' GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 12.7
+ },
+ "no_smt": {
+  "sql": "WITH single_mols AS (SELECT DISTINCT molecule_id FROM bond WHERE bond_type = '-'), oxygen_counts AS (SELECT molecule_id, COUNT(*) AS cnt FROM atom WHERE LOWER(element) = 'o' GROUP BY molecule_id) SELECT ROUND(AVG(COALESCE(o.cnt, 0) * 1.0), 4) AS avg_oxygen_per_molecule FROM single_mols s LEFT JOIN oxygen_counts o ON s.molecule_id = o.molecule_id;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 62,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_11",
+       "molecule_id": "TR001",
+       "element": "o"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR000_2_5",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      },
+      {
+       "bond_id": "TR001_1_12",
+       "molecule_id": "TR001",
+       "bond_type": "-"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      },
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `'o' = LOWER(\"atom\".\"element\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 25,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR001_4",
+       "molecule_id": "TR001",
+       "element": "c"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR001_5_8",
+       "molecule_id": "TR001",
+       "bond_type": "-"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR001",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"atom\".\"molecule_id\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"atom\".\"molecule_id\" AS \"c1\"` versus `\"cte1\".\"c1\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"cte2\".\"c2\", 0) * 1.0), 4)` versus `ROUND(AVG(\"cte2\".\"c2\" * 1.0), 4)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(*) AS \"c2\"` versus `COUNT(\"atom\".\"atom_id\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 46,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `'o' = LOWER(\"atom\".\"element\")` versus `\"atom\".\"element\" = 'o'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"bond\".\"molecule_id\" AS \"c1\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-'), \"cte2\" AS (SELECT \"atom\".\"molecule_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" WHERE 'o' = LOWER(\"atom\".\"element\") GROUP BY \"atom\".\"molecule_id\") SELECT ROUND(AVG(COALE",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 136,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.6
+ }
+}

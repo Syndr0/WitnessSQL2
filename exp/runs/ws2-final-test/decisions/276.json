@@ -1,0 +1,323 @@
+{
+ "candidates": [
+  "SELECT r.year AS year, COUNT(p.raceId) AS total_pit_stops FROM races r JOIN pitStops p ON p.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 AND EXISTS (SELECT 1 FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE ds.raceId = r.raceId AND d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) GROUP BY r.year ORDER BY r.year;",
+  "SELECT r.year AS year, COUNT(p.raceId) AS total_pit_stops FROM races r JOIN pitStops p ON p.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 AND EXISTS (SELECT 1 FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE ds.raceId = r.raceId AND d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) GROUP BY r.year ORDER BY r.year;",
+  "WITH qualifying_races AS (SELECT DISTINCT ds.raceId FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) SELECT r.year AS year, COUNT(*) AS total_pit_stops FROM races r JOIN qualifying_races q ON q.raceId = r.raceId JOIN pitStops ps ON ps.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 GROUP BY r.year ORDER BY r.year;",
+  "SELECT r.year AS year, COUNT(p.raceId) AS total_pit_stops FROM races r JOIN pitStops p ON p.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 AND EXISTS (SELECT 1 FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE ds.raceId = r.raceId AND d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) GROUP BY r.year ORDER BY r.year;",
+  "WITH qualifying_races AS (SELECT DISTINCT ds.raceId, r.year FROM driverStandings ds JOIN drivers d ON ds.driverId = d.driverId JOIN races r ON r.raceId = ds.raceId WHERE d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19 AND r.year BETWEEN 2002 AND 2013) SELECT qr.year AS year, COUNT(p.raceId) AS total_pit_stops FROM qualifying_races qr JOIN pitStops p ON p.raceId = qr.raceId GROUP BY qr.year ORDER BY qr.year"
+ ],
+ "clusters": [
+  [
+   2,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH qualifying_races AS (SELECT DISTINCT ds.raceId FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) SELECT r.year AS year, COUNT(*) AS total_pit_stops FROM races r JOIN qualifying_races q ON q.raceId = r.raceId JOIN pitStops ps ON ps.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 GROUP BY r.year ORDER BY r.year;",
+  "index": 2
+ },
+ "mcs": {
+  "sql": "WITH qualifying_races AS (SELECT DISTINCT ds.raceId FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) SELECT r.year AS year, COUNT(*) AS total_pit_stops FROM races r JOIN qualifying_races q ON q.raceId = r.raceId JOIN pitStops ps ON ps.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 GROUP BY r.year ORDER BY r.year;",
+  "index": 2
+ },
+ "dr": {
+  "sql": "WITH qualifying_races AS (SELECT DISTINCT ds.raceId FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) SELECT r.year AS year, COUNT(*) AS total_pit_stops FROM races r JOIN qualifying_races q ON q.raceId = r.raceId JOIN pitStops ps ON ps.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 GROUP BY r.year ORDER BY r.year;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT of the nested query cte: `\"driverstandings\".\"raceid\" AS \"c1\"` versus `\"driverstandings\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: `\"races\".\"year\"` versus `\"cte1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"races\".\"year\"` versus `\"cte1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"races\" AS \"races\" AND \"races\".\"year\" BETWEEN 2002 AND 2013 AND \"driverstandings\".\"raceid\" = \"races\".\"raceid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3827,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c1\" = \"pitstops\".\"raceid\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 54549,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(\"pitstops\".\"raceid\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 8399,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driv",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 58649,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 125.5
+ },
+ "pair": {
+  "sql": "WITH qualifying_races AS (SELECT DISTINCT ds.raceId FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) SELECT r.year AS year, COUNT(*) AS total_pit_stops FROM races r JOIN qualifying_races q ON q.raceId = r.raceId JOIN pitStops ps ON ps.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 GROUP BY r.year ORDER BY r.year;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driv",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 48973,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 49.0
+ },
+ "no_witness": {
+  "sql": "WITH qualifying_races AS (SELECT DISTINCT ds.raceId FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) SELECT r.year AS year, COUNT(*) AS total_pit_stops FROM races r JOIN qualifying_races q ON q.raceId = r.raceId JOIN pitStops ps ON ps.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 GROUP BY r.year ORDER BY r.year;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT of the nested query cte: `\"driverstandings\".\"raceid\" AS \"c1\"` versus `\"driverstandings\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: `\"races\".\"year\"` versus `\"cte1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"races\".\"year\"` versus `\"cte1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"races\" AS \"races\" AND \"races\".\"year\" BETWEEN 2002 AND 2013 AND \"driverstandings\".\"raceid\" = \"races\".\"raceid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driverid\") SELECT \"races\".\"year\", COUNT(*) FROM \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"pitstops\" AS \"pitstops\" WHERE (\"races\".\"year\" BETWEEN 2002 AND 2013 AND \"cte1\".\"c1\" = \"races\".\"raceid\") AND \"pitstops\".\"raceid\" = \"races\".\"raceid\" GROUP BY \"races\".\"year\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"races\" AS \"races\" WHERE (((\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driverid\") AND \"races\".\"year\" BETWEEN 2002 AND 2013) AND \"driverstandings\".\"raceid\" = \"races\".\"raceid\") SELECT \"races\".\"year\", COUNT(*) FROM \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"pitstops\" AS \"pitstops\" WHERE (\"races\".\"year\" BETWEEN 2002 AND 2013 AND \"cte1\".\"c1\" = \"races\".\"raceid\") AND \"pitstops\".\"raceid\" = \"races\".\"raceid\" GROUP BY \"races\".\"year\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c1\" = \"pitstops\".\"raceid\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driverid\") SELECT \"races\".\"year\", COUNT(*) FROM \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"pitstops\" AS \"pitstops\" WHERE (\"races\".\"year\" BETWEEN 2002 AND 2013 AND \"cte1\".\"c1\" = \"races\".\"raceid\") AND \"pitstops\".\"raceid\" = \"races\".\"raceid\" GROUP BY \"races\".\"year\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driverid\") SELECT \"races\".\"year\", COUNT(*) FROM \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"pitstops\" AS \"pitstops\" WHERE ((\"races\".\"year\" BETWEEN 2002 AND 2013 AND \"cte1\".\"c1\" = \"races\".\"raceid\") AND \"pitstops\".\"raceid\" = \"races\".\"raceid\") AND \"cte1\".\"c1\" = \"pitstops\".\"raceid\" GROUP BY \"races\".\"year\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(\"pitstops\".\"raceid\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driverid\") SELECT \"races\".\"year\", COUNT(*) FROM \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"pitstops\" AS \"pitstops\" WHERE (\"races\".\"year\" BETWEEN 2002 AND 2013 AND \"cte1\".\"c1\" = \"races\".\"raceid\") AND \"pitstops\".\"raceid\" = \"races\".\"raceid\" GROUP BY \"races\".\"year\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driverid\") SELECT \"races\".\"year\", COUNT(\"pitstops\".\"raceid\") FROM \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"pitstops\" AS \"pitstops\" WHERE (\"races\".\"year\" BETWEEN 2002 AND 2013 AND \"cte1\".\"c1\" = \"races\".\"raceid\") AND \"pitstops\".\"raceid\" = \"races\".\"raceid\" GROUP BY \"races\".\"year\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driv",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driverid\") SELECT \"races\".\"year\", COUNT(*) FROM \"races\" AS \"races\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"pitstops\" AS \"pitstops\" WHERE (\"races\".\"year\" BETWEEN 2002 AND 2013 AND \"cte1\".\"c1\" = \"races\".\"raceid\") AND \"pitstops\".\"raceid\" = \"races\".\"raceid\" GROUP BY \"races\".\"year\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" CROSS JOIN \"races\" AS \"races\" WHERE (((\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"races\".\"year\" BETWEEN 2002 AND 2013) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driverid\") AND \"driverstandings\".\"raceid\" = \"races\".\"raceid\") SELECT \"cte1\".\"c2\", COUNT(\"pitstops\".\"raceid\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"pitstops\" AS \"pitstops\" WHERE \"cte1\".\"c1\" = \"pitstops\".\"raceid\" GROUP BY \"cte1\".\"c2\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 9.0
+ },
+ "no_smt": {
+  "sql": "WITH qualifying_races AS (SELECT DISTINCT ds.raceId FROM driverStandings ds JOIN drivers d ON d.driverId = ds.driverId WHERE d.nationality = 'Australian' AND ds.position BETWEEN 1 AND 19) SELECT r.year AS year, COUNT(*) AS total_pit_stops FROM races r JOIN qualifying_races q ON q.raceId = r.raceId JOIN pitStops ps ON ps.raceId = r.raceId WHERE r.year BETWEEN 2002 AND 2013 GROUP BY r.year ORDER BY r.year;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT of the nested query cte: `\"driverstandings\".\"raceid\" AS \"c1\"` versus `\"driverstandings\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: `\"races\".\"year\"` versus `\"cte1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"races\".\"year\"` versus `\"cte1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"races\" AS \"races\" AND \"races\".\"year\" BETWEEN 2002 AND 2013 AND \"driverstandings\".\"raceid\" = \"races\".\"raceid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c1\" = \"pitstops\".\"raceid\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(\"pitstops\".\"raceid\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"driverstandings\".\"raceid\" AS \"c1\" FROM \"driverstandings\" AS \"driverstandings\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (\"drivers\".\"nationality\" = 'Australian' AND \"driverstandings\".\"position\" BETWEEN 1 AND 19) AND \"drivers\".\"driverid\" = \"driverstandings\".\"driv",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 36,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

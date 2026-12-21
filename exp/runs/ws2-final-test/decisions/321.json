@@ -1,0 +1,1302 @@
+{
+ "candidates": [
+  "SELECT e.location, COUNT(DISTINCT x.expense_description) AS number_of_things_bought FROM event e JOIN budget b ON b.link_to_event = e.event_id JOIN expense x ON x.link_to_budget = b.budget_id WHERE e.event_id IN (SELECT link_to_event FROM budget WHERE amount > 40) GROUP BY e.location",
+  "SELECT ev.location AS location, COUNT(DISTINCT ex.expense_description) AS num_things FROM event ev JOIN budget b ON b.link_to_event = ev.event_id JOIN expense ex ON ex.link_to_budget = b.budget_id WHERE b.amount > 40 GROUP BY ev.location;",
+  "SELECT e.location, COUNT(DISTINCT x.expense_description) AS num_things FROM event e JOIN budget b ON b.link_to_event = e.event_id AND b.amount > 40 LEFT JOIN expense x ON x.link_to_budget = b.budget_id GROUP BY e.location",
+  "SELECT e.location AS location, COUNT(DISTINCT x.expense_description) * 1.0 AS number_of_things_bought FROM event e JOIN budget b ON b.link_to_event = e.event_id JOIN expense x ON x.link_to_budget = b.budget_id WHERE e.event_id IN (SELECT link_to_event FROM budget WHERE amount > 40) GROUP BY e.location",
+  "SELECT e.location AS location, CAST(COUNT(DISTINCT b.category) AS REAL) AS num_things_bought FROM event e JOIN budget b ON b.link_to_event = e.event_id WHERE e.event_id IN (SELECT link_to_event FROM budget WHERE amount > 40) AND e.location IS NOT NULL GROUP BY e.location"
+ ],
+ "clusters": [
+  [
+   0,
+   3
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT e.location, COUNT(DISTINCT x.expense_description) AS number_of_things_bought FROM event e JOIN budget b ON b.link_to_event = e.event_id JOIN expense x ON x.link_to_budget = b.budget_id WHERE e.event_id IN (SELECT link_to_event FROM budget WHERE amount > 40) GROUP BY e.location",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT e.location, COUNT(DISTINCT x.expense_description) AS number_of_things_bought FROM event e JOIN budget b ON b.link_to_event = e.event_id JOIN expense x ON x.link_to_budget = b.budget_id WHERE e.event_id IN (SELECT link_to_event FROM budget WHERE amount > 40) GROUP BY e.location",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE ((\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND NOT \"event\".\"location\" IS NULL GROUP BY \"event\".\"location\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 20,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\" AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "rec1z6ISJU2HdIsVm",
+       "category": "Food",
+       "spent": 20.2,
+       "remaining": -0.199999999999999,
+       "amount": 20,
+       "event_status": "Closed",
+       "link_to_event": "recJ4Witp9tpjaugn"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recJ4Witp9tpjaugn",
+       "event_name": "Officers meeting - November",
+       "event_date": "2019-11-05T09:30:00",
+       "type": "Meeting",
+       "notes": null,
+       "location": null,
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recoMvesC2XeccvpV",
+       "expense_description": "Water, Cookies",
+       "expense_date": "2019-11-05",
+       "cost": 20.2,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "rec1z6ISJU2HdIsVm"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"budget\".\"amount\" > 40`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 76,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE ((\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"amount\" > 40 GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recTUGXxhTaFZ2qkg",
+       "category": "Parking",
+       "spent": 6.0,
+       "remaining": 4.0,
+       "amount": 10,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      },
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "rec7gUiykKKW4RaJS",
+       "expense_description": "Parking",
+       "expense_date": "2019-11-19",
+       "cost": 6.0,
+       "approved": "true",
+       "link_to_member": "recro8T1MPMwRadVH",
+       "link_to_budget": "recTUGXxhTaFZ2qkg"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 72,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 70,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recRQdaiKCxFAlPCy",
+       "category": "Club T-Shirts",
+       "spent": 295.12,
+       "remaining": 4.88,
+       "amount": 300,
+       "event_status": "Closed",
+       "link_to_event": "recLKj8BbTNqxFbTb"
+      },
+      {
+       "budget_id": "recr60T1tLsfdICV8",
+       "category": "Food",
+       "spent": 154.34,
+       "remaining": 0.659999999999997,
+       "amount": 155,
+       "event_status": "Closed",
+       "link_to_event": "recEVTik3MlqbvLFi"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recEVTik3MlqbvLFi",
+       "event_name": "October Speaker",
+       "event_date": "2019-10-22T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recLKj8BbTNqxFbTb",
+       "event_name": "Registration",
+       "event_date": "2019-09-01T07:00:00",
+       "type": "Registration",
+       "notes": "Students can stop by the table to get information on the club and register.",
+       "location": "Campus Common",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recc9M5QT9BWofBj0",
+       "expense_description": "Water, chips, cookies",
+       "expense_date": "2019-10-22",
+       "cost": 61.52,
+       "approved": "true",
+       "link_to_member": "rec4BLdZHS2Blfp4v",
+       "link_to_budget": "recr60T1tLsfdICV8"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recCk8lCDOTRp6rKN",
+       "major_name": "Liberal Arts",
+       "department": "Liberal Arts Program",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "rec4BLdZHS2Blfp4v",
+       "first_name": "Sacha",
+       "last_name": "Harrison",
+       "email": "sacha.harrison@lpu.edu",
+       "position": "President",
+       "t_shirt_size": "Large",
+       "phone": "840-555-4781",
+       "zip": 7080,
+       "link_to_major": "recCk8lCDOTRp6rKN"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 7080,
+       "type": "Standard",
+       "city": "South Plainfield",
+       "county": "Middlesex County",
+       "state": "New Jersey",
+       "short_state": "NJ"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `INNER JOIN expense` versus `LEFT JOIN expense`",
+    "slot": "from",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 5724,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 31,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" LEFT JOIN \"expense\" AS \"expense\" ON \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\" AND \"budget\".\"amount\" > 40 GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"expense\".\"expense_description\")` versus `COUNT(DISTINCT \"expense\".\"expense_description\") * 1.0`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3794,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3684,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"expense\".\"expense_description\")` versus `CAST(COUNT(DISTINCT \"budget\".\"category\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 77,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", CAST(COUNT(DISTINCT \"budget\".\"category\") AS REAL) FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "rec5V70sIuIgpOzDT",
+       "category": "Food",
+       "spent": 173.06,
+       "remaining": -23.06,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "recI43CzsZ0Q625ma"
+      },
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recI43CzsZ0Q625ma",
+       "event_name": "September Speaker",
+       "event_date": "2019-09-24T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recnK8dKtLnRpm34U",
+       "expense_description": "Pizza",
+       "expense_date": "2019-09-24",
+       "cost": 113.33,
+       "approved": "true",
+       "link_to_member": "recro8T1MPMwRadVH",
+       "link_to_budget": "rec5V70sIuIgpOzDT"
+      },
+      {
+       "expense_id": "recpalswlVDIbuLLu",
+       "expense_description": "Water, cookies, chips",
+       "expense_date": "2019-11-19",
+       "cost": 59.73,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "reczf4LoOK6z7oOec"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      },
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      },
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      },
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"event\".\"location\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 62,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE ((\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND NOT \"event\".\"location\" IS NULL GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "",
+       "amount": 41,
+       "link_to_event": ""
+      }
+     ],
+     "event": [
+      {
+       "event_id": "",
+       "location": null
+      }
+     ],
+     "expense": [
+      {
+       "expense_description": "",
+       "link_to_budget": ""
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 7,
+  "seconds": 35.8
+ },
+ "pair": {
+  "sql": "SELECT e.location, COUNT(DISTINCT x.expense_description) AS number_of_things_bought FROM event e JOIN budget b ON b.link_to_event = e.event_id JOIN expense x ON x.link_to_budget = b.budget_id WHERE e.event_id IN (SELECT link_to_event FROM budget WHERE amount > 40) GROUP BY e.location",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 86,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"budget\".\"amount\" > 40 AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recTUGXxhTaFZ2qkg",
+       "category": "Parking",
+       "spent": 6.0,
+       "remaining": 4.0,
+       "amount": 10,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      },
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "rec7gUiykKKW4RaJS",
+       "expense_description": "Parking",
+       "expense_date": "2019-11-19",
+       "cost": 6.0,
+       "approved": "true",
+       "link_to_member": "recro8T1MPMwRadVH",
+       "link_to_budget": "recTUGXxhTaFZ2qkg"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 26,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" LEFT JOIN \"expense\" AS \"expense\" ON \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\" AND \"budget\".\"amount\" > 40 GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3563,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 56,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", CAST(COUNT(DISTINCT \"budget\".\"category\") AS REAL) FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND NOT \"event\".\"location\" IS NULL) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 10.3
+ },
+ "no_witness": {
+  "sql": "SELECT e.location, COUNT(DISTINCT x.expense_description) AS number_of_things_bought FROM event e JOIN budget b ON b.link_to_event = e.event_id JOIN expense x ON x.link_to_budget = b.budget_id WHERE e.event_id IN (SELECT link_to_event FROM budget WHERE amount > 40) GROUP BY e.location",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\" AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"budget\".\"amount\" > 40`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE ((\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"amount\" > 40 GROUP BY \"event\".\"location\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"budget\".\"amount\" > 40 AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"event\".\"location\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: `INNER JOIN expense` versus `LEFT JOIN expense`",
+    "slot": "from",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" LEFT JOIN \"expense\" AS \"expense\" ON \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" LEFT JOIN \"expense\" AS \"expense\" ON \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\" AND \"budget\".\"amount\" > 40 GROUP BY \"event\".\"location\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 16.0
+ },
+ "no_smt": {
+  "sql": "SELECT e.location, COUNT(DISTINCT x.expense_description) AS number_of_things_bought FROM event e JOIN budget b ON b.link_to_event = e.event_id JOIN expense x ON x.link_to_budget = b.budget_id WHERE e.event_id IN (SELECT link_to_event FROM budget WHERE amount > 40) GROUP BY e.location",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 26,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\" AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "rec1z6ISJU2HdIsVm",
+       "category": "Food",
+       "spent": 20.2,
+       "remaining": -0.199999999999999,
+       "amount": 20,
+       "event_status": "Closed",
+       "link_to_event": "recJ4Witp9tpjaugn"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recJ4Witp9tpjaugn",
+       "event_name": "Officers meeting - November",
+       "event_date": "2019-11-05T09:30:00",
+       "type": "Meeting",
+       "notes": null,
+       "location": null,
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recoMvesC2XeccvpV",
+       "expense_description": "Water, Cookies",
+       "expense_date": "2019-11-05",
+       "cost": 20.2,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "rec1z6ISJU2HdIsVm"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"budget\".\"amount\" > 40`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 80,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE ((\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\") AND \"budget\".\"amount\" > 40 GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recTUGXxhTaFZ2qkg",
+       "category": "Parking",
+       "spent": 6.0,
+       "remaining": 4.0,
+       "amount": 10,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      },
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "rec7gUiykKKW4RaJS",
+       "expense_description": "Parking",
+       "expense_date": "2019-11-19",
+       "cost": 6.0,
+       "approved": "true",
+       "link_to_member": "recro8T1MPMwRadVH",
+       "link_to_budget": "recTUGXxhTaFZ2qkg"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 87,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 78,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\" GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recRQdaiKCxFAlPCy",
+       "category": "Club T-Shirts",
+       "spent": 295.12,
+       "remaining": 4.88,
+       "amount": 300,
+       "event_status": "Closed",
+       "link_to_event": "recLKj8BbTNqxFbTb"
+      },
+      {
+       "budget_id": "recr60T1tLsfdICV8",
+       "category": "Food",
+       "spent": 154.34,
+       "remaining": 0.659999999999997,
+       "amount": 155,
+       "event_status": "Closed",
+       "link_to_event": "recEVTik3MlqbvLFi"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recEVTik3MlqbvLFi",
+       "event_name": "October Speaker",
+       "event_date": "2019-10-22T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recLKj8BbTNqxFbTb",
+       "event_name": "Registration",
+       "event_date": "2019-09-01T07:00:00",
+       "type": "Registration",
+       "notes": "Students can stop by the table to get information on the club and register.",
+       "location": "Campus Common",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recc9M5QT9BWofBj0",
+       "expense_description": "Water, chips, cookies",
+       "expense_date": "2019-10-22",
+       "cost": 61.52,
+       "approved": "true",
+       "link_to_member": "rec4BLdZHS2Blfp4v",
+       "link_to_budget": "recr60T1tLsfdICV8"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recCk8lCDOTRp6rKN",
+       "major_name": "Liberal Arts",
+       "department": "Liberal Arts Program",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "rec4BLdZHS2Blfp4v",
+       "first_name": "Sacha",
+       "last_name": "Harrison",
+       "email": "sacha.harrison@lpu.edu",
+       "position": "President",
+       "t_shirt_size": "Large",
+       "phone": "840-555-4781",
+       "zip": 7080,
+       "link_to_major": "recCk8lCDOTRp6rKN"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 7080,
+       "type": "Standard",
+       "city": "South Plainfield",
+       "county": "Middlesex County",
+       "state": "New Jersey",
+       "short_state": "NJ"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: `INNER JOIN expense` versus `LEFT JOIN expense`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 26,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" LEFT JOIN \"expense\" AS \"expense\" ON \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\" AND \"budget\".\"amount\" > 40 GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"expense\".\"expense_description\")` versus `COUNT(DISTINCT \"expense\".\"expense_description\") * 1.0`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"expense\".\"expense_description\")` versus `CAST(COUNT(DISTINCT \"budget\".\"category\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 79,
+    "cur": "SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "new": "SELECT \"event\".\"location\", CAST(COUNT(DISTINCT \"budget\".\"category\") AS REAL) FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\".\"amount\" > 40) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"event\".\"location\"",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "rec5V70sIuIgpOzDT",
+       "category": "Food",
+       "spent": 173.06,
+       "remaining": -23.06,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "recI43CzsZ0Q625ma"
+      },
+      {
+       "budget_id": "reczf4LoOK6z7oOec",
+       "category": "Food",
+       "spent": 122.33,
+       "remaining": 27.67,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recI43CzsZ0Q625ma",
+       "event_name": "September Speaker",
+       "event_date": "2019-09-24T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recnK8dKtLnRpm34U",
+       "expense_description": "Pizza",
+       "expense_date": "2019-09-24",
+       "cost": 113.33,
+       "approved": "true",
+       "link_to_member": "recro8T1MPMwRadVH",
+       "link_to_budget": "rec5V70sIuIgpOzDT"
+      },
+      {
+       "expense_id": "recpalswlVDIbuLLu",
+       "expense_description": "Water, cookies, chips",
+       "expense_date": "2019-11-19",
+       "cost": 59.73,
+       "approved": "true",
+       "link_to_member": "recD078PnS3x2doBe",
+       "link_to_budget": "reczf4LoOK6z7oOec"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "rec9CqGCGV8Y8rOSY",
+       "major_name": "Communication Studies",
+       "department": "Languages, Philosophy and Communication Studies Department",
+       "college": "College of Humanities and Social Sciences"
+      },
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recD078PnS3x2doBe",
+       "first_name": "Phillip",
+       "last_name": "Cullen",
+       "email": "phillip.cullen@lpu.edu",
+       "position": "Vice President",
+       "t_shirt_size": "X-Large",
+       "phone": "905-555-5035",
+       "zip": 1020,
+       "link_to_major": "rec9CqGCGV8Y8rOSY"
+      },
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 1020,
+       "type": "Standard",
+       "city": "Chicopee",
+       "county": "Hampden County",
+       "state": "Massachusetts",
+       "short_state": "MA"
+      },
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"event\".\"location\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"location\", COUNT(DISTINCT \"expense\".\"expense_description\") FROM \"event\" AS \"event\" CROSS JOIN \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE (\"event\".\"event_id\" IN (SELECT \"budget_2\".\"link_to_event\" AS \"link_to_event\" FROM \"budget\" AS \"budget_2\" WHERE \"budget_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 57,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 0.5
+ }
+}

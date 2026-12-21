@@ -1,0 +1,388 @@
+{
+ "candidates": [
+  "SELECT a.element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON c.bond_id = b.bond_id WHERE b.bond_type = '#' GROUP BY a.element ORDER BY molecule_count DESC, a.element ASC",
+  "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM bond b JOIN connected c ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a2.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a2 ON a2.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC;",
+  "SELECT a.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM atom AS a WHERE a.element IN (SELECT DISTINCT a2.element FROM connected AS c JOIN bond AS b ON b.bond_id = c.bond_id JOIN atom AS a2 ON a2.atom_id = c.atom_id WHERE b.bond_type = '#') GROUP BY a.element ORDER BY molecule_count DESC, a.element ASC;",
+  "SELECT a.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON c.atom_id = a.atom_id WHERE b.bond_type = '#' GROUP BY a.element ORDER BY molecule_count DESC, a.element ASC;"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "index": 1
+ },
+ "dr": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 63098
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30889
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 60
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 44
+   }
+  ],
+  "calls": 1,
+  "seconds": 97.1
+ },
+ "dr_sc": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 64865
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 31285
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 53
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 40
+   }
+  ],
+  "calls": 1,
+  "seconds": 96.3
+ },
+ "pair": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 63869
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30753
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 52
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 39
+   }
+  ],
+  "calls": 1,
+  "seconds": 94.8
+ },
+ "no_site": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 60857
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29391
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 50
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 38
+   }
+  ],
+  "calls": 1,
+  "seconds": 90.4
+ },
+ "no_witness": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   }
+  ],
+  "calls": 4,
+  "seconds": 9.2
+ },
+ "no_smt": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 38
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 36
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 53
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 38
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ },
+ "no_d0": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 61509
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29858
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 32240
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 194
+   }
+  ],
+  "calls": 1,
+  "seconds": 128.1
+ },
+ "no_regression": {
+  "sql": "WITH triple_elems AS (SELECT DISTINCT a.element AS element FROM connected c JOIN bond b ON c.bond_id = b.bond_id JOIN atom a ON a.atom_id = c.atom_id WHERE b.bond_type = '#') SELECT t.element AS element, COUNT(DISTINCT a.molecule_id) AS molecule_count FROM triple_elems t JOIN atom a ON a.element = t.element GROUP BY t.element ORDER BY molecule_count DESC, t.element ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 61030
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29558
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 50
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"atom\".\"element\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" CROSS JOIN \"atom\" AS \"atom\" WHERE (\"bond\".\"bond_type\" = '#' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") SELECT \"cte1\".\"c1\", COU",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 38
+   }
+  ],
+  "calls": 2,
+  "seconds": 93.4
+ }
+}

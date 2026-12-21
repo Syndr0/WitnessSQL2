@@ -1,0 +1,444 @@
+{
+ "candidates": [
+  "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption IS NOT NULL GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) y ON c.CustomerID = y.CustomerID GROUP BY c.Currency HAVING COUNT(*) = (SELECT MAX(cnt) FROM (SELECT c2.Currency, COUNT(*) AS cnt FROM customers c2 JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption IS NOT NULL GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) y2 ON c2.CustomerID = y2.CustomerID GROUP BY c2.Currency))",
+  "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "SELECT c.Currency AS Currency, COUNT(*) AS CustomerCount FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) y ON c.CustomerID = y.CustomerID GROUP BY c.Currency;",
+  "WITH active AS (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) SELECT c.Currency AS Currency, COUNT(*) AS CustomerCount FROM customers c JOIN active a ON c.CustomerID = a.CustomerID GROUP BY c.Currency",
+  "SELECT c.Currency, COUNT(*) AS CustomerCount FROM customers c WHERE c.CustomerID IN (SELECT y.CustomerID FROM yearmonth y WHERE y.Date BETWEEN '201301' AND '201311' GROUP BY y.CustomerID HAVING COUNT(DISTINCT y.Date) = 11) GROUP BY c.Currency;"
+ ],
+ "clusters": [
+  [
+   1,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   0
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 426
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 453
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"consumption\" > 0` versus `NOT \"yearmonth\".\"consumption\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 583
+   },
+   {
+    "delta": "HAVING: only one version has `(SELECT MAX(\"d2\".\"c2\") AS \"_col_0\" FROM (SELECT \"customers\".\"currency\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AN",
+    "slot": "having",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 882
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1057
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.9
+ },
+ "dr_sc": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 405
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 444
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"consumption\" > 0` versus `NOT \"yearmonth\".\"consumption\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 587
+   },
+   {
+    "delta": "HAVING: only one version has `(SELECT MAX(\"d2\".\"c2\") AS \"_col_0\" FROM (SELECT \"customers\".\"currency\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AN",
+    "slot": "having",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 900
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1065
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.9
+ },
+ "pair": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 430
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 514
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1112
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.3
+ },
+ "no_site": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 437
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 531
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"consumption\" > 0` versus `NOT \"yearmonth\".\"consumption\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 722
+   },
+   {
+    "delta": "HAVING: only one version has `(SELECT MAX(\"d2\".\"c2\") AS \"_col_0\" FROM (SELECT \"customers\".\"currency\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AN",
+    "slot": "having",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 944
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1079
+   }
+  ],
+  "calls": 0,
+  "seconds": 4.2
+ },
+ "no_witness": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"consumption\" > 0` versus `NOT \"yearmonth\".\"consumption\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "HAVING: only one version has `(SELECT MAX(\"d2\".\"c2\") AS \"_col_0\" FROM (SELECT \"customers\".\"currency\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AN",
+    "slot": "having",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   }
+  ],
+  "calls": 5,
+  "seconds": 17.0
+ },
+ "no_smt": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 259
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 322
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"consumption\" > 0` versus `NOT \"yearmonth\".\"consumption\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 459
+   },
+   {
+    "delta": "HAVING: only one version has `(SELECT MAX(\"d2\".\"c2\") AS \"_col_0\" FROM (SELECT \"customers\".\"currency\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AN",
+    "slot": "having",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 558
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 721
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.8
+ },
+ "no_d0": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 322
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 292
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"consumption\" > 0` versus `NOT \"yearmonth\".\"consumption\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 331
+   },
+   {
+    "delta": "HAVING: only one version has `(SELECT MAX(\"d2\".\"c2\") AS \"_col_0\" FROM (SELECT \"customers\".\"currency\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AN",
+    "slot": "having",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 568
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 627
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.6
+ },
+ "no_regression": {
+  "sql": "SELECT c.Currency, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID FROM yearmonth WHERE Date BETWEEN '201301' AND '201311' AND Consumption > 0 GROUP BY CustomerID HAVING COUNT(DISTINCT Date) = 11) t ON t.CustomerID = c.CustomerID GROUP BY c.Currency",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 426
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 421
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"consumption\" > 0` versus `NOT \"yearmonth\".\"consumption\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 601
+   },
+   {
+    "delta": "HAVING: only one version has `(SELECT MAX(\"d2\".\"c2\") AS \"_col_0\" FROM (SELECT \"customers\".\"currency\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AN",
+    "slot": "having",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 885
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"currency\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" BETWEEN '201301' AND '201311' AND \"yearmonth\".\"consumption\" > 0 GROUP BY \"yearmonth\".\"customerid\" HAVING 11 = C",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1146
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.9
+ }
+}

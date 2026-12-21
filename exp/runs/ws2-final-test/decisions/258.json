@@ -1,0 +1,58 @@
+{
+ "candidates": [
+  "SELECT d.forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;",
+  "SELECT d.forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;",
+  "SELECT d.forename AS forename, COUNT(*) AS runners_up FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runners_up DESC, d.forename ASC",
+  "SELECT d.forename, COUNT(*) AS runners_up FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runners_up DESC, d.forename ASC;",
+  "SELECT d.forename AS forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT d.forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT d.forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT d.forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT d.forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT d.forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT d.forename, COUNT(*) AS runner_up_count FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN drivers d ON r.driverId = d.driverId WHERE ra.name = 'Italian Grand Prix' AND r.positionOrder = 2 GROUP BY d.forename HAVING COUNT(*) >= 2 ORDER BY runner_up_count DESC, d.forename ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

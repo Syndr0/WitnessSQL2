@@ -1,0 +1,283 @@
+{
+ "candidates": [
+  "SELECT ROUND((SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)), 0) AS consumption_difference",
+  "SELECT ROUND((SELECT MAX(t) FROM (SELECT SUM(Consumption) AS t FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(t) FROM (SELECT SUM(Consumption) AS t FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)), 0) AS consumption_difference",
+  "WITH monthly AS (SELECT substr(Date, 1, 4) AS yr, Date AS ym, SUM(Consumption) AS total FROM yearmonth WHERE substr(Date, 1, 4) IN ('2012', '2013') GROUP BY Date) SELECT ROUND((SELECT MAX(total) FROM monthly WHERE yr = '2013') - (SELECT MAX(total) FROM monthly WHERE yr = '2012')) AS consumption_difference",
+  "SELECT (SELECT MAX(total) FROM (SELECT SUM(Consumption) AS total FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(total) FROM (SELECT SUM(Consumption) AS total FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)) AS difference",
+  "WITH monthly AS (SELECT substr(Date, 1, 4) AS yr, substr(Date, 5, 2) AS mo, SUM(Consumption) AS total FROM yearmonth WHERE substr(Date, 1, 4) IN ('2012', '2013') GROUP BY yr, mo) SELECT ROUND((SELECT MAX(total) FROM monthly WHERE yr = '2013') - (SELECT MAX(total) FROM monthly WHERE yr = '2012')) AS difference"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   4
+  ],
+  [
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND((SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)), 0) AS consumption_difference",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND((SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)), 0) AS consumption_difference",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND((SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)), 0) AS consumption_difference",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22052,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 46423,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 311,
+    "cur": "SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\"), 0)",
+    "new": "SELECT (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\")",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 128,
+       "Segment": "SME",
+       "Currency": "EUR"
+      },
+      {
+       "CustomerID": 5747,
+       "Segment": "LAM",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 128,
+       "Date": "201201",
+       "Consumption": 75.62
+      },
+      {
+       "CustomerID": 5747,
+       "Date": "201301",
+       "Consumption": 223.35
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 71.4
+ },
+ "pair": {
+  "sql": "SELECT ROUND((SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)), 0) AS consumption_difference",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20148,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 43277,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 296,
+    "cur": "SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\"), 0)",
+    "new": "SELECT (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\")",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 128,
+       "Segment": "SME",
+       "Currency": "EUR"
+      },
+      {
+       "CustomerID": 5747,
+       "Segment": "LAM",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 128,
+       "Date": "201201",
+       "Consumption": 75.62
+      },
+      {
+       "CustomerID": 5747,
+       "Date": "201301",
+       "Consumption": 223.35
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 64.4
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND((SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)), 0) AS consumption_difference",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\"), 0)",
+    "new": "WITH \"cte1\" AS (SELECT SUBSTRING(\"yearmonth\".\"date\", 1, 4) AS \"c1\", \"yearmonth\".\"date\" AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"yearmonth\" AS \"yearmonth\" WHERE SUBSTRING(\"yearmonth\".\"date\", 1, 4) IN ('2012', '2013') GROUP BY \"yearmonth\".\"date\") SELECT ROUND((SELECT MAX(\"cte1\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = '2013') - (SELECT MAX(\"cte1\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = '2012'))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\"), 0)",
+    "new": "WITH \"cte1\" AS (SELECT SUBSTRING(\"yearmonth\".\"date\", 1, 4) AS \"c1\", SUBSTRING(\"yearmonth\".\"date\", 5, 2) AS \"c2\", SUM(\"yearmonth\".\"consumption\") AS \"c3\" FROM \"yearmonth\" AS \"yearmonth\" WHERE SUBSTRING(\"yearmonth\".\"date\", 1, 4) IN ('2012', '2013') GROUP BY SUBSTRING(\"yearmonth\".\"date\", 1, 4), SUBSTRING(\"yearmonth\".\"date\", 5, 2)) SELECT ROUND((SELECT MAX(\"cte1\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = '2013') - (SELECT MAX(\"cte1\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = '2012'))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\"), 0)",
+    "new": "SELECT (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\")",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 5.9
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND((SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2013%' GROUP BY Date)) - (SELECT MAX(m) FROM (SELECT SUM(Consumption) AS m FROM yearmonth WHERE Date LIKE '2012%' GROUP BY Date)), 0) AS consumption_difference",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 281,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 353,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 331,
+    "cur": "SELECT ROUND((SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\"), 0)",
+    "new": "SELECT (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2013%' GROUP BY \"yearmonth\".\"date\") AS \"d1\") - (SELECT MAX(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT SUM(\"yearmonth\".\"consumption\") AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"date\") AS \"d1\")",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 128,
+       "Segment": "SME",
+       "Currency": "EUR"
+      },
+      {
+       "CustomerID": 5747,
+       "Segment": "LAM",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 128,
+       "Date": "201201",
+       "Consumption": 75.62
+      },
+      {
+       "CustomerID": 5747,
+       "Date": "201301",
+       "Consumption": 223.35
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.6
+ }
+}

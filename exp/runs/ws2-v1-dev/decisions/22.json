@@ -1,0 +1,90 @@
+{
+ "candidates": [
+  "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "SELECT School, EILName FROM schools WHERE CDSCode = '1612590136051'",
+  "SELECT s.School, s.EILName FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "SELECT s.School, s.EILName FROM schools AS s WHERE s.CDSCode = '1612590136051';",
+  "SELECT School, EILName FROM schools WHERE CDSCode = '1612590136051'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_d0": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_regression": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "dr": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "dr_sc": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_site": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT s.School AS school_name, s.EILName AS educational_instruction_level_name FROM schools s WHERE s.CDSCode = '1612590136051';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

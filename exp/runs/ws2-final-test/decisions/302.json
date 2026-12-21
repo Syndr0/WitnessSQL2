@@ -1,0 +1,776 @@
+{
+ "candidates": [
+  "WITH fall AS (SELECT e.event_id FROM event e WHERE date(e.event_date) BETWEEN '2019-09-01' AND '2019-11-30'), counts AS (SELECT f.event_id, COUNT(a.link_to_member) AS n FROM fall f LEFT JOIN attendance a ON a.link_to_event = f.event_id GROUP BY f.event_id), ws AS (SELECT COUNT(DISTINCT a.link_to_member) AS n FROM event e JOIN attendance a ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer'), avg_f AS (SELECT ROUND(AVG(n), 1) AS avg_n FROM counts) SELECT ws.n AS womens_soccer_attendance, avg_f.avg_n AS avg_fall_2019_attendance, CASE WHEN ws.n > avg_f.avg_n THEN 'more' WHEN ws.n < avg_f.avg_n THEN 'fewer' ELSE 'equal' END AS verdict FROM ws CROSS JOIN avg_f",
+  "WITH fall_events AS (SELECT event_id, event_name FROM event WHERE date(event_date) BETWEEN '2019-09-01' AND '2019-11-30'), counts AS (SELECT e.event_id, e.event_name, COUNT(a.link_to_member) AS n FROM fall_events e LEFT JOIN attendance a ON a.link_to_event = e.event_id GROUP BY e.event_id, e.event_name), ws_count AS (SELECT COALESCE(SUM(n), 0) AS c FROM counts WHERE event_name = 'Women''s Soccer'), avg_c AS (SELECT AVG(n) * 1.0 AS a FROM counts) SELECT ws_count.c AS attendees, ROUND(avg_c.a, 1) AS avg_attendance, CASE WHEN ws_count.c > ROUND(avg_c.a, 1) THEN 'more' WHEN ws_count.c < ROUND(avg_c.a, 1) THEN 'fewer' ELSE 'equal' END AS verdict FROM ws_count, avg_c",
+  "WITH fall AS (SELECT e.event_id, (SELECT COUNT(*) FROM attendance a WHERE a.link_to_event = e.event_id) AS cnt FROM event e WHERE e.event_date >= '2019-09-01' AND e.event_date < '2019-12-01'), ws AS (SELECT COUNT(*) AS ws_cnt FROM attendance a JOIN event e ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer') SELECT ws.ws_cnt AS womens_soccer_attendance, ROUND((SELECT AVG(cnt) FROM fall), 1) AS avg_fall_2019_attendance, CASE WHEN ws.ws_cnt > ROUND((SELECT AVG(cnt) FROM fall), 1) THEN 'more' WHEN ws.ws_cnt < ROUND((SELECT AVG(cnt) FROM fall), 1) THEN 'fewer' ELSE 'equal' END AS verdict FROM ws",
+  "WITH fall AS (SELECT e.event_id, COUNT(a.link_to_member) AS cnt FROM event e LEFT JOIN attendance a ON a.link_to_event = e.event_id WHERE date(e.event_date) BETWEEN '2019-09-01' AND '2019-11-30' GROUP BY e.event_id), soccer AS (SELECT COUNT(DISTINCT a.link_to_member) AS hc FROM event e JOIN attendance a ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer'), avg_f AS (SELECT ROUND(AVG(cnt), 1) AS avg_att FROM fall) SELECT s.hc AS womens_soccer_attendance, (SELECT avg_att FROM avg_f) AS avg_fall_2019_attendance, CASE WHEN s.hc > (SELECT avg_att FROM avg_f) THEN 'more' WHEN s.hc < (SELECT avg_att FROM avg_f) THEN 'fewer' ELSE 'equal' END AS verdict FROM soccer s;",
+  "WITH fall AS (SELECT e.event_id, COUNT(a.link_to_member) AS cnt FROM event e LEFT JOIN attendance a ON a.link_to_event = e.event_id WHERE date(e.event_date) BETWEEN '2019-09-01' AND '2019-11-30' GROUP BY e.event_id), ws AS (SELECT COUNT(a.link_to_member) AS hc FROM event e JOIN attendance a ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer'), avg_fall AS (SELECT ROUND(AVG(cnt), 1) AS avg_att FROM fall) SELECT ws.hc AS womens_soccer_attendance, avg_fall.avg_att AS avg_fall_2019_attendance, CASE WHEN ws.hc > avg_fall.avg_att THEN 'more' WHEN ws.hc < avg_fall.avg_att THEN 'fewer' ELSE 'equal' END AS verdict FROM ws, avg_fall"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH fall AS (SELECT e.event_id FROM event e WHERE date(e.event_date) BETWEEN '2019-09-01' AND '2019-11-30'), counts AS (SELECT f.event_id, COUNT(a.link_to_member) AS n FROM fall f LEFT JOIN attendance a ON a.link_to_event = f.event_id GROUP BY f.event_id), ws AS (SELECT COUNT(DISTINCT a.link_to_member) AS n FROM event e JOIN attendance a ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer'), avg_f AS (SELECT ROUND(AVG(n), 1) AS avg_n FROM counts) SELECT ws.n AS womens_soccer_attendance, avg_f.avg_n AS avg_fall_2019_attendance, CASE WHEN ws.n > avg_f.avg_n THEN 'more' WHEN ws.n < avg_f.avg_n THEN 'fewer' ELSE 'equal' END AS verdict FROM ws CROSS JOIN avg_f",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH fall AS (SELECT e.event_id FROM event e WHERE date(e.event_date) BETWEEN '2019-09-01' AND '2019-11-30'), counts AS (SELECT f.event_id, COUNT(a.link_to_member) AS n FROM fall f LEFT JOIN attendance a ON a.link_to_event = f.event_id GROUP BY f.event_id), ws AS (SELECT COUNT(DISTINCT a.link_to_member) AS n FROM event e JOIN attendance a ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer'), avg_f AS (SELECT ROUND(AVG(n), 1) AS avg_n FROM counts) SELECT ws.n AS womens_soccer_attendance, avg_f.avg_n AS avg_fall_2019_attendance, CASE WHEN ws.n > avg_f.avg_n THEN 'more' WHEN ws.n < avg_f.avg_n THEN 'fewer' ELSE 'equal' END AS verdict FROM ws CROSS JOIN avg_f",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\", \"cte1\".\"c2\"), \"cte3\" AS (SELECT COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", ROUND(\"cte4\".\"c1\", 1), CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte2\" AS \"cte2\" AND \"cte2\".\"c2\" = 'Women''s Soccer'`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 84,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "rec2N69DMcrqN9PJC",
+       "link_to_member": "recro8T1MPMwRadVH"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "rec2N69DMcrqN9PJC",
+       "event_name": "Women's Soccer",
+       "event_date": "2019-10-05T12:00:00",
+       "type": "Game",
+       "notes": "Attend Women's soccer game as a group.",
+       "location": "Campus Soccer/Lacrosse stadium",
+       "status": "Closed"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte1\".\"c1\"` versus `\"cte1\".\"c1\", \"cte1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\"` versus `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\"` versus `COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\"` versus `AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"event\" AS \"event\" AND \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 128,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"attendance\" AS \"attendance\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "reciRZdAqNIKuMC96",
+       "link_to_member": "recjHj4BS5A541n9v"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recxRBSgVYeSEGvyo",
+       "major_name": "Law and Constitutional Studies",
+       "department": "Political Science Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recjHj4BS5A541n9v",
+       "first_name": "Keaton",
+       "last_name": "Mccray",
+       "email": "keaton.mccray@lpu.edu",
+       "position": "Inactive",
+       "t_shirt_size": "X-Large",
+       "phone": "616-555-3916",
+       "zip": 37110,
+       "link_to_major": "recxRBSgVYeSEGvyo"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 37110,
+       "type": "Standard",
+       "city": "Mcminnville",
+       "county": "Warren County",
+       "state": "Tennessee",
+       "short_state": "TN"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"event\".\"event_id\" AS \"c1\"` versus `\"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 351,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte4\".\"c1\"` versus `ROUND(\"cte4\".\"c1\", 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 324,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END` versus `CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 322,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 206,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\", \"cte1\".\"c2\"), \"cte3\" AS (SELECT COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", ROUND(\"cte4\".\"c1\", 1), CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "",
+       "link_to_member": ""
+      }
+     ],
+     "event": [
+      {
+       "event_id": "",
+       "event_name": "Women's Soccer",
+       "event_date": ""
+      }
+     ],
+     "member": [
+      {
+       "member_id": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 40846,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 6174,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 6147,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 68.3
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\", \"cte1\".\"c2\"), \"cte3\" AS (SELECT COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", ROUND(\"cte4\".\"c1\", 1), CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 223,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\", \"cte1\".\"c2\"), \"cte3\" AS (SELECT COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", ROUND(\"cte4\".\"c1\", 1), CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "",
+       "link_to_member": ""
+      }
+     ],
+     "event": [
+      {
+       "event_id": "",
+       "event_name": "Women's Soccer",
+       "event_date": ""
+      }
+     ],
+     "member": [
+      {
+       "member_id": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 37823,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 4726,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 5307,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 48.1
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\", \"cte1\".\"c2\"), \"cte3\" AS (SELECT COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", ROUND(\"cte4\".\"c1\", 1), CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte2\" AS \"cte2\" AND \"cte2\".\"c2\" = 'Women''s Soccer'`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte1\".\"c1\"` versus `\"cte1\".\"c1\", \"cte1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\"` versus `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\"` versus `COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\"` versus `AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"event\" AS \"event\" AND \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"attendance\" AS \"attendance\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"event\".\"event_id\" AS \"c1\"` versus `\"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte4\".\"c1\"` versus `ROUND(\"cte4\".\"c1\", 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", ROUND(\"cte4\".\"c1\", 1), CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END` versus `CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\", \"cte1\".\"c2\"), \"cte3\" AS (SELECT COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", ROUND(\"cte4\".\"c1\", 1), CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   }
+  ],
+  "calls": 7,
+  "seconds": 18.5
+ },
+ "no_smt": {
+  "sql": "WITH fall AS (SELECT e.event_id FROM event e WHERE date(e.event_date) BETWEEN '2019-09-01' AND '2019-11-30'), counts AS (SELECT f.event_id, COUNT(a.link_to_member) AS n FROM fall f LEFT JOIN attendance a ON a.link_to_event = f.event_id GROUP BY f.event_id), ws AS (SELECT COUNT(DISTINCT a.link_to_member) AS n FROM event e JOIN attendance a ON a.link_to_event = e.event_id WHERE e.event_name = 'Women''s Soccer'), avg_f AS (SELECT ROUND(AVG(n), 1) AS avg_n FROM counts) SELECT ws.n AS womens_soccer_attendance, avg_f.avg_n AS avg_fall_2019_attendance, CASE WHEN ws.n > avg_f.avg_n THEN 'more' WHEN ws.n < avg_f.avg_n THEN 'fewer' ELSE 'equal' END AS verdict FROM ws CROSS JOIN avg_f",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte2\" AS \"cte2\" AND \"cte2\".\"c2\" = 'Women''s Soccer'`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 100,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\") AND \"cte2\".\"c2\" = 'Women''s Soccer'), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "rec2N69DMcrqN9PJC",
+       "link_to_member": "recro8T1MPMwRadVH"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "rec2N69DMcrqN9PJC",
+       "event_name": "Women's Soccer",
+       "event_date": "2019-10-05T12:00:00",
+       "type": "Game",
+       "notes": "Attend Women's soccer game as a group.",
+       "location": "Campus Soccer/Lacrosse stadium",
+       "status": "Closed"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte1\".\"c1\"` versus `\"cte1\".\"c1\", \"cte1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\"` versus `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", COUNT(\"attendance\".\"link_to_member\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\"` versus `COALESCE(SUM(\"cte2\".\"c3\"), 0) AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\"` versus `AVG(\"cte2\".\"c3\") * 1.0 AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"event\" AS \"event\" AND \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 104,
+    "cur": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"event\" AS \"event\" CROSS JOIN \"attendance\" AS \"attendance\" WHERE \"event\".\"event_name\" = 'Women''s Soccer' AND \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ON \"attendance\".\"link_to_event\" = \"cte1\".\"c1\" GROUP BY \"cte1\".\"c1\"), \"cte3\" AS (SELECT COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c1\" FROM \"attendance\" AS \"attendance\"), \"cte4\" AS (SELECT ROUND(AVG(\"cte2\".\"c2\"), 1) AS \"c1\" FROM \"cte2\" AS \"cte2\") SELECT \"cte3\".\"c1\", \"cte4\".\"c1\", CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END FROM \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "attendance": [
+      {
+       "link_to_event": "reciRZdAqNIKuMC96",
+       "link_to_member": "recjHj4BS5A541n9v"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recxRBSgVYeSEGvyo",
+       "major_name": "Law and Constitutional Studies",
+       "department": "Political Science Department",
+       "college": "College of Humanities and Social Sciences"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "recjHj4BS5A541n9v",
+       "first_name": "Keaton",
+       "last_name": "Mccray",
+       "email": "keaton.mccray@lpu.edu",
+       "position": "Inactive",
+       "t_shirt_size": "X-Large",
+       "phone": "616-555-3916",
+       "zip": 37110,
+       "link_to_major": "recxRBSgVYeSEGvyo"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 37110,
+       "type": "Standard",
+       "city": "Mcminnville",
+       "county": "Warren County",
+       "state": "Tennessee",
+       "short_state": "TN"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"event\".\"event_id\" AS \"c1\"` versus `\"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte4\".\"c1\"` versus `ROUND(\"cte4\".\"c1\", 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"cte3\".\"c1\" > \"cte4\".\"c1\" THEN 'more' WHEN \"cte3\".\"c1\" < \"cte4\".\"c1\" THEN 'fewer' ELSE 'equal' END` versus `CASE WHEN \"cte3\".\"c1\" > ROUND(\"cte4\".\"c1\", 1) THEN 'more' WHEN \"cte3\".\"c1\" < ROUND(\"cte4\".\"c1\", 1) THEN 'fewer' ELSE 'equal' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 40,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 39,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 34,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 41,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\" FROM \"event\" AS \"event\" WHERE DATE(\"event\".\"event_date\") BETWEEN '2019-09-01' AND '2019-11-30'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", COUNT(\"attendance\".\"link_to_member\") AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"attendance\" AS \"attendance\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 39,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.6
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (s.race_id IS NULL OR r.race = '-')",
+  "SELECT COUNT(*) FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (s.race_id IS NULL OR r.race = '-');",
+  "SELECT COUNT(*) FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (s.race_id IS NULL OR r.race = '-')",
+  "SELECT COUNT(*) FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (r.race = '-' OR r.race IS NULL);",
+  "SELECT COUNT(*) AS no_race_count FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (r.race = '-' OR s.race_id IS NULL);"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (s.race_id IS NULL OR r.race = '-')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (s.race_id IS NULL OR r.race = '-')",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL)",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-'` versus `\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 53,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-')",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL)",
+    "witness": {
+     "race": [
+      {
+       "id": 7,
+       "race": null
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": "A-Bomb",
+       "race_id": 7,
+       "publisher_id": 8
+      }
+     ],
+     "publisher": [
+      {
+       "id": 8
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL` versus `\"race\".\"race\" = '-' OR \"superhero\".\"race_id\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 46,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 47,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 6.1
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL)",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 31,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-')",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL)",
+    "witness": {
+     "race": [
+      {
+       "id": 7,
+       "race": null
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": "A-Bomb",
+       "race_id": 7,
+       "publisher_id": 8
+      }
+     ],
+     "publisher": [
+      {
+       "id": 8
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 49,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.7
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (s.race_id IS NULL OR r.race = '-')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-'` versus `\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-')",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-')",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-'` versus `\"race\".\"race\" = '-' OR \"superhero\".\"race_id\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-')",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"race\".\"race\" = '-' OR \"superhero\".\"race_id\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-')",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (\"race\".\"race\" = '-' OR \"superhero\".\"race_id\" IS NULL)",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 5.8
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) FROM superhero s LEFT JOIN race r ON s.race_id = r.id WHERE s.publisher_id = (SELECT publisher_id FROM superhero WHERE superhero_name = 'A-Bomb') AND (s.race_id IS NULL OR r.race = '-')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-'` versus `\"race\".\"race\" = '-' OR \"race\".\"race\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"superhero\".\"race_id\" IS NULL OR \"race\".\"race\" = '-'` versus `\"race\".\"race\" = '-' OR \"superhero\".\"race_id\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"race\" AS \"race\" ON \"race\".\"id\" = \"superhero\".\"race_id\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"superhero_2\".\"publisher_id\" AS \"publisher_id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'A-Bomb') AND (",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

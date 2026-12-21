@@ -1,0 +1,631 @@
+{
+ "candidates": [
+  "WITH budget_tot AS (SELECT link_to_event AS event_id, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), purchases AS (SELECT b.link_to_event AS event_id, SUM(CASE WHEN e.expense_description IS NULL OR TRIM(e.expense_description) = '' THEN 0 ELSE length(e.expense_description) - length(replace(e.expense_description, ',', '')) + 1 END) AS cnt FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN budget_tot bt ON bt.event_id = ev.event_id LEFT JOIN purchases p ON p.event_id = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bt.total_spent, 0) <= COALESCE(bt.total_budget, 0) ORDER BY COALESCE(p.cnt, 0) DESC, ev.event_id ASC LIMIT 1;",
+  "WITH ev AS (SELECT e.event_id, e.event_name, COALESCE((SELECT SUM(b.amount) FROM budget b WHERE b.link_to_event = e.event_id), 0) AS total_budget, COALESCE((SELECT SUM(b.spent) FROM budget b WHERE b.link_to_event = e.event_id), 0) AS total_spent FROM event e WHERE e.status = 'Closed'), ok AS (SELECT * FROM ev WHERE total_spent <= total_budget), p AS (SELECT b.link_to_event AS eid, SUM(CASE WHEN x.expense_description IS NULL OR TRIM(x.expense_description) = '' THEN 0 ELSE length(x.expense_description) - length(replace(x.expense_description, ',', '')) + 1 END) AS cnt FROM expense x JOIN budget b ON x.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ok.event_name FROM ok LEFT JOIN p ON p.eid = ok.event_id ORDER BY COALESCE(p.cnt, 0) DESC, ok.event_id ASC LIMIT 1;",
+  "WITH bud AS (SELECT link_to_event AS eid, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), purch AS (SELECT b.link_to_event AS eid, COUNT(e.expense_id) AS n FROM budget b JOIN expense e ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN bud ON bud.eid = ev.event_id LEFT JOIN purch ON purch.eid = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bud.total_spent, 0.0) <= COALESCE(bud.total_budget, 0.0) ORDER BY COALESCE(purch.n, 0) DESC, ev.event_id ASC LIMIT 1",
+  "WITH b AS (SELECT link_to_event, SUM(amount) AS tb, SUM(spent) AS ts FROM budget GROUP BY link_to_event), p AS (SELECT bu.link_to_event, COUNT(e.expense_id) AS n FROM expense e JOIN budget bu ON e.link_to_budget = bu.budget_id GROUP BY bu.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN b ON b.link_to_event = ev.event_id LEFT JOIN p ON p.link_to_event = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(b.ts, 0) <= COALESCE(b.tb, 0) ORDER BY COALESCE(p.n, 0) DESC, ev.event_id ASC LIMIT 1;",
+  "WITH bud AS (SELECT link_to_event AS event_id, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), items AS (SELECT b.link_to_event AS event_id, SUM(CASE WHEN e.expense_description IS NULL OR TRIM(e.expense_description) = '' THEN 0 ELSE LENGTH(e.expense_description) - LENGTH(REPLACE(e.expense_description, ',', '')) + 1 END) AS cnt FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN bud ON bud.event_id = ev.event_id LEFT JOIN items ON items.event_id = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bud.total_spent, 0) <= COALESCE(bud.total_budget, 0) ORDER BY COALESCE(items.cnt, 0) DESC, ev.event_id ASC LIMIT 1;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "WITH budget_tot AS (SELECT link_to_event AS event_id, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), purchases AS (SELECT b.link_to_event AS event_id, SUM(CASE WHEN e.expense_description IS NULL OR TRIM(e.expense_description) = '' THEN 0 ELSE length(e.expense_description) - length(replace(e.expense_description, ',', '')) + 1 END) AS cnt FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN budget_tot bt ON bt.event_id = ev.event_id LEFT JOIN purchases p ON p.event_id = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bt.total_spent, 0) <= COALESCE(bt.total_budget, 0) ORDER BY COALESCE(p.cnt, 0) DESC, ev.event_id ASC LIMIT 1;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH budget_tot AS (SELECT link_to_event AS event_id, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), purchases AS (SELECT b.link_to_event AS event_id, SUM(CASE WHEN e.expense_description IS NULL OR TRIM(e.expense_description) = '' THEN 0 ELSE length(e.expense_description) - length(replace(e.expense_description, ',', '')) + 1 END) AS cnt FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN budget_tot bt ON bt.event_id = ev.event_id LEFT JOIN purchases p ON p.event_id = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bt.total_spent, 0) <= COALESCE(bt.total_budget, 0) ORDER BY COALESCE(p.cnt, 0) DESC, ev.event_id ASC LIMIT 1;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH budget_tot AS (SELECT link_to_event AS event_id, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), purchases AS (SELECT b.link_to_event AS event_id, SUM(CASE WHEN e.expense_description IS NULL OR TRIM(e.expense_description) = '' THEN 0 ELSE length(e.expense_description) - length(replace(e.expense_description, ',', '')) + 1 END) AS cnt FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN budget_tot bt ON bt.event_id = ev.event_id LEFT JOIN purchases p ON p.event_id = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bt.total_spent, 0) <= COALESCE(bt.total_budget, 0) ORDER BY COALESCE(p.cnt, 0) DESC, ev.event_id ASC LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2827,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\"` versus `COUNT(\"expense\".\"expense_id\")",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 154,
+    "cur": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", COUNT(\"expense\".\"expense_id\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recZdw5TjWrRTj4kp",
+       "category": "Parking",
+       "spent": 6.0,
+       "remaining": 4.0,
+       "amount": 10,
+       "event_status": "Closed",
+       "link_to_event": "recI43CzsZ0Q625ma"
+      },
+      {
+       "budget_id": "recca5tkvdQgoLKZz",
+       "category": "Food",
+       "spent": 327.07,
+       "remaining": 22.9299999999999,
+       "amount": 350,
+       "event_status": "Closed",
+       "link_to_event": "recykdvf4LgsyA3wZ"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recI43CzsZ0Q625ma",
+       "event_name": "September Speaker",
+       "event_date": "2019-09-24T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recykdvf4LgsyA3wZ",
+       "event_name": "Yearly Kickoff",
+       "event_date": "2019-09-03T12:00:00",
+       "type": "Meeting",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recoi6IqHyFHYxGzO",
+       "expense_description": "Parking",
+       "expense_date": "2019-09-24",
+       "cost": 6.0,
+       "approved": "true",
+       "link_to_member": "recro8T1MPMwRadVH",
+       "link_to_budget": "recZdw5TjWrRTj4kp"
+      },
+      {
+       "expense_id": "recytertXPNtYtkC3",
+       "expense_description": "Bakery - Donuts, muffins",
+       "expense_date": "2019-09-03",
+       "cost": 195.3,
+       "approved": "true",
+       "link_to_member": "rec4BLdZHS2Blfp4v",
+       "link_to_budget": "recca5tkvdQgoLKZz"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recCk8lCDOTRp6rKN",
+       "major_name": "Liberal Arts",
+       "department": "Liberal Arts Program",
+       "college": "College of Humanities and Social Sciences"
+      },
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "rec4BLdZHS2Blfp4v",
+       "first_name": "Sacha",
+       "last_name": "Harrison",
+       "email": "sacha.harrison@lpu.edu",
+       "position": "President",
+       "t_shirt_size": "Large",
+       "phone": "840-555-4781",
+       "zip": 7080,
+       "link_to_major": "recCk8lCDOTRp6rKN"
+      },
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 7080,
+       "type": "Standard",
+       "city": "South Plainfield",
+       "county": "Middlesex County",
+       "state": "New Jersey",
+       "short_state": "NJ"
+      },
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0)` versus `COALESCE(\"cte1\".\"c3\", 0.0) <= COALESCE(\"cte1\".\"c2\", 0.0)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3783,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 114,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 149,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 9.8
+ },
+ "pair": {
+  "sql": "WITH budget_tot AS (SELECT link_to_event AS event_id, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), purchases AS (SELECT b.link_to_event AS event_id, SUM(CASE WHEN e.expense_description IS NULL OR TRIM(e.expense_description) = '' THEN 0 ELSE length(e.expense_description) - length(replace(e.expense_description, ',', '')) + 1 END) AS cnt FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN budget_tot bt ON bt.event_id = ev.event_id LEFT JOIN purchases p ON p.event_id = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bt.total_spent, 0) <= COALESCE(bt.total_budget, 0) ORDER BY COALESCE(p.cnt, 0) DESC, ev.event_id ASC LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2949,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 111,
+    "cur": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", COUNT(\"expense\".\"expense_id\") AS \"c2\" FROM \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0.0) <= COALESCE(\"cte1\".\"c2\", 0.0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recTUGXxhTaFZ2qkg",
+       "category": "Parking",
+       "spent": 6.0,
+       "remaining": 4.0,
+       "amount": 10,
+       "event_status": "Closed",
+       "link_to_event": "reciRZdAqNIKuMC96"
+      },
+      {
+       "budget_id": "recvKTAWAFKkVNnXQ",
+       "category": "Advertisement",
+       "spent": 122.06,
+       "remaining": 27.94,
+       "amount": 150,
+       "event_status": "Closed",
+       "link_to_event": "recykdvf4LgsyA3wZ"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "reciRZdAqNIKuMC96",
+       "event_name": "November Speaker",
+       "event_date": "2019-11-19T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recykdvf4LgsyA3wZ",
+       "event_name": "Yearly Kickoff",
+       "event_date": "2019-09-03T12:00:00",
+       "type": "Meeting",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "rec017x6R3hQqkLAo",
+       "expense_description": "Post Cards, Posters",
+       "expense_date": "2019-08-20",
+       "cost": 122.06,
+       "approved": "true",
+       "link_to_member": "rec4BLdZHS2Blfp4v",
+       "link_to_budget": "recvKTAWAFKkVNnXQ"
+      },
+      {
+       "expense_id": "rec7gUiykKKW4RaJS",
+       "expense_description": "Parking",
+       "expense_date": "2019-11-19",
+       "cost": 6.0,
+       "approved": "true",
+       "link_to_member": "recro8T1MPMwRadVH",
+       "link_to_budget": "recTUGXxhTaFZ2qkg"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recCk8lCDOTRp6rKN",
+       "major_name": "Liberal Arts",
+       "department": "Liberal Arts Program",
+       "college": "College of Humanities and Social Sciences"
+      },
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "rec4BLdZHS2Blfp4v",
+       "first_name": "Sacha",
+       "last_name": "Harrison",
+       "email": "sacha.harrison@lpu.edu",
+       "position": "President",
+       "t_shirt_size": "Large",
+       "phone": "840-555-4781",
+       "zip": 7080,
+       "link_to_major": "recCk8lCDOTRp6rKN"
+      },
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 7080,
+       "type": "Standard",
+       "city": "South Plainfield",
+       "county": "Middlesex County",
+       "state": "New Jersey",
+       "short_state": "NJ"
+      },
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 134,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 6.3
+ },
+ "no_witness": {
+  "sql": "WITH budget_tot AS (SELECT link_to_event AS event_id, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), purchases AS (SELECT b.link_to_event AS event_id, SUM(CASE WHEN e.expense_description IS NULL OR TRIM(e.expense_description) = '' THEN 0 ELSE length(e.expense_description) - length(replace(e.expense_description, ',', '')) + 1 END) AS cnt FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN budget_tot bt ON bt.event_id = ev.event_id LEFT JOIN purchases p ON p.event_id = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bt.total_spent, 0) <= COALESCE(bt.total_budget, 0) ORDER BY COALESCE(p.cnt, 0) DESC, ev.event_id ASC LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"event\".\"event_id\" AS \"c1\", \"event\".\"event_name\" AS \"c2\", COALESCE((SELECT SUM(\"budget\".\"amount\") AS \"_col_0\" FROM \"budget\" AS \"budget\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\"), 0) AS \"c3\", COALESCE((SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" WHERE \"budget\".\"link_to_event\" = \"event\".\"event_id\"), 0) AS \"c4\" FROM \"event\" AS \"event\" WHERE \"event\".\"status\" = 'Closed'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" <= \"cte1\".\"c3\"), \"cte3\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"cte2\".\"c2\" FROM \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte2\".\"c1\" = \"cte3\".\"c1\" ORDER BY COALESCE(\"cte3\".\"c2\", 0) DESC, \"cte2\".\"c1\" ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\"` versus `COUNT(\"expense\".\"expense_id\")",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", COUNT(\"expense\".\"expense_id\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0)` versus `COALESCE(\"cte1\".\"c3\", 0.0) <= COALESCE(\"cte1\".\"c2\", 0.0)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0.0) <= COALESCE(\"cte1\".\"c2\", 0.0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", COUNT(\"expense\".\"expense_id\") AS \"c2\" FROM \"budget\" AS \"budget\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0.0) <= COALESCE(\"cte1\".\"c2\", 0.0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", COUNT(\"expense\".\"expense_id\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 12.3
+ },
+ "no_smt": {
+  "sql": "WITH budget_tot AS (SELECT link_to_event AS event_id, SUM(amount) AS total_budget, SUM(spent) AS total_spent FROM budget GROUP BY link_to_event), purchases AS (SELECT b.link_to_event AS event_id, SUM(CASE WHEN e.expense_description IS NULL OR TRIM(e.expense_description) = '' THEN 0 ELSE length(e.expense_description) - length(replace(e.expense_description, ',', '')) + 1 END) AS cnt FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id GROUP BY b.link_to_event) SELECT ev.event_name FROM event ev LEFT JOIN budget_tot bt ON bt.event_id = ev.event_id LEFT JOIN purchases p ON p.event_id = ev.event_id WHERE ev.status = 'Closed' AND COALESCE(bt.total_spent, 0) <= COALESCE(bt.total_budget, 0) ORDER BY COALESCE(p.cnt, 0) DESC, ev.event_id ASC LIMIT 1;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 38,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\"` versus `COUNT(\"expense\".\"expense_id\")",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 155,
+    "cur": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR '' = TRIM(\"expense\".\"expense_description\") THEN 0 ELSE LENGTH(\"expense\".\"expense_description\") - LENGTH(REPLACE(\"expense\".\"expense_description\", ',', '')) + 1 END) AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", COUNT(\"expense\".\"expense_id\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\" FROM \"event\" AS \"event\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"event\".\"event_id\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"event\".\"status\" = 'Closed' AND COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0) ORDER BY COALESCE(\"cte2\".\"c2\", 0) DESC, \"event\".\"event_id\" ASC LIMIT 1",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recZdw5TjWrRTj4kp",
+       "category": "Parking",
+       "spent": 6.0,
+       "remaining": 4.0,
+       "amount": 10,
+       "event_status": "Closed",
+       "link_to_event": "recI43CzsZ0Q625ma"
+      },
+      {
+       "budget_id": "recca5tkvdQgoLKZz",
+       "category": "Food",
+       "spent": 327.07,
+       "remaining": 22.9299999999999,
+       "amount": 350,
+       "event_status": "Closed",
+       "link_to_event": "recykdvf4LgsyA3wZ"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recI43CzsZ0Q625ma",
+       "event_name": "September Speaker",
+       "event_date": "2019-09-24T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recykdvf4LgsyA3wZ",
+       "event_name": "Yearly Kickoff",
+       "event_date": "2019-09-03T12:00:00",
+       "type": "Meeting",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      }
+     ],
+     "expense": [
+      {
+       "expense_id": "recoi6IqHyFHYxGzO",
+       "expense_description": "Parking",
+       "expense_date": "2019-09-24",
+       "cost": 6.0,
+       "approved": "true",
+       "link_to_member": "recro8T1MPMwRadVH",
+       "link_to_budget": "recZdw5TjWrRTj4kp"
+      },
+      {
+       "expense_id": "recytertXPNtYtkC3",
+       "expense_description": "Bakery - Donuts, muffins",
+       "expense_date": "2019-09-03",
+       "cost": 195.3,
+       "approved": "true",
+       "link_to_member": "rec4BLdZHS2Blfp4v",
+       "link_to_budget": "recca5tkvdQgoLKZz"
+      }
+     ],
+     "major": [
+      {
+       "major_id": "recCk8lCDOTRp6rKN",
+       "major_name": "Liberal Arts",
+       "department": "Liberal Arts Program",
+       "college": "College of Humanities and Social Sciences"
+      },
+      {
+       "major_id": "recObV24Ass2ouQHK",
+       "major_name": "Elementary Education",
+       "department": "School of Teacher Education and Leadership",
+       "college": "College of Education & Human Services"
+      }
+     ],
+     "member": [
+      {
+       "member_id": "rec4BLdZHS2Blfp4v",
+       "first_name": "Sacha",
+       "last_name": "Harrison",
+       "email": "sacha.harrison@lpu.edu",
+       "position": "President",
+       "t_shirt_size": "Large",
+       "phone": "840-555-4781",
+       "zip": 7080,
+       "link_to_major": "recCk8lCDOTRp6rKN"
+      },
+      {
+       "member_id": "recro8T1MPMwRadVH",
+       "first_name": "Elijah",
+       "last_name": "Allen",
+       "email": "elijah.allen@lpu.edu",
+       "position": "Treasurer",
+       "t_shirt_size": "X-Large",
+       "phone": "724-555-5721",
+       "zip": 21784,
+       "link_to_major": "recObV24Ass2ouQHK"
+      }
+     ],
+     "zip_code": [
+      {
+       "zip_code": 7080,
+       "type": "Standard",
+       "city": "South Plainfield",
+       "county": "Middlesex County",
+       "state": "New Jersey",
+       "short_state": "NJ"
+      },
+      {
+       "zip_code": 21784,
+       "type": "Standard",
+       "city": "Sykesville",
+       "county": "Carroll County",
+       "state": "Maryland",
+       "short_state": "MD"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `COALESCE(\"cte1\".\"c3\", 0) <= COALESCE(\"cte1\".\"c2\", 0)` versus `COALESCE(\"cte1\".\"c3\", 0.0) <= COALESCE(\"cte1\".\"c2\", 0.0)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 107,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"budget\".\"amount\") AS \"c2\", SUM(\"budget\".\"spent\") AS \"c3\" FROM \"budget\" AS \"budget\" GROUP BY \"budget\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(CASE WHEN \"expense\".\"expense_description\" IS NULL OR ''",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 148,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.6
+ }
+}

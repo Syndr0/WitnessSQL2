@@ -1,0 +1,206 @@
+{
+ "candidates": [
+  "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), pairs AS (SELECT DISTINCT c.bond_id, MIN(a1.element, a2.element) AS e1, MAX(a1.element, a2.element) AS e2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id IN (SELECT bond_id FROM b)) SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, (SELECT COUNT(DISTINCT p.e1 || '|' || p.e2) FROM pairs p JOIN b b2 ON b2.bond_id = p.bond_id WHERE b2.bond_type = b.bond_type) AS element_pair_count, m.label AS label FROM b JOIN molecule m ON m.molecule_id = 'TR377' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC;",
+  "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), bc AS (SELECT bond_type, COUNT(*) AS n FROM b GROUP BY bond_type), pairs AS (SELECT DISTINCT b.bond_type, CASE WHEN a1.element <= a2.element THEN a1.element ELSE a2.element END AS e1, CASE WHEN a1.element <= a2.element THEN a2.element ELSE a1.element END AS e2 FROM b JOIN connected c ON c.bond_id = b.bond_id JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2), pc AS (SELECT bond_type, COUNT(*) AS p FROM pairs GROUP BY bond_type) SELECT bc.bond_type AS bond_kind, bc.n AS bond_count, COALESCE(pc.p, 0) AS element_pair_count, m.label AS label FROM bc LEFT JOIN pc ON pc.bond_type = bc.bond_type JOIN molecule m ON m.molecule_id = 'TR377' ORDER BY bc.n DESC, bc.bond_type ASC;",
+  "SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, COUNT(DISTINCT p.e1 || '|' || p.e2) AS element_pair_count, m.label AS label FROM bond b JOIN molecule m ON m.molecule_id = b.molecule_id LEFT JOIN (SELECT c.bond_id AS bond_id, MIN(a1.element, a2.element) AS e1, MAX(a1.element, a2.element) AS e2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 GROUP BY c.bond_id) p ON p.bond_id = b.bond_id WHERE b.molecule_id = 'TR377' AND b.bond_type IN ('-', '=') GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC",
+  "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), cnt AS (SELECT bond_type, COUNT(*) AS n FROM b GROUP BY bond_type), pairs AS (SELECT b.bond_type, COUNT(DISTINCT CASE WHEN a1.element <= a2.element THEN a1.element || '-' || a2.element ELSE a2.element || '-' || a1.element END) AS p FROM b JOIN connected c ON c.bond_id = b.bond_id JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 GROUP BY b.bond_type) SELECT cnt.bond_type AS bond_kind, cnt.n AS bond_count, COALESCE(pairs.p, 0) AS element_pair_count, m.label AS label FROM cnt LEFT JOIN pairs ON pairs.bond_type = cnt.bond_type JOIN molecule m ON m.molecule_id = 'TR377' ORDER BY cnt.n DESC, cnt.bond_type ASC;",
+  "SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, (SELECT COUNT(*) FROM (SELECT DISTINCT CASE WHEN a1.element <= a2.element THEN a1.element ELSE a2.element END AS e_low, CASE WHEN a1.element <= a2.element THEN a2.element ELSE a1.element END AS e_high FROM connected c JOIN bond bb ON c.bond_id = bb.bond_id JOIN atom a1 ON c.atom_id = a1.atom_id JOIN atom a2 ON c.atom_id2 = a2.atom_id WHERE bb.molecule_id = 'TR377' AND bb.bond_type = b.bond_type)) AS element_pair_count, m.label AS label FROM bond b JOIN molecule m ON m.molecule_id = b.molecule_id WHERE b.molecule_id = 'TR377' AND b.bond_type IN ('-', '=') GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), pairs AS (SELECT DISTINCT c.bond_id, MIN(a1.element, a2.element) AS e1, MAX(a1.element, a2.element) AS e2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id IN (SELECT bond_id FROM b)) SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, (SELECT COUNT(DISTINCT p.e1 || '|' || p.e2) FROM pairs p JOIN b b2 ON b2.bond_id = p.bond_id WHERE b2.bond_type = b.bond_type) AS element_pair_count, m.label AS label FROM b JOIN molecule m ON m.molecule_id = 'TR377' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), pairs AS (SELECT DISTINCT c.bond_id, MIN(a1.element, a2.element) AS e1, MAX(a1.element, a2.element) AS e2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id IN (SELECT bond_id FROM b)) SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, (SELECT COUNT(DISTINCT p.e1 || '|' || p.e2) FROM pairs p JOIN b b2 ON b2.bond_id = p.bond_id WHERE b2.bond_type = b.bond_type) AS element_pair_count, m.label AS label FROM b JOIN molecule m ON m.molecule_id = 'TR377' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), pairs AS (SELECT DISTINCT c.bond_id, MIN(a1.element, a2.element) AS e1, MAX(a1.element, a2.element) AS e2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id IN (SELECT bond_id FROM b)) SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, (SELECT COUNT(DISTINCT p.e1 || '|' || p.e2) FROM pairs p JOIN b b2 ON b2.bond_id = p.bond_id WHERE b2.bond_type = b.bond_type) AS element_pair_count, m.label AS label FROM b JOIN molecule m ON m.molecule_id = 'TR377' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 104,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 102,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 63,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.4
+ },
+ "pair": {
+  "sql": "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), pairs AS (SELECT DISTINCT c.bond_id, MIN(a1.element, a2.element) AS e1, MAX(a1.element, a2.element) AS e2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id IN (SELECT bond_id FROM b)) SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, (SELECT COUNT(DISTINCT p.e1 || '|' || p.e2) FROM pairs p JOIN b b2 ON b2.bond_id = p.bond_id WHERE b2.bond_type = b.bond_type) AS element_pair_count, m.label AS label FROM b JOIN molecule m ON m.molecule_id = 'TR377' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 78,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 109,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 67,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_witness": {
+  "sql": "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), pairs AS (SELECT DISTINCT c.bond_id, MIN(a1.element, a2.element) AS e1, MAX(a1.element, a2.element) AS e2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id IN (SELECT bond_id FROM b)) SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, (SELECT COUNT(DISTINCT p.e1 || '|' || p.e2) FROM pairs p JOIN b b2 ON b2.bond_id = p.bond_id WHERE b2.bond_type = b.bond_type) AS element_pair_count, m.label AS label FROM b JOIN molecule m ON m.molecule_id = 'TR377' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c3\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (\"connected\".\"bond_id\" IN (SELECT \"cte1\".\"c1\" AS \"bond_id\" FROM \"cte1\" AS \"cte1\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") SELECT \"cte1\".\"c2\", COUNT(DISTINCT \"cte1\".\"c1\"), (SELECT COUNT(DISTINCT \"cte2\".\"c2\" || '|' || \"cte2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1_2\" WHERE \"cte1\".\"c2\" = \"cte1_2\".\"c2\" AND \"cte1_2\".\"c1\" = \"cte2\".\"c1\"), \"molecule\".\"label\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"molecule_id\" = 'TR377' GROUP BY \"cte1\".\"c2\", \"molecule\".\"label\"",
+    "new": "WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT DISTINCT \"cte1\".\"c2\" AS \"c1\", CASE WHEN \"atom\".\"element\" <= \"atom_2\".\"element\" THEN \"atom\".\"element\" ELSE \"atom_2\".\"element\" END AS \"c2\", CASE WHEN \"atom\".\"element\" <= \"atom_2\".\"element\" THEN \"atom_2\".\"element\" ELSE \"atom\".\"element\" END AS \"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (\"connected\".\"bond_id\" = \"cte1\".\"c1\" AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\"), \"cte4\" AS (SELECT \"cte3\".\"c1\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte3\" AS \"cte3\" GROUP BY \"cte3\".\"c1\") SELECT \"cte2\".\"c1\", \"cte2\".\"c2\", COALESCE(\"cte4\".\"c2\", 0), \"molecule\".\"label\" FROM \"cte2\" AS \"cte2\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte2\".\"c1\" = \"cte4\".\"c1\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"molecule_id\" = 'TR377'",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c3\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (\"connected\".\"bond_id\" IN (SELECT \"cte1\".\"c1\" AS \"bond_id\" FROM \"cte1\" AS \"cte1\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") SELECT \"cte1\".\"c2\", COUNT(DISTINCT \"cte1\".\"c1\"), (SELECT COUNT(DISTINCT \"cte2\".\"c2\" || '|' || \"cte2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1_2\" WHERE \"cte1\".\"c2\" = \"cte1_2\".\"c2\" AND \"cte1_2\".\"c1\" = \"cte2\".\"c1\"), \"molecule\".\"label\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"molecule_id\" = 'TR377' GROUP BY \"cte1\".\"c2\", \"molecule\".\"label\"",
+    "new": "SELECT \"bond\".\"bond_type\", COUNT(DISTINCT \"bond\".\"bond_id\"), COUNT(DISTINCT \"d1\".\"c2\" || '|' || \"d1\".\"c3\"), \"molecule\".\"label\" FROM \"bond\" AS \"bond\" CROSS JOIN \"molecule\" AS \"molecule\" LEFT JOIN (SELECT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c3\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE \"atom\".\"atom_id\" = \"connected\".\"atom_id\" AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\" GROUP BY \"connected\".\"bond_id\") AS \"d1\" ON \"bond\".\"bond_id\" = \"d1\".\"c1\" WHERE (\"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')) AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"bond\".\"bond_type\", \"molecule\".\"label\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c3\" FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (\"connected\".\"bond_id\" IN (SELECT \"cte1\".\"c1\" AS \"bond_id\" FROM \"cte1\" AS \"cte1\") AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\") SELECT \"cte1\".\"c2\", COUNT(DISTINCT \"cte1\".\"c1\"), (SELECT COUNT(DISTINCT \"cte2\".\"c2\" || '|' || \"cte2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1_2\" WHERE \"cte1\".\"c2\" = \"cte1_2\".\"c2\" AND \"cte1_2\".\"c1\" = \"cte2\".\"c1\"), \"molecule\".\"label\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"molecule_id\" = 'TR377' GROUP BY \"cte1\".\"c2\", \"molecule\".\"label\"",
+    "new": "WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"cte1\" AS \"cte1\" GROUP BY \"cte1\".\"c2\"), \"cte3\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COUNT(DISTINCT CASE WHEN \"atom\".\"element\" <= \"atom_2\".\"element\" THEN \"atom\".\"element\" || '-' || \"atom_2\".\"element\" ELSE \"atom_2\".\"element\" || '-' || \"atom\".\"element\" END) AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" CROSS JOIN \"atom\" AS \"atom_2\" WHERE (\"connected\".\"bond_id\" = \"cte1\".\"c1\" AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"atom_2\".\"atom_id\" = \"connected\".\"atom_id2\" GROUP BY \"cte1\".\"c2\") SELECT \"cte2\".\"c1\", \"cte2\".\"c2\", COALESCE(\"cte3\".\"c2\", 0), \"molecule\".\"label\" FROM \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte2\".\"c1\" = \"cte3\".\"c1\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"molecule_id\" = 'TR377'",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 13.5
+ },
+ "no_smt": {
+  "sql": "WITH b AS (SELECT bond_id, bond_type FROM bond WHERE molecule_id = 'TR377' AND bond_type IN ('-', '=')), pairs AS (SELECT DISTINCT c.bond_id, MIN(a1.element, a2.element) AS e1, MAX(a1.element, a2.element) AS e2 FROM connected c JOIN atom a1 ON a1.atom_id = c.atom_id JOIN atom a2 ON a2.atom_id = c.atom_id2 WHERE c.bond_id IN (SELECT bond_id FROM b)) SELECT b.bond_type AS bond_kind, COUNT(DISTINCT b.bond_id) AS bond_count, (SELECT COUNT(DISTINCT p.e1 || '|' || p.e2) FROM pairs p JOIN b b2 ON b2.bond_id = p.bond_id WHERE b2.bond_type = b.bond_type) AS element_pair_count, m.label AS label FROM b JOIN molecule m ON m.molecule_id = 'TR377' GROUP BY b.bond_type, m.label ORDER BY bond_count DESC, bond_kind ASC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 64,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 83,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"bond\".\"bond_id\" AS \"c1\", \"bond\".\"bond_type\" AS \"c2\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = 'TR377' AND \"bond\".\"bond_type\" IN ('-', '=')), \"cte2\" AS (SELECT DISTINCT \"connected\".\"bond_id\" AS \"c1\", MIN(\"atom\".\"element\", \"atom_2\".\"element\") AS \"c2\", MAX(\"atom",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 46,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ }
+}

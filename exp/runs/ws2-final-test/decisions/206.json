@@ -1,0 +1,110 @@
+{
+ "candidates": [
+  "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.date <= '1995-12-31' AND l.status IN ('C', 'D') AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t)",
+  "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a3\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"loan\".\"status\" IN ('C', 'D') AND \"loan\".\"date\" <= '1995-12-31') AND DATE(\"loan\".\"date\", '+' || \"loan\".\"duration\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27730,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 27.8
+ },
+ "pair": {
+  "sql": "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a3\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"loan\".\"status\" IN ('C', 'D') AND \"loan\".\"date\" <= '1995-12-31') AND DATE(\"loan\".\"date\", '+' || \"loan\".\"duration\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29027,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 29.0
+ },
+ "no_witness": {
+  "sql": "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a3\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"loan\".\"status\" IN ('C', 'D') AND \"loan\".\"date\" <= '1995-12-31') AND DATE(\"loan\".\"date\", '+' || \"loan\".\"duration\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"a3\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"loan\".\"status\" IN ('C', 'D') AND \"loan\".\"date\" <= '1995-12-31') AND DATE(\"loan\".\"date\", '+' || \"loan\".\"duration\" || ' months', '-1 day') >= '1995-12-31') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"a3\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"loan\".\"date\" <= '1995-12-31' AND \"loan\".\"status\" IN ('C', 'D')) AND DATE(\"loan\".\"date\", '+' || \"loan\".\"duration\" || ' months', '-1 day') >= '1995-12-31') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.4
+ },
+ "no_smt": {
+  "sql": "WITH t AS (SELECT d.A3 AS region, SUM(l.amount) AS total FROM loan l JOIN account a ON l.account_id = a.account_id JOIN district d ON a.district_id = d.district_id WHERE l.status IN ('C', 'D') AND l.date <= '1995-12-31' AND date(l.date, '+' || l.duration || ' months', '-1 day') >= '1995-12-31' GROUP BY d.A3) SELECT region, total FROM t WHERE total = (SELECT MAX(total) FROM t);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a3\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (((\"loan\".\"status\" IN ('C', 'D') AND \"loan\".\"date\" <= '1995-12-31') AND DATE(\"loan\".\"date\", '+' || \"loan\".\"duration\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

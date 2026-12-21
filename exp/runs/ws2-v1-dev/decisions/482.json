@@ -1,0 +1,645 @@
+{
+ "candidates": [
+  "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM molecule m WHERE m.molecule_id = (SELECT a.molecule_id FROM atom a WHERE a.atom_id = 'TR041_10')",
+  "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' ELSE 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM molecule m JOIN atom a ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' ELSE 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' ELSE 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bond_count FROM molecule m JOIN atom a ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom\" AND \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 83
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END` versus `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ },
+ "no_d0": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 262
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom\" AND \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 130
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 191
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END` versus `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 15
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 30
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 13
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.1
+ },
+ "no_regression": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 255
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom\" AND \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 80
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 200
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END` versus `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 14
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 18
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 16
+   }
+  ],
+  "calls": 4,
+  "seconds": 5.5
+ },
+ "dr": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 816,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom\" AND \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 101,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"molecule\" AS \"molecule\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR041",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 255,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END` versus `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 34,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR041_10",
+       "molecule_id": ""
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "",
+       "label": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 41,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 29,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 1.4
+ },
+ "dr_sc": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 436,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom\" AND \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 88,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"molecule\" AS \"molecule\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR041",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 243,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END` versus `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 19,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR041_10",
+       "molecule_id": ""
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "",
+       "label": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 42,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 21,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 1.0
+ },
+ "pair": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 251,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 29,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"molecule\" AS \"molecule\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR041_10",
+       "molecule_id": ""
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "",
+       "label": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.3
+ },
+ "no_site": {
+  "sql": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 436,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom\" AND \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 86,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"molecule\" AS \"molecule\"",
+    "witness": {
+     "molecule": [
+      {
+       "molecule_id": "TR041",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 285,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END` versus `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 22,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR041_10",
+       "molecule_id": ""
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "",
+       "label": "S"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecul",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 227,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 3.5
+ },
+ "no_witness": {
+  "sql": "SELECT m.molecule_id, CASE WHEN m.label = '+' THEN 'YES' WHEN m.label = '-' THEN 'NO' END AS carcinogenic, (SELECT COUNT(*) FROM bond b WHERE b.molecule_id = m.molecule_id AND b.bond_type IN ('=', '#')) AS multiple_bonds FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE a.atom_id = 'TR041_10'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE (\"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\") AND \"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"atom\" AS \"atom\" AND \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"molecule\" AS \"molecule\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"molecule\" AS \"molecule\" WHERE \"molecule\".\"molecule_id\" = (SELECT \"atom\".\"molecule_id\" AS \"molecule_id\" FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10')",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END` versus `CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"molecule\" AS \"molecule\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CRO",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' WHEN \"molecule\".\"label\" = '-' THEN 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT \"molecule\".\"molecule_id\", CASE WHEN \"molecule\".\"label\" = '+' THEN 'YES' ELSE 'NO' END, (SELECT COUNT(*) AS \"_col_0\" FROM \"bond\" AS \"bond\" WHERE \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\" AND \"bond\".\"bond_type\" IN ('=', '#')) FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"atom\".\"atom_id\" = 'TR041_10' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.2
+ }
+}

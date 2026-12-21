@@ -1,0 +1,1070 @@
+{
+ "candidates": [
+  "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "SELECT t.SEX, ROUND(AVG(t.cnt), 2) AS avg_lab_dates FROM (SELECT p.ID, p.SEX, (SELECT COUNT(DISTINCT l.Date) FROM Laboratory l WHERE l.ID = p.ID) AS cnt FROM Patient p WHERE p.ID NOT IN (SELECT e.ID FROM Examination e WHERE e.ID IS NOT NULL)) t WHERE t.SEX IN ('F', 'M') GROUP BY t.SEX ORDER BY t.SEX;",
+  "SELECT t.SEX, ROUND(AVG(t.lab_dates), 2) AS avg_lab_test_dates FROM (SELECT p.ID, p.SEX, COUNT(DISTINCT l.Date) AS lab_dates FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.ID, p.SEX) t WHERE t.SEX IN ('F', 'M') GROUP BY t.SEX ORDER BY t.SEX;",
+  "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON l.ID = p.ID WHERE NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID) AND p.SEX IN ('F', 'M') GROUP BY p.SEX ORDER BY p.SEX;",
+  "SELECT x.SEX, ROUND(AVG(x.cnt) * 1.0, 2) AS avg_lab_dates FROM (SELECT p.ID, p.SEX, (SELECT COUNT(DISTINCT l.Date) FROM Laboratory l WHERE l.ID = p.ID) AS cnt FROM Patient p WHERE NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID)) AS x WHERE x.SEX IN ('F', 'M') GROUP BY x.SEX;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10192
+   },
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"laboratory\".\"id\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 49
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", (SELECT COUNT(DISTINCT \"laboratory\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") AS \"c3",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" IN ('F', 'M')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8
+   },
+   {
+    "delta": "GROUP BY: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 9
+   },
+   {
+    "delta": "SELECT: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5368
+   },
+   {
+    "delta": "GROUP BY of the nested query src: `\"laboratory\".\"id\"` versus `\"patient\".\"id\", \"patient\".\"sex\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5684
+   },
+   {
+    "delta": "WHERE: `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)` versus `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5570
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5639
+   },
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "from",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5653
+   }
+  ],
+  "calls": 4,
+  "seconds": 62.8
+ },
+ "dr_sc": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9181
+   },
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"laboratory\".\"id\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 42
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", (SELECT COUNT(DISTINCT \"laboratory\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") AS \"c3",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" IN ('F', 'M')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7
+   },
+   {
+    "delta": "GROUP BY: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8
+   },
+   {
+    "delta": "SELECT: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5463
+   },
+   {
+    "delta": "GROUP BY of the nested query src: `\"laboratory\".\"id\"` versus `\"patient\".\"id\", \"patient\".\"sex\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5925
+   },
+   {
+    "delta": "WHERE: `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)` versus `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5593
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5747
+   },
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "from",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5452
+   }
+  ],
+  "calls": 4,
+  "seconds": 53.9
+ },
+ "pair": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5168
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5959
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5671
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5628
+   }
+  ],
+  "calls": 0,
+  "seconds": 22.5
+ },
+ "no_site": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10044
+   },
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"laboratory\".\"id\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 46
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", (SELECT COUNT(DISTINCT \"laboratory\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") AS \"c3",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" IN ('F', 'M')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7
+   },
+   {
+    "delta": "GROUP BY: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8
+   },
+   {
+    "delta": "SELECT: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4991
+   },
+   {
+    "delta": "GROUP BY of the nested query src: `\"laboratory\".\"id\"` versus `\"patient\".\"id\", \"patient\".\"sex\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4747
+   },
+   {
+    "delta": "WHERE: `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)` versus `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4942
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4590
+   },
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "from",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5625
+   }
+  ],
+  "calls": 4,
+  "seconds": 60.2
+ },
+ "no_witness": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"laboratory\".\"id\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", (SELECT COUNT(DISTINCT \"laboratory\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") AS \"c3",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" IN ('F', 'M')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "GROUP BY: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 14.1
+ },
+ "no_smt": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4006
+   },
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"laboratory\".\"id\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 43
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", (SELECT COUNT(DISTINCT \"laboratory\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") AS \"c3",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" IN ('F', 'M')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7
+   },
+   {
+    "delta": "GROUP BY: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8
+   },
+   {
+    "delta": "SELECT: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14
+   },
+   {
+    "delta": "GROUP BY of the nested query src: `\"laboratory\".\"id\"` versus `\"patient\".\"id\", \"patient\".\"sex\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15
+   },
+   {
+    "delta": "WHERE: `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)` versus `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18
+   },
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "from",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18
+   }
+  ],
+  "calls": 4,
+  "seconds": 20.6
+ },
+ "no_d0": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7339
+   },
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"laboratory\".\"id\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 461
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", (SELECT COUNT(DISTINCT \"laboratory\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") AS \"c3",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" IN ('F', 'M')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 45
+   },
+   {
+    "delta": "GROUP BY: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 208
+   },
+   {
+    "delta": "SELECT: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 38
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5462
+   },
+   {
+    "delta": "GROUP BY of the nested query src: `\"laboratory\".\"id\"` versus `\"patient\".\"id\", \"patient\".\"sex\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5243
+   },
+   {
+    "delta": "WHERE: `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)` versus `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5101
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5720
+   },
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "from",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5270
+   }
+  ],
+  "calls": 4,
+  "seconds": 59.7
+ },
+ "no_regression": {
+  "sql": "SELECT p.SEX AS sex, ROUND(AVG(COALESCE(l.cnt, 0)), 2) AS avg_lab_test_dates FROM Patient p LEFT JOIN (SELECT ID, COUNT(DISTINCT Date) AS cnt FROM Laboratory GROUP BY ID) l ON p.ID = l.ID WHERE p.SEX IN ('F', 'M') AND p.ID NOT IN (SELECT ID FROM Examination WHERE ID IS NOT NULL) GROUP BY p.SEX ORDER BY p.SEX",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10006
+   },
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"laboratory\".\"id\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 44
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", (SELECT COUNT(DISTINCT \"laboratory\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\") AS \"c3",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" IN ('F', 'M')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7
+   },
+   {
+    "delta": "GROUP BY: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 9
+   },
+   {
+    "delta": "SELECT: `\"patient\".\"sex\"` versus `\"d1\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4802
+   },
+   {
+    "delta": "GROUP BY of the nested query src: `\"laboratory\".\"id\"` versus `\"patient\".\"id\", \"patient\".\"sex\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT of the nested query src: `\"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\"` versus `\"patient\".\"id\" AS \"c1\", \"patient\".\"sex\" AS \"c2\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5919
+   },
+   {
+    "delta": "WHERE: `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"id\" IS NULL)` versus `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5430
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5670
+   },
+   {
+    "delta": "FROM of the nested query src: only one version has `\"patient\" AS \"patient\" AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\")`",
+    "slot": "from",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2)` versus `ROUND(AVG(\"d1\".\"c3\") * 1.0, 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", ROUND(AVG(COALESCE(\"d1\".\"c2\", 0)), 2) FROM \"patient\" AS \"patient\" LEFT JOIN (SELECT \"laboratory\".\"id\" AS \"c1\", COUNT(DISTINCT \"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") AS \"d1\" ON \"d1\".\"c1\" = \"patient\".\"id\" WHERE \"patien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5685
+   }
+  ],
+  "calls": 4,
+  "seconds": 54.0
+ }
+}

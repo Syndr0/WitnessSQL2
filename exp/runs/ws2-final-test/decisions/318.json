@@ -1,0 +1,345 @@
+{
+ "candidates": [
+  "WITH vp_last AS (SELECT MAX(e.expense_date) AS d FROM expense e JOIN member m ON e.link_to_member = m.member_id WHERE LOWER(TRIM(m.position)) = 'vice president') SELECT vp_last.d AS expense_date, SUM(x.cost) AS total_cost FROM vp_last JOIN expense x ON x.expense_date = vp_last.d GROUP BY vp_last.d",
+  "WITH vp_last AS (SELECT MAX(e.expense_date) AS d FROM expense e JOIN member m ON e.link_to_member = m.member_id WHERE m.position = 'Vice President') SELECT (SELECT d FROM vp_last) AS expense_date, SUM(cost) AS total_cost FROM expense WHERE expense_date = (SELECT d FROM vp_last);",
+  "SELECT e.expense_date, SUM(e.cost) AS total_cost FROM expense e WHERE e.expense_date = (SELECT MAX(e2.expense_date) FROM expense e2 JOIN member m ON e2.link_to_member = m.member_id WHERE m.position = 'Vice President')",
+  "SELECT e.expense_date, SUM(e.cost) AS total_cost FROM expense e WHERE e.expense_date = (SELECT MAX(e2.expense_date) FROM expense e2 JOIN member m ON e2.link_to_member = m.member_id WHERE m.position = 'Vice President') GROUP BY e.expense_date",
+  "SELECT e.expense_date, SUM(e.cost) AS total_cost FROM expense e WHERE e.expense_date = (SELECT MAX(e2.expense_date) FROM expense e2 JOIN member m2 ON e2.link_to_member = m2.member_id WHERE m2.position = 'Vice President') GROUP BY e.expense_date"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH vp_last AS (SELECT MAX(e.expense_date) AS d FROM expense e JOIN member m ON e.link_to_member = m.member_id WHERE LOWER(TRIM(m.position)) = 'vice president') SELECT vp_last.d AS expense_date, SUM(x.cost) AS total_cost FROM vp_last JOIN expense x ON x.expense_date = vp_last.d GROUP BY vp_last.d",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH vp_last AS (SELECT MAX(e.expense_date) AS d FROM expense e JOIN member m ON e.link_to_member = m.member_id WHERE LOWER(TRIM(m.position)) = 'vice president') SELECT vp_last.d AS expense_date, SUM(x.cost) AS total_cost FROM vp_last JOIN expense x ON x.expense_date = vp_last.d GROUP BY vp_last.d",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH vp_last AS (SELECT MAX(e.expense_date) AS d FROM expense e JOIN member m ON e.link_to_member = m.member_id WHERE LOWER(TRIM(m.position)) = 'vice president') SELECT vp_last.d AS expense_date, SUM(x.cost) AS total_cost FROM vp_last JOIN expense x ON x.expense_date = vp_last.d GROUP BY vp_last.d",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: `'vice president' = LOWER(TRIM(\"member\".\"position\"))` versus `\"member\".\"position\" = 'Vice President'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8963,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"expense\".\"expense_date\" = (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 234,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 41,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\"",
+    "witness": {}
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\"` versus `(SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 194,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 53,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 53,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2681,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 14.8
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE \"member\".\"position\" = 'Vice President' AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\"), SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" WHERE \"expense\".\"expense_date\" = (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 53,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE \"member\".\"position\" = 'Vice President' AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\"), SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" WHERE \"expense\".\"expense_date\" = (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")",
+    "witness": {
+     "member": [
+      {
+       "member_id": "",
+       "position": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE \"member\".\"position\" = 'Vice President' AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\"), SUM(\"expense\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1044,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE \"member\".\"position\" = 'Vice President' AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\"), SUM(\"expense\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 54,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 11.6
+ },
+ "no_witness": {
+  "sql": "WITH vp_last AS (SELECT MAX(e.expense_date) AS d FROM expense e JOIN member m ON e.link_to_member = m.member_id WHERE LOWER(TRIM(m.position)) = 'vice president') SELECT vp_last.d AS expense_date, SUM(x.cost) AS total_cost FROM vp_last JOIN expense x ON x.expense_date = vp_last.d GROUP BY vp_last.d",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: `'vice president' = LOWER(TRIM(\"member\".\"position\"))` versus `\"member\".\"position\" = 'Vice President'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE \"member\".\"position\" = 'Vice President' AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"expense\".\"expense_date\" = (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" AND \"expense\".\"expense_date\" = (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\") GROUP BY \"cte1\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\"` versus `(SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\"), SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE \"member\".\"position\" = 'Vice President' AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\"), SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" WHERE \"expense\".\"expense_date\" = (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"cte1\" CROSS JOIN \"expense\" AS \"expense\" WHERE \"cte1\".\"c1\" = \"expense\".\"expense_date\" GROUP BY \"cte1\".\"c1\"",
+    "new": "SELECT \"expense\".\"expense_date\", SUM(\"expense\".\"cost\") FROM \"expense\" AS \"expense\" WHERE \"expense\".\"expense_date\" = (SELECT MAX(\"expense_2\".\"expense_date\") AS \"_col_0\" FROM \"expense\" AS \"expense_2\" CROSS JOIN \"member\" AS \"member\" WHERE \"member\".\"position\" = 'Vice President' AND \"expense_2\".\"link_to_member\" = \"member\".\"member_id\")",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 15.6
+ },
+ "no_smt": {
+  "sql": "WITH vp_last AS (SELECT MAX(e.expense_date) AS d FROM expense e JOIN member m ON e.link_to_member = m.member_id WHERE LOWER(TRIM(m.position)) = 'vice president') SELECT vp_last.d AS expense_date, SUM(x.cost) AS total_cost FROM vp_last JOIN expense x ON x.expense_date = vp_last.d GROUP BY vp_last.d",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: `'vice president' = LOWER(TRIM(\"member\".\"position\"))` versus `\"member\".\"position\" = 'Vice President'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"expense\".\"expense_date\" = (SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c1\"` versus `(SELECT \"cte1\".\"c1\" AS \"d\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT MAX(\"expense\".\"expense_date\") AS \"c1\" FROM \"expense\" AS \"expense\" CROSS JOIN \"member\" AS \"member\" WHERE 'vice president' = LOWER(TRIM(\"member\".\"position\")) AND \"expense\".\"link_to_member\" = \"member\".\"member_id\") SELECT \"cte1\".\"c1\", SUM(\"expense\".\"cost\") FROM \"cte1\" AS \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

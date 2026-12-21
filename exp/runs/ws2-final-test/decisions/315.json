@@ -1,0 +1,326 @@
+{
+ "candidates": [
+  "WITH att AS (SELECT link_to_event AS event_id, COUNT(*) AS n FROM attendance GROUP BY link_to_event), water AS (SELECT b.link_to_event AS event_id, SUM(e.cost) AS total FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%water%' OR LOWER(b.category) LIKE '%water%' GROUP BY b.link_to_event) SELECT ev.event_name AS event_name, ROUND(COALESCE(w.total, 0.0) * 1.0 / a.n, 2) AS water_cost_per_attendee FROM event ev JOIN att a ON a.event_id = ev.event_id LEFT JOIN water w ON w.event_id = ev.event_id",
+  "SELECT e.event_name, ROUND(COALESCE(w.water_total, 0.0) / a.attendee_count, 2) AS water_per_attendee FROM event e JOIN (SELECT link_to_event, COUNT(DISTINCT link_to_member) AS attendee_count FROM attendance GROUP BY link_to_event) a ON a.link_to_event = e.event_id LEFT JOIN (SELECT b.link_to_event, SUM(x.cost) AS water_total FROM expense x JOIN budget b ON x.link_to_budget = b.budget_id WHERE LOWER(x.expense_description) LIKE '%water%' GROUP BY b.link_to_event) w ON w.link_to_event = e.event_id",
+  "WITH att AS (SELECT link_to_event AS event_id, COUNT(DISTINCT link_to_member) AS n FROM attendance GROUP BY link_to_event), w AS (SELECT b.link_to_event AS event_id, SUM(e.cost) AS total FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%water%' GROUP BY b.link_to_event) SELECT ev.event_name AS event_name, ROUND(COALESCE(w.total, 0.0) * 1.0 / a.n, 2) AS water_cost_per_attendee FROM event ev JOIN att a ON a.event_id = ev.event_id LEFT JOIN w ON w.event_id = ev.event_id",
+  "SELECT e.event_name AS event_name, ROUND(COALESCE((SELECT SUM(x.cost) FROM expense x JOIN budget b ON x.link_to_budget = b.budget_id WHERE b.link_to_event = e.event_id AND LOWER(x.expense_description) LIKE '%water%'), 0.0) / (SELECT COUNT(*) FROM attendance a WHERE a.link_to_event = e.event_id), 2) AS water_cost_per_attendee FROM event e WHERE EXISTS (SELECT 1 FROM attendance a WHERE a.link_to_event = e.event_id)",
+  "WITH att AS (SELECT link_to_event AS event_id, COUNT(DISTINCT link_to_member) AS n FROM attendance GROUP BY link_to_event), w AS (SELECT b.link_to_event AS event_id, SUM(x.cost) AS total FROM expense x JOIN budget b ON x.link_to_budget = b.budget_id WHERE LOWER(x.expense_description) LIKE '%water%' GROUP BY b.link_to_event) SELECT e.event_name, ROUND(COALESCE(w.total, 0.0) / att.n, 2) AS water_cost_per_attendee FROM event e JOIN att ON att.event_id = e.event_id LEFT JOIN w ON w.event_id = e.event_id;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH att AS (SELECT link_to_event AS event_id, COUNT(*) AS n FROM attendance GROUP BY link_to_event), water AS (SELECT b.link_to_event AS event_id, SUM(e.cost) AS total FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%water%' OR LOWER(b.category) LIKE '%water%' GROUP BY b.link_to_event) SELECT ev.event_name AS event_name, ROUND(COALESCE(w.total, 0.0) * 1.0 / a.n, 2) AS water_cost_per_attendee FROM event ev JOIN att a ON a.event_id = ev.event_id LEFT JOIN water w ON w.event_id = ev.event_id",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH att AS (SELECT link_to_event AS event_id, COUNT(*) AS n FROM attendance GROUP BY link_to_event), water AS (SELECT b.link_to_event AS event_id, SUM(e.cost) AS total FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%water%' OR LOWER(b.category) LIKE '%water%' GROUP BY b.link_to_event) SELECT ev.event_name AS event_name, ROUND(COALESCE(w.total, 0.0) * 1.0 / a.n, 2) AS water_cost_per_attendee FROM event ev JOIN att a ON a.event_id = ev.event_id LEFT JOIN water w ON w.event_id = ev.event_id",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH att AS (SELECT link_to_event AS event_id, COUNT(*) AS n FROM attendance GROUP BY link_to_event), water AS (SELECT b.link_to_event AS event_id, SUM(e.cost) AS total FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%water%' OR LOWER(b.category) LIKE '%water%' GROUP BY b.link_to_event) SELECT ev.event_name AS event_name, ROUND(COALESCE(w.total, 0.0) * 1.0 / a.n, 2) AS water_cost_per_attendee FROM event ev JOIN att a ON a.event_id = ev.event_id LEFT JOIN water w ON w.event_id = ev.event_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 39698,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `LOWER(\"expense\".\"expense_description\") LIKE '%water%' OR LOWER(\"budget\".\"category\") LIKE '%water%'` versus `LOWER(\"expense\".\"expense_description\") LIKE '%water%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 41879,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(*) AS \"c2\"` versus `COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 37004,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23921,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23813,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(COALESCE(\"cte2\".\"c2\", 0.0) * 1.0 / \"cte1\".\"c2\", 2)` versus `ROUND(COALESCE(\"cte2\".\"c2\", 0.0) / \"cte1\".\"c2\", 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4378,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26010,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 196.8
+ },
+ "pair": {
+  "sql": "WITH att AS (SELECT link_to_event AS event_id, COUNT(*) AS n FROM attendance GROUP BY link_to_event), water AS (SELECT b.link_to_event AS event_id, SUM(e.cost) AS total FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%water%' OR LOWER(b.category) LIKE '%water%' GROUP BY b.link_to_event) SELECT ev.event_name AS event_name, ROUND(COALESCE(w.total, 0.0) * 1.0 / a.n, 2) AS water_cost_per_attendee FROM event ev JOIN att a ON a.event_id = ev.event_id LEFT JOIN water w ON w.event_id = ev.event_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 36242,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24383,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26115,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26585,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 113.4
+ },
+ "no_witness": {
+  "sql": "SELECT \"event\".\"event_name\", ROUND(COALESCE(\"d2\".\"c2\", 0.0) / \"d1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d1\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%water%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d2\" ON \"d2\".\"c1\" = \"event\".\"event_id\" WHERE \"d1\".\"c1\" = \"event\".\"event_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE (LOWER(\"expense\".\"expense_description\") LIKE '%water%' OR LOWER(\"budget\".\"category\") LIKE '%water%') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\", ROUND(COALESCE(\"cte2\".\"c2\", 0.0) * 1.0 / \"cte1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"cte1\".\"c1\" = \"event\".\"event_id\"",
+    "new": "SELECT \"event\".\"event_name\", ROUND(COALESCE(\"d2\".\"c2\", 0.0) / \"d1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d1\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%water%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d2\" ON \"d2\".\"c1\" = \"event\".\"event_id\" WHERE \"d1\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", ROUND(COALESCE(\"d2\".\"c2\", 0.0) / \"d1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"event_name\", ROUND(COALESCE(\"d2\".\"c2\", 0.0) / \"d1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d1\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%water%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d2\" ON \"d2\".\"c1\" = \"event\".\"event_id\" WHERE \"d1\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%water%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\", ROUND(COALESCE(\"cte2\".\"c2\", 0.0) * 1.0 / \"cte1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"cte1\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", ROUND(COALESCE(\"d2\".\"c2\", 0.0) / \"d1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"event_name\", ROUND(COALESCE(\"d2\".\"c2\", 0.0) / \"d1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d1\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%water%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d2\" ON \"d2\".\"c1\" = \"event\".\"event_id\" WHERE \"d1\".\"c1\" = \"event\".\"event_id\"",
+    "new": "SELECT \"event\".\"event_name\", ROUND(COALESCE((SELECT SUM(\"expense\".\"cost\") AS \"_col_0\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE (\"budget\".\"link_to_event\" = \"event\".\"event_id\" AND LOWER(\"expense\".\"expense_description\") LIKE '%water%') AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\"), 0.0) / (SELECT COUNT(*) AS \"_col_0\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_event\" = \"event\".\"event_id\"), 2) FROM \"event\" AS \"event\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"attendance\" AS \"attendance\" WHERE \"attendance\".\"link_to_event\" = \"event\".\"event_id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"event\".\"event_name\", ROUND(COALESCE(\"d2\".\"c2\", 0.0) / \"d1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"event\".\"event_name\", ROUND(COALESCE(\"d2\".\"c2\", 0.0) / \"d1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\") AS \"d1\" LEFT JOIN (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%water%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") AS \"d2\" ON \"d2\".\"c1\" = \"event\".\"event_id\" WHERE \"d1\".\"c1\" = \"event\".\"event_id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget\" WHERE LOWER(\"expense\".\"expense_description\") LIKE '%water%' AND \"budget\".\"budget_id\" = \"expense\".\"link_to_budget\" GROUP BY \"budget\".\"link_to_event\") SELECT \"event\".\"event_name\", ROUND(COALESCE(\"cte2\".\"c2\", 0.0) / \"cte1\".\"c2\", 2) FROM \"event\" AS \"event\" CROSS JOIN \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte2\".\"c1\" = \"event\".\"event_id\" WHERE \"cte1\".\"c1\" = \"event\".\"event_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 18.8
+ },
+ "no_smt": {
+  "sql": "WITH att AS (SELECT link_to_event AS event_id, COUNT(*) AS n FROM attendance GROUP BY link_to_event), water AS (SELECT b.link_to_event AS event_id, SUM(e.cost) AS total FROM expense e JOIN budget b ON e.link_to_budget = b.budget_id WHERE LOWER(e.expense_description) LIKE '%water%' OR LOWER(b.category) LIKE '%water%' GROUP BY b.link_to_event) SELECT ev.event_name AS event_name, ROUND(COALESCE(w.total, 0.0) * 1.0 / a.n, 2) AS water_cost_per_attendee FROM event ev JOIN att a ON a.event_id = ev.event_id LEFT JOIN water w ON w.event_id = ev.event_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `LOWER(\"expense\".\"expense_description\") LIKE '%water%' OR LOWER(\"budget\".\"category\") LIKE '%water%'` versus `LOWER(\"expense\".\"expense_description\") LIKE '%water%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(*) AS \"c2\"` versus `COUNT(DISTINCT \"attendance\".\"link_to_member\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(COALESCE(\"cte2\".\"c2\", 0.0) * 1.0 / \"cte1\".\"c2\", 2)` versus `ROUND(COALESCE(\"cte2\".\"c2\", 0.0) / \"cte1\".\"c2\", 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"attendance\".\"link_to_event\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"attendance\" AS \"attendance\" GROUP BY \"attendance\".\"link_to_event\"), \"cte2\" AS (SELECT \"budget\".\"link_to_event\" AS \"c1\", SUM(\"expense\".\"cost\") AS \"c2\" FROM \"expense\" AS \"expense\" CROSS JOIN \"budget\" AS \"budget",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ }
+}

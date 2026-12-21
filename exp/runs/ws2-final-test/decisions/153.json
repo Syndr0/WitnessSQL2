@@ -1,0 +1,550 @@
+{
+ "candidates": [
+  "SELECT c.Segment, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date LIKE '2012%' GROUP BY CustomerID) y ON c.CustomerID = y.CustomerID WHERE y.total_consumption < 30000 AND c.CustomerID IN (SELECT CustomerID FROM transactions_1k WHERE Date LIKE '2012%') GROUP BY c.Segment",
+  "SELECT c.Segment AS Segment, COUNT(*) AS customer_count FROM customers AS c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date LIKE '2012%' GROUP BY CustomerID HAVING SUM(Consumption) < 30000) AS y ON c.CustomerID = y.CustomerID WHERE EXISTS (SELECT 1 FROM transactions_1k AS t WHERE t.CustomerID = c.CustomerID AND t.Date LIKE '2012%') GROUP BY c.Segment;",
+  "SELECT c.Segment, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date >= '201201' AND Date <= '201212' GROUP BY CustomerID HAVING SUM(Consumption) < 30000) t ON c.CustomerID = t.CustomerID GROUP BY c.Segment;",
+  "SELECT c.Segment AS Segment, COUNT(*) AS customer_count FROM customers AS c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date >= '201201' AND Date <= '201212' GROUP BY CustomerID) AS y ON c.CustomerID = y.CustomerID WHERE y.total_consumption < 30000 AND c.CustomerID IN (SELECT t.CustomerID FROM transactions_1k AS t WHERE t.Date >= '2012-01-01' AND t.Date < '2013-01-01') GROUP BY c.Segment",
+  "SELECT c.Segment, COUNT(*) AS CustomerCount FROM customers c WHERE c.CustomerID IN (SELECT DISTINCT t.CustomerID FROM transactions_1k t WHERE substr(t.Date, 1, 4) = '2012') AND (SELECT SUM(y.Consumption) FROM yearmonth y WHERE y.CustomerID = c.CustomerID AND substr(y.Date, 1, 4) = '2012') < 30000 GROUP BY c.Segment"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   3
+  ],
+  [
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT c.Segment, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date LIKE '2012%' GROUP BY CustomerID) y ON c.CustomerID = y.CustomerID WHERE y.total_consumption < 30000 AND c.CustomerID IN (SELECT CustomerID FROM transactions_1k WHERE Date LIKE '2012%') GROUP BY c.Segment",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT c.Segment, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date LIKE '2012%' GROUP BY CustomerID) y ON c.CustomerID = y.CustomerID WHERE y.total_consumption < 30000 AND c.CustomerID IN (SELECT CustomerID FROM transactions_1k WHERE Date LIKE '2012%') GROUP BY c.Segment",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT c.Segment, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date LIKE '2012%' GROUP BY CustomerID) y ON c.CustomerID = y.CustomerID WHERE y.total_consumption < 30000 AND c.CustomerID IN (SELECT CustomerID FROM transactions_1k WHERE Date LIKE '2012%') GROUP BY c.Segment",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" < 30000`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 330,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%') AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 5,
+       "Segment": ""
+      }
+     ],
+     "transactions_1k": [
+      {
+       "Date": "2012",
+       "CustomerID": 5
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 5,
+       "Date": "2012",
+       "Consumption": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "HAVING of the nested query src: only one version has `SUM(\"yearmonth\".\"consumption\") < 30000`",
+    "slot": "having",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 542,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')` versus `EXISTS(SELECT 1 AS \"1\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"customers\".\"customerid\" = \"transactio",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3745,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3890,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"date\" LIKE '2012%'` versus `\"yearmonth\".\"date\" <= '201212'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 492,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" <= '201212' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 8,
+       "Segment": ""
+      }
+     ],
+     "transactions_1k": [
+      {
+       "Date": "2012",
+       "CustomerID": 8
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 8,
+       "Date": "",
+       "Consumption": 55.72
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query src: only one version has `\"yearmonth\".\"date\" >= '201201'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 559,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' AND \"yearmonth\".\"date\" >= '201201' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 5,
+       "Segment": ""
+      }
+     ],
+     "transactions_1k": [
+      {
+       "Date": "2012",
+       "CustomerID": 5
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 5,
+       "Date": "2012",
+       "Consumption": 55.72
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2012%'` versus `\"transactions_1k\".\"date\" < '2013-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 378,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" < '2013-01-01')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 11,
+       "Segment": ""
+      }
+     ],
+     "transactions_1k": [
+      {
+       "Date": "2",
+       "CustomerID": 11
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 11,
+       "Date": "2012",
+       "Consumption": 55.72
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"transactions_1k\".\"date\" >= '2012-01-01'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 414,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 10242,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 268,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 315,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 32.5
+ },
+ "pair": {
+  "sql": "SELECT c.Segment, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date LIKE '2012%' GROUP BY CustomerID) y ON c.CustomerID = y.CustomerID WHERE y.total_consumption < 30000 AND c.CustomerID IN (SELECT CustomerID FROM transactions_1k WHERE Date LIKE '2012%') GROUP BY c.Segment",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3902,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 10279,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" >= '201201' AND \"yearmonth\".\"date\" <= '201212' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" >= '2012-01-01' AND \"transactions_1k\".\"date\" < '2013-01-01')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 11,
+       "Segment": "7"
+      }
+     ],
+     "transactions_1k": [
+      {
+       "Date": "2012",
+       "CustomerID": 11
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 11,
+       "Date": "2012",
+       "Consumption": 55.72
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 304,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 20.0
+ },
+ "no_witness": {
+  "sql": "SELECT c.Segment, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date LIKE '2012%' GROUP BY CustomerID) y ON c.CustomerID = y.CustomerID WHERE y.total_consumption < 30000 AND c.CustomerID IN (SELECT CustomerID FROM transactions_1k WHERE Date LIKE '2012%') GROUP BY c.Segment",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" < 30000`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%') AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": null
+   },
+   {
+    "delta": "HAVING of the nested query src: only one version has `SUM(\"yearmonth\".\"consumption\") < 30000`",
+    "slot": "having",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") < 30000) AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')` versus `EXISTS(SELECT 1 AS \"1\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"customers\".\"customerid\" = \"transactio",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND EXISTS(SELECT 1 AS \"1\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"customers\".\"customerid\" = \"transactions_1k\".\"customerid\" AND \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") < 30000) AS \"d1\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"customers\".\"customerid\" = \"transactions_1k\".\"customerid\" AND \"transactions_1k\".\"date\" LIKE '2012%') AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"date\" LIKE '2012%'` versus `\"yearmonth\".\"date\" <= '201212'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" <= '201212' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: only one version has `\"yearmonth\".\"date\" >= '201201'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' AND \"yearmonth\".\"date\" >= '201201' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 12.7
+ },
+ "no_smt": {
+  "sql": "SELECT c.Segment, COUNT(*) AS customer_count FROM customers c JOIN (SELECT CustomerID, SUM(Consumption) AS total_consumption FROM yearmonth WHERE Date LIKE '2012%' GROUP BY CustomerID) y ON c.CustomerID = y.CustomerID WHERE y.total_consumption < 30000 AND c.CustomerID IN (SELECT CustomerID FROM transactions_1k WHERE Date LIKE '2012%') GROUP BY c.Segment",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"d1\".\"c2\" < 30000`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 341,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "HAVING of the nested query src: only one version has `SUM(\"yearmonth\".\"consumption\") < 30000`",
+    "slot": "having",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 323,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')` versus `EXISTS(SELECT 1 AS \"1\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"customers\".\"customerid\" = \"transactio",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1464,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 311,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"yearmonth\".\"date\" LIKE '2012%'` versus `\"yearmonth\".\"date\" <= '201212'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 464,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: only one version has `\"yearmonth\".\"date\" >= '201201'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 498,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2012%'` versus `\"transactions_1k\".\"date\" < '2013-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 323,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"transactions_1k\".\"date\" >= '2012-01-01'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 289,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 441,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 247,
+    "cur": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" IN (SELECT \"transactions_1k\".\"customerid\" AS \"customerid\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"date\" LIKE '2012%')) AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "new": "SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE \"d1\".\"c2\" < 30000 AND \"customers\".\"customerid\" = \"d1\".\"c1\" GROUP BY \"customers\".\"segment\"",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 128,
+       "Segment": "SME",
+       "Currency": "EUR"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 128,
+       "Date": "201201",
+       "Consumption": 75.62
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"customers\".\"segment\", COUNT(*) FROM \"customers\" AS \"customers\" CROSS JOIN (SELECT \"yearmonth\".\"customerid\" AS \"c1\", SUM(\"yearmonth\".\"consumption\") AS \"c2\" FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"date\" LIKE '2012%' GROUP BY \"yearmonth\".\"customerid\") AS \"d1\" WHERE (\"d1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 257,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 7.6
+ }
+}

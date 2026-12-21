@@ -1,0 +1,340 @@
+{
+ "candidates": [
+  "SELECT COUNT(c.atom_id2) AS atom_count FROM connected AS c INNER JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl'",
+  "SELECT COUNT(DISTINCT c.atom_id2) AS atom_count FROM connected AS c JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl';",
+  "SELECT COUNT(DISTINCT c.atom_id2) FROM connected AS c JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl'",
+  "SELECT COUNT(T2.atom_id2) FROM atom AS T1 INNER JOIN connected AS T2 ON T1.atom_id = T2.atom_id WHERE T1.element = 'cl'",
+  "SELECT COUNT(c.atom_id2) AS chlorine_bonded_atoms FROM atom a INNER JOIN connected c ON a.atom_id = c.atom_id WHERE a.element = 'cl'"
+ ],
+ "clusters": [
+  [
+   0,
+   3,
+   4
+  ],
+  [
+   1,
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(c.atom_id2) AS atom_count FROM connected AS c INNER JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT c.atom_id2) AS atom_count FROM connected AS c JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl';",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT c.atom_id2) AS atom_count FROM connected AS c JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"atom_id2\")` versus `COUNT(\"connected\".\"atom_id2\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 64,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "new": "SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR000_2",
+       "molecule_id": "TR000",
+       "element": "c"
+      },
+      {
+       "atom_id": "TR000_3",
+       "molecule_id": "TR000",
+       "element": "cl"
+      },
+      {
+       "atom_id": "TR000_4",
+       "molecule_id": "TR000",
+       "element": "cl"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR000_2_3",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      },
+      {
+       "bond_id": "TR000_2_4",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR000_3",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_3"
+      },
+      {
+       "atom_id": "TR000_4",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_4"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"` versus `SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 36,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"` versus `SELECT COUNT(\"connected\".\"atom_id2\") FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" WHERE",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.2
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT c.atom_id2) AS atom_count FROM connected AS c JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"` versus `SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 40,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "new": "SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR000_2",
+       "molecule_id": "TR000",
+       "element": "c"
+      },
+      {
+       "atom_id": "TR000_3",
+       "molecule_id": "TR000",
+       "element": "cl"
+      },
+      {
+       "atom_id": "TR000_4",
+       "molecule_id": "TR000",
+       "element": "cl"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR000_2_3",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      },
+      {
+       "bond_id": "TR000_2_4",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR000_3",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_3"
+      },
+      {
+       "atom_id": "TR000_4",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_4"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"` versus `SELECT COUNT(\"connected\".\"atom_id2\") FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" WHERE",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.0
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT c.atom_id2) AS atom_count FROM connected AS c JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"atom_id2\")` versus `COUNT(\"connected\".\"atom_id2\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "new": "SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"` versus `SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "new": "SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"` versus `SELECT COUNT(\"connected\".\"atom_id2\") FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" WHERE",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "new": "SELECT COUNT(\"connected\".\"atom_id2\") FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 7.8
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT c.atom_id2) AS atom_count FROM connected AS c JOIN atom AS a ON c.atom_id = a.atom_id WHERE a.element = 'cl';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"connected\".\"atom_id2\")` versus `COUNT(\"connected\".\"atom_id2\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 44,
+    "cur": "SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "new": "SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "TR000_2",
+       "molecule_id": "TR000",
+       "element": "c"
+      },
+      {
+       "atom_id": "TR000_3",
+       "molecule_id": "TR000",
+       "element": "cl"
+      },
+      {
+       "atom_id": "TR000_4",
+       "molecule_id": "TR000",
+       "element": "cl"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "TR000_2_3",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      },
+      {
+       "bond_id": "TR000_2_4",
+       "molecule_id": "TR000",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "TR000_3",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_3"
+      },
+      {
+       "atom_id": "TR000_4",
+       "atom_id2": "TR000_2",
+       "bond_id": "TR000_2_4"
+      }
+     ],
+     "molecule": [
+      {
+       "molecule_id": "TR000",
+       "label": "+"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"` versus `SELECT COUNT(\"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 44,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"connected\".\"atom_id2\") FROM \"connected\" AS \"connected\" CROSS JOIN \"atom\" AS \"atom\" WHERE \"atom\".\"element\" = 'cl' AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\"` versus `SELECT COUNT(\"connected\".\"atom_id2\") FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" WHERE",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 42,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

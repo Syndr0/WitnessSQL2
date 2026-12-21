@@ -1,0 +1,314 @@
+{
+ "candidates": [
+  "SELECT MIN(CAST(strftime('%Y', L.Date) AS INTEGER) - CAST(strftime('%Y', P.Birthday) AS INTEGER)) AS age FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE CAST(L.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.ID = P.ID AND E.Thrombosis > 0)",
+  "SELECT MIN(CAST(strftime('%Y', l.Date) AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS age FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE CAST(l.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination e WHERE e.ID = l.ID AND e.Thrombosis > 0)",
+  "SELECT MIN(CAST(strftime('%Y', L.\"Date\") AS INTEGER) - CAST(strftime('%Y', P.\"Birthday\") AS INTEGER)) AS youngest_age FROM Laboratory AS L JOIN Patient AS P ON P.\"ID\" = L.\"ID\" WHERE CAST(L.\"RNP\" AS INTEGER) >= 64 AND P.\"Birthday\" IS NOT NULL AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.\"ID\" = L.\"ID\" AND E.\"Thrombosis\" > 0);",
+  "SELECT MIN(CAST(strftime('%Y', l.Date) AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER)) AS youngest_age FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE CAST(l.RNP AS INTEGER) >= 64 AND l.ID IN (SELECT e.ID FROM Examination e WHERE e.Thrombosis > 0)",
+  "SELECT MIN(CAST(strftime('%Y', L.Date) AS INTEGER) - CAST(strftime('%Y', P.Birthday) AS INTEGER)) AS youngest_age FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE CAST(L.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.ID = L.ID AND E.Thrombosis > 0);"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT MIN(CAST(strftime('%Y', L.Date) AS INTEGER) - CAST(strftime('%Y', P.Birthday) AS INTEGER)) AS age FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE CAST(L.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.ID = P.ID AND E.Thrombosis > 0)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT MIN(CAST(strftime('%Y', L.Date) AS INTEGER) - CAST(strftime('%Y', P.Birthday) AS INTEGER)) AS age FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE CAST(L.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.ID = P.ID AND E.Thrombosis > 0)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT MIN(CAST(strftime('%Y', L.Date) AS INTEGER) - CAST(strftime('%Y', P.Birthday) AS INTEGER)) AS age FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE CAST(L.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.ID = P.ID AND E.Thrombosis > 0)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"examination\".\"id\" = \"patient\".\"id\"` versus `\"examination\".\"id\" = \"laboratory\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3292,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3198,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"birthday\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1440,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1447,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)` versus `\"laboratory\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"thrombosis\" > 0)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1795,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1748,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 13.0
+ },
+ "pair": {
+  "sql": "SELECT MIN(CAST(strftime('%Y', L.Date) AS INTEGER) - CAST(strftime('%Y', P.Birthday) AS INTEGER)) AS age FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE CAST(L.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.ID = P.ID AND E.Thrombosis > 0)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3521,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1648,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1866,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 7.1
+ },
+ "no_witness": {
+  "sql": "SELECT MIN(CAST(strftime('%Y', L.Date) AS INTEGER) - CAST(strftime('%Y', P.Birthday) AS INTEGER)) AS age FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE CAST(L.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.ID = P.ID AND E.Thrombosis > 0)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"examination\".\"id\" = \"patient\".\"id\"` versus `\"examination\".\"id\" = \"laboratory\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"laboratory\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"laboratory\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"birthday\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\") AND NOT \"patient\".\"birthday\" IS NULL",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND NOT \"patient\".\"birthday\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"laboratory\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)` versus `\"laboratory\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"thrombosis\" > 0)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND \"laboratory\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND \"laboratory\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"thrombosis\" > 0)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.5
+ },
+ "no_smt": {
+  "sql": "SELECT MIN(CAST(strftime('%Y', L.Date) AS INTEGER) - CAST(strftime('%Y', P.Birthday) AS INTEGER)) AS age FROM Laboratory AS L JOIN Patient AS P ON P.ID = L.ID WHERE CAST(L.RNP AS INTEGER) >= 64 AND EXISTS (SELECT 1 FROM Examination AS E WHERE E.ID = P.ID AND E.Thrombosis > 0)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"examination\".\"id\" = \"patient\".\"id\"` versus `\"examination\".\"id\" = \"laboratory\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"birthday\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND \"examination\".\"thrombosis\" > 0)` versus `\"laboratory\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"thrombosis\" > 0)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT MIN(CAST(STRFTIME('%Y', \"laboratory\".\"date\") AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE (CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 64 AND EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"exam",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

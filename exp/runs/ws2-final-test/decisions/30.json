@@ -1,0 +1,416 @@
+{
+ "candidates": [
+  "WITH closed AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, t.AvgScrWrite AS avg_writing FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL), second AS (SELECT MAX(avg_writing) AS v FROM closed WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed c JOIN second ON c.avg_writing = second.v;",
+  "SELECT sch.School, sch.District, sch.County, sat.AvgScrWrite FROM satscores sat JOIN schools sch ON sch.CDSCode = sat.cds WHERE sch.StatusType = 'Closed' AND sat.AvgScrWrite IS NOT NULL AND sat.AvgScrWrite = (SELECT MAX(s2.AvgScrWrite) FROM satscores s2 JOIN schools c2 ON c2.CDSCode = s2.cds WHERE c2.StatusType = 'Closed' AND s2.AvgScrWrite IS NOT NULL AND s2.AvgScrWrite < (SELECT MAX(s3.AvgScrWrite) FROM satscores s3 JOIN schools c3 ON c3.CDSCode = s3.cds WHERE c3.StatusType = 'Closed' AND s3.AvgScrWrite IS NOT NULL))",
+  "WITH closed_writing AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, sat.AvgScrWrite AS avg_writing FROM schools s JOIN satscores sat ON sat.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND sat.AvgScrWrite IS NOT NULL), second_best AS (SELECT MAX(avg_writing) AS score FROM closed_writing WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed_writing)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed_writing c WHERE c.avg_writing = (SELECT score FROM second_best);",
+  "WITH closed AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, t.AvgScrWrite AS avg_writing FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL), second AS (SELECT MAX(avg_writing) AS v FROM closed WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed c JOIN second ON c.avg_writing = second.v;",
+  "SELECT s.School, s.District, s.County, t.AvgScrWrite FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL AND t.AvgScrWrite = (SELECT MAX(t2.AvgScrWrite) FROM schools s2 JOIN satscores t2 ON t2.cds = s2.CDSCode WHERE s2.StatusType = 'Closed' AND t2.AvgScrWrite IS NOT NULL AND t2.AvgScrWrite < (SELECT MAX(t3.AvgScrWrite) FROM schools s3 JOIN satscores t3 ON t3.cds = s3.CDSCode WHERE s3.StatusType = 'Closed' AND t3.AvgScrWrite IS NOT NULL))"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH closed AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, t.AvgScrWrite AS avg_writing FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL), second AS (SELECT MAX(avg_writing) AS v FROM closed WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed c JOIN second ON c.avg_writing = second.v;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH closed AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, t.AvgScrWrite AS avg_writing FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL), second AS (SELECT MAX(avg_writing) AS v FROM closed WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed c JOIN second ON c.avg_writing = second.v;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH closed AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, t.AvgScrWrite AS avg_writing FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL), second AS (SELECT MAX(avg_writing) AS v FROM closed WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed c JOIN second ON c.avg_writing = second.v;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2242,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"cte2\" AS \"cte2\" AND \"cte1\".\"c4\" = \"cte2\".\"c1\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 28,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "43104390102905",
+       "rtype": "S",
+       "sname": "Leadership Public Schools - San Jose",
+       "dname": "Santa Clara County Office of Education",
+       "cname": "Santa Clara",
+       "enroll12": 66,
+       "NumTstTakr": 49,
+       "AvgScrRead": 377,
+       "AvgScrMath": 392,
+       "AvgScrWrite": 381,
+       "NumGE1500": 2
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "43104390102905",
+       "NCESDist": "0691035",
+       "NCESSchool": "11441",
+       "StatusType": "Closed",
+       "County": "Santa Clara",
+       "District": "Santa Clara County Office of Education",
+       "School": "Leadership Public Schools - San Jose",
+       "Street": "1881 Cunningham Avenue",
+       "StreetAbr": "1881 Cunningham Ave.",
+       "City": "San Jose",
+       "Zip": "95122-1712",
+       "State": "CA",
+       "MailStreet": "1404 Franklin Street, Suite 300",
+       "MailStrAbr": "1404 Franklin Street, Ste. 300",
+       "MailCity": "Oakland",
+       "MailZip": "94612-3544",
+       "MailState": "CA",
+       "Phone": null,
+       "Ext": null,
+       "Website": "www.leadps.org",
+       "OpenDate": "2004-08-25",
+       "ClosedDate": "2016-08-31",
+       "Charter": 1,
+       "CharterNum": "0611",
+       "FundingType": "Directly funded",
+       "DOC": "00",
+       "DOCType": "County Office of Education (COE)",
+       "SOC": "66",
+       "SOCType": "High Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": "9-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 37.330395,
+       "Longitude": -121.82878,
+       "AdmFName1": null,
+       "AdmLName1": null,
+       "AdmEmail1": null,
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-09-07"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c4\" = (SELECT \"cte2\".\"c1\" AS \"score\" FROM \"cte2\" AS \"cte2\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 316,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 356,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2380,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 8.7
+ },
+ "pair": {
+  "sql": "WITH closed AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, t.AvgScrWrite AS avg_writing FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL), second AS (SELECT MAX(avg_writing) AS v FROM closed WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed c JOIN second ON c.avg_writing = second.v;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2313,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 399,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2445,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 5.3
+ },
+ "no_witness": {
+  "sql": "WITH closed AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, t.AvgScrWrite AS avg_writing FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL), second AS (SELECT MAX(avg_writing) AS v FROM closed WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed c JOIN second ON c.avg_writing = second.v;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "new": "SELECT \"schools\".\"school\", \"schools\".\"district\", \"schools\".\"county\", \"satscores\".\"avgscrwrite\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"avgscrwrite\" = (SELECT MAX(\"satscores_2\".\"avgscrwrite\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_2\" JOIN \"schools\" AS \"schools_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"statustype\" = 'Closed' AND NOT \"satscores_2\".\"avgscrwrite\" IS NULL AND \"satscores_2\".\"avgscrwrite\" < (SELECT MAX(\"satscores_3\".\"avgscrwrite\") AS \"_col_0\" FROM \"satscores\" AS \"satscores_3\" JOIN \"schools\" AS \"schools_3\" ON \"satscores_3\".\"cds\" = \"schools_3\".\"cdscode\" WHERE \"schools_3\".\"statustype\" = 'Closed' AND NOT \"satscores_3\".\"avgscrwrite\" IS NULL))) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"cte2\" AS \"cte2\" AND \"cte1\".\"c4\" = \"cte2\".\"c1\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c4\" = (SELECT \"cte2\".\"c1\" AS \"score\" FROM \"cte2\" AS \"cte2\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\" AND \"cte1\".\"c4\" = (SELECT \"cte2\".\"c1\" AS \"score\" FROM \"cte2\" AS \"cte2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" = (SELECT \"cte2\".\"c1\" AS \"score\" FROM \"cte2\" AS \"cte2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "new": "SELECT \"schools\".\"school\", \"schools\".\"district\", \"schools\".\"county\", \"satscores\".\"avgscrwrite\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE ((\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"avgscrwrite\" = (SELECT MAX(\"satscores_2\".\"avgscrwrite\") AS \"_col_0\" FROM \"schools\" AS \"schools_2\" JOIN \"satscores\" AS \"satscores_2\" ON \"satscores_2\".\"cds\" = \"schools_2\".\"cdscode\" WHERE \"schools_2\".\"statustype\" = 'Closed' AND NOT \"satscores_2\".\"avgscrwrite\" IS NULL AND \"satscores_2\".\"avgscrwrite\" < (SELECT MAX(\"satscores_3\".\"avgscrwrite\") AS \"_col_0\" FROM \"schools\" AS \"schools_3\" JOIN \"satscores\" AS \"satscores_3\" ON \"satscores_3\".\"cds\" = \"schools_3\".\"cdscode\" WHERE \"schools_3\".\"statustype\" = 'Closed' AND NOT \"satscores_3\".\"avgscrwrite\" IS NULL))) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 12.4
+ },
+ "no_smt": {
+  "sql": "WITH closed AS (SELECT s.School AS school_name, s.District AS district_name, s.County AS county_name, t.AvgScrWrite AS avg_writing FROM schools s JOIN satscores t ON t.cds = s.CDSCode WHERE s.StatusType = 'Closed' AND t.AvgScrWrite IS NOT NULL), second AS (SELECT MAX(avg_writing) AS v FROM closed WHERE avg_writing < (SELECT MAX(avg_writing) FROM closed)) SELECT c.school_name, c.district_name, c.county_name, c.avg_writing FROM closed c JOIN second ON c.avg_writing = second.v;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 88,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"cte2\" AS \"cte2\" AND \"cte1\".\"c4\" = \"cte2\".\"c1\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 37,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c4\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL) AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c4\") AS \"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c4\" < (SELECT MAX(\"cte1_2\".\"c4\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\", \"cte1\".\"c4\" FROM \"cte1\" AS \"cte1\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "43104390102905",
+       "rtype": "S",
+       "sname": "Leadership Public Schools - San Jose",
+       "dname": "Santa Clara County Office of Education",
+       "cname": "Santa Clara",
+       "enroll12": 66,
+       "NumTstTakr": 49,
+       "AvgScrRead": 377,
+       "AvgScrMath": 392,
+       "AvgScrWrite": 381,
+       "NumGE1500": 2
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "43104390102905",
+       "NCESDist": "0691035",
+       "NCESSchool": "11441",
+       "StatusType": "Closed",
+       "County": "Santa Clara",
+       "District": "Santa Clara County Office of Education",
+       "School": "Leadership Public Schools - San Jose",
+       "Street": "1881 Cunningham Avenue",
+       "StreetAbr": "1881 Cunningham Ave.",
+       "City": "San Jose",
+       "Zip": "95122-1712",
+       "State": "CA",
+       "MailStreet": "1404 Franklin Street, Suite 300",
+       "MailStrAbr": "1404 Franklin Street, Ste. 300",
+       "MailCity": "Oakland",
+       "MailZip": "94612-3544",
+       "MailState": "CA",
+       "Phone": null,
+       "Ext": null,
+       "Website": "www.leadps.org",
+       "OpenDate": "2004-08-25",
+       "ClosedDate": "2016-08-31",
+       "Charter": 1,
+       "CharterNum": "0611",
+       "FundingType": "Directly funded",
+       "DOC": "00",
+       "DOCType": "County Office of Education (COE)",
+       "SOC": "66",
+       "SOCType": "High Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": "9-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 37.330395,
+       "Longitude": -121.82878,
+       "AdmFName1": null,
+       "AdmLName1": null,
+       "AdmEmail1": null,
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-09-07"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c4\" = (SELECT \"cte2\".\"c1\" AS \"score\" FROM \"cte2\" AS \"cte2\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 61,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 55,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"school\" AS \"c1\", \"schools\".\"district\" AS \"c2\", \"schools\".\"county\" AS \"c3\", \"satscores\".\"avgscrwrite\" AS \"c4\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"statustype\" = 'Closed' AND NOT \"satscores\".\"avgscrwrite\" IS NULL)",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 113,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.5
+ }
+}

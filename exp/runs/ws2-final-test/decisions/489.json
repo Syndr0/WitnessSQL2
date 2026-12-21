@@ -1,0 +1,58 @@
+{
+ "candidates": [
+  "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule AS m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond AS b WHERE b.bond_type = '#')",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule WHERE molecule_id IN (SELECT molecule_id FROM bond WHERE bond_type = '#')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN m.label = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS carcinogenic_percent, ROUND(100.0 * SUM(CASE WHEN m.label = '-' THEN 1 ELSE 0 END) / COUNT(*), 2) AS non_carcinogenic_percent FROM molecule m WHERE m.molecule_id IN (SELECT b.molecule_id FROM bond b WHERE b.bond_type = '#')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

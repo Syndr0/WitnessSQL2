@@ -1,0 +1,672 @@
+{
+ "candidates": [
+  "WITH cg AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cg ORDER BY time ASC, year DESC LIMIT 1) SELECT e.year, r.time AS gap FROM earliest e JOIN results r ON r.raceId = e.raceId WHERE r.positionOrder = 2;",
+  "WITH cand AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009 AND time IS NOT NULL), top AS (SELECT raceId, year FROM cand ORDER BY time ASC, year DESC LIMIT 1) SELECT t.year, (r2.milliseconds - r1.milliseconds) AS gap FROM top t JOIN results r1 ON r1.raceId = t.raceId AND r1.positionOrder = 1 JOIN results r2 ON r2.raceId = t.raceId AND r2.positionOrder = 2",
+  "SELECT r.year, res2.time AS gap FROM races r JOIN results res2 ON res2.raceId = r.raceId AND res2.positionOrder = 2 WHERE r.name = 'Chinese Grand Prix' AND r.year BETWEEN 2000 AND 2009 ORDER BY r.time ASC, r.year DESC LIMIT 1;",
+  "WITH cgp AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cgp WHERE time = (SELECT MIN(time) FROM cgp) ORDER BY year DESC LIMIT 1) SELECT e.year, r.time FROM earliest e JOIN results r ON r.raceId = e.raceId WHERE r.positionOrder = 2;",
+  "WITH cg AS (SELECT raceId, year, time AS start_time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cg WHERE start_time = (SELECT MIN(start_time) FROM cg) ORDER BY year DESC LIMIT 1) SELECT e.year, res.time AS gap FROM earliest e JOIN results res ON res.raceId = e.raceId AND res.positionOrder = 2;"
+ ],
+ "clusters": [
+  [
+   0,
+   2
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "WITH cg AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cg ORDER BY time ASC, year DESC LIMIT 1) SELECT e.year, r.time AS gap FROM earliest e JOIN results r ON r.raceId = e.raceId WHERE r.positionOrder = 2;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH cgp AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cgp WHERE time = (SELECT MIN(time) FROM cgp) ORDER BY year DESC LIMIT 1) SELECT e.year, r.time FROM earliest e JOIN results r ON r.raceId = e.raceId WHERE r.positionOrder = 2;",
+  "index": 3
+ },
+ "dr": {
+  "sql": "WITH cgp AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cgp WHERE time = (SELECT MIN(time) FROM cgp) ORDER BY year DESC LIMIT 1) SELECT e.year, r.time FROM earliest e JOIN results r ON r.raceId = e.raceId WHERE r.positionOrder = 2;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 227,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT of the nested query cte: `ORDER BY \"cte1\".\"c2\" DESC LIMIT 1` versus `ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c2\" DESC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 219,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 238,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 71,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "SELECT \"races\".\"year\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" WHERE ((\"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"positionorder\" = 2 ORDER BY \"races\".\"time\" ASC, \"races\".\"year\" DESC LIMIT 1",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 17,
+       "circuitRef": "shanghai",
+       "name": "Shanghai International Circuit",
+       "location": "Shanghai",
+       "country": "China",
+       "lat": 31.3389,
+       "lng": 121.22,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Shanghai_International_Circuit"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 16,
+       "constructorRef": "bar",
+       "name": "BAR",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/British_American_Racing"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 18,
+       "driverRef": "button",
+       "number": 22,
+       "code": "BUT",
+       "forename": "Jenson",
+       "surname": "Button",
+       "dob": "1980-01-19",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/Jenson_Button"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 105,
+       "year": 2004,
+       "round": 16,
+       "circuitId": 17,
+       "name": "Chinese Grand Prix",
+       "date": "2004-09-26",
+       "time": null,
+       "url": "http://en.wikipedia.org/wiki/2004_Chinese_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 1816,
+       "raceId": 105,
+       "driverId": 18,
+       "constructorId": 16,
+       "number": 9,
+       "grid": 3,
+       "position": 2,
+       "positionText": "2",
+       "positionOrder": 2,
+       "points": 8.0,
+       "laps": 56,
+       "time": "+1.035",
+       "milliseconds": 5353455,
+       "fastestLap": 33,
+       "rank": 4,
+       "fastestLapTime": "1:32.935",
+       "fastestLapSpeed": "211.154",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2004,
+       "url": "http://en.wikipedia.org/wiki/2004_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 228,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"results\".\"positionorder\" = 2` versus `\"results\".\"positionorder\" = 1`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 250,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"results\".\"time\"` versus `(\"results_2\".\"milliseconds\" - \"results\".\"milliseconds\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"races\".\"time\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 275,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"results\" AS \"results_2\" AND \"cte2\".\"c1\" = \"results_2\".\"raceid\" AND \"results_2\".\"positionorder\" = 2`",
+    "slot": "from",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 386,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 407,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 9.3
+ },
+ "pair": {
+  "sql": "WITH cgp AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cgp WHERE time = (SELECT MIN(time) FROM cgp) ORDER BY year DESC LIMIT 1) SELECT e.year, r.time FROM earliest e JOIN results r ON r.raceId = e.raceId WHERE r.positionOrder = 2;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 245,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 85,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "SELECT \"races\".\"year\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" WHERE ((\"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"positionorder\" = 2 ORDER BY \"races\".\"time\" ASC, \"races\".\"year\" DESC LIMIT 1",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 17,
+       "circuitRef": "shanghai",
+       "name": "Shanghai International Circuit",
+       "location": "Shanghai",
+       "country": "China",
+       "lat": 31.3389,
+       "lng": 121.22,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Shanghai_International_Circuit"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 16,
+       "constructorRef": "bar",
+       "name": "BAR",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/British_American_Racing"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 18,
+       "driverRef": "button",
+       "number": 22,
+       "code": "BUT",
+       "forename": "Jenson",
+       "surname": "Button",
+       "dob": "1980-01-19",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/Jenson_Button"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 105,
+       "year": 2004,
+       "round": 16,
+       "circuitId": 17,
+       "name": "Chinese Grand Prix",
+       "date": "2004-09-26",
+       "time": null,
+       "url": "http://en.wikipedia.org/wiki/2004_Chinese_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 1816,
+       "raceId": 105,
+       "driverId": 18,
+       "constructorId": 16,
+       "number": 9,
+       "grid": 3,
+       "position": 2,
+       "positionText": "2",
+       "positionOrder": 2,
+       "points": 8.0,
+       "laps": 56,
+       "time": "+1.035",
+       "milliseconds": 5353455,
+       "fastestLap": 33,
+       "rank": 4,
+       "fastestLapTime": "1:32.935",
+       "fastestLapSpeed": "211.154",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2004,
+       "url": "http://en.wikipedia.org/wiki/2004_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 232,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 435,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.0
+ },
+ "no_witness": {
+  "sql": "WITH cgp AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cgp WHERE time = (SELECT MIN(time) FROM cgp) ORDER BY year DESC LIMIT 1) SELECT e.year, r.time FROM earliest e JOIN results r ON r.raceId = e.raceId WHERE r.positionOrder = 2;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT of the nested query cte: `ORDER BY \"cte1\".\"c2\" DESC LIMIT 1` versus `ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c2\" DESC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "SELECT \"races\".\"year\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" WHERE ((\"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"positionorder\" = 2 ORDER BY \"races\".\"time\" ASC, \"races\".\"year\" DESC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"cte2\".\"c1\" = \"results\".\"raceid\" AND \"results\".\"positionorder\" = 2",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"results\".\"positionorder\" = 2` versus `\"results\".\"positionorder\" = 1`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 1 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.9
+ },
+ "no_smt": {
+  "sql": "WITH cgp AS (SELECT raceId, year, time FROM races WHERE name = 'Chinese Grand Prix' AND year BETWEEN 2000 AND 2009), earliest AS (SELECT raceId, year FROM cgp WHERE time = (SELECT MIN(time) FROM cgp) ORDER BY year DESC LIMIT 1) SELECT e.year, r.time FROM earliest e JOIN results r ON r.raceId = e.raceId WHERE r.positionOrder = 2;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT of the nested query cte: `ORDER BY \"cte1\".\"c2\" DESC LIMIT 1` versus `ORDER BY \"cte1\".\"c3\" ASC, \"cte1\".\"c2\" DESC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 78,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MIN(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") ORDER BY \"cte1\".\"c2\" DESC LIMIT 1) SELECT \"cte2\".\"c2\", \"results\".\"time\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"results\" AS \"results\" WHERE \"results\".\"positionorder\" = 2 AND \"cte2\".\"c1\" = \"results\".\"raceid\"",
+    "new": "SELECT \"races\".\"year\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" WHERE ((\"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"positionorder\" = 2 ORDER BY \"races\".\"time\" ASC, \"races\".\"year\" DESC LIMIT 1",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 17,
+       "circuitRef": "shanghai",
+       "name": "Shanghai International Circuit",
+       "location": "Shanghai",
+       "country": "China",
+       "lat": 31.3389,
+       "lng": 121.22,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Shanghai_International_Circuit"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 16,
+       "constructorRef": "bar",
+       "name": "BAR",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/British_American_Racing"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 18,
+       "driverRef": "button",
+       "number": 22,
+       "code": "BUT",
+       "forename": "Jenson",
+       "surname": "Button",
+       "dob": "1980-01-19",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/Jenson_Button"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 105,
+       "year": 2004,
+       "round": 16,
+       "circuitId": 17,
+       "name": "Chinese Grand Prix",
+       "date": "2004-09-26",
+       "time": null,
+       "url": "http://en.wikipedia.org/wiki/2004_Chinese_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 1816,
+       "raceId": 105,
+       "driverId": 18,
+       "constructorId": 16,
+       "number": 9,
+       "grid": 3,
+       "position": 2,
+       "positionText": "2",
+       "positionOrder": 2,
+       "points": 8.0,
+       "laps": 56,
+       "time": "+1.035",
+       "milliseconds": 5353455,
+       "fastestLap": 33,
+       "rank": 4,
+       "fastestLapTime": "1:32.935",
+       "fastestLapSpeed": "211.154",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2004,
+       "url": "http://en.wikipedia.org/wiki/2004_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 34,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"results\".\"positionorder\" = 2` versus `\"results\".\"positionorder\" = 1`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"results\".\"time\"` versus `(\"results_2\".\"milliseconds\" - \"results\".\"milliseconds\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"races\".\"time\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"results\" AS \"results_2\" AND \"cte2\".\"c1\" = \"results_2\".\"raceid\" AND \"results_2\".\"positionorder\" = 2`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"year\" AS \"c2\", \"races\".\"time\" AS \"c3\" FROM \"races\" AS \"races\" WHERE \"races\".\"name\" = 'Chinese Grand Prix' AND \"races\".\"year\" BETWEEN 2000 AND 2009), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.4
+ }
+}

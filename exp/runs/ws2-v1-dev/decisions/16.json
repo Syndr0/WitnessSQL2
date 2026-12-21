@@ -1,0 +1,1102 @@
+{
+ "candidates": [
+  "SELECT s.AvgScrMath, s.NumTstTakr FROM satscores s JOIN schools sc ON sc.CDSCode = s.cds WHERE sc.CDSCode LIKE '%1611190130609' AND sc.FundingType = 'Directly funded';",
+  "SELECT s.AvgScrMath, s.NumTstTakr FROM satscores AS s JOIN schools AS sc ON s.cds = sc.CDSCode WHERE sc.CDSCode = '1611190130609' AND sc.FundingType = 'Directly funded'",
+  "SELECT sat.AvgScrMath, sat.NumTstTakr FROM satscores AS sat JOIN schools AS s ON sat.cds = s.CDSCode WHERE s.CDSCode IN ('01611190130609', '1611190130609') AND s.FundingType = 'Directly funded';",
+  "SELECT sat.AvgScrMath, sat.NumTstTakr FROM schools AS s JOIN satscores AS sat ON sat.cds = s.CDSCode WHERE s.CDSCode IN ('1611190130609', '01611190130609') AND s.Charter = 1 AND s.FundingType = 'Directly funded'",
+  "SELECT s.AvgScrMath, s.NumTstTakr FROM satscores s JOIN schools sc ON s.cds = sc.CDSCode WHERE sc.CDSCode = '1611190130609' AND sc.FundingType = 'Directly funded' AND sc.Charter = 1;"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3
+  ],
+  [
+   1,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT s.AvgScrMath, s.NumTstTakr FROM satscores s JOIN schools sc ON sc.CDSCode = s.cds WHERE sc.CDSCode LIKE '%1611190130609' AND sc.FundingType = 'Directly funded';",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT s.AvgScrMath, s.NumTstTakr FROM satscores s JOIN schools sc ON sc.CDSCode = s.cds WHERE sc.CDSCode LIKE '%1611190130609' AND sc.FundingType = 'Directly funded';",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT s.AvgScrMath, s.NumTstTakr FROM satscores s JOIN schools sc ON sc.CDSCode = s.cds WHERE sc.CDSCode LIKE '%1611190130609' AND sc.FundingType = 'Directly funded';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `SELECT \"satscores",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `SELECT \"satscores",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" = '1611190130609'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 5
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `SELECT \"satscores",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 6
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `SELECT \"satscores",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 4
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.7
+ },
+ "no_d0": {
+  "sql": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1683
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1194
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 239
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 314
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" = '1611190130609'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 119
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 184
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 159
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 101
+   }
+  ],
+  "calls": 3,
+  "seconds": 11.1
+ },
+ "no_regression": {
+  "sql": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 871
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `SELECT \"satscores",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 517
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 653
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 239
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 223
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')` versus `\"schools\".\"cdscode\" = '1611190130609'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 211
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.9
+ },
+ "dr": {
+  "sql": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 690,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "(I@1611190130609",
+       "rtype": "",
+       "enroll12": 0,
+       "NumTstTakr": 0,
+       "AvgScrMath": 0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "(I@1611190130609",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "FundingType": "Directly funded",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 381,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 196,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "01611190130609",
+       "rtype": "",
+       "enroll12": 0,
+       "NumTstTakr": 0,
+       "AvgScrMath": 0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "01611190130609",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "Charter": null,
+       "FundingType": "Directly funded",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 320,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" = '1611190130609'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 5,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" = '1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "01611190130609",
+       "rtype": "S",
+       "sname": "Alameda Community Learning Center",
+       "dname": "Alameda Unified",
+       "cname": "Alameda",
+       "enroll12": 26,
+       "NumTstTakr": 20,
+       "AvgScrRead": 575,
+       "AvgScrMath": 593,
+       "AvgScrWrite": 581,
+       "NumGE1500": 16
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "01611190130609",
+       "NCESDist": "0601770",
+       "NCESSchool": "08673",
+       "StatusType": "Active",
+       "County": "Alameda",
+       "District": "Alameda Unified",
+       "School": "Alameda Community Learning Center",
+       "Street": "1900 Third Street",
+       "StreetAbr": "1900 Third St.",
+       "City": "Alameda",
+       "Zip": "94501-1851",
+       "State": "CA",
+       "MailStreet": "1900 Third Street",
+       "MailStrAbr": "1900 Third St.",
+       "MailCity": "Alameda",
+       "MailZip": "94501-1851",
+       "MailState": "CA",
+       "Phone": "(510) 995-4300",
+       "Ext": null,
+       "Website": "www.alamedaclc.org",
+       "OpenDate": "2001-08-30",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "0352",
+       "FundingType": "Directly funded",
+       "DOC": "54",
+       "DOCType": "Unified School District",
+       "SOC": "65",
+       "SOCType": "K-12 Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "ELEMHIGH",
+       "EILName": "Elementary-High Combination",
+       "GSoffered": "6-12",
+       "GSserved": "6-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 37.779051,
+       "Longitude": -122.28703,
+       "AdmFName1": "Patti",
+       "AdmLName1": "Wilczek",
+       "AdmEmail1": "patti.wilczek@clcschools.org",
+       "AdmFName2": "David",
+       "AdmLName2": "Hoopes",
+       "AdmEmail2": "david.hoopes@alamedaclc.org",
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-04-19"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 216,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 2,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 2,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 1.8
+ },
+ "dr_sc": {
+  "sql": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 538,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "DC/1611190130609",
+       "rtype": "",
+       "enroll12": 0,
+       "NumTstTakr": 0,
+       "AvgScrMath": 0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "DC/1611190130609",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "FundingType": "Directly funded",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 220,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 125,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "01611190130609",
+       "rtype": "",
+       "enroll12": 0,
+       "NumTstTakr": 0,
+       "AvgScrMath": 0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "01611190130609",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "Charter": 16,
+       "FundingType": "Directly funded",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 313,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" = '1611190130609'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" = '1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "01611190130609",
+       "rtype": "S",
+       "sname": "Alameda Community Learning Center",
+       "dname": "Alameda Unified",
+       "cname": "Alameda",
+       "enroll12": 26,
+       "NumTstTakr": 20,
+       "AvgScrRead": 575,
+       "AvgScrMath": 593,
+       "AvgScrWrite": 581,
+       "NumGE1500": 16
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "01611190130609",
+       "NCESDist": "0601770",
+       "NCESSchool": "08673",
+       "StatusType": "Active",
+       "County": "Alameda",
+       "District": "Alameda Unified",
+       "School": "Alameda Community Learning Center",
+       "Street": "1900 Third Street",
+       "StreetAbr": "1900 Third St.",
+       "City": "Alameda",
+       "Zip": "94501-1851",
+       "State": "CA",
+       "MailStreet": "1900 Third Street",
+       "MailStrAbr": "1900 Third St.",
+       "MailCity": "Alameda",
+       "MailZip": "94501-1851",
+       "MailState": "CA",
+       "Phone": "(510) 995-4300",
+       "Ext": null,
+       "Website": "www.alamedaclc.org",
+       "OpenDate": "2001-08-30",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "0352",
+       "FundingType": "Directly funded",
+       "DOC": "54",
+       "DOCType": "Unified School District",
+       "SOC": "65",
+       "SOCType": "K-12 Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "ELEMHIGH",
+       "EILName": "Elementary-High Combination",
+       "GSoffered": "6-12",
+       "GSserved": "6-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 37.779051,
+       "Longitude": -122.28703,
+       "AdmFName1": "Patti",
+       "AdmLName1": "Wilczek",
+       "AdmEmail1": "patti.wilczek@clcschools.org",
+       "AdmFName2": "David",
+       "AdmLName2": "Hoopes",
+       "AdmEmail2": "david.hoopes@alamedaclc.org",
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-04-19"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 161,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 3,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 2,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 3.8
+ },
+ "pair": {
+  "sql": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `SELECT \"satscores",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1318,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": ",1611190130609",
+       "rtype": "",
+       "enroll12": 0,
+       "NumTstTakr": 0,
+       "AvgScrMath": 0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": ",1611190130609",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "FundingType": "Directly funded",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 227,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE ((\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"charter\" = 1) AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "01611190130609",
+       "rtype": "",
+       "enroll12": 0,
+       "NumTstTakr": 0,
+       "AvgScrMath": 0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "01611190130609",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "Charter": 16,
+       "FundingType": "Directly funded",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 3,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 2,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 8.0
+ },
+ "no_site": {
+  "sql": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 649,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "0/1611190130609",
+       "rtype": "",
+       "enroll12": 0,
+       "NumTstTakr": 0,
+       "AvgScrMath": 0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "0/1611190130609",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "FundingType": "Directly funded",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 384,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 418,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "1611190130609",
+       "rtype": "",
+       "enroll12": 0,
+       "NumTstTakr": 0,
+       "AvgScrMath": 0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "1611190130609",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "Charter": 16,
+       "FundingType": "Directly funded",
+       "DOC": "",
+       "DOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 276,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" = '1611190130609'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" = '1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "witness": {
+     "satscores": [
+      {
+       "cds": "01611190130609",
+       "rtype": "S",
+       "sname": "Alameda Community Learning Center",
+       "dname": "Alameda Unified",
+       "cname": "Alameda",
+       "enroll12": 26,
+       "NumTstTakr": 20,
+       "AvgScrRead": 575,
+       "AvgScrMath": 593,
+       "AvgScrWrite": 581,
+       "NumGE1500": 16
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "01611190130609",
+       "NCESDist": "0601770",
+       "NCESSchool": "08673",
+       "StatusType": "Active",
+       "County": "Alameda",
+       "District": "Alameda Unified",
+       "School": "Alameda Community Learning Center",
+       "Street": "1900 Third Street",
+       "StreetAbr": "1900 Third St.",
+       "City": "Alameda",
+       "Zip": "94501-1851",
+       "State": "CA",
+       "MailStreet": "1900 Third Street",
+       "MailStrAbr": "1900 Third St.",
+       "MailCity": "Alameda",
+       "MailZip": "94501-1851",
+       "MailState": "CA",
+       "Phone": "(510) 995-4300",
+       "Ext": null,
+       "Website": "www.alamedaclc.org",
+       "OpenDate": "2001-08-30",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "0352",
+       "FundingType": "Directly funded",
+       "DOC": "54",
+       "DOCType": "Unified School District",
+       "SOC": "65",
+       "SOCType": "K-12 Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "ELEMHIGH",
+       "EILName": "Elementary-High Combination",
+       "GSoffered": "6-12",
+       "GSserved": "6-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 37.779051,
+       "Longitude": -122.28703,
+       "AdmFName1": "Patti",
+       "AdmLName1": "Wilczek",
+       "AdmEmail1": "patti.wilczek@clcschools.org",
+       "AdmFName2": "David",
+       "AdmLName2": "Hoopes",
+       "AdmEmail2": "david.hoopes@alamedaclc.org",
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-04-19"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 322,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 3,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"sc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 3,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 10.6
+ },
+ "no_witness": {
+  "sql": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE ((\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"charter\" = 1) AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" LIKE '%1611190130609'` versus `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" LIKE '%1611190130609' AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609')` versus `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE ((\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\") AND \"schools\".\"charter\" = 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"` versus `",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"satscores\" AS \"satscores\" CROSS JOIN \"schools\" AS \"schools\" WHERE (\"schools\".\"cdscode\" IN ('01611190130609', '1611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE ((\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"charter\" = 1) AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609')` versus `\"schools\".\"cdscode\" = '1611190130609'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE ((\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"charter\" = 1) AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE ((\"schools\".\"cdscode\" = '1611190130609' AND \"schools\".\"charter\" = 1) AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"charter\" = 1`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE ((\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"charter\" = 1) AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"satscores\".\"avgscrmath\", \"satscores\".\"numtsttakr\" FROM \"schools\" AS \"schools\" CROSS JOIN \"satscores\" AS \"satscores\" WHERE (\"schools\".\"cdscode\" IN ('1611190130609', '01611190130609') AND \"schools\".\"fundingtype\" = 'Directly funded') AND \"satscores\".\"cds\" = \"schools\".\"cdscode\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.0
+ }
+}

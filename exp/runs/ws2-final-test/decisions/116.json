@@ -1,0 +1,323 @@
+{
+ "candidates": [
+  "SELECT COUNT(fd.id) AS foreign_printing_count FROM foreign_data AS fd JOIN cards AS c ON fd.uuid = c.uuid WHERE c.name = 'Swamp'",
+  "SELECT COUNT(*) AS foreign_printing_count FROM foreign_data AS f JOIN cards AS c ON f.uuid = c.uuid WHERE c.name = 'Swamp'",
+  "SELECT COUNT(fd.language) AS foreign_language_printings FROM foreign_data AS fd INNER JOIN cards AS c ON fd.uuid = c.uuid WHERE c.name = 'Swamp';",
+  "SELECT COUNT(fd.id) AS foreign_printing_count FROM foreign_data AS fd JOIN cards AS c ON fd.uuid = c.uuid WHERE c.name = 'Swamp'",
+  "SELECT COUNT(fd.language) FROM cards c INNER JOIN foreign_data fd ON c.uuid = fd.uuid WHERE c.name = 'Swamp'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(fd.id) AS foreign_printing_count FROM foreign_data AS fd JOIN cards AS c ON fd.uuid = c.uuid WHERE c.name = 'Swamp'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(fd.id) AS foreign_printing_count FROM foreign_data AS fd JOIN cards AS c ON fd.uuid = c.uuid WHERE c.name = 'Swamp'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(fd.id) AS foreign_printing_count FROM foreign_data AS fd JOIN cards AS c ON fd.uuid = c.uuid WHERE c.name = 'Swamp'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(\"foreign_data\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 664,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(*) FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 572,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(\"foreign_data\".\"id\")` versus `COUNT(\"foreign_data\".\"language\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 628,
+    "cur": "SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "new": "SELECT COUNT(\"foreign_data\".\"language\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Swamp",
+       "uuid": "__"
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 0,
+       "language": null,
+       "uuid": "__"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(\"foreign_data\".\"language\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 621,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(\"foreign_data\".\"language\") FROM \"cards\" AS \"cards\" CROSS JOIN \"foreign_data\" AS \"foreign_data\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 1273,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 6.8
+ },
+ "pair": {
+  "sql": "SELECT COUNT(\"foreign_data\".\"language\") FROM \"cards\" AS \"cards\" CROSS JOIN \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(*) FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 576,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(\"foreign_data\".\"language\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 615,
+    "cur": "SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "new": "SELECT COUNT(\"foreign_data\".\"language\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Swamp",
+       "uuid": "__"
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 0,
+       "language": null,
+       "uuid": "__"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(\"foreign_data\".\"language\") FROM \"cards\" AS \"cards\" CROSS JOIN \"foreign_data\" AS \"foreign_data\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1144,
+    "cur": "SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "new": "SELECT COUNT(\"foreign_data\".\"language\") FROM \"cards\" AS \"cards\" CROSS JOIN \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Swamp",
+       "uuid": "__"
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 0,
+       "language": null,
+       "uuid": "__"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 4,
+  "seconds": 13.8
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(fd.id) AS foreign_printing_count FROM foreign_data AS fd JOIN cards AS c ON fd.uuid = c.uuid WHERE c.name = 'Swamp'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(\"foreign_data\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "new": "SELECT COUNT(*) FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(*) FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "new": "SELECT COUNT(*) FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(\"foreign_data\".\"id\")` versus `COUNT(\"foreign_data\".\"language\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "new": "SELECT COUNT(\"foreign_data\".\"language\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(\"foreign_data\".\"language\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "new": "SELECT COUNT(\"foreign_data\".\"language\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(\"foreign_data\".\"language\") FROM \"cards\" AS \"cards\" CROSS JOIN \"foreign_data\" AS \"foreign_data\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "new": "SELECT COUNT(\"foreign_data\".\"language\") FROM \"cards\" AS \"cards\" CROSS JOIN \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.9
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(fd.id) AS foreign_printing_count FROM foreign_data AS fd JOIN cards AS c ON fd.uuid = c.uuid WHERE c.name = 'Swamp'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(\"foreign_data\".\"id\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 559,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(*) FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 616,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(\"foreign_data\".\"id\")` versus `COUNT(\"foreign_data\".\"language\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 534,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(\"foreign_data\".\"language\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 539,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(\"foreign_data\".\"id\") FROM \"foreign_data\" AS \"foreign_data\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Swamp' AND \"cards\".\"uuid\" = \"foreign_data\".\"uuid\"` versus `SELECT COUNT(\"foreign_data\".\"language\") FROM \"cards\" AS \"cards\" CROSS JOIN \"foreign_data\" AS \"foreign_data\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1122,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 4.1
+ }
+}

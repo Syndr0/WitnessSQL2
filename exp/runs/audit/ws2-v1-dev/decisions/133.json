@@ -1,0 +1,487 @@
+{
+ "candidates": [
+  "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "SELECT SUM(u.Reputation) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'",
+  "SELECT SUM(u.Reputation) FROM posts p INNER JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'",
+  "SELECT SUM(u.Reputation) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'",
+  "SELECT SUM(u.Reputation) AS combined_reputation FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND p.Tags LIKE '%<r>%')"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT SUM(u.Reputation) FROM posts p JOIN users u ON p.OwnerUserId = u.Id WHERE p.Score = 10 AND p.Tags LIKE '%<r>%'",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1557
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 56
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 92
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 243
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 354
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 255
+   }
+  ],
+  "calls": 3,
+  "seconds": 12.5
+ },
+ "dr_sc": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%')",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 236
+   },
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 30
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"posts\" AS \"posts\" CROSS JOIN \"users\" AS \"users\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"` versus `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 88
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%')`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 543
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"posts\" AS \"posts\" CROSS JOIN \"users\" AS \"users\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND \"posts\".\"owneruserid\" = \"users\".\"id\"` versus `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 108
+   }
+  ],
+  "calls": 3,
+  "seconds": 9.7
+ },
+ "pair": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%')",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 90
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 316
+   }
+  ],
+  "calls": 2,
+  "seconds": 6.6
+ },
+ "no_site": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1622
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 43
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 131
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 414
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 416
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 458
+   }
+  ],
+  "calls": 3,
+  "seconds": 12.1
+ },
+ "no_witness": {
+  "sql": "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 14.3
+ },
+ "no_smt": {
+  "sql": "SELECT SUM(u.Reputation) FROM users u WHERE u.Id IN (SELECT p.OwnerUserId FROM posts p WHERE p.Score = 10 AND instr(p.Tags, '<r>') > 0 AND p.OwnerUserId IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1448
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 43
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 89
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 179
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 185
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 164
+   }
+  ],
+  "calls": 2,
+  "seconds": 3.4
+ },
+ "no_d0": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 2377
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 100
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 76
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 123
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 221
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 185
+   }
+  ],
+  "calls": 3,
+  "seconds": 13.4
+ },
+ "no_regression": {
+  "sql": "SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"posts\" AS \"posts\" AND \"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"owneruserid\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1227
+   },
+   {
+    "delta": "WHERE: only one version has `\"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 43
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"score\" = 10 AND INSTR(\"posts\".\"tags\", '<r>') > 0 AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 88
+   },
+   {
+    "delta": "WHERE of the nested query in: `INSTR(\"posts\".\"tags\", '<r>') > 0` versus `\"posts\".\"tags\" LIKE '%<r>%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 253
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"posts\".\"owneruserid\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 356
+   },
+   {
+    "delta": "query: `SELECT SUM(\"users\".\"reputation\") FROM \"users\" AS \"users\" WHERE \"users\".\"id\" IN (SELECT \"posts\".\"owneruserid\" AS \"owneruserid\" FROM \"posts\" AS \"posts\" WHERE (\"posts\".\"score\" = 10 AND \"posts\".\"tags\" LIKE '%<r>%') AND NOT \"posts\".\"owneruserid\" IS NULL)` versus `SELECT SUM(\"users\".\"reputation\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 305
+   }
+  ],
+  "calls": 4,
+  "seconds": 5.7
+ }
+}

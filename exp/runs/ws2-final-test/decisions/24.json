@@ -1,0 +1,338 @@
+{
+ "candidates": [
+  "SELECT SOCType AS \"School Type\", School AS \"School Name\", Latitude FROM schools WHERE (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%') AND Latitude IS NOT NULL AND Latitude = (SELECT MAX(Latitude) FROM schools WHERE (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%') AND Latitude IS NOT NULL)",
+  "WITH ms AS (SELECT SOCType, School, Latitude FROM schools WHERE Latitude IS NOT NULL AND (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior High%' OR School LIKE '%Middle%' OR School LIKE '%Junior High%')) SELECT SOCType AS \"School Type\", School AS \"School Name\", Latitude AS \"Latitude\" FROM ms WHERE Latitude = (SELECT MAX(Latitude) FROM ms)",
+  "SELECT SOCType AS \"School Type\", School AS \"School Name\", Latitude AS \"Latitude\" FROM schools WHERE Latitude IS NOT NULL AND (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior High%' OR School LIKE '%Middle%' OR School LIKE '%Junior High%') AND Latitude = (SELECT MAX(Latitude) FROM schools WHERE Latitude IS NOT NULL AND (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior High%' OR School LIKE '%Middle%' OR School LIKE '%Junior High%'))",
+  "WITH middle AS (SELECT SOCType, School, Latitude FROM schools WHERE Latitude IS NOT NULL AND (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%')) SELECT SOCType AS \"School Type\", School AS \"School Name\", Latitude FROM middle WHERE Latitude = (SELECT MAX(Latitude) FROM middle);",
+  "WITH middle AS (SELECT SOCType, School, Latitude FROM schools WHERE Latitude IS NOT NULL AND (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior High%' OR School LIKE '%Middle%' OR School LIKE '%Junior High%')) SELECT SOCType AS \"School Type\", School AS \"School Name\", Latitude AS \"Latitude\" FROM middle WHERE Latitude = (SELECT MAX(Latitude) FROM middle);"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT SOCType AS \"School Type\", School AS \"School Name\", Latitude FROM schools WHERE (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%') AND Latitude IS NOT NULL AND Latitude = (SELECT MAX(Latitude) FROM schools WHERE (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%') AND Latitude IS NOT NULL)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT SOCType AS \"School Type\", School AS \"School Name\", Latitude FROM schools WHERE (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%') AND Latitude IS NOT NULL AND Latitude = (SELECT MAX(Latitude) FROM schools WHERE (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%') AND Latitude IS NOT NULL)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 211,
+    "cur": "SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL AND \"schools\".\"latitude\" = (SELECT MAX(\"schools_2\".\"latitude\") AS \"_col_0\" FROM \"schools\" AS \"schools_2\" WHERE (\"schools_2\".\"soctype\" LIKE '%Middle%' OR \"schools_2\".\"soctype\" LIKE '%Junior%' OR \"schools_2\".\"school\" LIKE '%Middle%' OR \"schools_2\".\"school\" LIKE '%Junior%') AND NOT \"schools_2\".\"latitude\" IS NULL)",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "School": "Junior",
+       "DOC": "",
+       "DOCType": "",
+       "SOCType": null,
+       "Latitude": 39.51537,
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Mi",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 178,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%'` versus `\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" L",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 26,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Mi",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 90,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 7.9
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 94,
+    "cur": "SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL AND \"schools\".\"latitude\" = (SELECT MAX(\"schools_2\".\"latitude\") AS \"_col_0\" FROM \"schools\" AS \"schools_2\" WHERE (\"schools_2\".\"soctype\" LIKE '%Middle%' OR \"schools_2\".\"soctype\" LIKE '%Junior%' OR \"schools_2\".\"school\" LIKE '%Middle%' OR \"schools_2\".\"school\" LIKE '%Junior%') AND NOT \"schools_2\".\"latitude\" IS NULL)",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "School": "Junior",
+       "DOC": "",
+       "DOCType": "",
+       "SOCType": null,
+       "Latitude": 39.51537,
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Mi",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 161,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Mi",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 88,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.4
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL AND \"schools\".\"latitude\" = (SELECT MAX(\"schools_2\".\"latitude\") AS \"_col_0\" FROM \"schools\" AS \"schools_2\" WHERE (\"schools_2\".\"soctype\" LIKE '%Middle%' OR \"schools_2\".\"soctype\" LIKE '%Junior%' OR \"schools_2\".\"school\" LIKE '%Middle%' OR \"schools_2\".\"school\" LIKE '%Junior%') AND NOT \"schools_2\".\"latitude\" IS NULL)",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Mi",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%') AND \"schools\".\"latitude\" = (SELECT MAX(\"schools_2\".\"latitude\") AS \"_col_0\" FROM \"schools\" AS \"schools_2\" WHERE NOT \"schools_2\".\"latitude\" IS NULL AND (\"schools_2\".\"soctype\" LIKE '%Middle%' OR \"schools_2\".\"soctype\" LIKE '%Junior High%' OR \"schools_2\".\"school\" LIKE '%Middle%' OR \"schools_2\".\"school\" LIKE '%Junior High%'))",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%'` versus `\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" L",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Mi",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior High%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "WITH \"cte1\" AS (SELECT \"schools\".\"soctype\" AS \"c1\", \"schools\".\"school\" AS \"c2\", \"schools\".\"latitude\" AS \"c3\" FROM \"schools\" AS \"schools\" WHERE NOT \"schools\".\"latitude\" IS NULL AND (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%')) SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = (SELECT MAX(\"cte1_2\".\"c3\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.1
+ },
+ "no_smt": {
+  "sql": "SELECT SOCType AS \"School Type\", School AS \"School Name\", Latitude FROM schools WHERE (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%') AND Latitude IS NOT NULL AND Latitude = (SELECT MAX(Latitude) FROM schools WHERE (SOCType LIKE '%Middle%' OR SOCType LIKE '%Junior%' OR School LIKE '%Middle%' OR School LIKE '%Junior%') AND Latitude IS NOT NULL)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 64,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%'` versus `\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior High%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 82,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"schools_2\".\"soctype\" LIKE '%Middle%' OR \"schools_2\".\"soctype\" LIKE '%Junior%' OR \"schools_2\".\"school\" LIKE '%Middle%' OR \"schools_2\".\"school\" LIKE '%Junior%'` versus `\"schools_2\".\"soctype\" LIKE '%Middle%' OR \"schools_2\".\"soctype\" LIKE '%Junior High%' OR \"schools_2\".\"s",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 32,
+    "cur": "SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL AND \"schools\".\"latitude\" = (SELECT MAX(\"schools_2\".\"latitude\") AS \"_col_0\" FROM \"schools\" AS \"schools_2\" WHERE (\"schools_2\".\"soctype\" LIKE '%Middle%' OR \"schools_2\".\"soctype\" LIKE '%Junior%' OR \"schools_2\".\"school\" LIKE '%Middle%' OR \"schools_2\".\"school\" LIKE '%Junior%') AND NOT \"schools_2\".\"latitude\" IS NULL)",
+    "new": "SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL AND \"schools\".\"latitude\" = (SELECT MAX(\"schools_2\".\"latitude\") AS \"_col_0\" FROM \"schools\" AS \"schools_2\" WHERE (\"schools_2\".\"soctype\" LIKE '%Middle%' OR \"schools_2\".\"soctype\" LIKE '%Junior High%' OR \"schools_2\".\"school\" LIKE '%Middle%' OR \"schools_2\".\"school\" LIKE '%Junior High%') AND NOT \"schools_2\".\"latitude\" IS NULL)",
+    "witness": {
+     "schools": [
+      {
+       "CDSCode": "45699894533600",
+       "NCESDist": "0613470",
+       "NCESSchool": "01536",
+       "StatusType": "Active",
+       "County": "Shasta",
+       "District": "Fall River Joint Unified",
+       "School": "Fall River Junior-Senior High",
+       "Street": "44215 Walnut Street",
+       "StreetAbr": "44215 Walnut St.",
+       "City": "McArthur",
+       "Zip": "96056-8555",
+       "State": "CA",
+       "MailStreet": "PO Box 340",
+       "MailStrAbr": "PO Box 340",
+       "MailCity": "McArthur",
+       "MailZip": "96056",
+       "MailState": "CA",
+       "Phone": "(530) 336-5515",
+       "Ext": null,
+       "Website": "www.frjusd.org",
+       "OpenDate": "1980-07-01",
+       "ClosedDate": null,
+       "Charter": 0,
+       "CharterNum": null,
+       "FundingType": null,
+       "DOC": "54",
+       "DOCType": "Unified School District",
+       "SOC": "66",
+       "SOCType": "High Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "7-12",
+       "GSserved": "7-12",
+       "Virtual": "P",
+       "Magnet": 0,
+       "Latitude": 41.046335,
+       "Longitude": -121.40072,
+       "AdmFName1": "Jeanne",
+       "AdmLName1": "Utterback",
+       "AdmEmail1": "jutterback@frjusd.org",
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2015-06-18"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 69,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"schools\".\"soctype\", \"schools\".\"school\", \"schools\".\"latitude\" FROM \"schools\" AS \"schools\" WHERE (\"schools\".\"soctype\" LIKE '%Middle%' OR \"schools\".\"soctype\" LIKE '%Junior%' OR \"schools\".\"school\" LIKE '%Middle%' OR \"schools\".\"school\" LIKE '%Junior%') AND NOT \"schools\".\"latitude\" IS NULL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 51,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.5
+ }
+}

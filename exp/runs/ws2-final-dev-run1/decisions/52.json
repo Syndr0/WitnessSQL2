@@ -1,0 +1,90 @@
+{
+ "candidates": [
+  "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight'",
+  "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight'",
+  "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight'",
+  "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_confirm": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_site": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_d0": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_regression": {
+  "sql": "SELECT DISTINCT text FROM cards WHERE name = 'Benalish Knight';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

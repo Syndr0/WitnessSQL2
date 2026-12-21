@@ -1,0 +1,554 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "SELECT ROUND(AVG(p.height * 1.0), 2) AS average_height_cm FROM Player AS p WHERE p.height > 180 AND p.player_api_id IN (SELECT m.home_player_3 FROM Match AS m WHERE m.home_player_3 IS NOT NULL)",
+  "SELECT ROUND(AVG(p.height), 2) AS average_height_cm FROM Player p WHERE p.height > 180 AND p.player_api_id IN (SELECT m.home_player_3 FROM Match m WHERE m.home_player_3 IS NOT NULL);",
+  "SELECT ROUND(AVG(p.height * 1.0), 2) AS avg_height_cm FROM Player AS p WHERE p.height > 180 AND p.player_api_id IN (SELECT DISTINCT m.home_player_3 FROM Match AS m WHERE m.home_player_3 IS NOT NULL)",
+  "SELECT ROUND(AVG(p.height), 2) AS average_height_cm FROM Player p WHERE p.height > 180 AND p.player_api_id IN (SELECT m.home_player_3 FROM Match m WHERE m.home_player_3 IS NOT NULL);"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3211,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 319,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 292,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3365,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 604,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 10.6
+ },
+ "no_confirm": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4055,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 286,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 277,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3423,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 421,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 11.3
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 378,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 293,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 296,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.3
+ },
+ "no_site": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2273,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 299,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 277,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3411,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 628,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 9.7
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"player\".\"height\" * 1.0), 2) FROM \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"player\".\"height\"), 2) FROM \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"player\".\"height\" * 1.0), 2) FROM \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 2.7
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1470,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 126,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 115,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1544,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 164,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 6.2
+ },
+ "no_d0": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2890,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 211,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 249,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2056,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 242,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 8.7
+ },
+ "no_regression": {
+  "sql": "SELECT ROUND(AVG(height), 2) AS avg_height FROM (SELECT DISTINCT p.player_api_id, p.height FROM Match m JOIN Player p ON p.player_api_id = m.home_player_3 WHERE p.height > 180) AS t;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2856,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 329,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 326,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"player\" AS \"player\" AND \"player\".\"height\" > 180 AND \"player\".\"player_api_id\" IN (SELECT DISTINCT \"match\".\"home_player_3\" AS \"home_player_3\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL)`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3630,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT DISTINCT \"player\".\"player_api_id\" AS \"c1\", \"player\".\"height\" AS \"c2\" FROM \"match\" AS \"match\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"height\" > 180 AND \"match\".\"home_player_3\" = \"player\".\"player_api_id\") AS \"d1\"` versus `SELECT ROUND(AVG(\"p",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 337,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 10.4
+ }
+}

@@ -1,0 +1,589 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(Consumption), 2) AS average_monthly_consumption FROM yearmonth WHERE CustomerID = 15621 AND Date LIKE '2013%' AND Consumption > 0",
+  "SELECT ROUND(AVG(y.Consumption), 2) AS avg_consumption FROM yearmonth y WHERE y.CustomerID = 15621 AND y.Date LIKE '2013%' AND y.Date IN (SELECT strftime('%Y%m', t.Date) FROM transactions_1k t WHERE t.CustomerID = 15621 AND t.Date LIKE '2013%');",
+  "SELECT ROUND(AVG(y.Consumption), 2) AS avg_monthly_consumption FROM yearmonth y WHERE y.CustomerID = 15621 AND y.Date LIKE '2013%' AND y.Date IN (SELECT strftime('%Y%m', t.Date) FROM transactions_1k t WHERE t.CustomerID = 15621 AND strftime('%Y', t.Date) = '2013')",
+  "SELECT ROUND(AVG(y.Consumption), 2) AS average_monthly_consumption FROM yearmonth y WHERE y.CustomerID = 15621 AND y.Date LIKE '2013%' AND y.Date IN (SELECT strftime('%Y%m', t.Date) FROM transactions_1k t WHERE t.CustomerID = 15621 AND t.Date LIKE '2013%')",
+  "SELECT ROUND(AVG(Consumption), 2) AS avg_monthly_consumption FROM yearmonth WHERE CustomerID = 15621 AND Date LIKE '2013%' AND Consumption > 0"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(y.Consumption), 2) AS avg_consumption FROM yearmonth y WHERE y.CustomerID = 15621 AND y.Date LIKE '2013%' AND y.Date IN (SELECT strftime('%Y%m', t.Date) FROM transactions_1k t WHERE t.CustomerID = 15621 AND t.Date LIKE '2013%');",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(Consumption), 2) AS average_monthly_consumption FROM yearmonth WHERE CustomerID = 15621 AND Date LIKE '2013%' AND Consumption > 0",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"consumption\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 23
+   },
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 18
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2013%'` versus `'2013' = STRFTIME('%Y', \"transactions_1k\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"consumption\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 36
+   },
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 50
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2104
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2013%'` versus `'2013' = STRFTIME('%Y', \"transactions_1k\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2189
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1854
+   }
+  ],
+  "calls": 2,
+  "seconds": 10.7
+ },
+ "no_regression": {
+  "sql": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"consumption\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 25
+   },
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 19
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2014
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2013%'` versus `'2013' = STRFTIME('%Y', \"transactions_1k\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2371
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3541
+   }
+  ],
+  "calls": 2,
+  "seconds": 8.0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"consumption\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 27,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"consumption\" > 0",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%'",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 15621,
+       "Segment": "SME",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 15621,
+       "Date": "201304",
+       "Consumption": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 20,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"consumption\" > 0",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 15621,
+       "Segment": "SME",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 15621,
+       "Date": "201306",
+       "Consumption": 3.5
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4898,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2013%'` versus `'2013' = STRFTIME('%Y', \"transactions_1k\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1892,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3000,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 9.9
+ },
+ "dr_sc": {
+  "sql": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%'",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2013%'` versus `'2013' = STRFTIME('%Y', \"transactions_1k\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3735,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2071,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 25,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%'",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 15621,
+       "Segment": "SME",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 15621,
+       "Date": "201304",
+       "Consumption": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"consumption\" > 0`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%'` versus `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 31,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 6.0
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"consumption\" > 0` versus `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmon",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 18,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"consumption\" > 0",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 15621,
+       "Segment": "SME",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 15621,
+       "Date": "201306",
+       "Consumption": 3.5
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3710,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.7
+ },
+ "no_site": {
+  "sql": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"consumption\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 25,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"consumption\" > 0",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%'",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 15621,
+       "Segment": "SME",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 15621,
+       "Date": "201304",
+       "Consumption": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 20,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"consumption\" > 0",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "witness": {
+     "customers": [
+      {
+       "CustomerID": 15621,
+       "Segment": "SME",
+       "Currency": "CZK"
+      }
+     ],
+     "yearmonth": [
+      {
+       "CustomerID": 15621,
+       "Date": "201306",
+       "Consumption": 3.5
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1446,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2013%'` versus `'2013' = STRFTIME('%Y', \"transactions_1k\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2452,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4731,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 8.7
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"consumption\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"consumption\" > 0",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%'",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"consumption\" > 0",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"tran",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE ((\"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%') AND \"yearmonth\".\"consumption\" > 0) AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"transactions_1k\".\"date\" LIKE '2013%'` versus `'2013' = STRFTIME('%Y', \"transactions_1k\".\"date\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND '2013' = STRFTIME('%Y', \"transactions_1k\".\"date\"))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHER",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND \"transactions_1k\".\"date\" LIKE '2013%')",
+    "new": "SELECT ROUND(AVG(\"yearmonth\".\"consumption\"), 2) FROM \"yearmonth\" AS \"yearmonth\" WHERE \"yearmonth\".\"customerid\" = 15621 AND \"yearmonth\".\"date\" LIKE '2013%' AND \"yearmonth\".\"date\" IN (SELECT STRFTIME('%Y%m', \"transactions_1k\".\"date\") AS \"_col_0\" FROM \"transactions_1k\" AS \"transactions_1k\" WHERE \"transactions_1k\".\"customerid\" = 15621 AND '2013' = STRFTIME('%Y', \"transactions_1k\".\"date\"))",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 0.0
+ }
+}

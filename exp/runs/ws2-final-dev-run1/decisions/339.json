@@ -1,0 +1,1664 @@
+{
+ "candidates": [
+  "SELECT s.superhero_name, p.publisher_name FROM superhero s LEFT JOIN publisher p ON s.publisher_id = p.id WHERE s.eye_colour_id IS NOT NULL AND s.hair_colour_id IS NOT NULL AND s.skin_colour_id IS NOT NULL AND s.eye_colour_id = s.hair_colour_id AND s.hair_colour_id = s.skin_colour_id;",
+  "SELECT s.superhero_name, p.publisher_name FROM superhero s JOIN colour c ON c.id = s.eye_colour_id LEFT JOIN publisher p ON p.id = s.publisher_id WHERE s.eye_colour_id = s.hair_colour_id AND s.hair_colour_id = s.skin_colour_id AND c.colour <> 'No Colour';",
+  "SELECT s.superhero_name, p.publisher_name FROM superhero s JOIN colour e ON s.eye_colour_id = e.id JOIN colour h ON s.hair_colour_id = h.id JOIN colour k ON s.skin_colour_id = k.id LEFT JOIN publisher p ON s.publisher_id = p.id WHERE e.colour = h.colour AND h.colour = k.colour AND e.colour NOT IN ('No Colour', '-')",
+  "SELECT s.superhero_name, p.publisher_name FROM superhero s JOIN colour e ON s.eye_colour_id = e.id JOIN colour h ON s.hair_colour_id = h.id JOIN colour k ON s.skin_colour_id = k.id LEFT JOIN publisher p ON s.publisher_id = p.id WHERE e.colour = h.colour AND h.colour = k.colour AND e.colour <> 'No Colour';",
+  "SELECT s.superhero_name, p.publisher_name FROM superhero s JOIN colour e ON s.eye_colour_id = e.id JOIN colour h ON s.hair_colour_id = h.id JOIN colour k ON s.skin_colour_id = k.id LEFT JOIN publisher p ON s.publisher_id = p.id WHERE e.colour = h.colour AND h.colour = k.colour AND e.colour NOT IN ('-', 'No Colour')"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   0
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT s.superhero_name, p.publisher_name FROM superhero s JOIN colour c ON c.id = s.eye_colour_id LEFT JOIN publisher p ON p.id = s.publisher_id WHERE s.eye_colour_id = s.hair_colour_id AND s.hair_colour_id = s.skin_colour_id AND c.colour <> 'No Colour';",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT s.superhero_name, p.publisher_name FROM superhero s JOIN colour c ON c.id = s.eye_colour_id LEFT JOIN publisher p ON p.id = s.publisher_id WHERE s.eye_colour_id = s.hair_colour_id AND s.hair_colour_id = s.skin_colour_id AND c.colour <> 'No Colour';",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 18,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 31,
+       "colour": "White"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 237,
+       "superhero_name": "Doppelganger",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 31,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 196,
+       "weight_kg": 104
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 17,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 9,
+       "colour": "Brown"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 24,
+       "race": "Human"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 11,
+       "superhero_name": "Agent Bob",
+       "full_name": "Bob",
+       "gender_id": 1,
+       "eye_colour_id": 9,
+       "hair_colour_id": 9,
+       "skin_colour_id": 1,
+       "race_id": 24,
+       "publisher_id": 13,
+       "alignment_id": 1,
+       "height_cm": 178,
+       "weight_kg": 81
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_2\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 242,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_3\" AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 244,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"colour\".\"colour\" <> 'No Colour'` versus `NOT \"colour\".\"colour\" IN ('No Colour', '-')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 35,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 31,
+       "colour": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": null,
+       "eye_colour_id": 31,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 452,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 33,
+       "colour": "Silver"
+      },
+      {
+       "id": 31,
+       "colour": "Silver"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 751,
+       "superhero_name": null,
+       "eye_colour_id": 33,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 1.1
+ },
+ "no_confirm": {
+  "sql": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 18,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 31,
+       "colour": "White"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 237,
+       "superhero_name": "Doppelganger",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 31,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 196,
+       "weight_kg": 104
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 9,
+       "colour": "Brown"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 24,
+       "race": "Human"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 11,
+       "superhero_name": "Agent Bob",
+       "full_name": "Bob",
+       "gender_id": 1,
+       "eye_colour_id": 9,
+       "hair_colour_id": 9,
+       "skin_colour_id": 1,
+       "race_id": 24,
+       "publisher_id": 13,
+       "alignment_id": 1,
+       "height_cm": 178,
+       "weight_kg": 81
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_2\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 234,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_3\" AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 235,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"colour\".\"colour\" <> 'No Colour'` versus `NOT \"colour\".\"colour\" IN ('No Colour', '-')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 36,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 31,
+       "colour": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": null,
+       "eye_colour_id": 31,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 458,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 33,
+       "colour": "Silver"
+      },
+      {
+       "id": 31,
+       "colour": "Silver"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 751,
+       "superhero_name": null,
+       "eye_colour_id": 33,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `NOT \"colour\".\"colour\" IN ('No Colour', '-')` versus `\"colour\".\"colour\" <> 'No Colour'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 40,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `NOT \"colour\".\"colour\" IN ('No Colour', '-')` versus `NOT \"colour\".\"colour\" IN ('-', 'No Colour')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1044,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1038,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND NOT \"colour\".\"colour\" IN ('No Colour', '-') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 34,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_2\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\" AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 26,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_3\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\" AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 26,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"eye_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1053,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"hair_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1070,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"skin_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1061,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 6.5
+ },
+ "pair": {
+  "sql": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 34,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 31,
+       "colour": "-"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 20,
+       "publisher_name": null
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": null,
+       "eye_colour_id": 31,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": 20
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 36,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1037,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 1.2
+ },
+ "no_site": {
+  "sql": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 17,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 31,
+       "colour": "White"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 237,
+       "superhero_name": "Doppelganger",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 31,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 196,
+       "weight_kg": 104
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 9,
+       "colour": "Brown"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 24,
+       "race": "Human"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 11,
+       "superhero_name": "Agent Bob",
+       "full_name": "Bob",
+       "gender_id": 1,
+       "eye_colour_id": 9,
+       "hair_colour_id": 9,
+       "skin_colour_id": 1,
+       "race_id": 24,
+       "publisher_id": 13,
+       "alignment_id": 1,
+       "height_cm": 178,
+       "weight_kg": 81
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_2\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 236,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_3\" AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 234,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"colour\".\"colour\" <> 'No Colour'` versus `NOT \"colour\".\"colour\" IN ('No Colour', '-')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 34,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 31,
+       "colour": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": null,
+       "eye_colour_id": 31,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 447,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 33,
+       "colour": "Silver"
+      },
+      {
+       "id": 31,
+       "colour": "Silver"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 751,
+       "superhero_name": null,
+       "eye_colour_id": 33,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 1.0
+ },
+ "no_witness": {
+  "sql": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_2\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" CROSS JOIN \"colour\" AS \"colour_2\" WHERE ((((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour\".\"colour\" = \"colour_2\".\"colour\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_3\" AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" CROSS JOIN \"colour\" AS \"colour_3\" WHERE (((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"colour\".\"colour\" <> 'No Colour'` versus `NOT \"colour\".\"colour\" IN ('No Colour', '-')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT s.superhero_name, p.publisher_name FROM superhero s JOIN colour c ON c.id = s.eye_colour_id LEFT JOIN publisher p ON p.id = s.publisher_id WHERE s.eye_colour_id = s.hair_colour_id AND s.hair_colour_id = s.skin_colour_id AND c.colour <> 'No Colour';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 17,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 31,
+       "colour": "White"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 237,
+       "superhero_name": "Doppelganger",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 31,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 196,
+       "weight_kg": 104
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 9,
+       "colour": "Brown"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 24,
+       "race": "Human"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 11,
+       "superhero_name": "Agent Bob",
+       "full_name": "Bob",
+       "gender_id": 1,
+       "eye_colour_id": 9,
+       "hair_colour_id": 9,
+       "skin_colour_id": 1,
+       "race_id": 24,
+       "publisher_id": 13,
+       "alignment_id": 1,
+       "height_cm": 178,
+       "weight_kg": 81
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_2\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_3\" AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"colour\".\"colour\" <> 'No Colour'` versus `NOT \"colour\".\"colour\" IN ('No Colour', '-')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"colour\".\"colour\" <> 'No Colour'` versus `NOT \"colour\".\"colour\" IN ('-', 'No Colour')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour\" AND \"colour\".\"colour\" <> 'No Colour' AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 21,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 21,
+       "race": "God / Eternal"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 84,
+       "superhero_name": "Beyonder",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 1,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 21,
+       "publisher_id": 13,
+       "alignment_id": 1,
+       "height_cm": 0,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"eye_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"hair_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"skin_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.2
+ },
+ "no_d0": {
+  "sql": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 165,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 31,
+       "colour": null
+      },
+      {
+       "id": 33,
+       "colour": "White"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 750,
+       "superhero_name": null,
+       "eye_colour_id": 33,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 43,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 31,
+       "colour": "Silver"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": null,
+       "eye_colour_id": 31,
+       "hair_colour_id": 31,
+       "skin_colour_id": null,
+       "publisher_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_2\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 229,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_3\" AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 230,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"colour\".\"colour\" <> 'No Colour'` versus `NOT \"colour\".\"colour\" IN ('No Colour', '-')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 28,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 31,
+       "colour": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": null,
+       "eye_colour_id": 31,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 445,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 33,
+       "colour": "Silver"
+      },
+      {
+       "id": 31,
+       "colour": "Silver"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 751,
+       "superhero_name": null,
+       "eye_colour_id": 33,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 1.2
+ },
+ "no_regression": {
+  "sql": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 18,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 31,
+       "colour": "White"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 237,
+       "superhero_name": "Doppelganger",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 31,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 196,
+       "weight_kg": 104
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE (\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 9,
+       "colour": "Brown"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 24,
+       "race": "Human"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 11,
+       "superhero_name": "Agent Bob",
+       "full_name": "Bob",
+       "gender_id": 1,
+       "eye_colour_id": 9,
+       "hair_colour_id": 9,
+       "skin_colour_id": 1,
+       "race_id": 24,
+       "publisher_id": 13,
+       "alignment_id": 1,
+       "height_cm": 178,
+       "weight_kg": 81
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_2\" AND \"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 234,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"colour\" AS \"colour_3\" AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 234,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"colour\".\"colour\" <> 'No Colour'` versus `NOT \"colour\".\"colour\" IN ('No Colour', '-')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 35,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND \"colour\".\"colour\" <> 'No Colour') AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 31,
+       "colour": "-"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 0,
+       "superhero_name": null,
+       "eye_colour_id": 31,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"supe",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 455,
+    "cur": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((\"superhero\".\"eye_colour_id\" = \"superhero\".\"hair_colour_id\" AND \"superhero\".\"hair_colour_id\" = \"superhero\".\"skin_colour_id\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\"",
+    "new": "SELECT \"superhero\".\"superhero_name\", \"publisher\".\"publisher_name\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"colour\" AS \"colour_2\" CROSS JOIN \"colour\" AS \"colour_3\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE ((((\"colour\".\"colour\" = \"colour_2\".\"colour\" AND \"colour_2\".\"colour\" = \"colour_3\".\"colour\") AND NOT \"colour\".\"colour\" IN ('No Colour', '-')) AND \"colour\".\"id\" = \"superhero\".\"eye_colour_id\") AND \"colour_2\".\"id\" = \"superhero\".\"hair_colour_id\") AND \"colour_3\".\"id\" = \"superhero\".\"skin_colour_id\"",
+    "witness": {
+     "colour": [
+      {
+       "id": 33,
+       "colour": "Silver"
+      },
+      {
+       "id": 31,
+       "colour": "Silver"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 751,
+       "superhero_name": null,
+       "eye_colour_id": 33,
+       "hair_colour_id": 31,
+       "skin_colour_id": 31,
+       "publisher_id": null
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 1.0
+ }
+}

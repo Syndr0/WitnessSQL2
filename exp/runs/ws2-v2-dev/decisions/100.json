@@ -1,0 +1,432 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "SELECT COUNT(*) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian')",
+  "SELECT COUNT(*) AS printing_count FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian')",
+  "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) AS count FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian')",
+  "SELECT COUNT(*) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 785,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Counterspell",
+       "number": "#",
+       "setCode": null,
+       "uuid": ""
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 13,
+       "language": "Italian",
+       "uuid": ""
+      },
+      {
+       "id": 14,
+       "language": "French",
+       "uuid": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 858,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 7.0
+ },
+ "no_confirm": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1463,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Counterspell",
+       "number": null,
+       "setCode": "!",
+       "uuid": "W"
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 14,
+       "language": "French",
+       "uuid": "W"
+      },
+      {
+       "id": 15,
+       "language": "Italian",
+       "uuid": "W"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 644,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 5.2
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 666,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Counterspell",
+       "number": null,
+       "setCode": "?",
+       "uuid": ""
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 13,
+       "language": "Italian",
+       "uuid": ""
+      },
+      {
+       "id": 14,
+       "language": "French",
+       "uuid": ""
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.2
+ },
+ "no_site": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 772,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Counterspell",
+       "number": "",
+       "setCode": null,
+       "uuid": "&"
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 13,
+       "language": "Italian",
+       "uuid": "&"
+      },
+      {
+       "id": 14,
+       "language": "French",
+       "uuid": "&"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 1039,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 5.6
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.2
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 423,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 427,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.1
+ },
+ "no_d0": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 645,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Counterspell",
+       "number": "+",
+       "setCode": null,
+       "uuid": "("
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 13,
+       "language": "French",
+       "uuid": "("
+      },
+      {
+       "id": 14,
+       "language": "Italian",
+       "uuid": "("
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 626,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 5.1
+ },
+ "no_regression": {
+  "sql": "SELECT COUNT(DISTINCT c.setCode || '|' || c.number) FROM cards c WHERE c.name = 'Counterspell' AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'French') AND EXISTS (SELECT 1 FROM foreign_data f WHERE f.uuid = c.uuid AND f.language = 'Italian');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\")` versus `COUNT(*)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 867,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Counterspell",
+       "number": null,
+       "setCode": "",
+       "uuid": ""
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 14,
+       "language": "French",
+       "uuid": ""
+      },
+      {
+       "id": 15,
+       "language": "Italian",
+       "uuid": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 770,
+    "cur": "SELECT COUNT(DISTINCT \"cards\".\"setcode\" || '|' || \"cards\".\"number\") FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "new": "SELECT COUNT(*) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Counterspell' AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'French') AND EXISTS(SELECT 1 AS \"1\" FROM \"foreign_data\" AS \"foreign_data\" WHERE \"cards\".\"uuid\" = \"foreign_data\".\"uuid\" AND \"foreign_data\".\"language\" = 'Italian')",
+    "witness": {
+     "cards": [
+      {
+       "id": 0,
+       "name": "Counterspell",
+       "number": null,
+       "setCode": "?",
+       "uuid": ""
+      }
+     ],
+     "foreign_data": [
+      {
+       "id": 13,
+       "language": "Italian",
+       "uuid": ""
+      },
+      {
+       "id": 14,
+       "language": "French",
+       "uuid": ""
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.3
+ }
+}

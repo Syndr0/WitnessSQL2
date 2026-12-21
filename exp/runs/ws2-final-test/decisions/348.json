@@ -1,0 +1,879 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(s.weight_kg), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON s.id = ha.hero_id JOIN attribute a ON ha.attribute_id = a.id WHERE a.attribute_name = 'Intelligence' AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON ha2.attribute_id = a2.id JOIN superhero sh2 ON ha2.hero_id = sh2.id WHERE sh2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')",
+  "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND s.weight_kg > 0 AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero s2 ON s2.id = ha2.hero_id WHERE s2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')",
+  "SELECT ROUND(AVG(s.weight_kg), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON s.id = ha.hero_id JOIN attribute a ON ha.attribute_id = a.id WHERE a.attribute_name = 'Intelligence' AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON ha2.attribute_id = a2.id JOIN superhero s2 ON ha2.hero_id = s2.id WHERE a2.attribute_name = 'Intelligence' AND s2.superhero_name = 'Abomination') AND s.id <> (SELECT s3.id FROM superhero s3 WHERE s3.superhero_name = 'Abomination')",
+  "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero s2 ON s2.id = ha2.hero_id WHERE s2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence');",
+  "SELECT ROUND(AVG(CAST(s.weight_kg AS REAL)), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero s2 ON s2.id = ha2.hero_id WHERE s2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')"
+ ],
+ "clusters": [
+  [
+   0,
+   3,
+   4
+  ],
+  [
+   1
+  ],
+  [
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON s.id = ha.hero_id JOIN attribute a ON ha.attribute_id = a.id WHERE a.attribute_name = 'Intelligence' AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON ha2.attribute_id = a2.id JOIN superhero sh2 ON ha2.hero_id = sh2.id WHERE sh2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND s.weight_kg > 0 AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero s2 ON s2.id = ha2.hero_id WHERE s2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND s.weight_kg > 0 AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero s2 ON s2.id = ha2.hero_id WHERE s2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"weight_kg\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 114,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      },
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 1,
+       "attribute_name": "Intelligence"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 6,
+       "colour": "Blond"
+      },
+      {
+       "id": 7,
+       "colour": "Blue"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 5,
+       "attribute_id": 1,
+       "attribute_value": 85
+      },
+      {
+       "hero_id": 8,
+       "attribute_id": 1,
+       "attribute_value": 85
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      },
+      {
+       "id": 15,
+       "publisher_name": "NBC - Heroes"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      },
+      {
+       "id": 28,
+       "race": "Human / Radiation"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 5,
+       "superhero_name": "Abomination",
+       "full_name": "Emil Blonsky",
+       "gender_id": 1,
+       "eye_colour_id": 14,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 28,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 203,
+       "weight_kg": 441
+      },
+      {
+       "id": 8,
+       "superhero_name": "Adam Monroe",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 7,
+       "hair_colour_id": 6,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 15,
+       "alignment_id": 1,
+       "height_cm": 0,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1527,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 112,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 90,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1309,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 74,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"id\" <> (SELECT \"superhero_2\".\"id\" AS \"id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 20,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\") AND \"superhero\".\"id\" <> (SELECT \"superhero_2\".\"id\" AS \"id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination')",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 1,
+       "attribute_name": "Intelligence"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 5,
+       "attribute_id": 1,
+       "attribute_value": 85
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 28,
+       "race": "Human / Radiation"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 5,
+       "superhero_name": "Abomination",
+       "full_name": "Emil Blonsky",
+       "gender_id": 1,
+       "eye_colour_id": 14,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 28,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 203,
+       "weight_kg": 441
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 88,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 9.1
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND s.weight_kg > 0 AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero s2 ON s2.id = ha2.hero_id WHERE s2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 95,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      },
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 1,
+       "attribute_name": "Intelligence"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 6,
+       "colour": "Blond"
+      },
+      {
+       "id": 7,
+       "colour": "Blue"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 5,
+       "attribute_id": 1,
+       "attribute_value": 85
+      },
+      {
+       "hero_id": 8,
+       "attribute_id": 1,
+       "attribute_value": 85
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      },
+      {
+       "id": 15,
+       "publisher_name": "NBC - Heroes"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      },
+      {
+       "id": 28,
+       "race": "Human / Radiation"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 5,
+       "superhero_name": "Abomination",
+       "full_name": "Emil Blonsky",
+       "gender_id": 1,
+       "eye_colour_id": 14,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 28,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 203,
+       "weight_kg": 441
+      },
+      {
+       "id": 8,
+       "superhero_name": "Adam Monroe",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 7,
+       "hair_colour_id": 6,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 15,
+       "alignment_id": 1,
+       "height_cm": 0,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 90,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 81,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 92,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"attribute_2\".\"attribute_name\" = 'Intelligence' AND \"superhero_2\".\"superhero_name\" = 'Abomination')) AND \"superhero\".\"id\" <> (SELECT \"superhero_2\".\"id\" AS \"id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 1,
+       "attribute_name": "Intelligence"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 5,
+       "attribute_id": 1,
+       "attribute_value": 85
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 28,
+       "race": "Human / Radiation"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 5,
+       "superhero_name": "Abomination",
+       "full_name": "Emil Blonsky",
+       "gender_id": 1,
+       "eye_colour_id": 14,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 28,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 203,
+       "weight_kg": 441
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 7.8
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND s.weight_kg > 0 AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero s2 ON s2.id = ha2.hero_id WHERE s2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"weight_kg\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 11.0
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND s.weight_kg > 0 AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero s2 ON s2.id = ha2.hero_id WHERE s2.superhero_name = 'Abomination' AND a2.attribute_name = 'Intelligence')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"weight_kg\" > 0`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 159,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      },
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 1,
+       "attribute_name": "Intelligence"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 6,
+       "colour": "Blond"
+      },
+      {
+       "id": 7,
+       "colour": "Blue"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 5,
+       "attribute_id": 1,
+       "attribute_value": 85
+      },
+      {
+       "hero_id": 8,
+       "attribute_id": 1,
+       "attribute_value": 85
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      },
+      {
+       "id": 15,
+       "publisher_name": "NBC - Heroes"
+      }
+     ],
+     "race": [
+      {
+       "id": 1,
+       "race": "-"
+      },
+      {
+       "id": 28,
+       "race": "Human / Radiation"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 5,
+       "superhero_name": "Abomination",
+       "full_name": "Emil Blonsky",
+       "gender_id": 1,
+       "eye_colour_id": 14,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 28,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 203,
+       "weight_kg": 441
+      },
+      {
+       "id": 8,
+       "superhero_name": "Adam Monroe",
+       "full_name": "-",
+       "gender_id": 1,
+       "eye_colour_id": 7,
+       "hair_colour_id": 6,
+       "skin_colour_id": 1,
+       "race_id": 1,
+       "publisher_id": 15,
+       "alignment_id": 1,
+       "height_cm": 0,
+       "weight_kg": 0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 85,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 100,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 96,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"superhero\".\"id\" <> (SELECT \"superhero_2\".\"id\" AS \"id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 24,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FROM \"hero_attribute\" AS \"hero_attribute_2\" JOIN \"attribute\" AS \"attribute_2\" ON \"attribute_2\".\"id\" = \"hero_attribute_2\".\"attribute_id\" JOIN \"superhero\" AS \"superhero_2\" ON \"hero_attribute_2\".\"hero_id\" = \"superhero_2\".\"id\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination' AND \"attribute_2\".\"attribute_name\" = 'Intelligence')) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\") AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\") AND \"superhero\".\"id\" <> (SELECT \"superhero_2\".\"id\" AS \"id\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero_2\".\"superhero_name\" = 'Abomination')",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 1,
+       "attribute_name": "Intelligence"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 5,
+       "attribute_id": 1,
+       "attribute_value": 85
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 28,
+       "race": "Human / Radiation"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 5,
+       "superhero_name": "Abomination",
+       "full_name": "Emil Blonsky",
+       "gender_id": 1,
+       "eye_colour_id": 14,
+       "hair_colour_id": 1,
+       "skin_colour_id": 1,
+       "race_id": 28,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 203,
+       "weight_kg": 441
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"attribute\".\"attribute_name\" = 'Intelligence' AND \"superhero\".\"weight_kg\" > 0) AND \"hero_attribute\".\"attribute_va",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 98,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.7
+ }
+}

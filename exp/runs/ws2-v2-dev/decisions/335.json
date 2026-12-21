@@ -1,0 +1,334 @@
+{
+ "candidates": [
+  "SELECT p.publisher_name, COUNT(s.id) AS superhero_count, (SELECT COUNT(s2.id) FROM superhero s2 JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'Marvel Comics') - (SELECT COUNT(s3.id) FROM superhero s3 JOIN publisher p3 ON s3.publisher_id = p3.id WHERE p3.publisher_name = 'DC Comics') AS difference FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name IN ('Marvel Comics', 'DC Comics') GROUP BY p.publisher_name ORDER BY superhero_count DESC LIMIT 1",
+  "SELECT p.publisher_name, COUNT(s.id) AS superhero_count, (SELECT COUNT(s2.id) FROM superhero s2 JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'Marvel Comics') - (SELECT COUNT(s3.id) FROM superhero s3 JOIN publisher p3 ON s3.publisher_id = p3.id WHERE p3.publisher_name = 'DC Comics') AS difference FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name IN ('Marvel Comics', 'DC Comics') GROUP BY p.publisher_name ORDER BY superhero_count DESC LIMIT 1",
+  "WITH c AS (SELECT p.publisher_name AS publisher_name, COUNT(s.id) AS cnt FROM publisher p LEFT JOIN superhero s ON s.publisher_id = p.id WHERE p.publisher_name IN ('Marvel Comics', 'DC Comics') GROUP BY p.publisher_name) SELECT (SELECT publisher_name FROM c ORDER BY cnt DESC LIMIT 1) AS publisher_name, (SELECT MAX(cnt) - MIN(cnt) FROM c) AS difference",
+  "SELECT p.publisher_name, COUNT(s.id) AS superhero_count, (SELECT COUNT(s2.id) FROM superhero s2 JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'Marvel Comics') - (SELECT COUNT(s3.id) FROM superhero s3 JOIN publisher p3 ON s3.publisher_id = p3.id WHERE p3.publisher_name = 'DC Comics') AS difference FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name IN ('Marvel Comics', 'DC Comics') GROUP BY p.publisher_name ORDER BY superhero_count DESC LIMIT 1",
+  "WITH c AS (SELECT p.publisher_name AS name, COUNT(s.id) AS cnt FROM publisher p LEFT JOIN superhero s ON s.publisher_id = p.id WHERE p.publisher_name IN ('Marvel Comics', 'DC Comics') GROUP BY p.publisher_name) SELECT name AS publisher_name, cnt - (SELECT MIN(cnt) FROM c) AS difference FROM c ORDER BY cnt DESC LIMIT 1;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   3
+  ],
+  [
+   2,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT p.publisher_name, COUNT(s.id) AS superhero_count, (SELECT COUNT(s2.id) FROM superhero s2 JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'Marvel Comics') - (SELECT COUNT(s3.id) FROM superhero s3 JOIN publisher p3 ON s3.publisher_id = p3.id WHERE p3.publisher_name = 'DC Comics') AS difference FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name IN ('Marvel Comics', 'DC Comics') GROUP BY p.publisher_name ORDER BY superhero_count DESC LIMIT 1",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT p.publisher_name, COUNT(s.id) AS superhero_count, (SELECT COUNT(s2.id) FROM superhero s2 JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'Marvel Comics') - (SELECT COUNT(s3.id) FROM superhero s3 JOIN publisher p3 ON s3.publisher_id = p3.id WHERE p3.publisher_name = 'DC Comics') AS difference FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name IN ('Marvel Comics', 'DC Comics') GROUP BY p.publisher_name ORDER BY superhero_count DESC LIMIT 1",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 10,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "witness": {
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"pu",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 34,
+    "cur": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" - (SELECT MIN(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+    "witness": {}
+   }
+  ],
+  "calls": 4,
+  "seconds": 7.8
+ },
+ "no_confirm": {
+  "sql": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" - (SELECT MIN(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 10,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "witness": {
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"pu",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 34,
+    "cur": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" - (SELECT MIN(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+    "witness": {}
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.1
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 18,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "witness": {
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"pu",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 31,
+    "cur": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" - (SELECT MIN(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+    "witness": {}
+   }
+  ],
+  "calls": 4,
+  "seconds": 0.1
+ },
+ "no_site": {
+  "sql": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 9,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "witness": {
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"pu",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 34,
+    "cur": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" - (SELECT MIN(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+    "witness": {}
+   }
+  ],
+  "calls": 4,
+  "seconds": 0.1
+ },
+ "no_witness": {
+  "sql": "SELECT p.publisher_name, COUNT(s.id) AS superhero_count, (SELECT COUNT(s2.id) FROM superhero s2 JOIN publisher p2 ON s2.publisher_id = p2.id WHERE p2.publisher_name = 'Marvel Comics') - (SELECT COUNT(s3.id) FROM superhero s3 JOIN publisher p3 ON s3.publisher_id = p3.id WHERE p3.publisher_name = 'DC Comics') AS difference FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name IN ('Marvel Comics', 'DC Comics') GROUP BY p.publisher_name ORDER BY superhero_count DESC LIMIT 1",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" - (SELECT MIN(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 9,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "witness": {
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"pu",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.0
+ },
+ "no_d0": {
+  "sql": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 17,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "witness": {}
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"pu",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 23,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 4.4
+ },
+ "no_regression": {
+  "sql": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 10,
+    "cur": "SELECT \"publisher\".\"publisher_name\", COUNT(\"superhero\".\"id\"), (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'Marvel Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") - (SELECT COUNT(\"superhero_2\".\"id\") AS \"_col_0\" FROM \"superhero\" AS \"superhero_2\" CROSS JOIN \"publisher\" AS \"publisher_2\" WHERE \"publisher_2\".\"publisher_name\" = 'DC Comics' AND \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\") FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\" GROUP BY \"publisher\".\"publisher_name\" ORDER BY COUNT(\"superhero\".\"id\") DESC LIMIT 1",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "witness": {
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"pu",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 30,
+    "cur": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT (SELECT \"cte1\".\"c1\" AS \"publisher_name\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1), (SELECT MAX(\"cte1\".\"c2\") - MIN(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\")",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"publisher_name\" AS \"c1\", COUNT(\"superhero\".\"id\") AS \"c2\" FROM \"publisher\" AS \"publisher\" LEFT JOIN \"superhero\" AS \"superhero\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\" WHERE \"publisher\".\"publisher_name\" IN ('Marvel Comics', 'DC Comics') GROUP BY \"publisher\".\"publisher_name\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\" - (SELECT MIN(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\") FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c2\" DESC LIMIT 1",
+    "witness": {}
+   }
+  ],
+  "calls": 4,
+  "seconds": 0.1
+ }
+}

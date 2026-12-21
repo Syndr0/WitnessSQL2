@@ -1,0 +1,619 @@
+{
+ "candidates": [
+  "WITH acc AS (SELECT a.account_id, a.date AS open_date FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Tabor'), owner AS (SELECT di.account_id, c.gender, c.birth_date FROM disp di JOIN client c ON di.client_id = c.client_id WHERE di.type = 'OWNER'), cards AS (SELECT di.account_id, COUNT(*) AS n FROM card ca JOIN disp di ON ca.disp_id = di.disp_id WHERE ca.issued <= '1996-12-31' GROUP BY di.account_id), loans AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) AS b, SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) AS cd FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS money_in, SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') THEN amount ELSE 0 END) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date < '1998-01-01' GROUP BY account_id), base AS (SELECT acc.account_id, acc.open_date, o.gender, 1996 - CAST(substr(o.birth_date, 1, 4) AS INTEGER) AS age, COALESCE(cards.n, 0) AS card_count, COALESCE(loans.n, 0) AS loan_count, CASE WHEN loans.n IS NULL OR loans.n = 0 THEN 'no loan' WHEN loans.b > 0 THEN 'defaulted' WHEN loans.cd > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(tx.n, 0) AS tx_count, CAST(COALESCE(tx.money_in, 0) AS REAL) AS money_in, CAST(COALESCE(tx.money_out, 0) AS REAL) AS money_out, COALESCE(tx.peak, 0) AS peak_balance FROM acc LEFT JOIN owner o ON o.account_id = acc.account_id LEFT JOIN cards ON cards.account_id = acc.account_id LEFT JOIN loans ON loans.account_id = acc.account_id LEFT JOIN tx ON tx.account_id = acc.account_id) SELECT account_id, open_date, gender, age, card_count, loan_count, loan_label, tx_count, money_in, money_out, peak_balance, RANK() OVER (ORDER BY peak_balance DESC) AS peak_rank FROM base ORDER BY peak_rank ASC, account_id ASC",
+  "WITH br AS (SELECT a.account_id, a.date AS opened FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Tabor'), owner AS (SELECT di.account_id, c.gender, c.birth_date FROM disp di JOIN client c ON di.client_id = c.client_id WHERE di.type = 'OWNER'), cards AS (SELECT di.account_id, COUNT(*) AS n FROM card k JOIN disp di ON k.disp_id = di.disp_id WHERE k.issued <= '1996-12-31' GROUP BY di.account_id), loans96 AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) AS b, SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) AS cd FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS money_in, SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') THEN amount ELSE 0 END) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date < '1998-01-01' GROUP BY account_id), prof AS (SELECT b.account_id, b.opened, o.gender, (1996 - CAST(substr(o.birth_date, 1, 4) AS INTEGER)) AS age, COALESCE(cards.n, 0) AS cards_n, COALESCE(l.n, 0) AS loans_n, CASE WHEN COALESCE(l.n, 0) = 0 THEN 'no loan' WHEN l.b > 0 THEN 'defaulted' WHEN l.cd > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(tx.n, 0) AS tx_n, COALESCE(tx.money_in, 0) AS money_in, COALESCE(tx.money_out, 0) AS money_out, COALESCE(tx.peak, 0) AS peak FROM br b LEFT JOIN owner o ON o.account_id = b.account_id LEFT JOIN cards ON cards.account_id = b.account_id LEFT JOIN loans96 l ON l.account_id = b.account_id LEFT JOIN tx ON tx.account_id = b.account_id) SELECT account_id, opened, gender, age, cards_n, loans_n, loan_label, tx_n, money_in, money_out, peak, RANK() OVER (ORDER BY peak DESC) AS peak_rank FROM prof ORDER BY peak_rank ASC, account_id ASC",
+  "WITH tabor_accounts AS (SELECT a.account_id, a.date AS open_date FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Tabor'), owner AS (SELECT dp.account_id, c.gender, c.birth_date FROM disp dp JOIN client c ON c.client_id = dp.client_id WHERE dp.type = 'OWNER'), cards AS (SELECT dp.account_id, COUNT(*) AS n FROM card k JOIN disp dp ON k.disp_id = dp.disp_id WHERE k.issued <= '1996-12-31' GROUP BY dp.account_id), loans_asof AS (SELECT l.account_id, COUNT(*) AS n, SUM(CASE WHEN l.status = 'B' THEN 1 ELSE 0 END) AS nb, SUM(CASE WHEN l.status IN ('C', 'D') THEN 1 ELSE 0 END) AS nc FROM loan l WHERE l.date <= '1996-12-31' GROUP BY l.account_id), trans97 AS (SELECT t.account_id, COUNT(*) AS n, COALESCE(SUM(CASE WHEN t.type = 'PRIJEM' THEN t.amount END), 0) AS money_in, COALESCE(SUM(CASE WHEN t.type IN ('VYDAJ', 'VYBER') THEN t.amount END), 0) AS money_out, MAX(t.balance) AS peak FROM trans t WHERE t.date >= '1997-01-01' AND t.date <= '1997-12-31' GROUP BY t.account_id), base AS (SELECT ta.account_id, ta.open_date, o.gender, 1996 - CAST(strftime('%Y', o.birth_date) AS INTEGER) AS age, COALESCE(c.n, 0) AS card_count, COALESCE(l.n, 0) AS loan_count, CASE WHEN COALESCE(l.n, 0) = 0 THEN 'no loan' WHEN COALESCE(l.nb, 0) > 0 THEN 'defaulted' WHEN COALESCE(l.nc, 0) > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(tr.n, 0) AS trans_count, COALESCE(tr.money_in, 0) AS money_in, COALESCE(tr.money_out, 0) AS money_out, COALESCE(tr.peak, 0) AS peak_balance FROM tabor_accounts ta LEFT JOIN owner o ON o.account_id = ta.account_id LEFT JOIN cards c ON c.account_id = ta.account_id LEFT JOIN loans_asof l ON l.account_id = ta.account_id LEFT JOIN trans97 tr ON tr.account_id = ta.account_id) SELECT account_id, open_date, gender, age, card_count, loan_count, loan_label, trans_count, money_in, money_out, peak_balance, RANK() OVER (ORDER BY peak_balance DESC) AS peak_rank FROM base ORDER BY peak_rank, account_id",
+  "WITH tabor AS (SELECT a.account_id, a.date AS open_date FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Tabor'), owner AS (SELECT dp.account_id, c.gender, c.birth_date FROM disp dp JOIN client c ON c.client_id = dp.client_id WHERE dp.type = 'OWNER'), cards AS (SELECT dp.account_id, COUNT(*) AS n FROM card k JOIN disp dp ON k.disp_id = dp.disp_id WHERE k.issued <= '1996-12-31' GROUP BY dp.account_id), loans AS (SELECT account_id, COUNT(*) AS n, CASE WHEN SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) > 0 THEN 'defaulted' WHEN SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) > 0 THEN 'repaying' ELSE 'paid off' END AS label FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS money_in, SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') OR operation = 'VYBER' THEN amount ELSE 0 END) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date < '1998-01-01' GROUP BY account_id) SELECT t.account_id, t.open_date, o.gender, (1996 - CAST(strftime('%Y', o.birth_date) AS INTEGER)) AS age, COALESCE(c.n, 0) AS card_count, COALESCE(l.n, 0) AS loan_count, COALESCE(l.label, 'no loan') AS loan_label, COALESCE(x.n, 0) AS trans_count_1997, COALESCE(x.money_in, 0) AS money_in_1997, COALESCE(x.money_out, 0) AS money_out_1997, COALESCE(x.peak, 0) AS peak_balance_1997, RANK() OVER (ORDER BY COALESCE(x.peak, 0) DESC) AS peak_rank FROM tabor t LEFT JOIN owner o ON o.account_id = t.account_id LEFT JOIN cards c ON c.account_id = t.account_id LEFT JOIN loans l ON l.account_id = t.account_id LEFT JOIN tx x ON x.account_id = t.account_id ORDER BY peak_rank, t.account_id",
+  "WITH base AS (SELECT a.account_id, a.date AS opened_date, a.district_id FROM account a JOIN district d ON d.district_id = a.district_id WHERE d.A2 = 'Tabor' AND a.date <= '1996-12-31'), owner AS (SELECT x.account_id, c.gender, c.birth_date FROM disp x JOIN client c ON c.client_id = x.client_id WHERE x.type = 'OWNER'), cards AS (SELECT x.account_id, COUNT(*) AS n FROM card k JOIN disp x ON x.disp_id = k.disp_id WHERE k.issued <= '1996-12-31' GROUP BY x.account_id), loans AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) AS nb, SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) AS nc FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, COALESCE(SUM(CASE WHEN type = 'PRIJEM' THEN amount END), 0) AS money_in, COALESCE(SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') THEN amount END), 0) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date <= '1997-12-31' GROUP BY account_id), prof AS (SELECT b.account_id, b.opened_date, o.gender, 1996 - CAST(strftime('%Y', o.birth_date) AS INTEGER) AS age, COALESCE(c.n, 0) AS cards, COALESCE(l.n, 0) AS loans, CASE WHEN COALESCE(l.n, 0) = 0 THEN 'no loan' WHEN l.nb > 0 THEN 'defaulted' WHEN l.nc > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(t.n, 0) AS txn_count, COALESCE(t.money_in, 0) AS money_in, COALESCE(t.money_out, 0) AS money_out, COALESCE(t.peak, 0) AS peak_balance FROM base b LEFT JOIN owner o ON o.account_id = b.account_id LEFT JOIN cards c ON c.account_id = b.account_id LEFT JOIN loans l ON l.account_id = b.account_id LEFT JOIN tx t ON t.account_id = b.account_id) SELECT account_id, opened_date, gender, age, cards, loans, loan_label, txn_count, money_in, money_out, peak_balance, RANK() OVER (ORDER BY peak_balance DESC) AS peak_rank FROM prof ORDER BY peak_rank, account_id"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3
+  ],
+  [
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH acc AS (SELECT a.account_id, a.date AS open_date FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A2 = 'Tabor'), owner AS (SELECT di.account_id, c.gender, c.birth_date FROM disp di JOIN client c ON di.client_id = c.client_id WHERE di.type = 'OWNER'), cards AS (SELECT di.account_id, COUNT(*) AS n FROM card ca JOIN disp di ON ca.disp_id = di.disp_id WHERE ca.issued <= '1996-12-31' GROUP BY di.account_id), loans AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) AS b, SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) AS cd FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS money_in, SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') THEN amount ELSE 0 END) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date < '1998-01-01' GROUP BY account_id), base AS (SELECT acc.account_id, acc.open_date, o.gender, 1996 - CAST(substr(o.birth_date, 1, 4) AS INTEGER) AS age, COALESCE(cards.n, 0) AS card_count, COALESCE(loans.n, 0) AS loan_count, CASE WHEN loans.n IS NULL OR loans.n = 0 THEN 'no loan' WHEN loans.b > 0 THEN 'defaulted' WHEN loans.cd > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(tx.n, 0) AS tx_count, CAST(COALESCE(tx.money_in, 0) AS REAL) AS money_in, CAST(COALESCE(tx.money_out, 0) AS REAL) AS money_out, COALESCE(tx.peak, 0) AS peak_balance FROM acc LEFT JOIN owner o ON o.account_id = acc.account_id LEFT JOIN cards ON cards.account_id = acc.account_id LEFT JOIN loans ON loans.account_id = acc.account_id LEFT JOIN tx ON tx.account_id = acc.account_id) SELECT account_id, open_date, gender, age, card_count, loan_count, loan_label, tx_count, money_in, money_out, peak_balance, RANK() OVER (ORDER BY peak_balance DESC) AS peak_rank FROM base ORDER BY peak_rank ASC, account_id ASC",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH base AS (SELECT a.account_id, a.date AS opened_date, a.district_id FROM account a JOIN district d ON d.district_id = a.district_id WHERE d.A2 = 'Tabor' AND a.date <= '1996-12-31'), owner AS (SELECT x.account_id, c.gender, c.birth_date FROM disp x JOIN client c ON c.client_id = x.client_id WHERE x.type = 'OWNER'), cards AS (SELECT x.account_id, COUNT(*) AS n FROM card k JOIN disp x ON x.disp_id = k.disp_id WHERE k.issued <= '1996-12-31' GROUP BY x.account_id), loans AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) AS nb, SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) AS nc FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, COALESCE(SUM(CASE WHEN type = 'PRIJEM' THEN amount END), 0) AS money_in, COALESCE(SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') THEN amount END), 0) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date <= '1997-12-31' GROUP BY account_id), prof AS (SELECT b.account_id, b.opened_date, o.gender, 1996 - CAST(strftime('%Y', o.birth_date) AS INTEGER) AS age, COALESCE(c.n, 0) AS cards, COALESCE(l.n, 0) AS loans, CASE WHEN COALESCE(l.n, 0) = 0 THEN 'no loan' WHEN l.nb > 0 THEN 'defaulted' WHEN l.nc > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(t.n, 0) AS txn_count, COALESCE(t.money_in, 0) AS money_in, COALESCE(t.money_out, 0) AS money_out, COALESCE(t.peak, 0) AS peak_balance FROM base b LEFT JOIN owner o ON o.account_id = b.account_id LEFT JOIN cards c ON c.account_id = b.account_id LEFT JOIN loans l ON l.account_id = b.account_id LEFT JOIN tx t ON t.account_id = b.account_id) SELECT account_id, opened_date, gender, age, cards, loans, loan_label, txn_count, money_in, money_out, peak_balance, RANK() OVER (ORDER BY peak_balance DESC) AS peak_rank FROM prof ORDER BY peak_rank, account_id",
+  "index": 4
+ },
+ "dr": {
+  "sql": "WITH base AS (SELECT a.account_id, a.date AS opened_date, a.district_id FROM account a JOIN district d ON d.district_id = a.district_id WHERE d.A2 = 'Tabor' AND a.date <= '1996-12-31'), owner AS (SELECT x.account_id, c.gender, c.birth_date FROM disp x JOIN client c ON c.client_id = x.client_id WHERE x.type = 'OWNER'), cards AS (SELECT x.account_id, COUNT(*) AS n FROM card k JOIN disp x ON x.disp_id = k.disp_id WHERE k.issued <= '1996-12-31' GROUP BY x.account_id), loans AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) AS nb, SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) AS nc FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, COALESCE(SUM(CASE WHEN type = 'PRIJEM' THEN amount END), 0) AS money_in, COALESCE(SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') THEN amount END), 0) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date <= '1997-12-31' GROUP BY account_id), prof AS (SELECT b.account_id, b.opened_date, o.gender, 1996 - CAST(strftime('%Y', o.birth_date) AS INTEGER) AS age, COALESCE(c.n, 0) AS cards, COALESCE(l.n, 0) AS loans, CASE WHEN COALESCE(l.n, 0) = 0 THEN 'no loan' WHEN l.nb > 0 THEN 'defaulted' WHEN l.nc > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(t.n, 0) AS txn_count, COALESCE(t.money_in, 0) AS money_in, COALESCE(t.money_out, 0) AS money_out, COALESCE(t.peak, 0) AS peak_balance FROM base b LEFT JOIN owner o ON o.account_id = b.account_id LEFT JOIN cards c ON c.account_id = b.account_id LEFT JOIN loans l ON l.account_id = b.account_id LEFT JOIN tx t ON t.account_id = b.account_id) SELECT account_id, opened_date, gender, age, cards, loans, loan_label, txn_count, money_in, money_out, peak_balance, RANK() OVER (ORDER BY peak_balance DESC) AS peak_rank FROM prof ORDER BY peak_rank, account_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"account\".\"date\" <= '1996-12-31'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 387,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" <= '1997-12-31' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Tabor' AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" <= '1997-12-31' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 3732,
+       "district_id": 21,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1997-05-25"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 21,
+       "A2": "Tabor",
+       "A3": "south Bohemia",
+       "A4": "103347",
+       "A5": "87",
+       "A6": "16",
+       "A7": "7",
+       "A8": 1,
+       "A9": 7,
+       "A10": 67.0,
+       "A11": 9104,
+       "A12": 1.5,
+       "A13": 2.07,
+       "A14": 123,
+       "A15": 2299,
+       "A16": 2354
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"trans\".\"date\" <= '1997-12-31'` versus `\"trans\".\"date\" < '1998-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 787,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\"` versus `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 676,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\"` versus `SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 679,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\"` versus `SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" ELSE 0 END) AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 644,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\"` versus `1996 - CAST(SUBSTRING(\"cte2\".\"c3\", 1, 4) AS INTEGER) AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 659,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\"` versus `CASE WHEN \"cte4\".\"c2\" IS NULL OR \"cte4\".\"c2\" = 0 THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted'",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 646,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(\"cte5\".\"c3\", 0) AS \"c9\"` versus `CAST(COALESCE(\"cte5\".\"c3\", 0) AS REAL) AS \"c9\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 620,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(\"cte5\".\"c4\", 0) AS \"c10\"` versus `CAST(COALESCE(\"cte5\".\"c4\", 0) AS REAL) AS \"c10\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 640,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 714,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\"` versus `(1996 - CAST(SUBSTRING(\"cte2\".\"c3\", 1, 4) AS INTEGER)) AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 599,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 649,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\"` versus `CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN COALESCE(\"cte4\".\"c3\", 0) > 0 THEN 'default",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 596,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 632,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 622,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 14.8
+ },
+ "pair": {
+  "sql": "WITH base AS (SELECT a.account_id, a.date AS opened_date, a.district_id FROM account a JOIN district d ON d.district_id = a.district_id WHERE d.A2 = 'Tabor' AND a.date <= '1996-12-31'), owner AS (SELECT x.account_id, c.gender, c.birth_date FROM disp x JOIN client c ON c.client_id = x.client_id WHERE x.type = 'OWNER'), cards AS (SELECT x.account_id, COUNT(*) AS n FROM card k JOIN disp x ON x.disp_id = k.disp_id WHERE k.issued <= '1996-12-31' GROUP BY x.account_id), loans AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) AS nb, SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) AS nc FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, COALESCE(SUM(CASE WHEN type = 'PRIJEM' THEN amount END), 0) AS money_in, COALESCE(SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') THEN amount END), 0) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date <= '1997-12-31' GROUP BY account_id), prof AS (SELECT b.account_id, b.opened_date, o.gender, 1996 - CAST(strftime('%Y', o.birth_date) AS INTEGER) AS age, COALESCE(c.n, 0) AS cards, COALESCE(l.n, 0) AS loans, CASE WHEN COALESCE(l.n, 0) = 0 THEN 'no loan' WHEN l.nb > 0 THEN 'defaulted' WHEN l.nc > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(t.n, 0) AS txn_count, COALESCE(t.money_in, 0) AS money_in, COALESCE(t.money_out, 0) AS money_out, COALESCE(t.peak, 0) AS peak_balance FROM base b LEFT JOIN owner o ON o.account_id = b.account_id LEFT JOIN cards c ON c.account_id = b.account_id LEFT JOIN loans l ON l.account_id = b.account_id LEFT JOIN tx t ON t.account_id = b.account_id) SELECT account_id, opened_date, gender, age, cards, loans, loan_label, txn_count, money_in, money_out, peak_balance, RANK() OVER (ORDER BY peak_balance DESC) AS peak_rank FROM prof ORDER BY peak_rank, account_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 626,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" <= '1997-12-31' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Tabor' AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" ELSE 0 END) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(SUBSTRING(\"cte2\".\"c3\", 1, 4) AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN \"cte4\".\"c2\" IS NULL OR \"cte4\".\"c2\" = 0 THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", CAST(COALESCE(\"cte5\".\"c3\", 0) AS REAL) AS \"c9\", CAST(COALESCE(\"cte5\".\"c4\", 0) AS REAL) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 12,
+       "district_id": 21,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1997-04-15"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 21,
+       "A2": "Tabor",
+       "A3": "south Bohemia",
+       "A4": "103347",
+       "A5": "87",
+       "A6": "16",
+       "A7": "7",
+       "A8": 1,
+       "A9": 7,
+       "A10": 67.0,
+       "A11": 9104,
+       "A12": 1.5,
+       "A13": 2.07,
+       "A14": 123,
+       "A15": 2299,
+       "A16": 2354
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 658,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 695,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 646,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 6.3
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"account\".\"date\" <= '1996-12-31'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" <= '1997-12-31' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Tabor' AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" <= '1997-12-31' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"trans\".\"date\" <= '1997-12-31'` versus `\"trans\".\"date\" < '1998-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" <= '1997-12-31' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\"` versus `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\"` versus `SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\"` versus `SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" ELSE 0 END) AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" ELSE 0 END) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" < '1998-01-01' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.8
+ },
+ "no_smt": {
+  "sql": "WITH base AS (SELECT a.account_id, a.date AS opened_date, a.district_id FROM account a JOIN district d ON d.district_id = a.district_id WHERE d.A2 = 'Tabor' AND a.date <= '1996-12-31'), owner AS (SELECT x.account_id, c.gender, c.birth_date FROM disp x JOIN client c ON c.client_id = x.client_id WHERE x.type = 'OWNER'), cards AS (SELECT x.account_id, COUNT(*) AS n FROM card k JOIN disp x ON x.disp_id = k.disp_id WHERE k.issued <= '1996-12-31' GROUP BY x.account_id), loans AS (SELECT account_id, COUNT(*) AS n, SUM(CASE WHEN status = 'B' THEN 1 ELSE 0 END) AS nb, SUM(CASE WHEN status IN ('C', 'D') THEN 1 ELSE 0 END) AS nc FROM loan WHERE date <= '1996-12-31' GROUP BY account_id), tx AS (SELECT account_id, COUNT(*) AS n, COALESCE(SUM(CASE WHEN type = 'PRIJEM' THEN amount END), 0) AS money_in, COALESCE(SUM(CASE WHEN type IN ('VYDAJ', 'VYBER') THEN amount END), 0) AS money_out, MAX(balance) AS peak FROM trans WHERE date >= '1997-01-01' AND date <= '1997-12-31' GROUP BY account_id), prof AS (SELECT b.account_id, b.opened_date, o.gender, 1996 - CAST(strftime('%Y', o.birth_date) AS INTEGER) AS age, COALESCE(c.n, 0) AS cards, COALESCE(l.n, 0) AS loans, CASE WHEN COALESCE(l.n, 0) = 0 THEN 'no loan' WHEN l.nb > 0 THEN 'defaulted' WHEN l.nc > 0 THEN 'repaying' ELSE 'paid off' END AS loan_label, COALESCE(t.n, 0) AS txn_count, COALESCE(t.money_in, 0) AS money_in, COALESCE(t.money_out, 0) AS money_out, COALESCE(t.peak, 0) AS peak_balance FROM base b LEFT JOIN owner o ON o.account_id = b.account_id LEFT JOIN cards c ON c.account_id = b.account_id LEFT JOIN loans l ON l.account_id = b.account_id LEFT JOIN tx t ON t.account_id = b.account_id) SELECT account_id, opened_date, gender, age, cards, loans, loan_label, txn_count, money_in, money_out, peak_balance, RANK() OVER (ORDER BY peak_balance DESC) AS peak_rank FROM prof ORDER BY peak_rank, account_id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"account\".\"date\" <= '1996-12-31'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 349,
+    "cur": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" <= '1997-12-31' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "new": "WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"district\".\"a2\" = 'Tabor' AND \"account\".\"district_id\" = \"district\".\"district_id\"), \"cte2\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", \"client\".\"gender\" AS \"c2\", \"client\".\"birth_date\" AS \"c3\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE \"disp\".\"type\" = 'OWNER' AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte3\" AS (SELECT \"disp\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"card\" AS \"card\" CROSS JOIN \"disp\" AS \"disp\" WHERE \"card\".\"issued\" <= '1996-12-31' AND \"card\".\"disp_id\" = \"disp\".\"disp_id\" GROUP BY \"disp\".\"account_id\"), \"cte4\" AS (SELECT \"loan\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", SUM(CASE WHEN \"loan\".\"status\" = 'B' THEN 1 ELSE 0 END) AS \"c3\", SUM(CASE WHEN \"loan\".\"status\" IN ('C', 'D') THEN 1 ELSE 0 END) AS \"c4\" FROM \"loan\" AS \"loan\" WHERE \"loan\".\"date\" <= '1996-12-31' GROUP BY \"loan\".\"account_id\"), \"cte5\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\", MAX(\"trans\".\"balance\") AS \"c5\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"date\" >= '1997-01-01' AND \"trans\".\"date\" <= '1997-12-31' GROUP BY \"trans\".\"account_id\"), \"cte6\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte2\".\"c2\" AS \"c3\", 1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\", COALESCE(\"cte3\".\"c2\", 0) AS \"c5\", COALESCE(\"cte4\".\"c2\", 0) AS \"c6\", CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\", COALESCE(\"cte5\".\"c2\", 0) AS \"c8\", COALESCE(\"cte5\".\"c3\", 0) AS \"c9\", COALESCE(\"cte5\".\"c4\", 0) AS \"c10\", COALESCE(\"cte5\".\"c5\", 0) AS \"c11\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" LEFT JOIN \"cte4\" AS \"cte4\" ON \"cte1\".\"c1\" = \"cte4\".\"c1\" LEFT JOIN \"cte5\" AS \"cte5\" ON \"cte1\".\"c1\" = \"cte5\".\"c1\") SELECT \"cte6\".\"c1\", \"cte6\".\"c2\", \"cte6\".\"c3\", \"cte6\".\"c4\", \"cte6\".\"c5\", \"cte6\".\"c6\", \"cte6\".\"c7\", \"cte6\".\"c8\", \"cte6\".\"c9\", \"cte6\".\"c10\", \"cte6\".\"c11\", RANK() OVER (ORDER BY \"cte6\".\"c11\" DESC) FROM \"cte6\" AS \"cte6\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 3732,
+       "district_id": 21,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1997-05-25"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 21,
+       "A2": "Tabor",
+       "A3": "south Bohemia",
+       "A4": "103347",
+       "A5": "87",
+       "A6": "16",
+       "A7": "7",
+       "A8": 1,
+       "A9": 7,
+       "A10": 67.0,
+       "A11": 9104,
+       "A12": 1.5,
+       "A13": 2.07,
+       "A14": 123,
+       "A15": 2299,
+       "A16": 2354
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query cte: `\"trans\".\"date\" <= '1997-12-31'` versus `\"trans\".\"date\" < '1998-01-01'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 610,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\"` versus `\"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 517,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\"` versus `SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 514,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" END), 0) AS \"c4\"` versus `SUM(CASE WHEN \"trans\".\"type\" IN ('VYDAJ', 'VYBER') THEN \"trans\".\"amount\" ELSE 0 END) AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 520,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\"` versus `1996 - CAST(SUBSTRING(\"cte2\".\"c3\", 1, 4) AS INTEGER) AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 528,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\"` versus `CASE WHEN \"cte4\".\"c2\" IS NULL OR \"cte4\".\"c2\" = 0 THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted'",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 528,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(\"cte5\".\"c3\", 0) AS \"c9\"` versus `CAST(COALESCE(\"cte5\".\"c3\", 0) AS REAL) AS \"c9\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 531,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(\"cte5\".\"c4\", 0) AS \"c10\"` versus `CAST(COALESCE(\"cte5\".\"c4\", 0) AS REAL) AS \"c10\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 600,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 671,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `1996 - CAST(STRFTIME('%Y', \"cte2\".\"c3\") AS INTEGER) AS \"c4\"` versus `(1996 - CAST(SUBSTRING(\"cte2\".\"c3\", 1, 4) AS INTEGER)) AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 536,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 691,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN \"cte4\".\"c3\" > 0 THEN 'defaulted' WHEN \"cte4\".\"c4\" > 0 THEN 'repaying' ELSE 'paid off' END AS \"c7\"` versus `CASE WHEN 0 = COALESCE(\"cte4\".\"c2\", 0) THEN 'no loan' WHEN COALESCE(\"cte4\".\"c3\", 0) > 0 THEN 'default",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 561,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 584,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"date\" AS \"c2\", \"account\".\"district_id\" AS \"c3\" FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (\"district\".\"a2\" = 'Tabor' AND \"account\".\"date\" <= '1996-12-31') AND \"account\".\"district_id\" = \"district\".\"di",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 646,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 11.5
+ }
+}

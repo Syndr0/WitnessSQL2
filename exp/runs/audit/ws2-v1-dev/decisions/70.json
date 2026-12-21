@@ -1,0 +1,683 @@
+{
+ "candidates": [
+  "SELECT latest.fv AS frameVersion, ROUND(100.0 * SUM(CASE WHEN c.frameVersion = latest.fv THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM cards AS c, (SELECT c2.frameVersion AS fv FROM cards AS c2 JOIN sets AS s ON s.code = c2.setCode WHERE c2.name = 'Tarmogoyf' ORDER BY s.releaseDate DESC LIMIT 1) AS latest WHERE c.name = 'Tarmogoyf'",
+  "SELECT frameVersion AS year, ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM cards WHERE name = 'Tarmogoyf'), 2) AS percentage FROM cards WHERE name = 'Tarmogoyf' AND CAST(frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Tarmogoyf') GROUP BY frameVersion",
+  "WITH tg AS (SELECT c.frameVersion, s.releaseDate FROM cards c LEFT JOIN sets s ON c.setCode = s.code WHERE c.name = 'Tarmogoyf'), latest AS (SELECT frameVersion FROM tg ORDER BY releaseDate DESC LIMIT 1) SELECT frameVersion, ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM tg), 2) AS percentage FROM tg WHERE frameVersion = (SELECT frameVersion FROM latest) GROUP BY frameVersion",
+  "SELECT c.frameVersion AS year, ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM cards WHERE name = 'Tarmogoyf'), 2) AS percentage FROM cards c WHERE c.name = 'Tarmogoyf' AND c.frameVersion = (SELECT frameVersion FROM cards WHERE name = 'Tarmogoyf' AND frameVersion IS NOT NULL ORDER BY CAST(frameVersion AS INTEGER) DESC LIMIT 1) GROUP BY c.frameVersion;",
+  "SELECT c.frameVersion, ROUND(100.0 * (SELECT COUNT(*) FROM cards c2 WHERE c2.name = 'Tarmogoyf' AND c2.frameVersion = c.frameVersion) / (SELECT COUNT(*) FROM cards c3 WHERE c3.name = 'Tarmogoyf'), 2) AS percentage FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Tarmogoyf' ORDER BY s.releaseDate DESC LIMIT 1;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT latest.fv AS frameVersion, ROUND(100.0 * SUM(CASE WHEN c.frameVersion = latest.fv THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM cards AS c, (SELECT c2.frameVersion AS fv FROM cards AS c2 JOIN sets AS s ON s.code = c2.setCode WHERE c2.name = 'Tarmogoyf' ORDER BY s.releaseDate DESC LIMIT 1) AS latest WHERE c.name = 'Tarmogoyf'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT latest.fv AS frameVersion, ROUND(100.0 * SUM(CASE WHEN c.frameVersion = latest.fv THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM cards AS c, (SELECT c2.frameVersion AS fv FROM cards AS c2 JOIN sets AS s ON s.code = c2.setCode WHERE c2.name = 'Tarmogoyf' ORDER BY s.releaseDate DESC LIMIT 1) AS latest WHERE c.name = 'Tarmogoyf'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' GROUP BY \"cards\".\"frameversion\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1126
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13159
+   },
+   {
+    "delta": "WHERE: `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)` versus `\"cards\".\"frameversion\" = (SELECT \"cards_2\".\"frameversion\" AS \"frameversion\" FROM \"cards\" AS \"cards_2\" WHERE \"c",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1182
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 732
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13416
+   },
+   {
+    "delta": "WHERE: only one version has `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 305
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"cards\".\"frameversion\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 302
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2)` versus `ROUND(100.0 * (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf' AND \"cards\".\"frameversion\" = \"cards_2\".\"frameversion\")",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 442
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `None` versus `ORDER BY \"sets\".\"releasedate\" DESC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' GROUP BY \"cards\".\"frameversion\"` versus `SELECT \"cards\".\"frameversion\", ROUND(10",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 361
+   }
+  ],
+  "calls": 4,
+  "seconds": 45.4
+ },
+ "dr_sc": {
+  "sql": "SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' GROUP BY \"cards\".\"frameversion\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 616
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10943
+   },
+   {
+    "delta": "WHERE: `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)` versus `\"cards\".\"frameversion\" = (SELECT \"cards_2\".\"frameversion\" AS \"frameversion\" FROM \"cards\" AS \"cards_2\" WHERE \"c",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 354
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 283
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12996
+   },
+   {
+    "delta": "WHERE: only one version has `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 202
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"cards\".\"frameversion\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 145
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2)` versus `ROUND(100.0 * (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf' AND \"cards\".\"frameversion\" = \"cards_2\".\"frameversion\")",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 302
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `None` versus `ORDER BY \"sets\".\"releasedate\" DESC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' GROUP BY \"cards\".\"frameversion\"` versus `SELECT \"cards\".\"frameversion\", ROUND(10",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 259
+   }
+  ],
+  "calls": 4,
+  "seconds": 26.8
+ },
+ "pair": {
+  "sql": "SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER) GROUP BY \"cards\".\"frameversion\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 605
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12800
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 363
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 9817
+   }
+  ],
+  "calls": 2,
+  "seconds": 31.0
+ },
+ "no_site": {
+  "sql": "SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER) GROUP BY \"cards\".\"frameversion\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 1152
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12264
+   },
+   {
+    "delta": "WHERE: `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)` versus `\"cards\".\"frameversion\" = (SELECT \"cards_2\".\"frameversion\" AS \"frameversion\" FROM \"cards\" AS \"cards_2\" WHERE \"c",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 610
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 416
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13435
+   },
+   {
+    "delta": "WHERE: only one version has `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 318
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"cards\".\"frameversion\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 469
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2)` versus `ROUND(100.0 * (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf' AND \"cards\".\"frameversion\" = \"cards_2\".\"frameversion\")",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11002
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `None` versus `ORDER BY \"sets\".\"releasedate\" DESC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 3051
+   }
+  ],
+  "calls": 3,
+  "seconds": 51.4
+ },
+ "no_witness": {
+  "sql": "SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER) GROUP BY \"cards\".\"frameversion\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)` versus `\"cards\".\"frameversion\" = (SELECT \"cards_2\".\"frameversion\" AS \"frameversion\" FROM \"cards\" AS \"cards_2\" WHERE \"c",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 20.3
+ },
+ "no_smt": {
+  "sql": "SELECT latest.fv AS frameVersion, ROUND(100.0 * SUM(CASE WHEN c.frameVersion = latest.fv THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM cards AS c, (SELECT c2.frameVersion AS fv FROM cards AS c2 JOIN sets AS s ON s.code = c2.setCode WHERE c2.name = 'Tarmogoyf' ORDER BY s.releaseDate DESC LIMIT 1) AS latest WHERE c.name = 'Tarmogoyf'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 273
+   },
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 219
+   },
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 297
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 251
+   },
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 256
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.6
+ },
+ "no_d0": {
+  "sql": "SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' GROUP BY \"cards\".\"frameversion\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 323
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10834
+   },
+   {
+    "delta": "WHERE: `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)` versus `\"cards\".\"frameversion\" = (SELECT \"cards_2\".\"frameversion\" AS \"frameversion\" FROM \"cards\" AS \"cards_2\" WHERE \"c",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 89
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 103
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 2718
+   },
+   {
+    "delta": "WHERE: only one version has `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 161
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"cards\".\"frameversion\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 73
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2)` versus `ROUND(100.0 * (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf' AND \"cards\".\"frameversion\" = \"cards_2\".\"frameversion\")",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 111
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `None` versus `ORDER BY \"sets\".\"releasedate\" DESC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' GROUP BY \"cards\".\"frameversion\"` versus `SELECT \"cards\".\"frameversion\", ROUND(10",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 152
+   }
+  ],
+  "calls": 4,
+  "seconds": 22.7
+ },
+ "no_regression": {
+  "sql": "SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' GROUP BY \"cards\".\"frameversion\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"d1\".\"c1\", ROUND(100.0 * SUM(CASE WHEN \"cards\".\"frameversion\" = \"d1\".\"c1\" THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"cards\" AS \"cards\" CROSS JOIN (SELECT \"cards\".\"frameversion\" AS \"c1\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND \"cards\".\"set",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 477
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11309
+   },
+   {
+    "delta": "WHERE: `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)` versus `\"cards\".\"frameversion\" = (SELECT \"cards_2\".\"frameversion\" AS \"frameversion\" FROM \"cards\" AS \"cards_2\" WHERE \"c",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 412
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"car",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 379
+   },
+   {
+    "delta": "FROM: only one version has `\"sets\" AS \"sets\" AND \"cards\".\"setcode\" = \"sets\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 9208
+   },
+   {
+    "delta": "WHERE: only one version has `(SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf') = CAST(\"cards\".\"frameversion\" AS INTEGER)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 113
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"cards\".\"frameversion\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 98
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2)` versus `ROUND(100.0 * (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf' AND \"cards\".\"frameversion\" = \"cards_2\".\"frameversion\")",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 180
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `None` versus `ORDER BY \"sets\".\"releasedate\" DESC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"frameversion\", ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Tarmogoyf'), 2) FROM \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Tarmogoyf' GROUP BY \"cards\".\"frameversion\"` versus `SELECT \"cards\".\"frameversion\", ROUND(10",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 171
+   }
+  ],
+  "calls": 6,
+  "seconds": 29.9
+ }
+}

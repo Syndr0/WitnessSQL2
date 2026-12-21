@@ -1,0 +1,610 @@
+{
+ "candidates": [
+  "SELECT DISTINCT p.ID FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.RBC <= 3.5 OR l.RBC >= 6.0)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND l2.RNP IS NOT NULL AND l2.RNP NOT IN ('-', '0', ''))",
+  "SELECT DISTINCT p.ID FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.RBC <= 3.5 OR l.RBC >= 6.0)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND l2.\"SM\" IS NOT NULL AND 1 = 0 OR (l2.ID = p.ID AND l2.RNP IS NOT NULL AND l2.RNP <> '' AND l2.RNP <> '-' AND l2.RNP <> '0' AND CAST(l2.RNP AS REAL) > 0))",
+  "SELECT DISTINCT p.ID FROM Patient p JOIN Laboratory l1 ON p.ID = l1.ID AND (l1.RBC <= 3.5 OR l1.RBC >= 6.0) JOIN Laboratory l2 ON p.ID = l2.ID AND CAST(l2.RNP AS REAL) > 0 WHERE p.Admission = '-'",
+  "SELECT DISTINCT p.ID FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.RBC <= 3.5 OR l.RBC >= 6.0)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND l2.RNP IS NOT NULL AND TRIM(l2.RNP) <> '' AND l2.RNP <> '0' AND l2.RNP <> '-')",
+  "SELECT DISTINCT p.ID FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.RBC <= 3.5 OR l.RBC >= 6.0)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND l2.RNP IS NOT NULL AND TRIM(l2.RNP) <> '' AND l2.RNP <> '0' AND l2.RNP <> '-' AND l2.RNP <> '+-')"
+ ],
+ "clusters": [
+  [
+   0,
+   3,
+   4
+  ],
+  [
+   1,
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT DISTINCT p.ID FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.RBC <= 3.5 OR l.RBC >= 6.0)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND l2.RNP IS NOT NULL AND l2.RNP NOT IN ('-', '0', ''))",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT DISTINCT p.ID FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.RBC <= 3.5 OR l.RBC >= 6.0)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND l2.RNP IS NOT NULL AND l2.RNP NOT IN ('-', '0', ''))",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE (((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"sm\" IS NULL AND 0 = 1 OR (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND \"laboratory\".\"rnp\" <> '' AND \"laboratory\".\"rnp\" <> '-' AND \"laboratory\".\"rnp\" <> '0' AND CAST(\"laboratory\".\"rnp\" AS REAL) > 0)) AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `NOT \"laboratory\".\"rnp\" IN ('-', '0', '')` versus `\"laboratory\".\"rnp\" <> '-'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 37,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND NOT \"laboratory\".\"rnp\" IN ('-', '0', ''))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND \"laboratory\".\"rnp\" <> '-')",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 2,
+       "RBC": 2.5,
+       "RNP": "0"
+      }
+     ],
+     "patient": [
+      {
+       "ID": 2,
+       "Admission": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `'' <> TRIM(\"laboratory\".\"rnp\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 124,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND NOT \"laboratory\".\"rnp\" IN ('-', '0', ''))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 9,
+       "Date": "C",
+       "RBC": 7.0,
+       "RNP": " "
+      }
+     ],
+     "patient": [
+      {
+       "ID": 9,
+       "Admission": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"laboratory\".\"rnp\" <> '0'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 158,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 323,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `NOT \"laboratory\".\"rnp\" IN ('-', '0', '')` versus `\"laboratory\".\"rnp\" <> '+-'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 43,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"laboratory\".\"rnp\" <> '-'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 177,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 417,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"laboratory\".\"id\" = \"patient\".\"id\"` versus `\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"sm\" IS NULL AND 0 = 1 OR (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND \"laboratory\".\"rnp\" <> '' AND \"laboratory\".\"rnp\" <> '-' AND \"laborato",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 170,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE (((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"sm\" IS NULL AND 0 = 1 OR (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND \"laboratory\".\"rnp\" <> '' AND \"laboratory\".\"rnp\" <> '-' AND \"laboratory\".\"rnp\" <> '0' AND CAST(\"laboratory\".\"rnp\" AS REAL) > 0)) AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 3,
+       "RBC": 7.0,
+       "RNP": "$",
+       "SM": "1"
+      }
+     ],
+     "patient": [
+      {
+       "ID": 3,
+       "Admission": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"laboratory\".\"rnp\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 372,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"laboratory\".\"rnp\" IN ('-', '0', '')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 354,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `'' <> TRIM(\"laboratory\".\"rnp\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 41550,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17733,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 291,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE (((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"sm\" IS NULL AND 0 = 1 OR (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND \"laboratory\".\"rnp\" <> '' AND \"laboratory\".\"rnp\" <> '-' AND \"laboratory\".\"rnp\" <> '0' AND CAST(\"laboratory\".\"rnp\" AS REAL) > 0)) AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE (((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"sm\" IS NULL AND 0 = 1 OR (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND \"laboratory\".\"rnp\" <> '' AND \"laboratory\".\"rnp\" <> '-' AND \"laboratory\".\"rnp\" <> '0' AND CAST(\"laboratory\".\"rnp\" AS REAL) > 0)) AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 10,
+       "RBC": null,
+       "RNP": "1",
+       "SM": "2"
+      }
+     ],
+     "patient": [
+      {
+       "ID": 10,
+       "Admission": "-"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 82.2
+ },
+ "pair": {
+  "sql": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"sm\" IS NULL AND 0 = 1 OR (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND \"laboratory\".\"rnp\" <> '' AND \"laboratory\".\"rnp\" <> '-' AND \"laboratory\".\"rnp\" <> '0' AND CAST(\"laboratory\".\"rnp\" AS REAL) > 0))",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 420,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 370,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND NOT \"laboratory\".\"rnp\" IN ('-', '0', ''))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND '' <> TRIM(\"laboratory\".\"rnp\") AND \"laboratory\".\"rnp\" <> '0' AND \"laboratory\".\"rnp\" <> '-' AND \"laboratory\".\"rnp\" <> '+-')",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 7,
+       "Date": "C",
+       "RBC": 6.0,
+       "RNP": " "
+      }
+     ],
+     "patient": [
+      {
+       "ID": 7,
+       "Admission": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 19298,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND '' <> TRIM(\"laboratory\".\"rnp\") AND \"laboratory\".\"rnp\" <> '0' AND \"laboratory\".\"rnp\" <> '-' AND \"laboratory\".\"rnp\" <> '+-')",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"sm\" IS NULL AND 0 = 1 OR (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND \"laboratory\".\"rnp\" <> '' AND \"laboratory\".\"rnp\" <> '-' AND \"laboratory\".\"rnp\" <> '0' AND CAST(\"laboratory\".\"rnp\" AS REAL) > 0))",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 13,
+       "Date": "",
+       "RBC": 6.0,
+       "RNP": ".",
+       "SM": ""
+      }
+     ],
+     "patient": [
+      {
+       "ID": 13,
+       "Admission": "-"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 40971,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 72.4
+ },
+ "no_witness": {
+  "sql": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `NOT \"laboratory\".\"rnp\" IN ('-', '0', '')` versus `\"laboratory\".\"rnp\" <> '-'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND NOT \"laboratory\".\"rnp\" IN ('-', '0', ''))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND \"laboratory\".\"rnp\" <> '-')",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `'' <> TRIM(\"laboratory\".\"rnp\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND NOT \"laboratory\".\"rnp\" IN ('-', '0', ''))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"laboratory\".\"rnp\" <> '0'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE (((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\")) AND \"laboratory\".\"rnp\" <> '0')",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND '' <> TRIM(\"laboratory\".\"rnp\") AND \"laboratory\".\"rnp\" <> '0' AND \"laboratory\".\"rnp\" <> '-')",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `NOT \"laboratory\".\"rnp\" IN ('-', '0', '')` versus `\"laboratory\".\"rnp\" <> '+-'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND NOT \"laboratory\".\"rnp\" IN ('-', '0', '')) AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "new": "SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL) AND \"laboratory\".\"rnp\" <> '+-') AND '' <> TRIM(\"laboratory\".\"rnp\"))",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 18.6
+ },
+ "no_smt": {
+  "sql": "SELECT DISTINCT p.ID FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.RBC <= 3.5 OR l.RBC >= 6.0)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND l2.RNP IS NOT NULL AND l2.RNP NOT IN ('-', '0', ''))",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `NOT \"laboratory\".\"rnp\" IN ('-', '0', '')` versus `\"laboratory\".\"rnp\" <> '-'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `'' <> TRIM(\"laboratory\".\"rnp\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"laboratory\".\"rnp\" <> '0'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `NOT \"laboratory\".\"rnp\" IN ('-', '0', '')` versus `\"laboratory\".\"rnp\" <> '+-'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"laboratory\".\"rnp\" <> '-'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `\"laboratory\".\"id\" = \"patient\".\"id\"` versus `\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"sm\" IS NULL AND 0 = 1 OR (\"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND \"laboratory\".\"rnp\" <> '' AND \"laboratory\".\"rnp\" <> '-' AND \"laborato",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"laboratory\".\"rnp\" IN ('-', '0', '')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"laboratory\".\"rnp\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory_2\" AND \"laboratory_2\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory_2\".\"rnp\" AS REAL) > 0`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"rnp\" IS NULL AND NOT \"laboratory\".\"rnp\" IN ('-', '0', ''))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory\" AND \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"rbc\" <= 3.5 OR \"laboratory\".\"rbc\" >= 6.0)) AND EXISTS(SELECT 1 AS \"1\" FROM \"la",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.5
+ }
+}

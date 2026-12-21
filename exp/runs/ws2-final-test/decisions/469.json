@@ -1,0 +1,146 @@
+{
+ "candidates": [
+  "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule AS m JOIN bond AS b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-'",
+  "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule m JOIN bond b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-'",
+  "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule m JOIN bond b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-';",
+  "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule m JOIN bond b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-';",
+  "SELECT CAST(COUNT(*) AS REAL) / COUNT(DISTINCT b.molecule_id) AS avg_single_bonds_per_molecule FROM bond b JOIN molecule m ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-';"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule AS m JOIN bond AS b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule AS m JOIN bond AS b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule AS m JOIN bond AS b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\")` versus `CAST(COUNT(*) AS REAL) / COUNT(DISTINCT \"bond\".\"molecule_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 4780,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\") FROM \"molecule\" AS \"molecule\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"molecule\".\"label\" = '+' AND \"bond\".\"bond_type\" = '-') AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `SELECT CAST(COUNT(*) AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2847,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 7.7
+ },
+ "pair": {
+  "sql": "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule AS m JOIN bond AS b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\") FROM \"molecule\" AS \"molecule\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"molecule\".\"label\" = '+' AND \"bond\".\"bond_type\" = '-') AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `SELECT CAST(COUNT(*) AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2878,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.9
+ },
+ "no_witness": {
+  "sql": "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule AS m JOIN bond AS b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\")` versus `CAST(COUNT(*) AS REAL) / COUNT(DISTINCT \"bond\".\"molecule_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\") FROM \"molecule\" AS \"molecule\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"molecule\".\"label\" = '+' AND \"bond\".\"bond_type\" = '-') AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT CAST(COUNT(*) AS REAL) / COUNT(DISTINCT \"bond\".\"molecule_id\") FROM \"molecule\" AS \"molecule\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"molecule\".\"label\" = '+' AND \"bond\".\"bond_type\" = '-') AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\") FROM \"molecule\" AS \"molecule\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"molecule\".\"label\" = '+' AND \"bond\".\"bond_type\" = '-') AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `SELECT CAST(COUNT(*) AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\") FROM \"molecule\" AS \"molecule\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"molecule\".\"label\" = '+' AND \"bond\".\"bond_type\" = '-') AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "new": "SELECT CAST(COUNT(*) AS REAL) / COUNT(DISTINCT \"bond\".\"molecule_id\") FROM \"bond\" AS \"bond\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE (\"molecule\".\"label\" = '+' AND \"bond\".\"bond_type\" = '-') AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 4.2
+ },
+ "no_smt": {
+  "sql": "SELECT CAST(COUNT(b.bond_id) AS REAL) / COUNT(DISTINCT m.molecule_id) AS avg_single_bonds_per_molecule FROM molecule AS m JOIN bond AS b ON b.molecule_id = m.molecule_id WHERE m.label = '+' AND b.bond_type = '-'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\")` versus `CAST(COUNT(*) AS REAL) / COUNT(DISTINCT \"bond\".\"molecule_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT CAST(COUNT(\"bond\".\"bond_id\") AS REAL) / COUNT(DISTINCT \"molecule\".\"molecule_id\") FROM \"molecule\" AS \"molecule\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"molecule\".\"label\" = '+' AND \"bond\".\"bond_type\" = '-') AND \"bond\".\"molecule_id\" = \"molecule\".\"molecule_id\"` versus `SELECT CAST(COUNT(*) AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 42,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

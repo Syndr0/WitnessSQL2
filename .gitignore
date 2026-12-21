@@ -1,0 +1,8 @@
+# rebuilt by `python exp/suite.py` (451 MB)
+data/suite/
+__pycache__/
+*.pyc
+.DS_Store
+# aborted reproducibility rerun
+exp/runs/ws2-final-dev/
+exp/runs/dev-repro.log

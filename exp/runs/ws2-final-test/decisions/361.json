@@ -1,0 +1,346 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) AS hero_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IS NOT NULL AND EXISTS (SELECT 1 FROM superhero o WHERE o.eye_colour_id = s.eye_colour_id AND o.publisher_id IS NOT NULL AND o.publisher_id <> s.publisher_id);",
+  "WITH bw AS (SELECT id FROM publisher WHERE publisher_name = 'Blackwulf'), valid AS (SELECT s.id, s.eye_colour_id, s.publisher_id FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name <> '') SELECT COUNT(*) FROM superhero s WHERE s.publisher_id = (SELECT id FROM bw) AND s.eye_colour_id IS NOT NULL AND EXISTS (SELECT 1 FROM valid v WHERE v.eye_colour_id = s.eye_colour_id AND v.publisher_id <> s.publisher_id)",
+  "SELECT COUNT(*) FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IN (SELECT o.eye_colour_id FROM superhero o JOIN publisher op ON o.publisher_id = op.id WHERE op.publisher_name <> 'Blackwulf' AND op.publisher_name <> '' AND o.eye_colour_id IS NOT NULL)",
+  "SELECT COUNT(*) FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IS NOT NULL AND EXISTS (SELECT 1 FROM superhero o WHERE o.eye_colour_id = s.eye_colour_id AND o.publisher_id IS NOT NULL AND o.publisher_id <> s.publisher_id);",
+  "SELECT COUNT(*) FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IN (SELECT o.eye_colour_id FROM superhero o WHERE o.publisher_id IS NOT NULL AND o.publisher_id <> p.id AND o.eye_colour_id IS NOT NULL)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) AS hero_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IS NOT NULL AND EXISTS (SELECT 1 FROM superhero o WHERE o.eye_colour_id = s.eye_colour_id AND o.publisher_id IS NOT NULL AND o.publisher_id <> s.publisher_id);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) AS hero_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IS NOT NULL AND EXISTS (SELECT 1 FROM superhero o WHERE o.eye_colour_id = s.eye_colour_id AND o.publisher_id IS NOT NULL AND o.publisher_id <> s.publisher_id);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) AS hero_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IS NOT NULL AND EXISTS (SELECT 1 FROM superhero o WHERE o.eye_colour_id = s.eye_colour_id AND o.publisher_id IS NOT NULL AND o.publisher_id <> s.publisher_id);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 288,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"id\" AS \"c1\" FROM \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" = 'Blackwulf'), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", \"superhero\".\"eye_colour_id\" AS \"c2\", \"superhero\".\"publisher_id\" AS \"c3\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" <> '' AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\") SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\") AND NOT \"superhero\".\"eye_colour_id\" IS NULL AND EXISTS(SELECT 1 AS \"1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = \"superhero\".\"eye_colour_id\" AND \"cte2\".\"c3\" <> \"superhero\".\"publisher_id\")",
+    "witness": {
+     "publisher": [
+      {
+       "id": 10,
+       "publisher_name": null
+      },
+      {
+       "id": 15,
+       "publisher_name": "Blackwulf"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 11,
+       "eye_colour_id": 14,
+       "publisher_id": 15
+      },
+      {
+       "id": 12,
+       "eye_colour_id": 14,
+       "publisher_id": 10
+      }
+     ],
+     "colour": [
+      {
+       "id": 14
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")` versus `\"superhero\".\"eye_colour_id\" IN (SELECT \"superhero_2",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 267,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"eye_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 910,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 236,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")` versus `\"superhero\".\"eye_colour_id\" IN (SELECT \"superhero_2",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1441,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1375,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 8.7
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) AS hero_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IS NOT NULL AND EXISTS (SELECT 1 FROM superhero o WHERE o.eye_colour_id = s.eye_colour_id AND o.publisher_id IS NOT NULL AND o.publisher_id <> s.publisher_id);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 300,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"id\" AS \"c1\" FROM \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" = 'Blackwulf'), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", \"superhero\".\"eye_colour_id\" AS \"c2\", \"superhero\".\"publisher_id\" AS \"c3\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" <> '' AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\") SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\") AND NOT \"superhero\".\"eye_colour_id\" IS NULL AND EXISTS(SELECT 1 AS \"1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = \"superhero\".\"eye_colour_id\" AND \"cte2\".\"c3\" <> \"superhero\".\"publisher_id\")",
+    "witness": {
+     "publisher": [
+      {
+       "id": 10,
+       "publisher_name": null
+      },
+      {
+       "id": 15,
+       "publisher_name": "Blackwulf"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 11,
+       "eye_colour_id": 14,
+       "publisher_id": 15
+      },
+      {
+       "id": 12,
+       "eye_colour_id": 14,
+       "publisher_id": 10
+      }
+     ],
+     "colour": [
+      {
+       "id": 14
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 248,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1323,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.9
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (\"publisher\".\"publisher_name\" = 'Blackwulf' AND \"superhero\".\"eye_colour_id\" IN (SELECT \"superhero_2\".\"eye_colour_id\" AS \"eye_colour_id\" FROM \"superhero\" AS \"superhero_2\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" <> 'Blackwulf' AND \"publisher_2\".\"publisher_name\" <> '' AND NOT \"superhero_2\".\"eye_colour_id\" IS NULL)) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"publisher\".\"id\" AS \"c1\" FROM \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" = 'Blackwulf'), \"cte2\" AS (SELECT \"superhero\".\"id\" AS \"c1\", \"superhero\".\"eye_colour_id\" AS \"c2\", \"superhero\".\"publisher_id\" AS \"c3\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE \"publisher\".\"publisher_name\" <> '' AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\") SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" WHERE \"superhero\".\"publisher_id\" = (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\") AND NOT \"superhero\".\"eye_colour_id\" IS NULL AND EXISTS(SELECT 1 AS \"1\" FROM \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c2\" = \"superhero\".\"eye_colour_id\" AND \"cte2\".\"c3\" <> \"superhero\".\"publisher_id\")",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")` versus `\"superhero\".\"eye_colour_id\" IN (SELECT \"superhero_2",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND \"superhero\".\"eye_colour_id\" IN (SELECT \"superhero_2\".\"eye_colour_id\" AS \"eye_colour_id\" FROM \"superhero\" AS \"superhero_2\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" <> 'Blackwulf' AND \"publisher_2\".\"publisher_name\" <> '' AND NOT \"superhero_2\".\"eye_colour_id\" IS NULL)) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"eye_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (\"publisher\".\"publisher_name\" = 'Blackwulf' AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (\"publisher\".\"publisher_name\" = 'Blackwulf' AND \"superhero\".\"eye_colour_id\" IN (SELECT \"superhero_2\".\"eye_colour_id\" AS \"eye_colour_id\" FROM \"superhero\" AS \"superhero_2\" JOIN \"publisher\" AS \"publisher_2\" ON \"publisher_2\".\"id\" = \"superhero_2\".\"publisher_id\" WHERE \"publisher_2\".\"publisher_name\" <> 'Blackwulf' AND \"publisher_2\".\"publisher_name\" <> '' AND NOT \"superhero_2\".\"eye_colour_id\" IS NULL)) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 7,
+  "seconds": 26.9
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) AS hero_count FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'Blackwulf' AND s.eye_colour_id IS NOT NULL AND EXISTS (SELECT 1 FROM superhero o WHERE o.eye_colour_id = s.eye_colour_id AND o.publisher_id IS NOT NULL AND o.publisher_id <> s.publisher_id);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")` versus `\"superhero\".\"eye_colour_id\" IN (SELECT \"superhero_2",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"eye_colour_id\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\".\"eye_colour_id\" AND NOT \"superhero_2\".\"publisher_id\" IS NULL AND \"superhero\".\"publisher_id\" <> \"superhero_2\".\"publisher_id\")` versus `\"superhero\".\"eye_colour_id\" IN (SELECT \"superhero_2",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'Blackwulf' AND NOT \"superhero\".\"eye_colour_id\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"superhero\" AS \"superhero_2\" WHERE \"superhero\".\"eye_colour_id\" = \"superhero_2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

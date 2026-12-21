@@ -1,0 +1,278 @@
+{
+ "candidates": [
+  "WITH first_exam AS (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) SELECT ROUND(AVG(julianday(f.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN first_exam f ON p.ID = f.ID WHERE INSTR(p.Admission, '+') > 0;",
+  "SELECT ROUND(AVG(delay_days)) AS avg_delay_days FROM (SELECT p.ID, julianday(MIN(e.\"Examination Date\")) - julianday(p.\"First Date\") AS delay_days FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.Admission LIKE '%+%' AND p.\"First Date\" IS NOT NULL AND e.\"Examination Date\" IS NOT NULL GROUP BY p.ID, p.\"First Date\") AS per_patient;",
+  "SELECT ROUND(AVG(julianday(e.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) e ON e.ID = p.ID WHERE p.Admission LIKE '%+%'",
+  "WITH first_exam AS (SELECT ID, MIN(\"Examination Date\") AS first_exam_date FROM Examination WHERE \"Examination Date\" IS NOT NULL GROUP BY ID) SELECT ROUND(AVG(julianday(fe.first_exam_date) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN first_exam fe ON fe.ID = p.ID WHERE INSTR(p.Admission, '+') > 0 AND p.\"First Date\" IS NOT NULL;",
+  "SELECT ROUND(AVG(julianday(e.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) e ON e.ID = p.ID WHERE p.Admission LIKE '%+%'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH first_exam AS (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) SELECT ROUND(AVG(julianday(f.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN first_exam f ON p.ID = f.ID WHERE INSTR(p.Admission, '+') > 0;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH first_exam AS (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) SELECT ROUND(AVG(julianday(f.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN first_exam f ON p.ID = f.ID WHERE INSTR(p.Admission, '+') > 0;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH first_exam AS (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) SELECT ROUND(AVG(julianday(f.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN first_exam f ON p.ID = f.ID WHERE INSTR(p.Admission, '+') > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 97944,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 113873,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"examination\".\"examination date\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 75963,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"first date\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 52950,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 68523,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 409.3
+ },
+ "pair": {
+  "sql": "WITH first_exam AS (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) SELECT ROUND(AVG(julianday(f.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN first_exam f ON p.ID = f.ID WHERE INSTR(p.Admission, '+') > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 93026,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 80821,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 42633,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 216.5
+ },
+ "no_witness": {
+  "sql": "WITH first_exam AS (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) SELECT ROUND(AVG(julianday(f.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN first_exam f ON p.ID = f.ID WHERE INSTR(p.Admission, '+') > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE INSTR(\"patient\".\"admission\", '+') > 0 AND \"cte1\".\"c1\" = \"patient\".\"id\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\")) FROM (SELECT \"patient\".\"id\" AS \"c1\", JULIANDAY(MIN(\"examination\".\"examination date\")) - JULIANDAY(\"patient\".\"first date\") AS \"c2\" FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((\"patient\".\"admission\" LIKE '%+%' AND NOT \"patient\".\"first date\" IS NULL) AND NOT \"examination\".\"examination date\" IS NULL) AND \"examination\".\"id\" = \"patient\".\"id\" GROUP BY \"patient\".\"id\", \"patient\".\"first date\") AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE INSTR(\"patient\".\"admission\", '+') > 0 AND \"cte1\".\"c1\" = \"patient\".\"id\"",
+    "new": "SELECT ROUND(AVG(JULIANDAY(\"d1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") AS \"d1\" WHERE \"patient\".\"admission\" LIKE '%+%' AND \"d1\".\"c1\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"examination\".\"examination date\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE INSTR(\"patient\".\"admission\", '+') > 0 AND \"cte1\".\"c1\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"examination date\" IS NULL GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE INSTR(\"patient\".\"admission\", '+') > 0 AND \"cte1\".\"c1\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"first date\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE INSTR(\"patient\".\"admission\", '+') > 0 AND \"cte1\".\"c1\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (INSTR(\"patient\".\"admission\", '+') > 0 AND \"cte1\".\"c1\" = \"patient\".\"id\") AND NOT \"patient\".\"first date\" IS NULL",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE INSTR(\"patient\".\"admission\", '+') > 0 AND \"cte1\".\"c1\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"examination date\" IS NULL GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (INSTR(\"patient\".\"admission\", '+') > 0 AND NOT \"patient\".\"first date\" IS NULL) AND \"cte1\".\"c1\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 12.1
+ },
+ "no_smt": {
+  "sql": "WITH first_exam AS (SELECT ID, MIN(\"Examination Date\") AS first_exam FROM Examination GROUP BY ID) SELECT ROUND(AVG(julianday(f.first_exam) - julianday(p.\"First Date\"))) AS avg_delay_days FROM Patient p JOIN first_exam f ON p.ID = f.ID WHERE INSTR(p.Admission, '+') > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"examination\".\"examination date\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"first date\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"examination\".\"id\" AS \"c1\", MIN(\"examination\".\"examination date\") AS \"c2\" FROM \"examination\" AS \"examination\" GROUP BY \"examination\".\"id\") SELECT ROUND(AVG(JULIANDAY(\"cte1\".\"c2\") - JULIANDAY(\"patient\".\"first date\"))) FROM \"patient\" AS \"patient\" CROSS JOIN \"cte1\" AS \"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

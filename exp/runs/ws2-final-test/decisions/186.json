@@ -1,0 +1,244 @@
+{
+ "candidates": [
+  "WITH t AS (SELECT home_player_3 AS pid, SUM(home_team_goal) AS total FROM Match WHERE home_player_3 IS NOT NULL GROUP BY home_player_3) SELECT ROUND(AVG(total * 1.0), 2) AS avg_total_home_goals FROM t;",
+  "SELECT ROUND(AVG(t.total_home_goals) * 1.0, 2) AS avg_total_home_goals FROM (SELECT m.home_player_3 AS player_api_id, SUM(m.home_team_goal) AS total_home_goals FROM Match m WHERE m.home_player_3 IS NOT NULL GROUP BY m.home_player_3) t",
+  "SELECT ROUND(AVG(t.total), 2) AS average_home_goals FROM (SELECT p.player_api_id, COALESCE(SUM(m.home_team_goal), 0) * 1.0 AS total FROM Player p LEFT JOIN Match m ON m.home_player_3 = p.player_api_id GROUP BY p.player_api_id) AS t",
+  "SELECT ROUND(AVG(total_goals) * 1.0, 2) AS average_total_home_goals FROM (SELECT home_player_3, SUM(home_team_goal) AS total_goals FROM Match WHERE home_player_3 IS NOT NULL GROUP BY home_player_3) AS per_player;",
+  "SELECT ROUND(AVG(total_home_goals), 2) AS average_total_home_goals FROM (SELECT home_player_3, SUM(home_team_goal) AS total_home_goals FROM Match WHERE home_player_3 IS NOT NULL GROUP BY home_player_3) AS player_totals;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   3,
+   4
+  ],
+  [
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "WITH t AS (SELECT home_player_3 AS pid, SUM(home_team_goal) AS total FROM Match WHERE home_player_3 IS NOT NULL GROUP BY home_player_3) SELECT ROUND(AVG(total * 1.0), 2) AS avg_total_home_goals FROM t;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH t AS (SELECT home_player_3 AS pid, SUM(home_team_goal) AS total FROM Match WHERE home_player_3 IS NOT NULL GROUP BY home_player_3) SELECT ROUND(AVG(total * 1.0), 2) AS avg_total_home_goals FROM t;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"player\".\"player_api_id\" AS \"c1\", COALESCE(SUM(\"match\".\"home_team_goal\"), 0) * 1.0 AS \"c2\" FROM \"player\" AS \"player\" LEFT JOIN \"match\" AS \"match\" ON \"match\".\"home_player_3\" = \"player\".\"player_api_id\" GROUP BY \"player\".\"player_api_id\") AS \"d1\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 277,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 275,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 260,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"player\".\"player_api_id\" AS \"c1\", COALESCE(SUM(\"match\".\"home_team_goal\"), 0) * 1.0 AS \"c2\" FROM \"player\" AS \"player\" LEFT JOIN \"match\" AS \"match\" ON \"match\".\"home_player_3\" = \"player\".\"player_api_id\" GROUP BY \"player\".\"player_api_id\") AS \"d1\"",
+    "witness": {
+     "player": [
+      {
+       "id": 11058,
+       "player_api_id": 12574,
+       "player_name": "Zlatan Ljubijankic",
+       "player_fifa_api_id": 176103,
+       "birthday": "1983-12-15 00:00:00",
+       "height": 185,
+       "weight": 176
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.4
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"player\".\"player_api_id\" AS \"c1\", COALESCE(SUM(\"match\".\"home_team_goal\"), 0) * 1.0 AS \"c2\" FROM \"player\" AS \"player\" LEFT JOIN \"match\" AS \"match\" ON \"match\".\"home_player_3\" = \"player\".\"player_api_id\" GROUP BY \"player\".\"player_api_id\") AS \"d1\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 177,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 172,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 177,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"player\".\"player_api_id\" AS \"c1\", COALESCE(SUM(\"match\".\"home_team_goal\"), 0) * 1.0 AS \"c2\" FROM \"player\" AS \"player\" LEFT JOIN \"match\" AS \"match\" ON \"match\".\"home_player_3\" = \"player\".\"player_api_id\" GROUP BY \"player\".\"player_api_id\") AS \"d1\"",
+    "witness": {
+     "player": [
+      {
+       "id": 11058,
+       "player_api_id": 12574,
+       "player_name": "Zlatan Ljubijankic",
+       "player_fifa_api_id": 176103,
+       "birthday": "1983-12-15 00:00:00",
+       "height": 185,
+       "weight": 176
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.7
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"player\".\"player_api_id\" AS \"c1\", COALESCE(SUM(\"match\".\"home_team_goal\"), 0) * 1.0 AS \"c2\" FROM \"player\" AS \"player\" LEFT JOIN \"match\" AS \"match\" ON \"match\".\"home_player_3\" = \"player\".\"player_api_id\" GROUP BY \"player\".\"player_api_id\") AS \"d1\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\") * 1.0, 2) FROM (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"player\".\"player_api_id\" AS \"c1\", COALESCE(SUM(\"match\".\"home_team_goal\"), 0) * 1.0 AS \"c2\" FROM \"player\" AS \"player\" LEFT JOIN \"match\" AS \"match\" ON \"match\".\"home_player_3\" = \"player\".\"player_api_id\" GROUP BY \"player\".\"player_api_id\") AS \"d1\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 8.9
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"player\".\"player_api_id\" AS \"c1\", COALESCE(SUM(\"match\".\"home_team_goal\"), 0) * 1.0 AS \"c2\" FROM \"player\" AS \"player\" LEFT JOIN \"match\" AS \"match\" ON \"match\".\"home_player_3\" = \"player\".\"player_api_id\" GROUP BY \"player\".\"player_api_id\") AS \"d1\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 146,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 119,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"` versus `SELECT ROUND(AVG(\"d1\".\"c2\")",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 192,
+    "cur": "WITH \"cte1\" AS (SELECT \"match\".\"home_player_3\" AS \"c1\", SUM(\"match\".\"home_team_goal\") AS \"c2\" FROM \"match\" AS \"match\" WHERE NOT \"match\".\"home_player_3\" IS NULL GROUP BY \"match\".\"home_player_3\") SELECT ROUND(AVG(\"cte1\".\"c2\" * 1.0), 2) FROM \"cte1\" AS \"cte1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"player\".\"player_api_id\" AS \"c1\", COALESCE(SUM(\"match\".\"home_team_goal\"), 0) * 1.0 AS \"c2\" FROM \"player\" AS \"player\" LEFT JOIN \"match\" AS \"match\" ON \"match\".\"home_player_3\" = \"player\".\"player_api_id\" GROUP BY \"player\".\"player_api_id\") AS \"d1\"",
+    "witness": {
+     "player": [
+      {
+       "id": 11058,
+       "player_api_id": 12574,
+       "player_name": "Zlatan Ljubijankic",
+       "player_fifa_api_id": 176103,
+       "birthday": "1983-12-15 00:00:00",
+       "height": 185,
+       "weight": 176
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.7
+ }
+}

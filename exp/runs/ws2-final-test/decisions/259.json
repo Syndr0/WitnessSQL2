@@ -1,0 +1,502 @@
+{
+ "candidates": [
+  "WITH w AS (SELECT d.forename AS forename, d.surname AS surname, d.url AS url, ((CAST(substr(r.time, 1, 2) AS INTEGER) * 3600 + CAST(substr(r.time, 4, 2) AS INTEGER) * 60 + CAST(substr(r.time, 7, 2) AS INTEGER)) * 1000 + res.milliseconds) % 86400000 AS finish_ms FROM results res JOIN races r ON res.raceId = r.raceId JOIN drivers d ON res.driverId = d.driverId WHERE r.year = 2017 AND r.name = 'Azerbaijan Grand Prix' AND res.positionOrder = 1) SELECT forename, surname, printf('%02d:%02d:%02d.%03d', finish_ms / 3600000, (finish_ms / 60000) % 60, (finish_ms / 1000) % 60, finish_ms % 1000) AS finish_time, url FROM w;",
+  "SELECT d.forename, d.surname, time(r.time, '+' || (res.milliseconds / 1000) || ' seconds') || '.' || printf('%03d', res.milliseconds % 1000) AS finish_time, d.url FROM results AS res JOIN races AS r ON res.raceId = r.raceId JOIN drivers AS d ON res.driverId = d.driverId WHERE r.year = 2017 AND r.name = 'Azerbaijan Grand Prix' AND res.positionOrder = 1;",
+  "SELECT d.forename, d.surname, strftime('%H:%M:%S', r.time, '+' || (res.milliseconds / 1000) || ' seconds') || '.' || printf('%03d', res.milliseconds % 1000) AS finish_time, d.url FROM results res JOIN races r ON res.raceId = r.raceId JOIN drivers d ON res.driverId = d.driverId WHERE r.year = 2017 AND r.name = 'Azerbaijan Grand Prix' AND res.positionOrder = 1;",
+  "WITH r AS (SELECT raceId, time FROM races WHERE year = 2017 AND name = 'Azerbaijan Grand Prix'), w AS (SELECT res.driverId, res.milliseconds FROM results res JOIN r ON res.raceId = r.raceId WHERE res.positionOrder = 1), t AS (SELECT w.driverId, ((CAST(substr(r.time, 1, 2) AS INTEGER) * 3600 + CAST(substr(r.time, 4, 2) AS INTEGER) * 60 + CAST(substr(r.time, 7, 2) AS INTEGER)) * 1000 + w.milliseconds + 14400000) % 86400000 AS ms FROM w, r) SELECT d.forename, d.surname, printf('%02d:%02d:%02d.%03d', t.ms / 3600000, (t.ms % 3600000) / 60000, (t.ms % 60000) / 1000, t.ms % 1000) AS local_finish_time, d.url FROM t JOIN drivers d ON d.driverId = t.driverId",
+  "SELECT d.forename, d.surname, printf('%s.%03d', time(r.time, '+4 hours', '+' || (res.milliseconds / 1000) || ' seconds'), res.milliseconds % 1000) AS finish_local_time, d.url FROM results res JOIN races r ON res.raceId = r.raceId JOIN drivers d ON d.driverId = res.driverId WHERE r.year = 2017 AND r.name = 'Azerbaijan Grand Prix' AND res.positionOrder = 1;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH w AS (SELECT d.forename AS forename, d.surname AS surname, d.url AS url, ((CAST(substr(r.time, 1, 2) AS INTEGER) * 3600 + CAST(substr(r.time, 4, 2) AS INTEGER) * 60 + CAST(substr(r.time, 7, 2) AS INTEGER)) * 1000 + res.milliseconds) % 86400000 AS finish_ms FROM results res JOIN races r ON res.raceId = r.raceId JOIN drivers d ON res.driverId = d.driverId WHERE r.year = 2017 AND r.name = 'Azerbaijan Grand Prix' AND res.positionOrder = 1) SELECT forename, surname, printf('%02d:%02d:%02d.%03d', finish_ms / 3600000, (finish_ms / 60000) % 60, (finish_ms / 1000) % 60, finish_ms % 1000) AS finish_time, url FROM w;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH r AS (SELECT raceId, time FROM races WHERE year = 2017 AND name = 'Azerbaijan Grand Prix'), w AS (SELECT res.driverId, res.milliseconds FROM results res JOIN r ON res.raceId = r.raceId WHERE res.positionOrder = 1), t AS (SELECT w.driverId, ((CAST(substr(r.time, 1, 2) AS INTEGER) * 3600 + CAST(substr(r.time, 4, 2) AS INTEGER) * 60 + CAST(substr(r.time, 7, 2) AS INTEGER)) * 1000 + w.milliseconds + 14400000) % 86400000 AS ms FROM w, r) SELECT d.forename, d.surname, printf('%02d:%02d:%02d.%03d', t.ms / 3600000, (t.ms % 3600000) / 60000, (t.ms % 60000) / 1000, t.ms % 1000) AS local_finish_time, d.url FROM t JOIN drivers d ON d.driverId = t.driverId",
+  "index": 3
+ },
+ "dr": {
+  "sql": "WITH r AS (SELECT raceId, time FROM races WHERE year = 2017 AND name = 'Azerbaijan Grand Prix'), w AS (SELECT res.driverId, res.milliseconds FROM results res JOIN r ON res.raceId = r.raceId WHERE res.positionOrder = 1), t AS (SELECT w.driverId, ((CAST(substr(r.time, 1, 2) AS INTEGER) * 3600 + CAST(substr(r.time, 4, 2) AS INTEGER) * 60 + CAST(substr(r.time, 7, 2) AS INTEGER)) * 1000 + w.milliseconds + 14400000) % 86400000 AS ms FROM w, r) SELECT d.forename, d.surname, printf('%02d:%02d:%02d.%03d', t.ms / 3600000, (t.ms % 3600000) / 60000, (t.ms % 60000) / 1000, t.ms % 1000) AS local_finish_time, d.url FROM t JOIN drivers d ON d.driverId = t.driverId",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 47,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"results\".\"positionorder\" = 1 AND \"cte1\".\"c1\" = \"results\".\"raceid\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", ((CAST(SUBSTRING(\"cte1\".\"c2\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"cte1\".\"c2\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"cte1\".\"c2\", 7, 2) AS INTEGER)) * 1000 + \"cte2\".\"c2\" + 14400000) % 86400000 AS \"c2\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1\") SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", PRINTF('%02d:%02d:%02d.%03d', \"cte3\".\"c2\" / 3600000, (\"cte3\".\"c2\" % 3600000) / 60000, (\"cte3\".\"c2\" % 60000) / 1000, \"cte3\".\"c2\" % 1000), \"drivers\".\"url\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"cte3\".\"c1\" = \"drivers\".\"driverid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"drivers\".\"url\" AS \"c3\", ((CAST(SUBSTRING(\"races\".\"time\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"races\".\"time\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"races\".\"time\", 7, 2) AS INTEGER)) * 1000 + \"results\".\"milliseconds\") % 86400000 AS \"c4\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix') AND \"results\".\"positionorder\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", PRINTF('%02d:%02d:%02d.%03d', \"cte1\".\"c4\" / 3600000, (\"cte1\".\"c4\" / 60000) % 60, (\"cte1\".\"c4\" / 1000) % 60, \"cte1\".\"c4\" % 1000), \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 73,
+       "circuitRef": "BAK",
+       "name": "Baku City Circuit",
+       "location": "Baku",
+       "country": "Azerbaijan",
+       "lat": 40.3725,
+       "lng": 49.8533,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Baku_City_Circuit"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 9,
+       "constructorRef": "red_bull",
+       "name": "Red Bull",
+       "nationality": "Austrian",
+       "url": "http://en.wikipedia.org/wiki/Red_Bull_Racing"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 817,
+       "driverRef": "ricciardo",
+       "number": 3,
+       "code": "RIC",
+       "forename": "Daniel",
+       "surname": "Ricciardo",
+       "dob": "1989-07-01",
+       "nationality": "Australian",
+       "url": "http://en.wikipedia.org/wiki/Daniel_Ricciardo"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 976,
+       "year": 2017,
+       "round": 8,
+       "circuitId": 73,
+       "name": "Azerbaijan Grand Prix",
+       "date": "2017-06-25",
+       "time": "13:00:00",
+       "url": "https://en.wikipedia.org/wiki/2017_Azerbaijan_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 23519,
+       "raceId": 976,
+       "driverId": 817,
+       "constructorId": 9,
+       "number": 3,
+       "grid": 10,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 25.0,
+       "laps": 51,
+       "time": "2:03:55.573",
+       "milliseconds": 7435573,
+       "fastestLap": 46,
+       "rank": 4,
+       "fastestLapTime": "1:44.882",
+       "fastestLapSpeed": "206.048",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2017,
+       "url": "https://en.wikipedia.org/wiki/2017_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3611,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 6.8
+ },
+ "pair": {
+  "sql": "WITH r AS (SELECT raceId, time FROM races WHERE year = 2017 AND name = 'Azerbaijan Grand Prix'), w AS (SELECT res.driverId, res.milliseconds FROM results res JOIN r ON res.raceId = r.raceId WHERE res.positionOrder = 1), t AS (SELECT w.driverId, ((CAST(substr(r.time, 1, 2) AS INTEGER) * 3600 + CAST(substr(r.time, 4, 2) AS INTEGER) * 60 + CAST(substr(r.time, 7, 2) AS INTEGER)) * 1000 + w.milliseconds + 14400000) % 86400000 AS ms FROM w, r) SELECT d.forename, d.surname, printf('%02d:%02d:%02d.%03d', t.ms / 3600000, (t.ms % 3600000) / 60000, (t.ms % 60000) / 1000, t.ms % 1000) AS local_finish_time, d.url FROM t JOIN drivers d ON d.driverId = t.driverId",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 32,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"results\".\"positionorder\" = 1 AND \"cte1\".\"c1\" = \"results\".\"raceid\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", ((CAST(SUBSTRING(\"cte1\".\"c2\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"cte1\".\"c2\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"cte1\".\"c2\", 7, 2) AS INTEGER)) * 1000 + \"cte2\".\"c2\" + 14400000) % 86400000 AS \"c2\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1\") SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", PRINTF('%02d:%02d:%02d.%03d', \"cte3\".\"c2\" / 3600000, (\"cte3\".\"c2\" % 3600000) / 60000, (\"cte3\".\"c2\" % 60000) / 1000, \"cte3\".\"c2\" % 1000), \"drivers\".\"url\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"cte3\".\"c1\" = \"drivers\".\"driverid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"drivers\".\"url\" AS \"c3\", ((CAST(SUBSTRING(\"races\".\"time\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"races\".\"time\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"races\".\"time\", 7, 2) AS INTEGER)) * 1000 + \"results\".\"milliseconds\") % 86400000 AS \"c4\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix') AND \"results\".\"positionorder\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", PRINTF('%02d:%02d:%02d.%03d', \"cte1\".\"c4\" / 3600000, (\"cte1\".\"c4\" / 60000) % 60, (\"cte1\".\"c4\" / 1000) % 60, \"cte1\".\"c4\" % 1000), \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 73,
+       "circuitRef": "BAK",
+       "name": "Baku City Circuit",
+       "location": "Baku",
+       "country": "Azerbaijan",
+       "lat": 40.3725,
+       "lng": 49.8533,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Baku_City_Circuit"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 9,
+       "constructorRef": "red_bull",
+       "name": "Red Bull",
+       "nationality": "Austrian",
+       "url": "http://en.wikipedia.org/wiki/Red_Bull_Racing"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 817,
+       "driverRef": "ricciardo",
+       "number": 3,
+       "code": "RIC",
+       "forename": "Daniel",
+       "surname": "Ricciardo",
+       "dob": "1989-07-01",
+       "nationality": "Australian",
+       "url": "http://en.wikipedia.org/wiki/Daniel_Ricciardo"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 976,
+       "year": 2017,
+       "round": 8,
+       "circuitId": 73,
+       "name": "Azerbaijan Grand Prix",
+       "date": "2017-06-25",
+       "time": "13:00:00",
+       "url": "https://en.wikipedia.org/wiki/2017_Azerbaijan_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 23519,
+       "raceId": 976,
+       "driverId": 817,
+       "constructorId": 9,
+       "number": 3,
+       "grid": 10,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 25.0,
+       "laps": 51,
+       "time": "2:03:55.573",
+       "milliseconds": 7435573,
+       "fastestLap": 46,
+       "rank": 4,
+       "fastestLapTime": "1:44.882",
+       "fastestLapSpeed": "206.048",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2017,
+       "url": "https://en.wikipedia.org/wiki/2017_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3405,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.5
+ },
+ "no_witness": {
+  "sql": "WITH r AS (SELECT raceId, time FROM races WHERE year = 2017 AND name = 'Azerbaijan Grand Prix'), w AS (SELECT res.driverId, res.milliseconds FROM results res JOIN r ON res.raceId = r.raceId WHERE res.positionOrder = 1), t AS (SELECT w.driverId, ((CAST(substr(r.time, 1, 2) AS INTEGER) * 3600 + CAST(substr(r.time, 4, 2) AS INTEGER) * 60 + CAST(substr(r.time, 7, 2) AS INTEGER)) * 1000 + w.milliseconds + 14400000) % 86400000 AS ms FROM w, r) SELECT d.forename, d.surname, printf('%02d:%02d:%02d.%03d', t.ms / 3600000, (t.ms % 3600000) / 60000, (t.ms % 60000) / 1000, t.ms % 1000) AS local_finish_time, d.url FROM t JOIN drivers d ON d.driverId = t.driverId",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"results\".\"positionorder\" = 1 AND \"cte1\".\"c1\" = \"results\".\"raceid\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", ((CAST(SUBSTRING(\"cte1\".\"c2\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"cte1\".\"c2\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"cte1\".\"c2\", 7, 2) AS INTEGER)) * 1000 + \"cte2\".\"c2\" + 14400000) % 86400000 AS \"c2\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1\") SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", PRINTF('%02d:%02d:%02d.%03d', \"cte3\".\"c2\" / 3600000, (\"cte3\".\"c2\" % 3600000) / 60000, (\"cte3\".\"c2\" % 60000) / 1000, \"cte3\".\"c2\" % 1000), \"drivers\".\"url\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"cte3\".\"c1\" = \"drivers\".\"driverid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"drivers\".\"url\" AS \"c3\", ((CAST(SUBSTRING(\"races\".\"time\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"races\".\"time\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"races\".\"time\", 7, 2) AS INTEGER)) * 1000 + \"results\".\"milliseconds\") % 86400000 AS \"c4\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix') AND \"results\".\"positionorder\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", PRINTF('%02d:%02d:%02d.%03d', \"cte1\".\"c4\" / 3600000, (\"cte1\".\"c4\" / 60000) % 60, (\"cte1\".\"c4\" / 1000) % 60, \"cte1\".\"c4\" % 1000), \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"results\".\"positionorder\" = 1 AND \"cte1\".\"c1\" = \"results\".\"raceid\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", ((CAST(SUBSTRING(\"cte1\".\"c2\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"cte1\".\"c2\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"cte1\".\"c2\", 7, 2) AS INTEGER)) * 1000 + \"cte2\".\"c2\" + 14400000) % 86400000 AS \"c2\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1\") SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", PRINTF('%02d:%02d:%02d.%03d', \"cte3\".\"c2\" / 3600000, (\"cte3\".\"c2\" % 3600000) / 60000, (\"cte3\".\"c2\" % 60000) / 1000, \"cte3\".\"c2\" % 1000), \"drivers\".\"url\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"cte3\".\"c1\" = \"drivers\".\"driverid\"",
+    "new": "SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", TIME(\"races\".\"time\", '+' || (\"results\".\"milliseconds\" / 1000) || ' seconds') || '.' || PRINTF('%03d', \"results\".\"milliseconds\" % 1000), \"drivers\".\"url\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix') AND \"results\".\"positionorder\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"results\".\"positionorder\" = 1 AND \"cte1\".\"c1\" = \"results\".\"raceid\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", ((CAST(SUBSTRING(\"cte1\".\"c2\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"cte1\".\"c2\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"cte1\".\"c2\", 7, 2) AS INTEGER)) * 1000 + \"cte2\".\"c2\" + 14400000) % 86400000 AS \"c2\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1\") SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", PRINTF('%02d:%02d:%02d.%03d', \"cte3\".\"c2\" / 3600000, (\"cte3\".\"c2\" % 3600000) / 60000, (\"cte3\".\"c2\" % 60000) / 1000, \"cte3\".\"c2\" % 1000), \"drivers\".\"url\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"cte3\".\"c1\" = \"drivers\".\"driverid\"",
+    "new": "SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", STRFTIME('%H:%M:%S', \"races\".\"time\", '+' || (\"results\".\"milliseconds\" / 1000) || ' seconds') || '.' || PRINTF('%03d', \"results\".\"milliseconds\" % 1000), \"drivers\".\"url\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix') AND \"results\".\"positionorder\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"results\".\"positionorder\" = 1 AND \"cte1\".\"c1\" = \"results\".\"raceid\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", ((CAST(SUBSTRING(\"cte1\".\"c2\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"cte1\".\"c2\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"cte1\".\"c2\", 7, 2) AS INTEGER)) * 1000 + \"cte2\".\"c2\" + 14400000) % 86400000 AS \"c2\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1\") SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", PRINTF('%02d:%02d:%02d.%03d', \"cte3\".\"c2\" / 3600000, (\"cte3\".\"c2\" % 3600000) / 60000, (\"cte3\".\"c2\" % 60000) / 1000, \"cte3\".\"c2\" % 1000), \"drivers\".\"url\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"cte3\".\"c1\" = \"drivers\".\"driverid\"",
+    "new": "SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", PRINTF('%s.%03d', TIME(\"races\".\"time\", '+4 hours', '+' || (\"results\".\"milliseconds\" / 1000) || ' seconds'), \"results\".\"milliseconds\" % 1000), \"drivers\".\"url\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix') AND \"results\".\"positionorder\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 16.2
+ },
+ "no_smt": {
+  "sql": "WITH r AS (SELECT raceId, time FROM races WHERE year = 2017 AND name = 'Azerbaijan Grand Prix'), w AS (SELECT res.driverId, res.milliseconds FROM results res JOIN r ON res.raceId = r.raceId WHERE res.positionOrder = 1), t AS (SELECT w.driverId, ((CAST(substr(r.time, 1, 2) AS INTEGER) * 3600 + CAST(substr(r.time, 4, 2) AS INTEGER) * 60 + CAST(substr(r.time, 7, 2) AS INTEGER)) * 1000 + w.milliseconds + 14400000) % 86400000 AS ms FROM w, r) SELECT d.forename, d.surname, printf('%02d:%02d:%02d.%03d', t.ms / 3600000, (t.ms % 3600000) / 60000, (t.ms % 60000) / 1000, t.ms % 1000) AS local_finish_time, d.url FROM t JOIN drivers d ON d.driverId = t.driverId",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 31,
+    "cur": "WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"results\".\"positionorder\" = 1 AND \"cte1\".\"c1\" = \"results\".\"raceid\"), \"cte3\" AS (SELECT \"cte2\".\"c1\" AS \"c1\", ((CAST(SUBSTRING(\"cte1\".\"c2\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"cte1\".\"c2\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"cte1\".\"c2\", 7, 2) AS INTEGER)) * 1000 + \"cte2\".\"c2\" + 14400000) % 86400000 AS \"c2\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte1\" AS \"cte1\") SELECT \"drivers\".\"forename\", \"drivers\".\"surname\", PRINTF('%02d:%02d:%02d.%03d', \"cte3\".\"c2\" / 3600000, (\"cte3\".\"c2\" % 3600000) / 60000, (\"cte3\".\"c2\" % 60000) / 1000, \"cte3\".\"c2\" % 1000), \"drivers\".\"url\" FROM \"cte3\" AS \"cte3\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"cte3\".\"c1\" = \"drivers\".\"driverid\"",
+    "new": "WITH \"cte1\" AS (SELECT \"drivers\".\"forename\" AS \"c1\", \"drivers\".\"surname\" AS \"c2\", \"drivers\".\"url\" AS \"c3\", ((CAST(SUBSTRING(\"races\".\"time\", 1, 2) AS INTEGER) * 3600 + CAST(SUBSTRING(\"races\".\"time\", 4, 2) AS INTEGER) * 60 + CAST(SUBSTRING(\"races\".\"time\", 7, 2) AS INTEGER)) * 1000 + \"results\".\"milliseconds\") % 86400000 AS \"c4\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix') AND \"results\".\"positionorder\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", PRINTF('%02d:%02d:%02d.%03d', \"cte1\".\"c4\" / 3600000, (\"cte1\".\"c4\" / 60000) % 60, (\"cte1\".\"c4\" / 1000) % 60, \"cte1\".\"c4\" % 1000), \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 73,
+       "circuitRef": "BAK",
+       "name": "Baku City Circuit",
+       "location": "Baku",
+       "country": "Azerbaijan",
+       "lat": 40.3725,
+       "lng": 49.8533,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Baku_City_Circuit"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 9,
+       "constructorRef": "red_bull",
+       "name": "Red Bull",
+       "nationality": "Austrian",
+       "url": "http://en.wikipedia.org/wiki/Red_Bull_Racing"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 817,
+       "driverRef": "ricciardo",
+       "number": 3,
+       "code": "RIC",
+       "forename": "Daniel",
+       "surname": "Ricciardo",
+       "dob": "1989-07-01",
+       "nationality": "Australian",
+       "url": "http://en.wikipedia.org/wiki/Daniel_Ricciardo"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 976,
+       "year": 2017,
+       "round": 8,
+       "circuitId": 73,
+       "name": "Azerbaijan Grand Prix",
+       "date": "2017-06-25",
+       "time": "13:00:00",
+       "url": "https://en.wikipedia.org/wiki/2017_Azerbaijan_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 23519,
+       "raceId": 976,
+       "driverId": 817,
+       "constructorId": 9,
+       "number": 3,
+       "grid": 10,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 25.0,
+       "laps": 51,
+       "time": "2:03:55.573",
+       "milliseconds": 7435573,
+       "fastestLap": 46,
+       "rank": 4,
+       "fastestLapTime": "1:44.882",
+       "fastestLapSpeed": "206.048",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2017,
+       "url": "https://en.wikipedia.org/wiki/2017_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"races\".\"raceid\" AS \"c1\", \"races\".\"time\" AS \"c2\" FROM \"races\" AS \"races\" WHERE \"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Azerbaijan Grand Prix'), \"cte2\" AS (SELECT \"results\".\"driverid\" AS \"c1\", \"results\".\"milliseconds\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

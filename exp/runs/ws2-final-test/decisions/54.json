@@ -1,0 +1,146 @@
+{
+ "candidates": [
+  "SELECT id FROM cards WHERE lower(duelDeck) = 'a'",
+  "SELECT id FROM cards WHERE LOWER(duelDeck) = 'a'",
+  "SELECT id FROM cards WHERE duelDeck = 'a';",
+  "SELECT id FROM cards WHERE LOWER(duelDeck) = 'a';",
+  "SELECT id FROM cards WHERE LOWER(duelDeck) = 'a'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT id FROM cards WHERE lower(duelDeck) = 'a'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT id FROM cards WHERE lower(duelDeck) = 'a'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT id FROM cards WHERE lower(duelDeck) = 'a'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'a' = LOWER(\"cards\".\"dueldeck\")` versus `\"cards\".\"dueldeck\" = 'a'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 198,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE 'a' = LOWER(\"cards\".\"dueldeck\")` versus `SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"dueldeck\" = 'a'`",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 181,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.4
+ },
+ "pair": {
+  "sql": "SELECT id FROM cards WHERE lower(duelDeck) = 'a'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE 'a' = LOWER(\"cards\".\"dueldeck\")` versus `SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"dueldeck\" = 'a'`",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 174,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ },
+ "no_witness": {
+  "sql": "SELECT id FROM cards WHERE lower(duelDeck) = 'a'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'a' = LOWER(\"cards\".\"dueldeck\")` versus `\"cards\".\"dueldeck\" = 'a'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE 'a' = LOWER(\"cards\".\"dueldeck\")",
+    "new": "SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"dueldeck\" = 'a'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE 'a' = LOWER(\"cards\".\"dueldeck\")` versus `SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"dueldeck\" = 'a'`",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE 'a' = LOWER(\"cards\".\"dueldeck\")",
+    "new": "SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"dueldeck\" = 'a'",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 4.0
+ },
+ "no_smt": {
+  "sql": "SELECT id FROM cards WHERE lower(duelDeck) = 'a'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'a' = LOWER(\"cards\".\"dueldeck\")` versus `\"cards\".\"dueldeck\" = 'a'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 76,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE 'a' = LOWER(\"cards\".\"dueldeck\")` versus `SELECT \"cards\".\"id\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"dueldeck\" = 'a'`",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 57,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

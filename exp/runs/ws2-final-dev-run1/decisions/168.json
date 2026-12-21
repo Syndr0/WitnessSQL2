@@ -1,0 +1,290 @@
+{
+ "candidates": [
+  "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "SELECT AVG(CASE WHEN p.player_name = 'Abdou Diallo' THEN pa.ball_control END) - AVG(CASE WHEN p.player_name = 'Aaron Appindangoye' THEN pa.ball_control END) AS ball_control_difference FROM Player_Attributes AS pa JOIN Player AS p ON pa.player_api_id = p.player_api_id WHERE p.player_name IN ('Abdou Diallo', 'Aaron Appindangoye');",
+  "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS ball_control_diff",
+  "SELECT AVG(CASE WHEN p.player_name = 'Abdou Diallo' THEN pa.ball_control END) - AVG(CASE WHEN p.player_name = 'Aaron Appindangoye' THEN pa.ball_control END) AS ball_control_difference FROM Player AS p JOIN Player_Attributes AS pa ON p.player_api_id = pa.player_api_id WHERE p.player_name IN ('Abdou Diallo', 'Aaron Appindangoye');",
+  "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS ball_control_diff"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 477,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 620,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.3
+ },
+ "no_confirm": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 473,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 655,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.3
+ },
+ "pair": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 491,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 618,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.3
+ },
+ "no_site": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 471,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 624,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.3
+ },
+ "no_witness": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Aaron Appindangoye' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\")",
+    "new": "SELECT AVG(CASE WHEN \"player\".\"player_name\" = 'Abdou Diallo' THEN \"player_attributes\".\"ball_control\" END) - AVG(CASE WHEN \"player\".\"player_name\" = 'Aaron Appindangoye' THEN \"player_attributes\".\"ball_control\" END) FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" IN ('Abdou Diallo', 'Aaron Appindangoye') AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Aaron Appindangoye' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\")",
+    "new": "SELECT AVG(CASE WHEN \"player\".\"player_name\" = 'Abdou Diallo' THEN \"player_attributes\".\"ball_control\" END) - AVG(CASE WHEN \"player\".\"player_name\" = 'Aaron Appindangoye' THEN \"player_attributes\".\"ball_control\" END) FROM \"player\" AS \"player\" CROSS JOIN \"player_attributes\" AS \"player_attributes\" WHERE \"player\".\"player_name\" IN ('Abdou Diallo', 'Aaron Appindangoye') AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.2
+ },
+ "no_smt": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 357,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 456,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.0
+ },
+ "no_d0": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 267,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 333,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.8
+ },
+ "no_regression": {
+  "sql": "SELECT (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Abdou Diallo') - (SELECT AVG(pa.ball_control) FROM Player_Attributes pa JOIN Player p ON pa.player_api_id = p.player_api_id WHERE p.player_name = 'Aaron Appindangoye') AS diff",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 470,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT AVG(\"player_attributes\".\"ball_control\") AS \"_col_0\" FROM \"player_attributes\" AS \"player_attributes\" CROSS JOIN \"player\" AS \"player\" WHERE \"player\".\"player_name\" = 'Abdou Diallo' AND \"player\".\"player_api_id\" = \"player_attributes\".\"player_api_id\") - (SELECT AVG(\"player_attribute",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 618,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.3
+ }
+}

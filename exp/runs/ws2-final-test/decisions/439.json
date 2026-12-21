@@ -1,0 +1,58 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT P.ID) AS patient_count FROM Patient P JOIN Laboratory L ON P.ID = L.ID WHERE P.SEX = 'F' AND L.PT < 14 AND CAST(L.RNP AS REAL) >= 16",
+  "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' AND l.PT < 14 AND CAST(l.RNP AS REAL) >= 16",
+  "SELECT COUNT(DISTINCT p.ID) AS female_patient_count FROM Patient AS p JOIN Laboratory AS l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.PT < 14 AND CAST(l.RNP AS REAL) >= 16",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' AND l.PT < 14 AND CAST(l.RNP AS REAL) >= 16",
+  "SELECT COUNT(DISTINCT p.ID) AS female_patient_count FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.PT < 14 AND CAST(l.RNP AS REAL) >= 16"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT P.ID) AS patient_count FROM Patient P JOIN Laboratory L ON P.ID = L.ID WHERE P.SEX = 'F' AND L.PT < 14 AND CAST(L.RNP AS REAL) >= 16",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT P.ID) AS patient_count FROM Patient P JOIN Laboratory L ON P.ID = L.ID WHERE P.SEX = 'F' AND L.PT < 14 AND CAST(L.RNP AS REAL) >= 16",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT P.ID) AS patient_count FROM Patient P JOIN Laboratory L ON P.ID = L.ID WHERE P.SEX = 'F' AND L.PT < 14 AND CAST(L.RNP AS REAL) >= 16",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT P.ID) AS patient_count FROM Patient P JOIN Laboratory L ON P.ID = L.ID WHERE P.SEX = 'F' AND L.PT < 14 AND CAST(L.RNP AS REAL) >= 16",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT P.ID) AS patient_count FROM Patient P JOIN Laboratory L ON P.ID = L.ID WHERE P.SEX = 'F' AND L.PT < 14 AND CAST(L.RNP AS REAL) >= 16",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT P.ID) AS patient_count FROM Patient P JOIN Laboratory L ON P.ID = L.ID WHERE P.SEX = 'F' AND L.PT < 14 AND CAST(L.RNP AS REAL) >= 16",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

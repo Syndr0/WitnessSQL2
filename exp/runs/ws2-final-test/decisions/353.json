@@ -1,0 +1,194 @@
+{
+ "candidates": [
+  "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers_per_hero FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "SELECT ROUND(COUNT(hp.power_id) * 1.0 / COUNT(DISTINCT s.id), 2) AS average_superpowers FROM superhero s JOIN gender g ON s.gender_id = g.id JOIN race r ON s.race_id = r.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE g.gender = 'Male' AND r.race = 'God / Eternal';",
+  "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "SELECT ROUND(AVG(sp.power_count) * 1.0, 2) AS average_superpowers FROM (SELECT s.id, COUNT(hp.power_id) AS power_count FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male' GROUP BY s.id) AS sp"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers_per_hero FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers_per_hero FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers_per_hero FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2)` versus `ROUND(COUNT(\"hero_power\".\"power_id\") * 1.0 / COUNT(DISTINCT \"superhero\".\"id\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 211,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"rac",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24107,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"rac",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5666,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 30.0
+ },
+ "pair": {
+  "sql": "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers_per_hero FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"rac",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24104,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"rac",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6609,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 30.7
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers_per_hero FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2)` versus `ROUND(COUNT(\"hero_power\".\"power_id\") * 1.0 / COUNT(DISTINCT \"superhero\".\"id\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"race\" = 'God / Eternal' AND \"gender\".\"gender\" = 'Male') AND \"race\".\"id\" = \"superhero\".\"race_id\") AND \"gender\".\"id\" = \"superhero\".\"gender_id\"",
+    "new": "SELECT ROUND(COUNT(\"hero_power\".\"power_id\") * 1.0 / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"race\" = 'God / Eternal' AND \"gender\".\"gender\" = 'Male') AND \"race\".\"id\" = \"superhero\".\"race_id\") AND \"gender\".\"id\" = \"superhero\".\"gender_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"rac",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"race\" = 'God / Eternal' AND \"gender\".\"gender\" = 'Male') AND \"race\".\"id\" = \"superhero\".\"race_id\") AND \"gender\".\"id\" = \"superhero\".\"gender_id\"",
+    "new": "SELECT ROUND(COUNT(\"hero_power\".\"power_id\") * 1.0 / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"gender\" AS \"gender\" CROSS JOIN \"race\" AS \"race\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"gender\".\"gender\" = 'Male' AND \"race\".\"race\" = 'God / Eternal') AND \"gender\".\"id\" = \"superhero\".\"gender_id\") AND \"race\".\"id\" = \"superhero\".\"race_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"rac",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"race\" = 'God / Eternal' AND \"gender\".\"gender\" = 'Male') AND \"race\".\"id\" = \"superhero\".\"race_id\") AND \"gender\".\"id\" = \"superhero\".\"gender_id\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\") * 1.0, 2) FROM (SELECT \"superhero\".\"id\" AS \"c1\", COUNT(\"hero_power\".\"power_id\") AS \"c2\" FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"race\" = 'God / Eternal' AND \"gender\".\"gender\" = 'Male') AND \"race\".\"id\" = \"superhero\".\"race_id\") AND \"gender\".\"id\" = \"superhero\".\"gender_id\" GROUP BY \"superhero\".\"id\") AS \"d1\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 6.0
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(CAST(COUNT(hp.power_id) AS REAL) / COUNT(DISTINCT s.id), 2) AS avg_superpowers_per_hero FROM superhero s JOIN race r ON s.race_id = r.id JOIN gender g ON s.gender_id = g.id LEFT JOIN hero_power hp ON hp.hero_id = s.id WHERE r.race = 'God / Eternal' AND g.gender = 'Male';",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2)` versus `ROUND(COUNT(\"hero_power\".\"power_id\") * 1.0 / COUNT(DISTINCT \"superhero\".\"id\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"rac",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(COUNT(\"hero_power\".\"power_id\") AS REAL) / COUNT(DISTINCT \"superhero\".\"id\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"race\" AS \"race\" CROSS JOIN \"gender\" AS \"gender\" LEFT JOIN \"hero_power\" AS \"hero_power\" ON \"hero_power\".\"hero_id\" = \"superhero\".\"id\" WHERE ((\"race\".\"rac",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

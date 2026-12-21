@@ -1,0 +1,590 @@
+{
+ "candidates": [
+  "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Id IN (SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')",
+  "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Id IN (SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')",
+  "SELECT SUM(s.Score) AS total_score FROM (SELECT DISTINCT p.Id, p.Score FROM postLinks pl JOIN posts p ON pl.PostId = p.Id JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' AND p.Tags LIKE '%<r>%') s",
+  "WITH target AS (SELECT Id FROM posts WHERE Title = 'A Probability distribution value exceeding 1 is OK?'), linked AS (SELECT pl.RelatedPostId AS pid FROM postLinks pl WHERE pl.PostId IN (SELECT Id FROM target) UNION SELECT pl.PostId AS pid FROM postLinks pl WHERE pl.RelatedPostId IN (SELECT Id FROM target)) SELECT SUM(p.Score) AS total_score FROM posts p JOIN linked l ON p.Id = l.pid WHERE p.Tags LIKE '%<r>%';",
+  "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.Tags LIKE '%<r>%' AND p.PostTypeId = 1 AND p.Id IN (SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Id IN (SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Id IN (SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Id IN (SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in/union: `\"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\"` versus `\"postlinks\".\"postid\" = \"posts_2\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 180,
+    "cur": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "new": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\")",
+    "witness": {
+     "postlinks": [
+      {
+       "Id": 2258523,
+       "CreationDate": "2013-02-18 03:03:17.0",
+       "PostId": 33955,
+       "RelatedPostId": 4220,
+       "LinkTypeId": 3
+      }
+     ],
+     "posts": [
+      {
+       "Id": 4220,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 4223,
+       "CreaionDate": "2010-11-05 01:25:39.0",
+       "Score": 44,
+       "ViewCount": 7814,
+       "Body": "<p>On the <a href=\"http://en.wikipedia.org/wiki/Naive_Bayes_classifier#Testing\">Wikipedia page about naive Bayes classifiers</a>, there is this line: </p>\n\n<blockquote>\n  <p>$p(\\\\mathrm{height}|\\\\mathrm{male}) = 1.5789$ (A probability distribution over 1 is OK. It is the area under the bell curve that is equal to 1.) </p>\n</blockquote>\n\n<p>How can a value $&gt;1$ be OK? I thought all probability values were expressed in the range $0 \\\\leq p \\\\leq 1$. Furthermore, given that it is possible to have such a value, how is that value obtained in the example shown on the page? </p>\n",
+       "OwnerUserId": 226,
+       "LasActivityDate": "2013-09-20 15:53:05.0",
+       "Title": "A Probability distribution value exceeding 1 is OK?",
+       "Tags": "<distributions><probability><normal-distribution><pdf>",
+       "AnswerCount": 3,
+       "CommentCount": 3,
+       "FavoriteCount": 17,
+       "LastEditorUserId": 7290,
+       "LastEditDate": "2013-09-20 15:53:05.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 33955,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": null,
+       "CreaionDate": "2012-08-08 22:14:30.0",
+       "Score": 1,
+       "ViewCount": 25,
+       "Body": "<blockquote>\n  <p><strong>Possible Duplicate:</strong><br>\n  <a href=\"http://stats.stackexchange.com/questions/4220/probability-distribution-value-exceeding-1-is-ok\">Probability distribution value exceeding 1 is OK?</a>  </p>\n</blockquote>\n\n\n\n<p>I'm comparing results given by <a href=\"http://stackoverflow.com/questions/10658866/calculating-pdf-of-dirichlet-distribution-in-python\">this implementation</a> and that from the gtool library in R, of the Dirichlet density function.</p>\n\n<p>With the following input parameters I get a value > 1. \nWasn't this a density function? What does it mean that it is greater than 1? Shouldn't it always be in [0,1]?</p>\n\n<pre><code>x's: [0.50943396226415094, 0.33962264150943394, 0.11320754716981132, 0.037735849056603772]\nalpha's: [0.50294170013982564, 0.38208148445979651, 0.15674706531364499, 0.094593027999751528]\n======&gt; variant 1 :  1.27118592142 \n======&gt; variant 2 :  1.271186\n</code></pre>\n",
+       "OwnerUserId": 12287,
+       "LasActivityDate": "2012-08-08 22:14:30.0",
+       "Title": "dirichlet density function returning values > 1.0",
+       "Tags": "<r><distributions><probability><pdf><dirichlet-distribution>",
+       "AnswerCount": 0,
+       "CommentCount": 0,
+       "FavoriteCount": null,
+       "LastEditorUserId": null,
+       "LastEditDate": null,
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": "2012-08-08 22:29:00.0",
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 226,
+       "Reputation": 1293,
+       "CreationDate": "2010-07-20 13:24:56.0",
+       "DisplayName": "babelproofreader",
+       "LastAccessDate": "2014-09-07 15:11:57.0",
+       "WebsiteUrl": null,
+       "Location": null,
+       "AboutMe": null,
+       "Views": 266,
+       "UpVotes": 55,
+       "DownVotes": 0,
+       "AccountId": 218520,
+       "Age": null,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 7290,
+       "Reputation": 37083,
+       "CreationDate": "2011-11-09 04:43:15.0",
+       "DisplayName": "gung",
+       "LastAccessDate": "2014-09-14 02:10:14.0",
+       "WebsiteUrl": "http://en.wikipedia.org/wiki/Gongsun_Long",
+       "Location": "Kingdom of Zhao",
+       "AboutMe": "<p>In the golden age of ancient Chinese philosophy, Gung-sun Lung Tsu was the one of the only thinkers, and certainly the most important, to discuss topics pertaining to logic and epistemology.</p>\n",
+       "Views": 5554,
+       "UpVotes": 8641,
+       "DownVotes": 125,
+       "AccountId": 1028075,
+       "Age": null,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 12287,
+       "Reputation": 91,
+       "CreationDate": "2012-06-28 23:47:44.0",
+       "DisplayName": "Ricky Robinson",
+       "LastAccessDate": "2014-08-28 12:14:19.0",
+       "WebsiteUrl": null,
+       "Location": null,
+       "AboutMe": null,
+       "Views": 20,
+       "UpVotes": 16,
+       "DownVotes": 0,
+       "AccountId": 232381,
+       "Age": null,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query in/union: `\"postlinks\".\"postid\" AS \"postid\"` versus `\"postlinks\".\"relatedpostid\" AS \"relatedpostid\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 244,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in/union: `\"postlinks\".\"postid\" = \"posts_2\".\"id\"` versus `\"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 749,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in/union: `\"postlinks\".\"relatedpostid\" AS \"relatedpostid\"` versus `\"postlinks\".\"postid\" AS \"postid\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 677,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 724,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 762,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 866,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 611,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 9.1
+ },
+ "pair": {
+  "sql": "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Id IN (SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 820,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 704,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 807,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 628,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.2
+ },
+ "no_witness": {
+  "sql": "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Id IN (SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in/union: `\"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\"` versus `\"postlinks\".\"postid\" = \"posts_2\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "new": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in/union: `\"postlinks\".\"postid\" AS \"postid\"` versus `\"postlinks\".\"relatedpostid\" AS \"relatedpostid\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "new": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in/union: `\"postlinks\".\"postid\" = \"posts_2\".\"id\"` versus `\"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "new": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in/union: `\"postlinks\".\"relatedpostid\" AS \"relatedpostid\"` versus `\"postlinks\".\"postid\" AS \"postid\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "new": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "new": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "new": "SELECT SUM(\"d1\".\"c2\") FROM (SELECT DISTINCT \"posts\".\"id\" AS \"c1\", \"posts\".\"score\" AS \"c2\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE ((\"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"posts\".\"tags\" LIKE '%<r>%') AND \"postlinks\".\"postid\" = \"posts\".\"id\") AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\") AS \"d1\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 19.7
+ },
+ "no_smt": {
+  "sql": "SELECT SUM(p.Score) AS total_score FROM posts p WHERE p.PostTypeId = 1 AND p.Tags LIKE '%<r>%' AND p.Id IN (SELECT pl.RelatedPostId FROM postLinks pl JOIN posts t ON pl.PostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?' UNION SELECT pl.PostId FROM postLinks pl JOIN posts t ON pl.RelatedPostId = t.Id WHERE t.Title = 'A Probability distribution value exceeding 1 is OK?')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in/union: `\"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\"` versus `\"postlinks\".\"postid\" = \"posts_2\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 134,
+    "cur": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\")",
+    "new": "SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\" UNION SELECT \"postlinks\".\"postid\" AS \"postid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probability distribution value exceeding 1 is OK?' AND \"postlinks\".\"postid\" = \"posts_2\".\"id\")",
+    "witness": {
+     "postlinks": [
+      {
+       "Id": 2258523,
+       "CreationDate": "2013-02-18 03:03:17.0",
+       "PostId": 33955,
+       "RelatedPostId": 4220,
+       "LinkTypeId": 3
+      }
+     ],
+     "posts": [
+      {
+       "Id": 4220,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": 4223,
+       "CreaionDate": "2010-11-05 01:25:39.0",
+       "Score": 44,
+       "ViewCount": 7814,
+       "Body": "<p>On the <a href=\"http://en.wikipedia.org/wiki/Naive_Bayes_classifier#Testing\">Wikipedia page about naive Bayes classifiers</a>, there is this line: </p>\n\n<blockquote>\n  <p>$p(\\\\mathrm{height}|\\\\mathrm{male}) = 1.5789$ (A probability distribution over 1 is OK. It is the area under the bell curve that is equal to 1.) </p>\n</blockquote>\n\n<p>How can a value $&gt;1$ be OK? I thought all probability values were expressed in the range $0 \\\\leq p \\\\leq 1$. Furthermore, given that it is possible to have such a value, how is that value obtained in the example shown on the page? </p>\n",
+       "OwnerUserId": 226,
+       "LasActivityDate": "2013-09-20 15:53:05.0",
+       "Title": "A Probability distribution value exceeding 1 is OK?",
+       "Tags": "<distributions><probability><normal-distribution><pdf>",
+       "AnswerCount": 3,
+       "CommentCount": 3,
+       "FavoriteCount": 17,
+       "LastEditorUserId": 7290,
+       "LastEditDate": "2013-09-20 15:53:05.0",
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": null,
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      },
+      {
+       "Id": 33955,
+       "PostTypeId": 1,
+       "AcceptedAnswerId": null,
+       "CreaionDate": "2012-08-08 22:14:30.0",
+       "Score": 1,
+       "ViewCount": 25,
+       "Body": "<blockquote>\n  <p><strong>Possible Duplicate:</strong><br>\n  <a href=\"http://stats.stackexchange.com/questions/4220/probability-distribution-value-exceeding-1-is-ok\">Probability distribution value exceeding 1 is OK?</a>  </p>\n</blockquote>\n\n\n\n<p>I'm comparing results given by <a href=\"http://stackoverflow.com/questions/10658866/calculating-pdf-of-dirichlet-distribution-in-python\">this implementation</a> and that from the gtool library in R, of the Dirichlet density function.</p>\n\n<p>With the following input parameters I get a value > 1. \nWasn't this a density function? What does it mean that it is greater than 1? Shouldn't it always be in [0,1]?</p>\n\n<pre><code>x's: [0.50943396226415094, 0.33962264150943394, 0.11320754716981132, 0.037735849056603772]\nalpha's: [0.50294170013982564, 0.38208148445979651, 0.15674706531364499, 0.094593027999751528]\n======&gt; variant 1 :  1.27118592142 \n======&gt; variant 2 :  1.271186\n</code></pre>\n",
+       "OwnerUserId": 12287,
+       "LasActivityDate": "2012-08-08 22:14:30.0",
+       "Title": "dirichlet density function returning values > 1.0",
+       "Tags": "<r><distributions><probability><pdf><dirichlet-distribution>",
+       "AnswerCount": 0,
+       "CommentCount": 0,
+       "FavoriteCount": null,
+       "LastEditorUserId": null,
+       "LastEditDate": null,
+       "CommunityOwnedDate": null,
+       "ParentId": null,
+       "ClosedDate": "2012-08-08 22:29:00.0",
+       "OwnerDisplayName": null,
+       "LastEditorDisplayName": null
+      }
+     ],
+     "users": [
+      {
+       "Id": 226,
+       "Reputation": 1293,
+       "CreationDate": "2010-07-20 13:24:56.0",
+       "DisplayName": "babelproofreader",
+       "LastAccessDate": "2014-09-07 15:11:57.0",
+       "WebsiteUrl": null,
+       "Location": null,
+       "AboutMe": null,
+       "Views": 266,
+       "UpVotes": 55,
+       "DownVotes": 0,
+       "AccountId": 218520,
+       "Age": null,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 7290,
+       "Reputation": 37083,
+       "CreationDate": "2011-11-09 04:43:15.0",
+       "DisplayName": "gung",
+       "LastAccessDate": "2014-09-14 02:10:14.0",
+       "WebsiteUrl": "http://en.wikipedia.org/wiki/Gongsun_Long",
+       "Location": "Kingdom of Zhao",
+       "AboutMe": "<p>In the golden age of ancient Chinese philosophy, Gung-sun Lung Tsu was the one of the only thinkers, and certainly the most important, to discuss topics pertaining to logic and epistemology.</p>\n",
+       "Views": 5554,
+       "UpVotes": 8641,
+       "DownVotes": 125,
+       "AccountId": 1028075,
+       "Age": null,
+       "ProfileImageUrl": null
+      },
+      {
+       "Id": 12287,
+       "Reputation": 91,
+       "CreationDate": "2012-06-28 23:47:44.0",
+       "DisplayName": "Ricky Robinson",
+       "LastAccessDate": "2014-08-28 12:14:19.0",
+       "WebsiteUrl": null,
+       "Location": null,
+       "AboutMe": null,
+       "Views": 20,
+       "UpVotes": 16,
+       "DownVotes": 0,
+       "AccountId": 232381,
+       "Age": null,
+       "ProfileImageUrl": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query in/union: `\"postlinks\".\"postid\" AS \"postid\"` versus `\"postlinks\".\"relatedpostid\" AS \"relatedpostid\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 223,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in/union: `\"postlinks\".\"postid\" = \"posts_2\".\"id\"` versus `\"postlinks\".\"relatedpostid\" = \"posts_2\".\"id\"`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 301,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in/union: `\"postlinks\".\"relatedpostid\" AS \"relatedpostid\"` versus `\"postlinks\".\"postid\" AS \"postid\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 282,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 252,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 217,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 537,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(\"posts\".\"score\") FROM \"posts\" AS \"posts\" WHERE \"posts\".\"posttypeid\" = 1 AND \"posts\".\"tags\" LIKE '%<r>%' AND \"posts\".\"id\" IN (SELECT \"postlinks\".\"relatedpostid\" AS \"relatedpostid\" FROM \"postlinks\" AS \"postlinks\" CROSS JOIN \"posts\" AS \"posts_2\" WHERE \"posts_2\".\"title\" = 'A Probabili",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 234,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.6
+ }
+}

@@ -1,0 +1,548 @@
+{
+ "candidates": [
+  "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM Patient AS p WHERE p.Birthday BETWEEN '1930-01-01' AND '1940-12-31' AND p.ID IN (SELECT l.ID FROM Laboratory AS l)",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS inpatient_percentage FROM Patient AS p WHERE CAST(strftime('%Y', p.Birthday) AS INTEGER) BETWEEN 1930 AND 1940 AND EXISTS (SELECT 1 FROM Laboratory AS l WHERE l.ID = p.ID)",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday BETWEEN '1930-01-01' AND '1940-12-31' AND p.ID IN (SELECT ID FROM Laboratory);",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM Patient p WHERE p.Birthday BETWEEN '1930-01-01' AND '1940-12-31' AND p.ID IN (SELECT ID FROM Laboratory);"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")` versus `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1487
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1930-01-01' AND '1940-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4252
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1930-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 879
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 78
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3744
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) BETWEEN 1930 AND 1940`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11149
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11515
+   }
+  ],
+  "calls": 1,
+  "seconds": 35.2
+ },
+ "dr_sc": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")` versus `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2882
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1930-01-01' AND '1940-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3006
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1930-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 151
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 41
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3468
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) BETWEEN 1930 AND 1940`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11493
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11818
+   }
+  ],
+  "calls": 1,
+  "seconds": 34.7
+ },
+ "pair": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1192
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11540
+   }
+  ],
+  "calls": 0,
+  "seconds": 12.7
+ },
+ "no_site": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")` versus `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3407
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1930-01-01' AND '1940-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3599
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1930-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 118
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 40
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2970
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) BETWEEN 1930 AND 1940`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11437
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10225
+   }
+  ],
+  "calls": 1,
+  "seconds": 33.5
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")` versus `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1930-01-01' AND '1940-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1930-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) BETWEEN 1930 AND 1940`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 10.6
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")` versus `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1930-01-01' AND '1940-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1930-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) BETWEEN 1930 AND 1940`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")` versus `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 3030
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1930-01-01' AND '1940-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4820
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1930-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 181
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5677
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) BETWEEN 1930 AND 1940`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12768
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11394
+   }
+  ],
+  "calls": 1,
+  "seconds": 37.9
+ },
+ "no_regression": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS inpatient_percentage FROM Patient p WHERE p.Birthday >= '1930-01-01' AND p.Birthday <= '1940-12-31' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\")` versus `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2524
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1930-01-01' AND '1940-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1426
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1930-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 123
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 38
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1613
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1940-12-31'` versus `CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) BETWEEN 1930 AND 1940`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11057
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"birthday\" >= '1930-01-01' AND \"patient\".\"birthday\" <= '1940-12-31' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11170
+   }
+  ],
+  "calls": 1,
+  "seconds": 30.2
+ }
+}

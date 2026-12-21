@@ -1,0 +1,394 @@
+{
+ "candidates": [
+  "SELECT c.nationality AS nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;",
+  "SELECT n.nationality, COUNT(DISTINCT CASE WHEN r.resultId IS NOT NULL THEN c.constructorId END) AS constructor_count FROM (SELECT DISTINCT nationality FROM constructors) AS n LEFT JOIN constructors AS c ON c.nationality = n.nationality LEFT JOIN results AS r ON r.constructorId = c.constructorId AND r.rank = 1 GROUP BY n.nationality;",
+  "SELECT c.nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;",
+  "SELECT c.nationality AS nationality, COUNT(DISTINCT r.constructorId) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId AND r.rank = 1 GROUP BY c.nationality;",
+  "SELECT c.nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT c.nationality AS nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT c.nationality AS nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT c.nationality AS nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationalit",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11325,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END)` versus `COUNT(DISTINCT \"results\".\"constructorid\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 140,
+    "cur": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "new": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT \"results\".\"constructorid\") FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 20,
+       "circuitRef": "nurburgring",
+       "name": "N\u00fcrburgring",
+       "location": "N\u00fcrburg",
+       "country": "Germany",
+       "lat": 50.3356,
+       "lng": 6.9475,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/N%C3%BCrburgring"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 147,
+       "constructorRef": "afm",
+       "name": "AFM",
+       "nationality": "German",
+       "url": "http://en.wikipedia.org/wiki/Alex_von_Falkenhausen_Motorenbau"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 712,
+       "driverRef": "heeks",
+       "number": null,
+       "code": null,
+       "forename": "Willi",
+       "surname": "Heeks",
+       "dob": "1922-02-13",
+       "nationality": "German",
+       "url": "http://en.wikipedia.org/wiki/Willi_Heeks"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 822,
+       "year": 1952,
+       "round": 6,
+       "circuitId": 20,
+       "name": "German Grand Prix",
+       "date": "1952-08-03",
+       "time": null,
+       "url": "http://en.wikipedia.org/wiki/1952_German_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 19781,
+       "raceId": 822,
+       "driverId": 712,
+       "constructorId": 147,
+       "number": 123,
+       "grid": 9,
+       "position": null,
+       "positionText": "R",
+       "positionOrder": 14,
+       "points": 0.0,
+       "laps": 7,
+       "time": null,
+       "milliseconds": null,
+       "fastestLap": null,
+       "rank": null,
+       "fastestLapTime": null,
+       "fastestLapSpeed": null,
+       "statusId": 31
+      }
+     ],
+     "seasons": [
+      {
+       "year": 1952,
+       "url": "http://en.wikipedia.org/wiki/1952_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 31,
+       "status": "Retired"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "JOIN ... ON: only one version has `\"results\".\"rank\" = 1`",
+    "slot": "on:results",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1418,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationalit",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1244,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 16.1
+ },
+ "pair": {
+  "sql": "SELECT c.nationality AS nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationalit",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11789,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationalit",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1238,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 13.1
+ },
+ "no_witness": {
+  "sql": "SELECT c.nationality AS nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationalit",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "new": "SELECT \"d1\".\"c1\", COUNT(DISTINCT CASE WHEN NOT \"results\".\"resultid\" IS NULL THEN \"constructors\".\"constructorid\" END) FROM (SELECT DISTINCT \"constructors\".\"nationality\" AS \"c1\" FROM \"constructors\" AS \"constructors\") AS \"d1\" LEFT JOIN \"constructors\" AS \"constructors\" ON \"constructors\".\"nationality\" = \"d1\".\"c1\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" AND \"results\".\"rank\" = 1 GROUP BY \"d1\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END)` versus `COUNT(DISTINCT \"results\".\"constructorid\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "new": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT \"results\".\"constructorid\") FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "witness": null
+   },
+   {
+    "delta": "JOIN ... ON: only one version has `\"results\".\"rank\" = 1`",
+    "slot": "on:results",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "new": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" AND \"results\".\"rank\" = 1 GROUP BY \"constructors\".\"nationality\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationalit",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "new": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT \"results\".\"constructorid\") FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" AND \"results\".\"rank\" = 1 GROUP BY \"constructors\".\"nationality\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 13.4
+ },
+ "no_smt": {
+  "sql": "SELECT c.nationality AS nationality, COUNT(DISTINCT CASE WHEN r.rank = 1 THEN c.constructorId END) AS constructor_count FROM constructors c LEFT JOIN results r ON r.constructorId = c.constructorId GROUP BY c.nationality;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationalit",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 65,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END)` versus `COUNT(DISTINCT \"results\".\"constructorid\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 150,
+    "cur": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "new": "SELECT \"constructors\".\"nationality\", COUNT(DISTINCT \"results\".\"constructorid\") FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationality\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 20,
+       "circuitRef": "nurburgring",
+       "name": "N\u00fcrburgring",
+       "location": "N\u00fcrburg",
+       "country": "Germany",
+       "lat": 50.3356,
+       "lng": 6.9475,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/N%C3%BCrburgring"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 147,
+       "constructorRef": "afm",
+       "name": "AFM",
+       "nationality": "German",
+       "url": "http://en.wikipedia.org/wiki/Alex_von_Falkenhausen_Motorenbau"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 712,
+       "driverRef": "heeks",
+       "number": null,
+       "code": null,
+       "forename": "Willi",
+       "surname": "Heeks",
+       "dob": "1922-02-13",
+       "nationality": "German",
+       "url": "http://en.wikipedia.org/wiki/Willi_Heeks"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 822,
+       "year": 1952,
+       "round": 6,
+       "circuitId": 20,
+       "name": "German Grand Prix",
+       "date": "1952-08-03",
+       "time": null,
+       "url": "http://en.wikipedia.org/wiki/1952_German_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 19781,
+       "raceId": 822,
+       "driverId": 712,
+       "constructorId": 147,
+       "number": 123,
+       "grid": 9,
+       "position": null,
+       "positionText": "R",
+       "positionOrder": 14,
+       "points": 0.0,
+       "laps": 7,
+       "time": null,
+       "milliseconds": null,
+       "fastestLap": null,
+       "rank": null,
+       "fastestLapTime": null,
+       "fastestLapSpeed": null,
+       "statusId": 31
+      }
+     ],
+     "seasons": [
+      {
+       "year": 1952,
+       "url": "http://en.wikipedia.org/wiki/1952_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 31,
+       "status": "Retired"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "JOIN ... ON: only one version has `\"results\".\"rank\" = 1`",
+    "slot": "on:results",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 52,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"constructors\".\"nationality\", COUNT(DISTINCT CASE WHEN \"results\".\"rank\" = 1 THEN \"constructors\".\"constructorid\" END) FROM \"constructors\" AS \"constructors\" LEFT JOIN \"results\" AS \"results\" ON \"constructors\".\"constructorid\" = \"results\".\"constructorid\" GROUP BY \"constructors\".\"nationalit",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 52,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.4
+ }
+}

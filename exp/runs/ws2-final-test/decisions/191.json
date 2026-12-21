@@ -1,0 +1,195 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date >= '2007-02-22' AND date < '2007-08-31'",
+  "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date >= '2007-02-22' AND date < '2007-08-31'",
+  "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date(date) BETWEEN '2007-02-22' AND '2007-08-30'",
+  "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date(date) BETWEEN '2007-02-22' AND '2007-08-30'",
+  "SELECT COUNT(DISTINCT pa.player_api_id) AS player_count FROM Player_Attributes AS pa WHERE pa.jumping >= 80 AND date(pa.date) BETWEEN '2007-02-22' AND '2007-08-30'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date >= '2007-02-22' AND date < '2007-08-31'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date >= '2007-02-22' AND date < '2007-08-31'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date >= '2007-02-22' AND date < '2007-08-31'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"player_attributes\".\"date\" < '2007-08-31'` versus `DATE(\"player_attributes\".\"date\") BETWEEN '2007-02-22' AND '2007-08-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 112219,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"player_attributes\".\"date\" >= '2007-02-22'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 131,
+    "cur": "SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22' AND \"player_attributes\".\"date\" < '2007-08-31'",
+    "new": "SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" < '2007-08-31'",
+    "witness": {
+     "player_attributes": [
+      {
+       "player_api_id": 12,
+       "date": "",
+       "jumping": 81
+      }
+     ],
+     "player": [
+      {
+       "player_api_id": 12
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22' AND \"player_attributes\".\"date\" < '2007-08-31'` versus `SELECT COUNT(DISTINCT \"player_attributes\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 84680,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 199.6
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date >= '2007-02-22' AND date < '2007-08-31'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22' AND \"player_attributes\".\"date\" < '2007-08-31'` versus `SELECT COUNT(DISTINCT \"player_attributes\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 90449,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 90.5
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date >= '2007-02-22' AND date < '2007-08-31'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"player_attributes\".\"date\" < '2007-08-31'` versus `DATE(\"player_attributes\".\"date\") BETWEEN '2007-02-22' AND '2007-08-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22' AND \"player_attributes\".\"date\" < '2007-08-31'",
+    "new": "SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE (\"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22') AND DATE(\"player_attributes\".\"date\") BETWEEN '2007-02-22' AND '2007-08-30'",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"player_attributes\".\"date\" >= '2007-02-22'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22' AND \"player_attributes\".\"date\" < '2007-08-31'",
+    "new": "SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" < '2007-08-31'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22' AND \"player_attributes\".\"date\" < '2007-08-31'` versus `SELECT COUNT(DISTINCT \"player_attributes\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22' AND \"player_attributes\".\"date\" < '2007-08-31'",
+    "new": "SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND DATE(\"player_attributes\".\"date\") BETWEEN '2007-02-22' AND '2007-08-30'",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 7.3
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT player_api_id) AS player_count FROM Player_Attributes WHERE jumping >= 80 AND date >= '2007-02-22' AND date < '2007-08-31'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"player_attributes\".\"date\" < '2007-08-31'` versus `DATE(\"player_attributes\".\"date\") BETWEEN '2007-02-22' AND '2007-08-30'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 78,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"player_attributes\".\"date\" >= '2007-02-22'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 87,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"player_attributes\".\"player_api_id\") FROM \"player_attributes\" AS \"player_attributes\" WHERE \"player_attributes\".\"jumping\" >= 80 AND \"player_attributes\".\"date\" >= '2007-02-22' AND \"player_attributes\".\"date\" < '2007-08-31'` versus `SELECT COUNT(DISTINCT \"player_attributes\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 55,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ }
+}

@@ -1,0 +1,230 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t",
+  "SELECT COUNT(*) AS customer_count FROM (SELECT y.CustomerID FROM yearmonth AS y JOIN customers AS c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS heavy_buyers",
+  "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t",
+  "SELECT COUNT(*) AS customer_count FROM (SELECT y.CustomerID FROM yearmonth AS y JOIN customers AS c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000.0) AS heavy_kam_customers",
+  "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND y.Date LIKE '2013%' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "HAVING of the nested query src: `SUM(\"yearmonth\".\"consumption\") > 1000000` versus `SUM(\"yearmonth\".\"consumption\") > 1000000.0`",
+    "slot": "having",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 277,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 283,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: `'2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)` versus `\"yearmonth\".\"date\" LIKE '2013%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29332,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28504,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 58.6
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 281,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25868,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 26.3
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "HAVING of the nested query src: `SUM(\"yearmonth\".\"consumption\") > 1000000` versus `SUM(\"yearmonth\".\"consumption\") > 1000000.0`",
+    "slot": "having",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") > 1000000) AS \"d1\"",
+    "new": "SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") > 1000000.0) AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") > 1000000) AS \"d1\"",
+    "new": "SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") > 1000000.0) AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: `'2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)` versus `\"yearmonth\".\"date\" LIKE '2013%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") > 1000000) AS \"d1\"",
+    "new": "SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") > 1000000) AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") > 1000000) AS \"d1\"",
+    "new": "SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND \"yearmonth\".\"date\" LIKE '2013%') AND \"customers\".\"customerid\" = \"yearmonth\".\"customerid\" GROUP BY \"yearmonth\".\"customerid\" HAVING SUM(\"yearmonth\".\"consumption\") > 1000000) AS \"d1\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 5.0
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) FROM (SELECT y.CustomerID FROM yearmonth y JOIN customers c ON c.CustomerID = y.CustomerID WHERE c.Segment = 'KAM' AND c.Currency = 'CZK' AND substr(y.Date, 1, 4) = '2013' GROUP BY y.CustomerID HAVING SUM(y.Consumption) > 1000000) AS t",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "HAVING of the nested query src: `SUM(\"yearmonth\".\"consumption\") > 1000000` versus `SUM(\"yearmonth\".\"consumption\") > 1000000.0`",
+    "slot": "having",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 148,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 154,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: `'2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)` versus `\"yearmonth\".\"date\" LIKE '2013%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 195,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM (SELECT \"yearmonth\".\"customerid\" AS \"c1\" FROM \"yearmonth\" AS \"yearmonth\" CROSS JOIN \"customers\" AS \"customers\" WHERE ((\"customers\".\"segment\" = 'KAM' AND \"customers\".\"currency\" = 'CZK') AND '2013' = SUBSTRING(\"yearmonth\".\"date\", 1, 4)) AND \"customers\".\"customerid\" = \"year",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 180,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.9
+ }
+}

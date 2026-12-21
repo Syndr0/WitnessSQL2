@@ -1,0 +1,245 @@
+{
+ "candidates": [
+  "SELECT (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 'i' AND b.bond_type = '-') AS iodine_atoms, (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 's' AND b.bond_type = '-') AS sulfur_atoms",
+  "WITH single_bond_atoms AS (SELECT c.atom_id AS atom_id FROM connected c JOIN bond b ON c.bond_id = b.bond_id WHERE b.bond_type = '-' UNION SELECT c.atom_id2 AS atom_id FROM connected c JOIN bond b ON c.bond_id = b.bond_id WHERE b.bond_type = '-') SELECT (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN single_bond_atoms s ON a.atom_id = s.atom_id WHERE a.element = 'i') AS iodine_atom_count, (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN single_bond_atoms s ON a.atom_id = s.atom_id WHERE a.element = 's') AS sulfur_atom_count",
+  "SELECT COUNT(DISTINCT CASE WHEN LOWER(a.element) = 'i' THEN a.atom_id END) AS iodine_atoms, COUNT(DISTINCT CASE WHEN LOWER(a.element) = 's' THEN a.atom_id END) AS sulfur_atoms FROM atom a WHERE EXISTS (SELECT 1 FROM connected c JOIN bond b ON c.bond_id = b.bond_id WHERE b.bond_type = '-' AND (c.atom_id = a.atom_id OR c.atom_id2 = a.atom_id))",
+  "SELECT (SELECT COUNT(DISTINCT a.atom_id) FROM atom a WHERE LOWER(a.element) = 'i' AND EXISTS (SELECT 1 FROM connected c JOIN bond b ON c.bond_id = b.bond_id WHERE b.bond_type = '-' AND (c.atom_id = a.atom_id OR c.atom_id2 = a.atom_id))) AS iodine_atoms_with_single_bond, (SELECT COUNT(DISTINCT a.atom_id) FROM atom a WHERE LOWER(a.element) = 's' AND EXISTS (SELECT 1 FROM connected c JOIN bond b ON c.bond_id = b.bond_id WHERE b.bond_type = '-' AND (c.atom_id = a.atom_id OR c.atom_id2 = a.atom_id))) AS sulfur_atoms_with_single_bond",
+  "SELECT COUNT(DISTINCT CASE WHEN LOWER(a.element) = 'i' THEN a.atom_id END) AS iodine_atom_count, COUNT(DISTINCT CASE WHEN LOWER(a.element) = 's' THEN a.atom_id END) AS sulfur_atom_count FROM atom a WHERE a.atom_id IN (SELECT c.atom_id FROM connected c JOIN bond b ON c.bond_id = b.bond_id WHERE b.bond_type = '-' UNION SELECT c.atom_id2 FROM connected c JOIN bond b ON c.bond_id = b.bond_id WHERE b.bond_type = '-')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 'i' AND b.bond_type = '-') AS iodine_atoms, (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 's' AND b.bond_type = '-') AS sulfur_atoms",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 'i' AND b.bond_type = '-') AS iodine_atoms, (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 's' AND b.bond_type = '-') AS sulfur_atoms",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 'i' AND b.bond_type = '-') AS iodine_atoms, (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 's' AND b.bond_type = '-') AS sulfur_atoms",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 36905,
+    "cur": "SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('s' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\")",
+    "new": "WITH \"cte1\" AS (SELECT \"connected\".\"atom_id\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\" UNION SELECT \"connected\".\"atom_id2\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"atom\".\"element\" = 'i' AND \"atom\".\"atom_id\" = \"cte1\".\"c1\"), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"atom\".\"element\" = 's' AND \"atom\".\"atom_id\" = \"cte1\".\"c1\")",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "",
+       "element": "S"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "0",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "",
+       "atom_id2": "",
+       "bond_id": "0"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 48184,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27845,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 117.0
+ },
+ "pair": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 'i' AND b.bond_type = '-') AS iodine_atoms, (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 's' AND b.bond_type = '-') AS sulfur_atoms",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 32799,
+    "cur": "SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('s' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\")",
+    "new": "WITH \"cte1\" AS (SELECT \"connected\".\"atom_id\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\" UNION SELECT \"connected\".\"atom_id2\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"atom\".\"element\" = 'i' AND \"atom\".\"atom_id\" = \"cte1\".\"c1\"), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"atom\".\"element\" = 's' AND \"atom\".\"atom_id\" = \"cte1\".\"c1\")",
+    "witness": {
+     "atom": [
+      {
+       "atom_id": "",
+       "element": "S"
+      }
+     ],
+     "bond": [
+      {
+       "bond_id": "0",
+       "bond_type": "-"
+      }
+     ],
+     "connected": [
+      {
+       "atom_id": "",
+       "atom_id2": "",
+       "bond_id": "0"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 45416,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27288,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 105.7
+ },
+ "no_witness": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE 'i' = LOWER(\"atom\".\"element\") AND EXISTS(SELECT 1 AS \"1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"bond\".\"bond_type\" = '-' AND (\"atom\".\"atom_id\" = \"connected\".\"atom_id\" OR \"atom\".\"atom_id\" = \"connected\".\"atom_id2\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\")), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE 's' = LOWER(\"atom\".\"element\") AND EXISTS(SELECT 1 AS \"1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"bond\".\"bond_type\" = '-' AND (\"atom\".\"atom_id\" = \"connected\".\"atom_id\" OR \"atom\".\"atom_id\" = \"connected\".\"atom_id2\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"))",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('s' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\")",
+    "new": "WITH \"cte1\" AS (SELECT \"connected\".\"atom_id\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\" UNION SELECT \"connected\".\"atom_id2\" AS \"c1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\") SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"atom\".\"element\" = 'i' AND \"atom\".\"atom_id\" = \"cte1\".\"c1\"), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"atom\".\"element\" = 's' AND \"atom\".\"atom_id\" = \"cte1\".\"c1\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('s' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\")",
+    "new": "SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE 'i' = LOWER(\"atom\".\"element\") AND EXISTS(SELECT 1 AS \"1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"bond\".\"bond_type\" = '-' AND (\"atom\".\"atom_id\" = \"connected\".\"atom_id\" OR \"atom\".\"atom_id\" = \"connected\".\"atom_id2\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\")), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE 's' = LOWER(\"atom\".\"element\") AND EXISTS(SELECT 1 AS \"1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"bond\".\"bond_type\" = '-' AND (\"atom\".\"atom_id\" = \"connected\".\"atom_id\" OR \"atom\".\"atom_id\" = \"connected\".\"atom_id2\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE 'i' = LOWER(\"atom\".\"element\") AND EXISTS(SELECT 1 AS \"1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"bond\".\"bond_type\" = '-' AND (\"atom\".\"atom_id\" = \"connected\".\"atom_id\" OR \"atom\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE 'i' = LOWER(\"atom\".\"element\") AND EXISTS(SELECT 1 AS \"1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"bond\".\"bond_type\" = '-' AND (\"atom\".\"atom_id\" = \"connected\".\"atom_id\" OR \"atom\".\"atom_id\" = \"connected\".\"atom_id2\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\")), (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" WHERE 's' = LOWER(\"atom\".\"element\") AND EXISTS(SELECT 1 AS \"1\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (\"bond\".\"bond_type\" = '-' AND (\"atom\".\"atom_id\" = \"connected\".\"atom_id\" OR \"atom\".\"atom_id\" = \"connected\".\"atom_id2\")) AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\"))",
+    "new": "SELECT COUNT(DISTINCT CASE WHEN 'i' = LOWER(\"atom\".\"element\") THEN \"atom\".\"atom_id\" END), COUNT(DISTINCT CASE WHEN 's' = LOWER(\"atom\".\"element\") THEN \"atom\".\"atom_id\" END) FROM \"atom\" AS \"atom\" WHERE \"atom\".\"atom_id\" IN (SELECT \"connected\".\"atom_id\" AS \"atom_id\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\" UNION SELECT \"connected\".\"atom_id2\" AS \"atom_id2\" FROM \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE \"bond\".\"bond_type\" = '-' AND \"bond\".\"bond_id\" = \"connected\".\"bond_id\")",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 14.5
+ },
+ "no_smt": {
+  "sql": "SELECT (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 'i' AND b.bond_type = '-') AS iodine_atoms, (SELECT COUNT(DISTINCT a.atom_id) FROM atom a JOIN connected c ON a.atom_id = c.atom_id JOIN bond b ON b.bond_id = c.bond_id WHERE LOWER(a.element) = 's' AND b.bond_type = '-') AS sulfur_atoms",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 45,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 143,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT COUNT(DISTINCT \"atom\".\"atom_id\") AS \"_col_0\" FROM \"atom\" AS \"atom\" CROSS JOIN \"connected\" AS \"connected\" CROSS JOIN \"bond\" AS \"bond\" WHERE (('i' = LOWER(\"atom\".\"element\") AND \"bond\".\"bond_type\" = '-') AND \"atom\".\"atom_id\" = \"connected\".\"atom_id\") AND \"bond\".\"bond_id\" = \"connec",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 64,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.4
+ }
+}

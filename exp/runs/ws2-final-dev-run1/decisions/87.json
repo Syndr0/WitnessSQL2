@@ -1,0 +1,458 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "SELECT CAST(COUNT(r.id) AS REAL) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "SELECT CAST(COUNT(*) AS REAL) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(\"rulings\".\"id\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 207,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 211,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(*) AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 208,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uu",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 208,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.0
+ },
+ "no_confirm": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(\"rulings\".\"id\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 213,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 211,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(*) AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 206,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uu",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 205,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.0
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 204,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uu",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 202,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.6
+ },
+ "no_site": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(\"rulings\".\"id\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 203,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 209,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(*) AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 207,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uu",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 211,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.0
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(\"rulings\".\"id\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"",
+    "new": "SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AN",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"",
+    "new": "SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(*) AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"",
+    "new": "SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uu",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"",
+    "new": "SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 0.2
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(\"rulings\".\"id\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 173,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AN",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 176,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(*) AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 174,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uu",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 171,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.9
+ },
+ "no_d0": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(\"rulings\".\"id\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 170,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 144,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(*) AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 142,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uu",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 145,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.8
+ },
+ "no_regression": {
+  "sql": "SELECT COUNT(*) AS total_rulings FROM rulings r JOIN cards c ON r.uuid = c.uuid WHERE c.name = 'Fireball'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(\"rulings\".\"id\") AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 202,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(\"rulings\".\"id\") AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AN",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 207,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `CAST(COUNT(*) AS REAL)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 201,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uuid\" = \"rulings\".\"uuid\"` versus `SELECT CAST(COUNT(*) AS REAL) FROM \"rulings\" AS \"rulings\" CROSS JOIN \"cards\" AS \"cards\" WHERE \"cards\".\"name\" = 'Fireball' AND \"cards\".\"uu",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 203,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.0
+ }
+}

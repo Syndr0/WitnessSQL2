@@ -1,0 +1,58 @@
+{
+ "candidates": [
+  "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)",
+  "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60);",
+  "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)",
+  "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60);",
+  "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT ID, Date, RNP FROM Laboratory WHERE GOT >= 60 AND RNP = (SELECT MAX(RNP) FROM Laboratory WHERE GOT >= 60)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

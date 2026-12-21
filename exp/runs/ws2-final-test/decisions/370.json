@@ -1,0 +1,402 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "SELECT ROUND(AVG(s.weight_kg), 2) AS average_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg IS NOT NULL AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "SELECT ROUND(AVG(CAST(s.weight_kg AS REAL)), 2) FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id)",
+  "SELECT ROUND(CAST(AVG(s.weight_kg) AS REAL), 2) AS average_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS average_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 134,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 135,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5484,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(CAST(AVG(\"superhero\".\"weight_kg\") AS REAL), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 128,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5840,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"superhero\".\"weight_kg\" > 0` versus `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 70,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": {
+     "hero_power": [
+      {
+       "hero_id": 13
+      }
+     ],
+     "publisher": [
+      {
+       "id": 14,
+       "publisher_name": "George Lucas"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 13,
+       "publisher_id": 14,
+       "weight_kg": -1
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 123,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 62,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 15.1
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 131,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5483,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 58,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": {
+     "hero_power": [
+      {
+       "hero_id": 13
+      }
+     ],
+     "publisher": [
+      {
+       "id": 14,
+       "publisher_name": "George Lucas"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 13,
+       "publisher_id": 14,
+       "weight_kg": -1
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 8.5
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\") AND NOT \"superhero\".\"weight_kg\" IS NULL",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(CAST(AVG(\"superhero\".\"weight_kg\") AS REAL), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(CAST(AVG(\"superhero\".\"weight_kg\") AS REAL), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(CAST(AVG(\"superhero\".\"weight_kg\") AS REAL), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE (((\"publisher\".\"publisher_name\" = 'George Lucas' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"superhero\".\"weight_kg\" > 0` versus `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND NOT \"superhero\".\"weight_kg\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\")) AND \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 9.4
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg * 1.0), 2) AS avg_weight_kg FROM superhero s JOIN publisher p ON s.publisher_id = p.id WHERE p.publisher_name = 'George Lucas' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp WHERE hp.hero_id = s.id);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(CAST(\"superhero\".\"weight_kg\" AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(CAST(AVG(\"superhero\".\"weight_kg\") AS REAL), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"superhero\".\"weight_kg\" > 0` versus `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\" * 1.0), 2) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"publisher\" AS \"publisher\" WHERE ((\"publisher\".\"publisher_name\" = 'George Lucas' AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" WHERE \"hero_power\".\"he",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

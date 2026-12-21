@@ -1,0 +1,146 @@
+{
+ "candidates": [
+  "SELECT ROUND(CAST(SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id;",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id;",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 241,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2), SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' AND \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"alignment",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 231,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.5
+ },
+ "pair": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2), SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' AND \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"alignment",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 233,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2), SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' AND \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"alignment\" AS \"alignment\" ON \"alignment\".\"id\" = \"superhero\".\"alignment_id\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(100.0 * SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2), SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' AND \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"alignment\" AS \"alignment\" ON \"alignment\".\"id\" = \"superhero\".\"alignment_id\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2), SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' AND \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"alignment",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2), SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' AND \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"alignment\" AS \"alignment\" ON \"alignment\".\"id\" = \"superhero\".\"alignment_id\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "new": "SELECT ROUND(100.0 * SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2), SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' AND \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"alignment\" AS \"alignment\" ON \"alignment\".\"id\" = \"superhero\".\"alignment_id\" LEFT JOIN \"publisher\" AS \"publisher\" ON \"publisher\".\"id\" = \"superhero\".\"publisher_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 4.0
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(CAST(SUM(CASE WHEN a.alignment = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS neutral_percentage, SUM(CASE WHEN a.alignment = 'Neutral' AND p.publisher_name = 'Marvel Comics' THEN 1 ELSE 0 END) AS neutral_marvel_count FROM superhero s LEFT JOIN alignment a ON s.alignment_id = a.id LEFT JOIN publisher p ON s.publisher_id = p.id",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)` versus `ROUND(100.0 * SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2), SUM(CASE WHEN \"alignment\".\"alignment\" = 'Neutral' AND \"publisher\".\"publisher_name\" = 'Marvel Comics' THEN 1 ELSE 0 END) FROM \"superhero\" AS \"superhero\" LEFT JOIN \"alignment",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

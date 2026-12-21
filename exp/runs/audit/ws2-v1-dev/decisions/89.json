@@ -1,0 +1,674 @@
+{
+ "candidates": [
+  "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "SELECT c.colors AS color, COUNT(DISTINCT l.format) AS format_count FROM cards c JOIN legalities l ON l.uuid = c.uuid WHERE c.id BETWEEN 1 AND 20 AND l.status = 'Legal' GROUP BY c.colors;",
+  "WITH k(c) AS (SELECT 'W' UNION ALL SELECT 'U' UNION ALL SELECT 'B' UNION ALL SELECT 'R' UNION ALL SELECT 'G') SELECT k.c AS color, COUNT(DISTINCT l.format) AS format_count FROM k JOIN cards ca ON ca.id BETWEEN 1 AND 20 AND ca.colors LIKE '%' || k.c || '%' JOIN legalities l ON l.uuid = ca.uuid AND l.status = 'Legal' GROUP BY k.c;",
+  "SELECT c.colors AS color, COUNT(DISTINCT l.format) AS format_count FROM cards c JOIN legalities l ON l.uuid = c.uuid WHERE c.id BETWEEN 1 AND 20 AND l.status = 'Legal' GROUP BY c.colors;",
+  "WITH c AS (SELECT id, uuid, colors FROM cards WHERE id BETWEEN 1 AND 20), colors_list(color) AS (VALUES ('W'),('U'),('B'),('R'),('G')) SELECT l.color AS color, COUNT(DISTINCT lg.format) AS format_count FROM colors_list l JOIN c ON instr(c.colors, l.color) > 0 JOIN legalities lg ON lg.uuid = c.uuid AND lg.status = 'Legal' GROUP BY l.color;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1708
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> ''` versus `SELECT 'W' AS \"c1\" UNION ALL SELECT 'U' AS \"c1\" UNION ALL SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"cte1\".\"c3\", ',') - 1) AS \"c2\", SUBSTRING(\"cte1\".\"c3\", INSTR(\"cte1\".\"c3\", ',') + 1) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <> ''` versus `SELECT 'G' AS \"c1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"id\" = \"cte1\".\"c1\"` versus `\"cards\".\"id\" BETWEEN 1 AND 20`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 914
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c2\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 846
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"colors\" LIKE '%' || \"cte1\".\"c1\" || '%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 429
+   },
+   {
+    "delta": "GROUP BY: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 798
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 776
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 694
+   }
+  ],
+  "calls": 4,
+  "seconds": 17.3
+ },
+ "dr_sc": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1271
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> ''` versus `SELECT 'W' AS \"c1\" UNION ALL SELECT 'U' AS \"c1\" UNION ALL SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"cte1\".\"c3\", ',') - 1) AS \"c2\", SUBSTRING(\"cte1\".\"c3\", INSTR(\"cte1\".\"c3\", ',') + 1) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <> ''` versus `SELECT 'G' AS \"c1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"id\" = \"cte1\".\"c1\"` versus `\"cards\".\"id\" BETWEEN 1 AND 20`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 749
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c2\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 741
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"colors\" LIKE '%' || \"cte1\".\"c1\" || '%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 398
+   },
+   {
+    "delta": "GROUP BY: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 754
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 713
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 766
+   }
+  ],
+  "calls": 4,
+  "seconds": 8.0
+ },
+ "pair": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1512
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 807
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.1
+ },
+ "no_site": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1589
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> ''` versus `SELECT 'W' AS \"c1\" UNION ALL SELECT 'U' AS \"c1\" UNION ALL SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"cte1\".\"c3\", ',') - 1) AS \"c2\", SUBSTRING(\"cte1\".\"c3\", INSTR(\"cte1\".\"c3\", ',') + 1) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <> ''` versus `SELECT 'G' AS \"c1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"id\" = \"cte1\".\"c1\"` versus `\"cards\".\"id\" BETWEEN 1 AND 20`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 971
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c2\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 815
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"colors\" LIKE '%' || \"cte1\".\"c1\" || '%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 383
+   },
+   {
+    "delta": "GROUP BY: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 714
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 776
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 756
+   }
+  ],
+  "calls": 4,
+  "seconds": 17.6
+ },
+ "no_witness": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> ''` versus `SELECT 'W' AS \"c1\" UNION ALL SELECT 'U' AS \"c1\" UNION ALL SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"cte1\".\"c3\", ',') - 1) AS \"c2\", SUBSTRING(\"cte1\".\"c3\", INSTR(\"cte1\".\"c3\", ',') + 1) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <> ''` versus `SELECT 'G' AS \"c1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"id\" = \"cte1\".\"c1\"` versus `\"cards\".\"id\" BETWEEN 1 AND 20`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c2\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"colors\" LIKE '%' || \"cte1\".\"c1\" || '%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "GROUP BY: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 15.0
+ },
+ "no_smt": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1870
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> ''` versus `SELECT 'W' AS \"c1\" UNION ALL SELECT 'U' AS \"c1\" UNION ALL SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"cte1\".\"c3\", ',') - 1) AS \"c2\", SUBSTRING(\"cte1\".\"c3\", INSTR(\"cte1\".\"c3\", ',') + 1) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <> ''` versus `SELECT 'G' AS \"c1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"id\" = \"cte1\".\"c1\"` versus `\"cards\".\"id\" BETWEEN 1 AND 20`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 871
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c2\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 737
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"colors\" LIKE '%' || \"cte1\".\"c1\" || '%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 368
+   },
+   {
+    "delta": "GROUP BY: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 753
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 764
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 775
+   }
+  ],
+  "calls": 4,
+  "seconds": 9.0
+ },
+ "no_d0": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 838
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> ''` versus `SELECT 'W' AS \"c1\" UNION ALL SELECT 'U' AS \"c1\" UNION ALL SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"cte1\".\"c3\", ',') - 1) AS \"c2\", SUBSTRING(\"cte1\".\"c3\", INSTR(\"cte1\".\"c3\", ',') + 1) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <> ''` versus `SELECT 'G' AS \"c1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"id\" = \"cte1\".\"c1\"` versus `\"cards\".\"id\" BETWEEN 1 AND 20`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 728
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c2\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 717
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"colors\" LIKE '%' || \"cte1\".\"c1\" || '%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 350
+   },
+   {
+    "delta": "GROUP BY: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 718
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 724
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 727
+   }
+  ],
+  "calls": 0,
+  "seconds": 7.1
+ },
+ "no_regression": {
+  "sql": "WITH RECURSIVE split(id, color, rest) AS (SELECT id, '', colors || ',' FROM cards WHERE id BETWEEN 1 AND 20 AND colors IS NOT NULL AND colors <> '' UNION ALL SELECT id, substr(rest, 1, instr(rest, ',') - 1), substr(rest, instr(rest, ',') + 1) FROM split WHERE rest <> '') SELECT s.color AS color, COUNT(DISTINCT l.format) AS format_count FROM split s JOIN cards c ON c.id = s.id JOIN legalities l ON l.uuid = c.uuid WHERE s.color <> '' AND l.status = 'Legal' GROUP BY s.color;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1419
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> ''` versus `SELECT 'W' AS \"c1\" UNION ALL SELECT 'U' AS \"c1\" UNION ALL SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query of the nested query cte/union: `SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"cte1\".\"c3\", ',') - 1) AS \"c2\", SUBSTRING(\"cte1\".\"c3\", INSTR(\"cte1\".\"c3\", ',') + 1) AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <> ''` versus `SELECT 'G' AS \"c1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cards\".\"id\" = \"cte1\".\"c1\"` versus `\"cards\".\"id\" BETWEEN 1 AND 20`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 735
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte1\".\"c2\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1196
+   },
+   {
+    "delta": "WHERE: only one version has `\"cards\".\"colors\" LIKE '%' || \"cte1\".\"c1\" || '%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 591
+   },
+   {
+    "delta": "GROUP BY: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 814
+   },
+   {
+    "delta": "SELECT: `\"cte1\".\"c2\"` versus `\"cte1\".\"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 701
+   },
+   {
+    "delta": "query: `WITH RECURSIVE \"cte1\" AS (SELECT \"cards\".\"id\" AS \"c1\", '' AS \"c2\", \"cards\".\"colors\" || ',' AS \"c3\" FROM \"cards\" AS \"cards\" WHERE \"cards\".\"id\" BETWEEN 1 AND 20 AND NOT \"cards\".\"colors\" IS NULL AND \"cards\".\"colors\" <> '' UNION ALL SELECT \"cte1\".\"c1\" AS \"c1\", SUBSTRING(\"cte1\".\"c3\", 1, INSTR(\"ct",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 706
+   }
+  ],
+  "calls": 4,
+  "seconds": 8.9
+ }
+}

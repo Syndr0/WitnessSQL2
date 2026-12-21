@@ -1,0 +1,1061 @@
+{
+ "candidates": [
+  "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "WITH p AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), c AS (SELECT u.Id AS uid, u.DisplayName AS name, COUNT(*) AS cnt FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM p) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY u.Id, u.DisplayName) SELECT name, cnt FROM c WHERE cnt = (SELECT MAX(cnt) FROM c);",
+  "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT ph.UserId, COUNT(*) AS cnt FROM postHistory ph JOIN target t ON ph.PostId = t.Id WHERE ph.Comment IS NOT NULL AND ph.Comment <> '' AND ph.UserId IS NOT NULL GROUP BY ph.UserId) SELECT u.DisplayName, c.cnt FROM counts c JOIN users u ON u.Id = c.UserId WHERE c.cnt = (SELECT MAX(cnt) FROM counts)",
+  "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT ph.UserId, u.DisplayName AS DisplayName, COUNT(*) AS cnt FROM postHistory ph JOIN target t ON ph.PostId = t.Id LEFT JOIN users u ON u.Id = ph.UserId WHERE ph.Comment IS NOT NULL AND ph.Comment <> '' GROUP BY ph.UserId, u.DisplayName) SELECT DisplayName, cnt FROM counts WHERE cnt = (SELECT MAX(cnt) FROM counts);",
+  "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT ph.UserId, u.DisplayName AS DisplayName, COUNT(*) AS cnt FROM postHistory ph JOIN target t ON ph.PostId = t.Id LEFT JOIN users u ON u.Id = ph.UserId WHERE ph.Comment IS NOT NULL AND ph.Comment <> '' GROUP BY ph.UserId, u.DisplayName) SELECT DisplayName, cnt FROM counts WHERE cnt = (SELECT MAX(cnt) FROM counts)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"users\".\"id\", \"users\".\"displayname\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 811
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\"` versus `\"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", COUNT(*) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 302
+   },
+   {
+    "delta": "WHERE: `\"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")` versus `\"cte2\".\"c3\" = (SELECT MAX(\"cte2_2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"cte2\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 209
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c2\"` versus `\"cte2\".\"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 768
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"cte1\".\"c1\" = \"posthistory\".\"postid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1028
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"postid\" IN (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 330
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"posthistory\".\"userid\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 761
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"posthistory\".\"userid\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 752
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\"` versus `\"posthistory\".\"userid\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 379
+   },
+   {
+    "delta": "FROM: only one version has `\"users\" AS \"users\" AND \"cte2\".\"c1\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 233
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"users\".\"displayname\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 886
+   },
+   {
+    "delta": "FROM of the nested query cte: `INNER JOIN users` versus `LEFT JOIN users`",
+    "slot": "from",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 790
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"userid\" = \"users\".\"id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 388
+   }
+  ],
+  "calls": 6,
+  "seconds": 23.5
+ },
+ "dr_sc": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"users\".\"id\", \"users\".\"displayname\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1134
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\"` versus `\"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", COUNT(*) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 325
+   },
+   {
+    "delta": "WHERE: `\"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")` versus `\"cte2\".\"c3\" = (SELECT MAX(\"cte2_2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"cte2\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 228
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c2\"` versus `\"cte2\".\"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 729
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"cte1\".\"c1\" = \"posthistory\".\"postid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1040
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"postid\" IN (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 333
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"posthistory\".\"userid\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 839
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"posthistory\".\"userid\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1013
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\"` versus `\"posthistory\".\"userid\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 307
+   },
+   {
+    "delta": "FROM: only one version has `\"users\" AS \"users\" AND \"cte2\".\"c1\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 211
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"users\".\"displayname\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 758
+   },
+   {
+    "delta": "FROM of the nested query cte: `INNER JOIN users` versus `LEFT JOIN users`",
+    "slot": "from",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 828
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"userid\" = \"users\".\"id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 370
+   }
+  ],
+  "calls": 6,
+  "seconds": 9.3
+ },
+ "pair": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 782
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 957
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1628
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.7
+ },
+ "no_site": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"users\".\"id\", \"users\".\"displayname\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 777
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\"` versus `\"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", COUNT(*) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 301
+   },
+   {
+    "delta": "WHERE: `\"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")` versus `\"cte2\".\"c3\" = (SELECT MAX(\"cte2_2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"cte2\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 218
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c2\"` versus `\"cte2\".\"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 805
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"cte1\".\"c1\" = \"posthistory\".\"postid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1028
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"postid\" IN (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 320
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"posthistory\".\"userid\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 856
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"posthistory\".\"userid\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1084
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\"` versus `\"posthistory\".\"userid\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 495
+   },
+   {
+    "delta": "FROM: only one version has `\"users\" AS \"users\" AND \"cte2\".\"c1\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 343
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"users\".\"displayname\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 786
+   },
+   {
+    "delta": "FROM of the nested query cte: `INNER JOIN users` versus `LEFT JOIN users`",
+    "slot": "from",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 828
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"userid\" = \"users\".\"id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 381
+   }
+  ],
+  "calls": 6,
+  "seconds": 23.5
+ },
+ "no_witness": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"users\".\"id\", \"users\".\"displayname\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\"` versus `\"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", COUNT(*) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")` versus `\"cte2\".\"c3\" = (SELECT MAX(\"cte2_2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"cte2\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c2\"` versus `\"cte2\".\"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"cte1\".\"c1\" = \"posthistory\".\"postid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"postid\" IN (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 14.4
+ },
+ "no_smt": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"users\".\"id\", \"users\".\"displayname\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 487
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\"` versus `\"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", COUNT(*) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 319
+   },
+   {
+    "delta": "WHERE: `\"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")` versus `\"cte2\".\"c3\" = (SELECT MAX(\"cte2_2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"cte2\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 226
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c2\"` versus `\"cte2\".\"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 478
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"cte1\".\"c1\" = \"posthistory\".\"postid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 364
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"postid\" IN (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 329
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"posthistory\".\"userid\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 495
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"posthistory\".\"userid\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 477
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\"` versus `\"posthistory\".\"userid\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 315
+   },
+   {
+    "delta": "FROM: only one version has `\"users\" AS \"users\" AND \"cte2\".\"c1\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 224
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"users\".\"displayname\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 398
+   },
+   {
+    "delta": "FROM of the nested query cte: `INNER JOIN users` versus `LEFT JOIN users`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 558
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"userid\" = \"users\".\"id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 404
+   }
+  ],
+  "calls": 6,
+  "seconds": 6.3
+ },
+ "no_d0": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"users\".\"id\", \"users\".\"displayname\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 471
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\"` versus `\"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", COUNT(*) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 486
+   },
+   {
+    "delta": "WHERE: `\"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")` versus `\"cte2\".\"c3\" = (SELECT MAX(\"cte2_2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"cte2\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 444
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c2\"` versus `\"cte2\".\"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 467
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"cte1\".\"c1\" = \"posthistory\".\"postid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 851
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"postid\" IN (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 214
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"posthistory\".\"userid\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 468
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"posthistory\".\"userid\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 427
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\"` versus `\"posthistory\".\"userid\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 455
+   },
+   {
+    "delta": "FROM: only one version has `\"users\" AS \"users\" AND \"cte2\".\"c1\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 570
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"users\".\"displayname\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 594
+   },
+   {
+    "delta": "FROM of the nested query cte: `INNER JOIN users` versus `LEFT JOIN users`",
+    "slot": "from",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 533
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"userid\" = \"users\".\"id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 533
+   }
+  ],
+  "calls": 1,
+  "seconds": 9.7
+ },
+ "no_regression": {
+  "sql": "WITH target AS (SELECT Id FROM posts WHERE Title = 'Why square the difference instead of taking the absolute value in standard deviation?'), counts AS (SELECT u.DisplayName AS DisplayName, COUNT(*) AS EditCommentCount FROM postHistory h JOIN users u ON u.Id = h.UserId WHERE h.PostId IN (SELECT Id FROM target) AND h.Comment IS NOT NULL AND h.Comment <> '' GROUP BY h.UserId, u.DisplayName) SELECT DisplayName, EditCommentCount FROM counts WHERE EditCommentCount = (SELECT MAX(EditCommentCount) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"users\".\"id\", \"users\".\"displayname\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 797
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\"` versus `\"users\".\"id\" AS \"c1\", \"users\".\"displayname\" AS \"c2\", COUNT(*) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 331
+   },
+   {
+    "delta": "WHERE: `\"cte2\".\"c2\" = (SELECT MAX(\"cte2_2\".\"c2\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")` versus `\"cte2\".\"c3\" = (SELECT MAX(\"cte2_2\".\"c3\") AS \"_col_0\" FROM \"cte2\" AS \"cte2_2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"cte2\".\"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 232
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c2\"` versus `\"cte2\".\"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 819
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"cte1\".\"c1\" = \"posthistory\".\"postid\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1002
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"postid\" IN (SELECT \"cte1\".\"c1\" AS \"id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 317
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `NOT \"posthistory\".\"userid\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 756
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"posthistory\".\"userid\", \"users\".\"displayname\"` versus `\"posthistory\".\"userid\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 741
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"users\".\"displayname\" AS \"c1\"` versus `\"posthistory\".\"userid\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 306
+   },
+   {
+    "delta": "FROM: only one version has `\"users\" AS \"users\" AND \"cte2\".\"c1\" = \"users\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 210
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c1\"` versus `\"users\".\"displayname\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"posts\".\"id\" AS \"c1\" FROM \"posts\" AS \"posts\" WHERE \"posts\".\"title\" = 'Why square the difference instead of taking the absolute value in standard deviation?'), \"cte2\" AS (SELECT \"users\".\"displayname\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"posthistory\" AS \"posthistory\" CROSS JO",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 782
+   },
+   {
+    "delta": "FROM of the nested query cte: `INNER JOIN users` versus `LEFT JOIN users`",
+    "slot": "from",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 823
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"posthistory\".\"userid\" = \"users\".\"id\"`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 357
+   }
+  ],
+  "calls": 6,
+  "seconds": 8.6
+ }
+}

@@ -1,0 +1,25 @@
+25/150 decided, 0 errors
+50/150 decided, 0 errors
+75/150 decided, 0 errors
+100/150 decided, 0 errors
+125/150 decided, 0 errors
+150/150 decided, 0 errors
+decided 150 errors 0
+split=test n=150  Pass@N=121 (80.7%)
+arm              EX    EX%      vs mcs          95% CI      +/-      p   SC-right SC-wrong     TS  TS vs mcs      +/-      p
+sc               96   64.0        -6.7 [-12.7, -0.7]   +7/-17  0.064     96/96     0/54      89       -4.7   +7/-14  0.189
+mcs             106   70.7        +0.0 [ +0.0, +0.0]    +0/-0  1.000     89/96    17/54      96       +0.0    +0/-0  1.000
+dr              111   74.0        +3.3 [ +0.0, +6.7]    +6/-1  0.125     91/96    20/54      99       +2.0    +6/-3  0.508
+pair            110   73.3        +2.7 [ -1.3, +7.3]    +7/-3  0.344     91/96    19/54      98       +1.3    +7/-5  0.774
+no_witness      109   72.7        +2.0 [ -1.3, +5.3]    +5/-2  0.453     91/96    18/54      99       +2.0    +5/-2  0.453
+no_smt          109   72.7        +2.0 [ -1.3, +5.3]    +5/-2  0.453     90/96    19/54      99       +2.0    +5/-2  0.453
+
+repair statistics (changed = final differs from the starting choice; hybrid = not one of the candidates)
+  dr             {'calls': 244, 'changed': 29, 'hybrid': 12, 'fixed': 6, 'broke': 1, 'hybrid_correct': 11, 'pool': 17}
+                 steps {'dangling': 20, 'equivalent': 127, 'invalid': 34, 'judged:cur': 155, 'judged:either': 11, 'judged:new': 35, 'none': 384, 'regression': 121, 'source:d0': 211, 'source:smt': 111, 'synth error: IntegrityError': 2, 'synth error: OperationalError': 3}
+  pair           {'calls': 134, 'changed': 28, 'pool': 28, 'fixed': 7, 'broke': 3}
+                 steps {'equivalent': 60, 'judged:cur': 62, 'judged:either': 8, 'judged:new': 29, 'none': 187, 'regression': 57, 'source:d0': 95, 'source:smt': 61, 'synth error: IntegrityError': 1, 'synth error: OperationalError': 2}
+  no_witness     {'calls': 684, 'changed': 33, 'pool': 20, 'fixed': 5, 'broke': 2, 'hybrid': 13, 'hybrid_correct': 11}
+                 steps {'dangling': 10, 'invalid': 26, 'judged:cur': 226, 'judged:either': 360, 'judged:new': 37}
+  no_smt         {'calls': 159, 'changed': 11, 'hybrid': 2, 'fixed': 5, 'broke': 2, 'hybrid_correct': 1, 'pool': 9}
+                 steps {'dangling': 24, 'invalid': 36, 'judged:cur': 124, 'judged:either': 7, 'judged:new': 12, 'none': 632, 'regression': 79, 'source:d0': 222, 'synth error: IntegrityError': 2, 'synth error: OperationalError': 3}

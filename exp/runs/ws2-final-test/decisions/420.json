@@ -1,0 +1,484 @@
+{
+ "candidates": [
+  "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted_count, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient_count FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "SELECT p.Admission, COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30) GROUP BY p.Admission;",
+  "SELECT SUM(CASE WHEN p.\"Admission\" = '+' THEN 1 ELSE 0 END) AS admitted, SUM(CASE WHEN p.\"Admission\" = '-' THEN 1 ELSE 0 END) AS outpatient FROM Patient AS p WHERE p.\"Diagnosis\" = 'SLE' AND EXISTS (SELECT 1 FROM Laboratory AS l WHERE l.\"ID\" = p.\"ID\" AND CAST(l.\"U-PRO\" AS REAL) >= 30);"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   4
+  ],
+  [
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted_count, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient_count FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted_count, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient_count FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted_count, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient_count FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)` versus `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 998,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 984,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"patient\".\"admission\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30) GROUP BY \"patient\".\"admission\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 5439645,
+       "SEX": "F",
+       "Birthday": "1983-08-18",
+       "Description": "1998-07-08",
+       "First Date": "1996-01-30",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END)` versus `\"patient\".\"admission\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 27,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT \"patient\".\"admission\", SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 3362815,
+       "Date": "1990-03-27",
+       "GOT": 11,
+       "GPT": 11,
+       "LDH": 371,
+       "ALP": 138,
+       "TP": 6.6,
+       "ALB": 4.0,
+       "UA": 6.4,
+       "UN": 15,
+       "CRE": 0.9,
+       "T-BIL": null,
+       "T-CHO": 201,
+       "TG": null,
+       "CPK": null,
+       "GLU": null,
+       "WBC": 10.6,
+       "RBC": 4.6,
+       "HGB": 15.2,
+       "HCT": 45.8,
+       "PLT": 254,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "30",
+       "IGG": 1450,
+       "IGA": 335,
+       "IGM": 95,
+       "CRP": "<0.3",
+       "RA": null,
+       "RF": null,
+       "C3": 55,
+       "C4": 12,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 3362815,
+       "SEX": "M",
+       "Birthday": "1969-02-06",
+       "Description": "1997-03-27",
+       "First Date": "1993-10-25",
+       "Admission": "-",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END)` versus `COUNT(DISTINCT \"patient\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 61,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "witness": {
+     "patient": [
+      {
+       "ID": 5439645,
+       "SEX": "F",
+       "Birthday": "1983-08-18",
+       "Description": "1998-07-08",
+       "First Date": "1996-01-30",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 11.9
+ },
+ "pair": {
+  "sql": "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted_count, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient_count FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 939,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "either",
+    "ms": 9,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT \"patient\".\"admission\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30) GROUP BY \"patient\".\"admission\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 5439645,
+       "SEX": "F",
+       "Birthday": "1983-08-18",
+       "Description": "1998-07-08",
+       "First Date": "1996-01-30",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 6.8
+ },
+ "no_witness": {
+  "sql": "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted_count, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient_count FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)` versus `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"patient\".\"admission\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30) GROUP BY \"patient\".\"admission\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END)` versus `\"patient\".\"admission\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT \"patient\".\"admission\", SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END)` versus `COUNT(DISTINCT \"patient\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT \"patient\".\"admission\", COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30) GROUP BY \"patient\".\"admission\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.9
+ },
+ "no_smt": {
+  "sql": "SELECT SUM(CASE WHEN p.Admission = '+' THEN 1 ELSE 0 END) AS admitted_count, SUM(CASE WHEN p.Admission = '-' THEN 1 ELSE 0 END) AS outpatient_count FROM Patient p WHERE p.Diagnosis = 'SLE' AND p.ID IN (SELECT l.ID FROM Laboratory l WHERE CAST(l.\"U-PRO\" AS REAL) >= 30)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)` versus `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY: only one version has `\"patient\".\"admission\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 24,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30) GROUP BY \"patient\".\"admission\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 5439645,
+       "SEX": "F",
+       "Birthday": "1983-08-18",
+       "Description": "1998-07-08",
+       "First Date": "1996-01-30",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END)` versus `\"patient\".\"admission\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 23,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT \"patient\".\"admission\", SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 3362815,
+       "Date": "1990-03-27",
+       "GOT": 11,
+       "GPT": 11,
+       "LDH": 371,
+       "ALP": 138,
+       "TP": 6.6,
+       "ALB": 4.0,
+       "UA": 6.4,
+       "UN": 15,
+       "CRE": 0.9,
+       "T-BIL": null,
+       "T-CHO": 201,
+       "TG": null,
+       "CPK": null,
+       "GLU": null,
+       "WBC": 10.6,
+       "RBC": 4.6,
+       "HGB": 15.2,
+       "HCT": 45.8,
+       "PLT": 254,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "30",
+       "IGG": 1450,
+       "IGA": 335,
+       "IGM": 95,
+       "CRP": "<0.3",
+       "RA": null,
+       "RF": null,
+       "C3": 55,
+       "C4": 12,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 3362815,
+       "SEX": "M",
+       "Birthday": "1969-02-06",
+       "Description": "1997-03-27",
+       "First Date": "1993-10-25",
+       "Admission": "-",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END)` versus `COUNT(DISTINCT \"patient\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 8,
+    "cur": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "new": "SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CAST(\"laboratory\".\"u-pro\" AS REAL) >= 30)",
+    "witness": {
+     "patient": [
+      {
+       "ID": 5439645,
+       "SEX": "F",
+       "Birthday": "1983-08-18",
+       "Description": "1998-07-08",
+       "First Date": "1996-01-30",
+       "Admission": "+",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"patient\".\"admission\" = '+' THEN 1 ELSE 0 END), SUM(CASE WHEN \"patient\".\"admission\" = '-' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" = 'SLE' AND \"patient\".\"id\" IN (SELECT \"laboratory\".\"id\" AS \"id\" FROM \"laboratory\" AS \"laboratory\" WHERE CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 9,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 0.1
+ }
+}

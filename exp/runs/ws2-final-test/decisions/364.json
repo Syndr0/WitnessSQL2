@@ -1,0 +1,502 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(ha.attribute_value * 1.0), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON a.id = ha.attribute_id WHERE LOWER(a.attribute_name) = 'intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'));",
+  "SELECT ROUND(AVG(ha.attribute_value), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON ha.attribute_id = a.id WHERE LOWER(a.attribute_name) = 'intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'))",
+  "SELECT ROUND(AVG(ha.attribute_value * 1.0), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'))",
+  "SELECT ROUND(AVG(ha.attribute_value), 1) AS avg_intelligence FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND LOWER(a.attribute_name) = 'intelligence' WHERE ha.attribute_value IS NOT NULL AND s.id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'))",
+  "SELECT ROUND(AVG(ha.attribute_value), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON ha.attribute_id = a.id WHERE a.attribute_name = 'Intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'))"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(ha.attribute_value * 1.0), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON a.id = ha.attribute_id WHERE LOWER(a.attribute_name) = 'intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'));",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(ha.attribute_value * 1.0), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON a.id = ha.attribute_id WHERE LOWER(a.attribute_name) = 'intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'));",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(ha.attribute_value * 1.0), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON a.id = ha.attribute_id WHERE LOWER(a.attribute_name) = 'intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1)` versus `ROUND(AVG(\"hero_attribute\".\"attribute_value\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 349,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 310,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'intelligence' = LOWER(\"attribute\".\"attribute_name\")` versus `\"attribute\".\"attribute_name\" = 'Intelligence'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2163,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1795,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 56,
+    "cur": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 1,
+       "attribute_name": "Intelligence"
+      }
+     ],
+     "colour": [
+      {
+       "id": 6,
+       "colour": "Blond"
+      },
+      {
+       "id": 7,
+       "colour": "Blue"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 41,
+       "attribute_id": 1,
+       "attribute_value": 85
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 42,
+       "race": "Mutant"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 41,
+       "superhero_name": "Archangel",
+       "full_name": "Warren Kenneth Worthington III",
+       "gender_id": 1,
+       "eye_colour_id": 7,
+       "hair_colour_id": 6,
+       "skin_colour_id": 7,
+       "race_id": 42,
+       "publisher_id": 13,
+       "alignment_id": 1,
+       "height_cm": 183,
+       "weight_kg": 68
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"superhero\" AS \"superhero\" AND \"superhero\".\"id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'dea",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16318,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19866,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2044,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 44.6
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(ha.attribute_value * 1.0), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON a.id = ha.attribute_id WHERE LOWER(a.attribute_name) = 'intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 295,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1908,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17433,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2092,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 21.8
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(ha.attribute_value * 1.0), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON a.id = ha.attribute_id WHERE LOWER(a.attribute_name) = 'intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1)` versus `ROUND(AVG(\"hero_attribute\".\"attribute_value\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\"), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\"), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'intelligence' = LOWER(\"attribute\".\"attribute_name\")` versus `\"attribute\".\"attribute_name\" = 'Intelligence'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ((\"attribute\".\"attribute_name\" = 'Intelligence' AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"superhero\" AS \"superhero\" AND \"superhero\".\"id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'dea",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" CROSS JOIN \"superhero\" AS \"superhero\" WHERE (((('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\") AND \"superhero\".\"id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"hero_attribute\".\"hero_id\" = \"superhero\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 7,
+  "seconds": 15.3
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(ha.attribute_value * 1.0), 1) AS avg_intelligence FROM hero_attribute ha JOIN attribute a ON a.id = ha.attribute_id WHERE LOWER(a.attribute_name) = 'intelligence' AND ha.attribute_value IS NOT NULL AND ha.hero_id IN (SELECT hp.hero_id FROM hero_power hp JOIN superpower sp ON sp.id = hp.power_id WHERE LOWER(sp.power_name) IN ('super speed', 'death touch'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1)` versus `ROUND(AVG(\"hero_attribute\".\"attribute_value\"), 1)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'intelligence' = LOWER(\"attribute\".\"attribute_name\")` versus `\"attribute\".\"attribute_name\" = 'Intelligence'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 29,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 59,
+    "cur": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'death touch'))) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "new": "SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE ('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"attribute\".\"id\" = \"hero_attribute\".\"attribute_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 1,
+       "alignment": "Good"
+      }
+     ],
+     "attribute": [
+      {
+       "id": 1,
+       "attribute_name": "Intelligence"
+      }
+     ],
+     "colour": [
+      {
+       "id": 6,
+       "colour": "Blond"
+      },
+      {
+       "id": 7,
+       "colour": "Blue"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_attribute": [
+      {
+       "hero_id": 41,
+       "attribute_id": 1,
+       "attribute_value": 85
+      }
+     ],
+     "publisher": [
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 42,
+       "race": "Mutant"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 41,
+       "superhero_name": "Archangel",
+       "full_name": "Warren Kenneth Worthington III",
+       "gender_id": 1,
+       "eye_colour_id": 7,
+       "hair_colour_id": 6,
+       "skin_colour_id": 7,
+       "race_id": 42,
+       "publisher_id": 13,
+       "alignment_id": 1,
+       "height_cm": 183,
+       "weight_kg": 68
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"superhero\" AS \"superhero\" AND \"superhero\".\"id\" IN (SELECT \"hero_power\".\"hero_id\" AS \"hero_id\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE LOWER(\"superpower\".\"power_name\") IN ('super speed', 'dea",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 79,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"hero_attribute\".\"attribute_value\" * 1.0), 1) FROM \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (('intelligence' = LOWER(\"attribute\".\"attribute_name\") AND NOT \"hero_attribute\".\"attribute_value\" IS NULL) AND \"hero_attribute\".\"hero_id\" IN (S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.4
+ }
+}

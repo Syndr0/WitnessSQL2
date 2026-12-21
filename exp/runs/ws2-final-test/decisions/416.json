@@ -1,0 +1,182 @@
+{
+ "candidates": [
+  "SELECT p.SEX AS sex, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS patients_with_abnormal_creatinine, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS abnormal_percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX ORDER BY p.SEX DESC;",
+  "SELECT p.SEX, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS abnormal_creatinine_patients, (SELECT COUNT(*) FROM Patient p2 WHERE p2.SEX = p.SEX) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / (SELECT COUNT(*) FROM Patient p2 WHERE p2.SEX = p.SEX), 1) AS percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX",
+  "SELECT p.SEX, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS abnormal_patients, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS percentage FROM Patient p LEFT JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX;",
+  "SELECT p.SEX, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS abnormal_creatinine_patients, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX",
+  "SELECT p.SEX, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS abnormal_patients, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS percentage FROM Patient p LEFT JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT p.SEX AS sex, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS patients_with_abnormal_creatinine, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS abnormal_percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX ORDER BY p.SEX DESC;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT p.SEX AS sex, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS patients_with_abnormal_creatinine, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS abnormal_percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX ORDER BY p.SEX DESC;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT p.SEX AS sex, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS patients_with_abnormal_creatinine, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS abnormal_percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX ORDER BY p.SEX DESC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"patient\".\"id\")` versus `(SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHERE \"patient\".\"sex\" = \"patient_2\".\"sex\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2450,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1)` versus `ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHER",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4533,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), COUNT(DISTINCT \"patient\".\"id\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1) FROM \"patient\" AS \"patient\" LEFT",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12715,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 19.8
+ },
+ "pair": {
+  "sql": "SELECT p.SEX AS sex, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS patients_with_abnormal_creatinine, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS abnormal_percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX ORDER BY p.SEX DESC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), COUNT(DISTINCT \"patient\".\"id\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1) FROM \"patient\" AS \"patient\" LEFT",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12681,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 12.7
+ },
+ "no_witness": {
+  "sql": "SELECT p.SEX AS sex, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS patients_with_abnormal_creatinine, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS abnormal_percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX ORDER BY p.SEX DESC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"patient\".\"id\")` versus `(SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHERE \"patient\".\"sex\" = \"patient_2\".\"sex\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), COUNT(DISTINCT \"patient\".\"id\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1) FROM \"patient\" AS \"patient\" LEFT JOIN \"laboratory\" AS \"laboratory\" ON \"laboratory\".\"id\" = \"patient\".\"id\" WHERE \"patient\".\"sex\" IN ('M', 'F') GROUP BY \"patient\".\"sex\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHERE \"patient\".\"sex\" = \"patient_2\".\"sex\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1) FROM \"patient\" AS \"patient\" LEFT JOIN \"laboratory\" AS \"laboratory\" ON \"laboratory\".\"id\" = \"patient\".\"id\" WHERE \"patient\".\"sex\" IN ('M', 'F') GROUP BY \"patient\".\"sex\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1)` versus `ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHER",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), COUNT(DISTINCT \"patient\".\"id\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1) FROM \"patient\" AS \"patient\" LEFT JOIN \"laboratory\" AS \"laboratory\" ON \"laboratory\".\"id\" = \"patient\".\"id\" WHERE \"patient\".\"sex\" IN ('M', 'F') GROUP BY \"patient\".\"sex\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), COUNT(DISTINCT \"patient\".\"id\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHERE \"patient\".\"sex\" = \"patient_2\".\"sex\"), 1) FROM \"patient\" AS \"patient\" LEFT JOIN \"laboratory\" AS \"laboratory\" ON \"laboratory\".\"id\" = \"patient\".\"id\" WHERE \"patient\".\"sex\" IN ('M', 'F') GROUP BY \"patient\".\"sex\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), COUNT(DISTINCT \"patient\".\"id\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1) FROM \"patient\" AS \"patient\" LEFT",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), COUNT(DISTINCT \"patient\".\"id\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1) FROM \"patient\" AS \"patient\" LEFT JOIN \"laboratory\" AS \"laboratory\" ON \"laboratory\".\"id\" = \"patient\".\"id\" WHERE \"patient\".\"sex\" IN ('M', 'F') GROUP BY \"patient\".\"sex\"",
+    "new": "SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHERE \"patient\".\"sex\" = \"patient_2\".\"sex\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHERE \"patient\".\"sex\" = \"patient_2\".\"sex\"), 1) FROM \"patient\" AS \"patient\" LEFT JOIN \"laboratory\" AS \"laboratory\" ON \"laboratory\".\"id\" = \"patient\".\"id\" WHERE \"patient\".\"sex\" IN ('M', 'F') GROUP BY \"patient\".\"sex\"",
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 8.4
+ },
+ "no_smt": {
+  "sql": "SELECT p.SEX AS sex, COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) AS patients_with_abnormal_creatinine, COUNT(DISTINCT p.ID) AS total_patients, ROUND(100.0 * COUNT(DISTINCT CASE WHEN l.CRE >= 1.5 THEN p.ID END) / COUNT(DISTINCT p.ID), 1) AS abnormal_percentage FROM Patient p LEFT JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX IN ('M', 'F') GROUP BY p.SEX ORDER BY p.SEX DESC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT \"patient\".\"id\")` versus `(SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHERE \"patient\".\"sex\" = \"patient_2\".\"sex\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1)` versus `ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / (SELECT COUNT(*) AS \"_col_0\" FROM \"patient\" AS \"patient_2\" WHER",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"sex\", COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END), COUNT(DISTINCT \"patient\".\"id\"), ROUND(100.0 * COUNT(DISTINCT CASE WHEN \"laboratory\".\"cre\" >= 1.5 THEN \"patient\".\"id\" END) / COUNT(DISTINCT \"patient\".\"id\"), 1) FROM \"patient\" AS \"patient\" LEFT",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

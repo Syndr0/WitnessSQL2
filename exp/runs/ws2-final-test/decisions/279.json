@@ -1,0 +1,854 @@
+{
+ "candidates": [
+  "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN oldest o ON r.driverId = o.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1), starts AS (SELECT COUNT(DISTINCT r.raceId) AS race_count FROM results r JOIN oldest o ON r.driverId = o.driverId) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_race_date, s.race_count AS total_races_started FROM oldest o, firstwin f, starts s;",
+  "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON r.raceId = ra.raceId WHERE r.driverId = (SELECT driverId FROM oldest) AND r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_date, (SELECT COUNT(DISTINCT r2.raceId) FROM results r2 WHERE r2.driverId = o.driverId) AS races_started FROM oldest o, firstwin f;",
+  "WITH winners AS (SELECT d.driverId, d.forename, d.surname, d.nationality, d.dob FROM drivers d JOIN results r ON r.driverId = d.driverId WHERE r.position = 1 GROUP BY d.driverId), oldest AS (SELECT * FROM winners ORDER BY dob ASC, forename || ' ' || surname ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON ra.raceId = r.raceId JOIN oldest o ON r.driverId = o.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1), starts AS (SELECT COUNT(DISTINCT r.raceId) AS total_starts FROM results r JOIN oldest o ON r.driverId = o.driverId) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_date, s.total_starts AS races_started FROM oldest o, firstwin f, starts s;",
+  "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON d.driverId = r.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, forename || ' ' || surname ASC LIMIT 1), firstwin AS (SELECT ra.name, ra.date FROM results r JOIN races ra ON ra.raceId = r.raceId WHERE r.position = 1 AND r.driverId = (SELECT driverId FROM oldest) ORDER BY ra.date ASC, ra.name ASC LIMIT 1) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.name AS first_win_race_name, f.date AS first_win_date, (SELECT COUNT(DISTINCT r2.raceId) FROM results r2 WHERE r2.driverId = o.driverId) AS races_started FROM oldest o CROSS JOIN firstwin f;",
+  "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM drivers d JOIN results r ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS raceName, ra.date AS raceDate FROM results r JOIN races ra ON ra.raceId = r.raceId JOIN oldest o ON o.driverId = r.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1) SELECT o.forename || ' ' || o.surname AS fullName, o.nationality AS nationality, f.raceName AS firstWinRaceName, f.raceDate AS firstWinDate, (SELECT COUNT(DISTINCT r2.raceId) FROM results r2 WHERE r2.driverId = o.driverId) AS racesStarted FROM oldest o, firstwin f;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN oldest o ON r.driverId = o.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1), starts AS (SELECT COUNT(DISTINCT r.raceId) AS race_count FROM results r JOIN oldest o ON r.driverId = o.driverId) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_race_date, s.race_count AS total_races_started FROM oldest o, firstwin f, starts s;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN oldest o ON r.driverId = o.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1), starts AS (SELECT COUNT(DISTINCT r.raceId) AS race_count FROM results r JOIN oldest o ON r.driverId = o.driverId) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_race_date, s.race_count AS total_races_started FROM oldest o, firstwin f, starts s;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN oldest o ON r.driverId = o.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1), starts AS (SELECT COUNT(DISTINCT r.raceId) AS race_count FROM results r JOIN oldest o ON r.driverId = o.driverId) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_race_date, s.race_count AS total_races_started FROM oldest o, firstwin f, starts s;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5485,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"drivers\".\"dob\" AS \"c4\"` versus `\"drivers\".\"nationality\" AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 142,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"nationality\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 3,
+       "circuitRef": "bahrain",
+       "name": "Bahrain International Circuit",
+       "location": "Sakhir",
+       "country": "Bahrain",
+       "lat": 26.0325,
+       "lng": 50.5106,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Bahrain_International_Circuit"
+      },
+      {
+       "circuitId": 4,
+       "circuitRef": "catalunya",
+       "name": "Circuit de Barcelona-Catalunya",
+       "location": "Montmel\u00f3",
+       "country": "Spain",
+       "lat": 41.57,
+       "lng": 2.26111,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 6,
+       "constructorRef": "ferrari",
+       "name": "Ferrari",
+       "nationality": "Italian",
+       "url": "http://en.wikipedia.org/wiki/Scuderia_Ferrari"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 8,
+       "driverRef": "raikkonen",
+       "number": 7,
+       "code": "RAI",
+       "forename": "Kimi",
+       "surname": "R\u00e4ikk\u00f6nen",
+       "dob": "1979-10-17",
+       "nationality": "Finnish",
+       "url": "http://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen"
+      },
+      {
+       "driverId": 13,
+       "driverRef": "massa",
+       "number": 19,
+       "code": "MAS",
+       "forename": "Felipe",
+       "surname": "Massa",
+       "dob": "1981-04-25",
+       "nationality": "Brazilian",
+       "url": "http://en.wikipedia.org/wiki/Felipe_Massa"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 20,
+       "year": 2008,
+       "round": 3,
+       "circuitId": 3,
+       "name": "Bahrain Grand Prix",
+       "date": "2008-04-06",
+       "time": "11:30:00",
+       "url": "http://en.wikipedia.org/wiki/2008_Bahrain_Grand_Prix"
+      },
+      {
+       "raceId": 21,
+       "year": 2008,
+       "round": 4,
+       "circuitId": 4,
+       "name": "Spanish Grand Prix",
+       "date": "2008-04-27",
+       "time": "12:00:00",
+       "url": "http://en.wikipedia.org/wiki/2008_Spanish_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 45,
+       "raceId": 20,
+       "driverId": 13,
+       "constructorId": 6,
+       "number": 2,
+       "grid": 2,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 10.0,
+       "laps": 57,
+       "time": "1:31:06.970",
+       "milliseconds": 5466970,
+       "fastestLap": 38,
+       "rank": 3,
+       "fastestLapTime": "1:33.600",
+       "fastestLapSpeed": "208.153",
+       "statusId": 1
+      },
+      {
+       "resultId": 67,
+       "raceId": 21,
+       "driverId": 8,
+       "constructorId": 6,
+       "number": 1,
+       "grid": 1,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 10.0,
+       "laps": 66,
+       "time": "1:38:19.051",
+       "milliseconds": 5899051,
+       "fastestLap": 46,
+       "rank": 1,
+       "fastestLapTime": "1:21.670",
+       "fastestLapSpeed": "205.191",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2008,
+       "url": "http://en.wikipedia.org/wiki/2008_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"drivers\".\"nationality\" AS \"c5\"` versus `\"drivers\".\"dob\" AS \"c5\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 152,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"dob\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 4,
+       "circuitRef": "catalunya",
+       "name": "Circuit de Barcelona-Catalunya",
+       "location": "Montmel\u00f3",
+       "country": "Spain",
+       "lat": 41.57,
+       "lng": 2.26111,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 6,
+       "constructorRef": "ferrari",
+       "name": "Ferrari",
+       "nationality": "Italian",
+       "url": "http://en.wikipedia.org/wiki/Scuderia_Ferrari"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 8,
+       "driverRef": "raikkonen",
+       "number": 7,
+       "code": "RAI",
+       "forename": "Kimi",
+       "surname": "R\u00e4ikk\u00f6nen",
+       "dob": "1979-10-17",
+       "nationality": "Finnish",
+       "url": "http://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 21,
+       "year": 2008,
+       "round": 4,
+       "circuitId": 4,
+       "name": "Spanish Grand Prix",
+       "date": "2008-04-27",
+       "time": "12:00:00",
+       "url": "http://en.wikipedia.org/wiki/2008_Spanish_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 67,
+       "raceId": 21,
+       "driverId": 8,
+       "constructorId": 6,
+       "number": 1,
+       "grid": 1,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 10.0,
+       "laps": 66,
+       "time": "1:38:19.051",
+       "milliseconds": 5899051,
+       "fastestLap": 46,
+       "rank": 1,
+       "fastestLapTime": "1:21.670",
+       "fastestLapSpeed": "205.191",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2008,
+       "url": "http://en.wikipedia.org/wiki/2008_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "ORDER BY/LIMIT of the nested query cte: `ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1` versus `ORDER BY \"cte1\".\"c5\" ASC, \"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\" ASC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 143,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c5\"` versus `\"cte2\".\"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 123,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"drivers\".\"driverid\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8261,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8014,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9387,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5498,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8651,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 49.5
+ },
+ "pair": {
+  "sql": "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN oldest o ON r.driverId = o.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1), starts AS (SELECT COUNT(DISTINCT r.raceId) AS race_count FROM results r JOIN oldest o ON r.driverId = o.driverId) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_race_date, s.race_count AS total_races_started FROM oldest o, firstwin f, starts s;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4997,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10239,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5662,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10325,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 31.3
+ },
+ "no_witness": {
+  "sql": "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN oldest o ON r.driverId = o.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1), starts AS (SELECT COUNT(DISTINCT r.raceId) AS race_count FROM results r JOIN oldest o ON r.driverId = o.driverId) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_race_date, s.race_count AS total_races_started FROM oldest o, firstwin f, starts s;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" WHERE (\"results\".\"driverid\" = (SELECT \"cte2\".\"c1\" AS \"driverid\" FROM \"cte2\" AS \"cte2\") AND \"results\".\"position\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1) SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"_col_0\" FROM \"results\" AS \"results\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"drivers\".\"dob\" AS \"c4\"` versus `\"drivers\".\"nationality\" AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"nationality\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"drivers\".\"nationality\" AS \"c5\"` versus `\"drivers\".\"dob\" AS \"c5\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"dob\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT of the nested query cte: `ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1` versus `ORDER BY \"cte1\".\"c5\" ASC, \"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\" ASC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c5\" ASC, \"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\" ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c5\"` versus `\"cte2\".\"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c4\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"drivers\".\"driverid\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\" GROUP BY \"drivers\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 12.4
+ },
+ "no_smt": {
+  "sql": "WITH winners AS (SELECT DISTINCT d.driverId, d.forename, d.surname, d.dob, d.nationality FROM results r JOIN drivers d ON r.driverId = d.driverId WHERE r.position = 1), oldest AS (SELECT * FROM winners ORDER BY dob ASC, (forename || ' ' || surname) ASC LIMIT 1), firstwin AS (SELECT ra.name AS race_name, ra.date AS race_date FROM results r JOIN races ra ON r.raceId = ra.raceId JOIN oldest o ON r.driverId = o.driverId WHERE r.position = 1 ORDER BY ra.date ASC, ra.name ASC LIMIT 1), starts AS (SELECT COUNT(DISTINCT r.raceId) AS race_count FROM results r JOIN oldest o ON r.driverId = o.driverId) SELECT o.forename || ' ' || o.surname AS full_name, o.nationality AS nationality, f.race_name AS first_win_race_name, f.race_date AS first_win_race_date, s.race_count AS total_races_started FROM oldest o, firstwin f, starts s;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 86,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"drivers\".\"dob\" AS \"c4\"` versus `\"drivers\".\"nationality\" AS \"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 169,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"nationality\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 3,
+       "circuitRef": "bahrain",
+       "name": "Bahrain International Circuit",
+       "location": "Sakhir",
+       "country": "Bahrain",
+       "lat": 26.0325,
+       "lng": 50.5106,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Bahrain_International_Circuit"
+      },
+      {
+       "circuitId": 4,
+       "circuitRef": "catalunya",
+       "name": "Circuit de Barcelona-Catalunya",
+       "location": "Montmel\u00f3",
+       "country": "Spain",
+       "lat": 41.57,
+       "lng": 2.26111,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 6,
+       "constructorRef": "ferrari",
+       "name": "Ferrari",
+       "nationality": "Italian",
+       "url": "http://en.wikipedia.org/wiki/Scuderia_Ferrari"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 8,
+       "driverRef": "raikkonen",
+       "number": 7,
+       "code": "RAI",
+       "forename": "Kimi",
+       "surname": "R\u00e4ikk\u00f6nen",
+       "dob": "1979-10-17",
+       "nationality": "Finnish",
+       "url": "http://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen"
+      },
+      {
+       "driverId": 13,
+       "driverRef": "massa",
+       "number": 19,
+       "code": "MAS",
+       "forename": "Felipe",
+       "surname": "Massa",
+       "dob": "1981-04-25",
+       "nationality": "Brazilian",
+       "url": "http://en.wikipedia.org/wiki/Felipe_Massa"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 20,
+       "year": 2008,
+       "round": 3,
+       "circuitId": 3,
+       "name": "Bahrain Grand Prix",
+       "date": "2008-04-06",
+       "time": "11:30:00",
+       "url": "http://en.wikipedia.org/wiki/2008_Bahrain_Grand_Prix"
+      },
+      {
+       "raceId": 21,
+       "year": 2008,
+       "round": 4,
+       "circuitId": 4,
+       "name": "Spanish Grand Prix",
+       "date": "2008-04-27",
+       "time": "12:00:00",
+       "url": "http://en.wikipedia.org/wiki/2008_Spanish_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 45,
+       "raceId": 20,
+       "driverId": 13,
+       "constructorId": 6,
+       "number": 2,
+       "grid": 2,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 10.0,
+       "laps": 57,
+       "time": "1:31:06.970",
+       "milliseconds": 5466970,
+       "fastestLap": 38,
+       "rank": 3,
+       "fastestLapTime": "1:33.600",
+       "fastestLapSpeed": "208.153",
+       "statusId": 1
+      },
+      {
+       "resultId": 67,
+       "raceId": 21,
+       "driverId": 8,
+       "constructorId": 6,
+       "number": 1,
+       "grid": 1,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 10.0,
+       "laps": 66,
+       "time": "1:38:19.051",
+       "milliseconds": 5899051,
+       "fastestLap": 46,
+       "rank": 1,
+       "fastestLapTime": "1:21.670",
+       "fastestLapSpeed": "205.191",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2008,
+       "url": "http://en.wikipedia.org/wiki/2008_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"drivers\".\"nationality\" AS \"c5\"` versus `\"drivers\".\"dob\" AS \"c5\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 163,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"dob\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driverid\" = \"results\".\"driverid\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1), \"cte3\" AS (SELECT \"races\".\"name\" AS \"c1\", \"races\".\"date\" AS \"c2\" FROM \"results\" AS \"results\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE (\"results\".\"position\" = 1 AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"cte2\".\"c1\" = \"results\".\"driverid\" ORDER BY \"races\".\"date\" ASC, \"races\".\"name\" ASC LIMIT 1), \"cte4\" AS (SELECT COUNT(DISTINCT \"results\".\"raceid\") AS \"c1\" FROM \"results\" AS \"results\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte2\".\"c1\" = \"results\".\"driverid\") SELECT \"cte2\".\"c2\" || ' ' || \"cte2\".\"c3\", \"cte2\".\"c5\", \"cte3\".\"c1\", \"cte3\".\"c2\", \"cte4\".\"c1\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 4,
+       "circuitRef": "catalunya",
+       "name": "Circuit de Barcelona-Catalunya",
+       "location": "Montmel\u00f3",
+       "country": "Spain",
+       "lat": 41.57,
+       "lng": 2.26111,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Circuit_de_Barcelona-Catalunya"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 6,
+       "constructorRef": "ferrari",
+       "name": "Ferrari",
+       "nationality": "Italian",
+       "url": "http://en.wikipedia.org/wiki/Scuderia_Ferrari"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 8,
+       "driverRef": "raikkonen",
+       "number": 7,
+       "code": "RAI",
+       "forename": "Kimi",
+       "surname": "R\u00e4ikk\u00f6nen",
+       "dob": "1979-10-17",
+       "nationality": "Finnish",
+       "url": "http://en.wikipedia.org/wiki/Kimi_R%C3%A4ikk%C3%B6nen"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 21,
+       "year": 2008,
+       "round": 4,
+       "circuitId": 4,
+       "name": "Spanish Grand Prix",
+       "date": "2008-04-27",
+       "time": "12:00:00",
+       "url": "http://en.wikipedia.org/wiki/2008_Spanish_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 67,
+       "raceId": 21,
+       "driverId": 8,
+       "constructorId": 6,
+       "number": 1,
+       "grid": 1,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 10.0,
+       "laps": 66,
+       "time": "1:38:19.051",
+       "milliseconds": 5899051,
+       "fastestLap": 46,
+       "rank": 1,
+       "fastestLapTime": "1:21.670",
+       "fastestLapSpeed": "205.191",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2008,
+       "url": "http://en.wikipedia.org/wiki/2008_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "ORDER BY/LIMIT of the nested query cte: `ORDER BY \"cte1\".\"c4\" ASC, (\"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\") ASC LIMIT 1` versus `ORDER BY \"cte1\".\"c5\" ASC, \"cte1\".\"c2\" || ' ' || \"cte1\".\"c3\" ASC LIMIT 1`",
+    "slot": "order",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 165,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c5\"` versus `\"cte2\".\"c4\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 142,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"drivers\".\"driverid\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 88,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 84,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 95,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 98,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"drivers\".\"driverid\" AS \"c1\", \"drivers\".\"forename\" AS \"c2\", \"drivers\".\"surname\" AS \"c3\", \"drivers\".\"dob\" AS \"c4\", \"drivers\".\"nationality\" AS \"c5\" FROM \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE \"results\".\"position\" = 1 AND \"drivers\".\"driver",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 86,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 1.5
+ }
+}

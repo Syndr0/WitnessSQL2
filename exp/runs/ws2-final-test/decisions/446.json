@@ -1,0 +1,290 @@
+{
+ "candidates": [
+  "WITH latest AS (SELECT ID, MAX(Date) AS d FROM Laboratory GROUP BY ID), cur AS (SELECT L.ID, L.RNP FROM Laboratory L JOIN latest t ON L.ID = t.ID AND L.Date = t.d) SELECT COALESCE(SUM(CASE WHEN P.SEX = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN P.SEX = 'M' THEN 1 ELSE 0 END), 0) AS female_minus_male FROM cur c JOIN Patient P ON P.ID = c.ID WHERE CAST(c.RNP AS REAL) >= 32",
+  "WITH latest AS (SELECT ID, MAX(Date) AS d FROM Laboratory GROUP BY ID) SELECT COALESCE(SUM(CASE WHEN p.SEX = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN p.SEX = 'M' THEN 1 ELSE 0 END), 0) AS diff FROM Laboratory l JOIN latest t ON l.ID = t.ID AND l.Date = t.d JOIN Patient p ON p.ID = l.ID WHERE CAST(l.RNP AS INTEGER) >= 32",
+  "WITH latest AS (SELECT ID, MAX(Date) AS last_date FROM Laboratory GROUP BY ID), latest_rnp AS (SELECT l.ID, l.RNP FROM Laboratory l JOIN latest t ON l.ID = t.ID AND l.Date = t.last_date) SELECT (SELECT COUNT(*) FROM latest_rnp r JOIN Patient p ON p.ID = r.ID WHERE p.SEX = 'F' AND r.RNP NOT GLOB '*[^0-9.]*' AND CAST(r.RNP AS REAL) >= 32) - (SELECT COUNT(*) FROM latest_rnp r JOIN Patient p ON p.ID = r.ID WHERE p.SEX = 'M' AND r.RNP NOT GLOB '*[^0-9.]*' AND CAST(r.RNP AS REAL) >= 32) AS female_minus_male",
+  "SELECT (SELECT COUNT(*) FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE p.SEX = 'F' AND CAST(l.RNP AS INTEGER) >= 32 AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID)) - (SELECT COUNT(*) FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE p.SEX = 'M' AND CAST(l.RNP AS INTEGER) >= 32 AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID)) AS female_minus_male",
+  "WITH latest AS (SELECT ID, MAX(Date) AS maxdate FROM Laboratory GROUP BY ID) SELECT CAST(SUM(CASE WHEN p.SEX = 'F' THEN 1 ELSE 0 END) AS INTEGER) - CAST(SUM(CASE WHEN p.SEX = 'M' THEN 1 ELSE 0 END) AS INTEGER) AS female_minus_male FROM Laboratory l JOIN latest t ON l.ID = t.ID AND l.Date = t.maxdate JOIN Patient p ON p.ID = l.ID WHERE CAST(l.RNP AS INTEGER) >= 32"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH latest AS (SELECT ID, MAX(Date) AS d FROM Laboratory GROUP BY ID), cur AS (SELECT L.ID, L.RNP FROM Laboratory L JOIN latest t ON L.ID = t.ID AND L.Date = t.d) SELECT COALESCE(SUM(CASE WHEN P.SEX = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN P.SEX = 'M' THEN 1 ELSE 0 END), 0) AS female_minus_male FROM cur c JOIN Patient P ON P.ID = c.ID WHERE CAST(c.RNP AS REAL) >= 32",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH latest AS (SELECT ID, MAX(Date) AS d FROM Laboratory GROUP BY ID), cur AS (SELECT L.ID, L.RNP FROM Laboratory L JOIN latest t ON L.ID = t.ID AND L.Date = t.d) SELECT COALESCE(SUM(CASE WHEN P.SEX = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN P.SEX = 'M' THEN 1 ELSE 0 END), 0) AS female_minus_male FROM cur c JOIN Patient P ON P.ID = c.ID WHERE CAST(c.RNP AS REAL) >= 32",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH latest AS (SELECT ID, MAX(Date) AS d FROM Laboratory GROUP BY ID), cur AS (SELECT L.ID, L.RNP FROM Laboratory L JOIN latest t ON L.ID = t.ID AND L.Date = t.d) SELECT COALESCE(SUM(CASE WHEN P.SEX = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN P.SEX = 'M' THEN 1 ELSE 0 END), 0) AS female_minus_male FROM cur c JOIN Patient P ON P.ID = c.ID WHERE CAST(c.RNP AS REAL) >= 32",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2744,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 36,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3042,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 13,
+    "cur": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END), 0) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE CAST(\"cte2\".\"c2\" AS REAL) >= 32 AND \"cte2\".\"c1\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") SELECT CAST(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END) AS INTEGER) - CAST(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END) AS INTEGER) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 32 AND \"cte1\".\"c1\" = \"laboratory\".\"id\") AND \"cte1\".\"c2\" = \"laboratory\".\"date\") AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 27654,
+       "SEX": "F",
+       "Birthday": "1936-03-25",
+       "Description": null,
+       "First Date": "1992-02-03",
+       "Admission": "+",
+       "Diagnosis": "RA, SLE susp"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 8.1
+ },
+ "pair": {
+  "sql": "WITH latest AS (SELECT ID, MAX(Date) AS d FROM Laboratory GROUP BY ID), cur AS (SELECT L.ID, L.RNP FROM Laboratory L JOIN latest t ON L.ID = t.ID AND L.Date = t.d) SELECT COALESCE(SUM(CASE WHEN P.SEX = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN P.SEX = 'M' THEN 1 ELSE 0 END), 0) AS female_minus_male FROM cur c JOIN Patient P ON P.ID = c.ID WHERE CAST(c.RNP AS REAL) >= 32",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2731,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 38,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3103,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 14,
+    "cur": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END), 0) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE CAST(\"cte2\".\"c2\" AS REAL) >= 32 AND \"cte2\".\"c1\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") SELECT CAST(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END) AS INTEGER) - CAST(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END) AS INTEGER) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 32 AND \"cte1\".\"c1\" = \"laboratory\".\"id\") AND \"cte1\".\"c2\" = \"laboratory\".\"date\") AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 27654,
+       "SEX": "F",
+       "Birthday": "1936-03-25",
+       "Description": null,
+       "First Date": "1992-02-03",
+       "Admission": "+",
+       "Diagnosis": "RA, SLE susp"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 5.9
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'F' AND NOT \"cte2\".\"c2\" GLOB '*[^0-9.]*') AND CAST(\"cte2\".\"c2\" AS REAL) >= 32) AND \"cte2\".\"c1\" = \"patient\".\"id\") - (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'M' AND NOT \"cte2\".\"c2\" GLOB '*[^0-9.]*') AND CAST(\"cte2\".\"c2\" AS REAL) >= 32) AND \"cte2\".\"c1\" = \"patient\".\"id\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END), 0) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE CAST(\"cte2\".\"c2\" AS REAL) >= 32 AND \"cte2\".\"c1\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") SELECT COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END), 0) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 32 AND \"cte1\".\"c1\" = \"laboratory\".\"id\") AND \"cte1\".\"c2\" = \"laboratory\".\"date\") AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END), 0) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE CAST(\"cte2\".\"c2\" AS REAL) >= 32 AND \"cte2\".\"c1\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'F' AND NOT \"cte2\".\"c2\" GLOB '*[^0-9.]*') AND CAST(\"cte2\".\"c2\" AS REAL) >= 32) AND \"cte2\".\"c1\" = \"patient\".\"id\") - (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'M' AND NOT \"cte2\".\"c2\" GLOB '*[^0-9.]*') AND CAST(\"cte2\".\"c2\" AS REAL) >= 32) AND \"cte2\".\"c1\" = \"patient\".\"id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'F' AND NOT \"cte2\".\"c2\" GLOB '*[^0-9.]*') AND CAST(\"cte2\".\"c2\" AS REAL) >= 32) AND \"cte2\".\"c1\" = \"patient\".\"id\") - (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'M' AND NOT \"cte2\".\"c2\" GLOB '*[^0-9.]*') AND CAST(\"cte2\".\"c2\" AS REAL) >= 32) AND \"cte2\".\"c1\" = \"patient\".\"id\")",
+    "new": "SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'F' AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 32) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory_2\" WHERE \"laboratory\".\"id\" = \"laboratory_2\".\"id\")) AND \"laboratory\".\"id\" = \"patient\".\"id\") - (SELECT COUNT(*) AS \"_col_0\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'M' AND CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 32) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory_2\" WHERE \"laboratory\".\"id\" = \"laboratory_2\".\"id\")) AND \"laboratory\".\"id\" = \"patient\".\"id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'F' AND NOT \"cte2\".\"c2\" GLOB '*[^0-9.]*') AND CAST(\"cte2\".\"c2\" AS REAL) >= 32) AND \"cte2\".\"c1\" = \"patient\".\"id\") - (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((\"patient\".\"sex\" = 'M' AND NOT \"cte2\".\"c2\" GLOB '*[^0-9.]*') AND CAST(\"cte2\".\"c2\" AS REAL) >= 32) AND \"cte2\".\"c1\" = \"patient\".\"id\")",
+    "new": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") SELECT CAST(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END) AS INTEGER) - CAST(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END) AS INTEGER) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 32 AND \"cte1\".\"c1\" = \"laboratory\".\"id\") AND \"cte1\".\"c2\" = \"laboratory\".\"date\") AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 28.2
+ },
+ "no_smt": {
+  "sql": "WITH latest AS (SELECT ID, MAX(Date) AS d FROM Laboratory GROUP BY ID), cur AS (SELECT L.ID, L.RNP FROM Laboratory L JOIN latest t ON L.ID = t.ID AND L.Date = t.d) SELECT COALESCE(SUM(CASE WHEN P.SEX = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN P.SEX = 'M' THEN 1 ELSE 0 END), 0) AS female_minus_male FROM cur c JOIN Patient P ON P.ID = c.ID WHERE CAST(c.RNP AS REAL) >= 32",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 14,
+    "cur": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\"), \"cte2\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"rnp\" AS \"c2\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"laboratory\".\"id\" AND \"cte1\".\"c2\" = \"laboratory\".\"date\") SELECT COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END), 0) - COALESCE(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END), 0) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"patient\" AS \"patient\" WHERE CAST(\"cte2\".\"c2\" AS REAL) >= 32 AND \"cte2\".\"c1\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", MAX(\"laboratory\".\"date\") AS \"c2\" FROM \"laboratory\" AS \"laboratory\" GROUP BY \"laboratory\".\"id\") SELECT CAST(SUM(CASE WHEN \"patient\".\"sex\" = 'F' THEN 1 ELSE 0 END) AS INTEGER) - CAST(SUM(CASE WHEN \"patient\".\"sex\" = 'M' THEN 1 ELSE 0 END) AS INTEGER) FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"cte1\" AS \"cte1\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((CAST(\"laboratory\".\"rnp\" AS INTEGER) >= 32 AND \"cte1\".\"c1\" = \"laboratory\".\"id\") AND \"cte1\".\"c2\" = \"laboratory\".\"date\") AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 27654,
+       "SEX": "F",
+       "Birthday": "1936-03-25",
+       "Description": null,
+       "First Date": "1992-02-03",
+       "Admission": "+",
+       "Diagnosis": "RA, SLE susp"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

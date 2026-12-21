@@ -1,0 +1,590 @@
+{
+ "candidates": [
+  "SELECT SUM(CASE WHEN t.k_symbol = 'SIPO' THEN 1 ELSE 0 END) AS household_payments, SUM(CASE WHEN t.k_symbol IS NOT NULL AND TRIM(t.k_symbol) <> '' AND t.k_symbol <> 'SIPO' THEN 1 ELSE 0 END) AS other_payments FROM trans t WHERE t.amount > 4000 AND EXISTS (SELECT 1 FROM disp d JOIN client c ON c.client_id = d.client_id WHERE d.account_id = t.account_id AND c.gender = 'M' AND CAST(strftime('%Y', c.birth_date) AS INTEGER) BETWEEN 1974 AND 1976);",
+  "SELECT COUNT(CASE WHEN t.k_symbol = 'SIPO' THEN 1 END) AS household_payments, COUNT(CASE WHEN t.k_symbol IS NOT NULL AND TRIM(t.k_symbol) <> '' AND t.k_symbol <> 'SIPO' THEN 1 END) AS other_purpose_payments FROM trans t WHERE t.amount > 4000 AND EXISTS (SELECT 1 FROM disp d JOIN client c ON c.client_id = d.client_id WHERE d.account_id = t.account_id AND c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976)",
+  "SELECT SUM(CASE WHEN o.k_symbol = 'SIPO' THEN 1 ELSE 0 END) AS household_payments, SUM(CASE WHEN o.k_symbol IS NOT NULL AND o.k_symbol <> '' AND o.k_symbol <> 'SIPO' THEN 1 ELSE 0 END) AS other_purpose_payments FROM trans o JOIN account a ON o.account_id = a.account_id JOIN disp d ON d.account_id = a.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND CAST(strftime('%Y', c.birth_date) AS INTEGER) BETWEEN 1974 AND 1976 AND o.amount > 4000",
+  "SELECT SUM(CASE WHEN t.k_symbol = 'SIPO' THEN 1 ELSE 0 END) AS household_payments, SUM(CASE WHEN t.k_symbol IS NOT NULL AND TRIM(t.k_symbol) <> '' AND t.k_symbol <> 'SIPO' THEN 1 ELSE 0 END) AS other_purpose_payments FROM trans t WHERE t.amount > 4000 AND t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND substr(c.birth_date, 1, 4) IN ('1974', '1975', '1976'))",
+  "SELECT COUNT(CASE WHEN t.k_symbol = 'SIPO' THEN 1 END) AS household_payments, COUNT(CASE WHEN t.k_symbol IS NOT NULL AND TRIM(t.k_symbol) <> '' AND t.k_symbol <> 'SIPO' THEN 1 END) AS other_payments FROM trans t WHERE t.amount > 4000 AND t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976)"
+ ],
+ "clusters": [
+  [
+   3,
+   4
+  ],
+  [
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT SUM(CASE WHEN t.k_symbol = 'SIPO' THEN 1 ELSE 0 END) AS household_payments, SUM(CASE WHEN t.k_symbol IS NOT NULL AND TRIM(t.k_symbol) <> '' AND t.k_symbol <> 'SIPO' THEN 1 ELSE 0 END) AS other_purpose_payments FROM trans t WHERE t.amount > 4000 AND t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND substr(c.birth_date, 1, 4) IN ('1974', '1975', '1976'))",
+  "index": 3
+ },
+ "mcs": {
+  "sql": "SELECT SUM(CASE WHEN t.k_symbol = 'SIPO' THEN 1 ELSE 0 END) AS household_payments, SUM(CASE WHEN t.k_symbol IS NOT NULL AND TRIM(t.k_symbol) <> '' AND t.k_symbol <> 'SIPO' THEN 1 ELSE 0 END) AS other_purpose_payments FROM trans t WHERE t.amount > 4000 AND t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND substr(c.birth_date, 1, 4) IN ('1974', '1975', '1976'))",
+  "index": 3
+ },
+ "dr": {
+  "sql": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')` versus `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 123490,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END)` versus `COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 193,
+    "cur": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": {}
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END)` versus `COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 176,
+    "cur": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": {}
+   },
+   {
+    "delta": "query: `SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"acc",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 137267,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"client\" AS \"client\" AND \"client\".\"gender\" = 'M' AND CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 1046,
+    "cur": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" CROSS JOIN \"client\" AS \"client\" WHERE ((\"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")) AND \"client\".\"gender\" = 'M') AND CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976",
+    "witness": {
+     "account": [
+      {
+       "account_id": 70,
+       "district_id": 8,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1995-02-18"
+      }
+     ],
+     "client": [
+      {
+       "client_id": 81,
+       "gender": "M",
+       "birth_date": "1976-04-29",
+       "district_id": 8
+      },
+      {
+       "client_id": 90,
+       "gender": "M",
+       "birth_date": "1975-08-17",
+       "district_id": 52
+      }
+     ],
+     "disp": [
+      {
+       "disp_id": 81,
+       "client_id": 81,
+       "account_id": 70,
+       "type": "OWNER"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 8,
+       "A2": "Mlada Boleslav",
+       "A3": "central Bohemia",
+       "A4": "112065",
+       "A5": "95",
+       "A6": "19",
+       "A7": "7",
+       "A8": 1,
+       "A9": 8,
+       "A10": 69.4,
+       "A11": 11277,
+       "A12": 1.2,
+       "A13": 1.44,
+       "A14": 127,
+       "A15": 5179,
+       "A16": 4987
+      },
+      {
+       "district_id": 52,
+       "A2": "Usti nad Orlici",
+       "A3": "east Bohemia",
+       "A4": "139012",
+       "A5": "59",
+       "A6": "41",
+       "A7": "8",
+       "A8": 3,
+       "A9": 10,
+       "A10": 61.9,
+       "A11": 8363,
+       "A12": 2.5,
+       "A13": 3.49,
+       "A14": 108,
+       "A15": 2564,
+       "A16": 2799
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 21096,
+       "account_id": 70,
+       "date": "1995-07-10",
+       "type": "VYDAJ",
+       "operation": "PREVOD NA UCET",
+       "amount": 4150,
+       "balance": 36363,
+       "k_symbol": "SIPO",
+       "bank": "KL",
+       "account": 7699788
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"disp\" AS \"disp\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 285,
+    "cur": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000",
+    "witness": {
+     "account": [
+      {
+       "account_id": 2,
+       "district_id": 1,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1993-02-26"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 1,
+       "A2": "Hl.m. Praha",
+       "A3": "Prague",
+       "A4": "1204953",
+       "A5": "0",
+       "A6": "0",
+       "A7": "0",
+       "A8": 1,
+       "A9": 1,
+       "A10": 100.0,
+       "A11": 12541,
+       "A12": 0.2,
+       "A13": 0.43,
+       "A14": 167,
+       "A15": 85677,
+       "A16": 99107
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 435,
+       "account_id": 2,
+       "date": "1994-03-05",
+       "type": "VYDAJ",
+       "operation": "PREVOD NA UCET",
+       "amount": 7266,
+       "balance": 18964,
+       "k_symbol": "SIPO",
+       "bank": "QR",
+       "account": 13943797
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 6,
+  "seconds": 277.7
+ },
+ "pair": {
+  "sql": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 119823,
+    "cur": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": {}
+   },
+   {
+    "delta": "query: `SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"acc",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 6696,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 131.7
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')` versus `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END)` versus `COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END)` versus `COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"acc",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END), COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 16.5
+ },
+ "no_smt": {
+  "sql": "SELECT SUM(CASE WHEN t.k_symbol = 'SIPO' THEN 1 ELSE 0 END) AS household_payments, SUM(CASE WHEN t.k_symbol IS NOT NULL AND TRIM(t.k_symbol) <> '' AND t.k_symbol <> 'SIPO' THEN 1 ELSE 0 END) AS other_purpose_payments FROM trans t WHERE t.amount > 4000 AND t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND substr(c.birth_date, 1, 4) IN ('1974', '1975', '1976'))",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: `SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')` versus `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 133,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END)` versus `COUNT(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 116,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END)` versus `COUNT(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 124,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 123,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"client\" AS \"client\" AND \"client\".\"gender\" = 'M' AND CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 951,
+    "cur": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" CROSS JOIN \"client\" AS \"client\" WHERE ((\"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")) AND \"client\".\"gender\" = 'M') AND CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976",
+    "witness": {
+     "account": [
+      {
+       "account_id": 70,
+       "district_id": 8,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1995-02-18"
+      }
+     ],
+     "client": [
+      {
+       "client_id": 81,
+       "gender": "M",
+       "birth_date": "1976-04-29",
+       "district_id": 8
+      },
+      {
+       "client_id": 90,
+       "gender": "M",
+       "birth_date": "1975-08-17",
+       "district_id": 52
+      }
+     ],
+     "disp": [
+      {
+       "disp_id": 81,
+       "client_id": 81,
+       "account_id": 70,
+       "type": "OWNER"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 8,
+       "A2": "Mlada Boleslav",
+       "A3": "central Bohemia",
+       "A4": "112065",
+       "A5": "95",
+       "A6": "19",
+       "A7": "7",
+       "A8": 1,
+       "A9": 8,
+       "A10": 69.4,
+       "A11": 11277,
+       "A12": 1.2,
+       "A13": 1.44,
+       "A14": 127,
+       "A15": 5179,
+       "A16": 4987
+      },
+      {
+       "district_id": 52,
+       "A2": "Usti nad Orlici",
+       "A3": "east Bohemia",
+       "A4": "139012",
+       "A5": "59",
+       "A6": "41",
+       "A7": "8",
+       "A8": 3,
+       "A9": 10,
+       "A10": 61.9,
+       "A11": 8363,
+       "A12": 2.5,
+       "A13": 3.49,
+       "A14": 108,
+       "A15": 2564,
+       "A16": 2799
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 21096,
+       "account_id": 70,
+       "date": "1995-07-10",
+       "type": "VYDAJ",
+       "operation": "PREVOD NA UCET",
+       "amount": 4150,
+       "balance": 36363,
+       "k_symbol": "SIPO",
+       "bank": "KL",
+       "account": 7699788
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"disp\" AS \"disp\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 172,
+    "cur": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND SUBSTRING(\"client\".\"birth_date\", 1, 4) IN ('1974', '1975', '1976')) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "new": "SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000",
+    "witness": {
+     "account": [
+      {
+       "account_id": 1,
+       "district_id": 18,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1995-03-24"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 18,
+       "A2": "Pisek",
+       "A3": "south Bohemia",
+       "A4": "70699",
+       "A5": "60",
+       "A6": "13",
+       "A7": "2",
+       "A8": 1,
+       "A9": 4,
+       "A10": 65.3,
+       "A11": 8968,
+       "A12": 2.8,
+       "A13": 3.35,
+       "A14": 131,
+       "A15": 1740,
+       "A16": 1910
+      }
+     ],
+     "trans": [
+      {
+       "trans_id": 202,
+       "account_id": 1,
+       "date": "1995-07-22",
+       "type": "VYDAJ",
+       "operation": "VYBER",
+       "amount": 5300,
+       "balance": 25115,
+       "k_symbol": null,
+       "bank": null,
+       "account": null
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END)` versus `SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND \"trans\".\"k_symbol\" <> '' AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 113,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"trans\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 110,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT SUM(CASE WHEN \"trans\".\"k_symbol\" = 'SIPO' THEN 1 ELSE 0 END), SUM(CASE WHEN NOT \"trans\".\"k_symbol\" IS NULL AND '' <> TRIM(\"trans\".\"k_symbol\") AND \"trans\".\"k_symbol\" <> 'SIPO' THEN 1 ELSE 0 END) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"amount\" > 4000 AND \"trans\".\"account_id\" IN (SELECT \"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 218,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 9.7
+ }
+}

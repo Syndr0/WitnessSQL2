@@ -1,0 +1,1077 @@
+{
+ "candidates": [
+  "SELECT s.School AS school, f.\"Percent (%) Eligible FRPM (Ages 5-17)\" AS percent_eligible_frpm_ages_5_17 FROM schools s JOIN frpm f ON f.CDSCode = s.CDSCode WHERE s.County = 'Los Angeles' AND s.GSoffered = 'K-9'",
+  "SELECT s.School AS school_name, f.\"Percent (%) Eligible FRPM (Ages 5-17)\" AS percent_eligible_frpm_ages_5_17 FROM schools s JOIN frpm f ON f.CDSCode = s.CDSCode WHERE s.County = 'Los Angeles' AND s.GSoffered = 'K-9';",
+  "SELECT s.School AS school_name, f.\"Percent (%) Eligible FRPM (Ages 5-17)\" AS percent_eligible_frpm_ages_5_17 FROM schools s JOIN frpm f ON f.CDSCode = s.CDSCode WHERE s.County = 'Los Angeles' AND s.GSoffered = 'K-9';",
+  "SELECT \"School Name\", 1.0 * \"FRPM Count (Ages 5-17)\" / \"Enrollment (Ages 5-17)\" * 100 AS \"Percent (%) Eligible FRPM (Ages 5-17)\" FROM frpm WHERE \"County Name\" = 'Los Angeles' AND \"Low Grade\" = 'K' AND \"High Grade\" = '9';",
+  "SELECT s.School AS school, f.\"Percent (%) Eligible FRPM (Ages 5-17)\" AS percent_eligible_frpm_ages_5_17 FROM schools s JOIN frpm f ON f.CDSCode = s.CDSCode WHERE s.County = 'Los Angeles' AND s.GSoffered = 'K-9'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT s.School AS school, f.\"Percent (%) Eligible FRPM (Ages 5-17)\" AS percent_eligible_frpm_ages_5_17 FROM schools s JOIN frpm f ON f.CDSCode = s.CDSCode WHERE s.County = 'Los Angeles' AND s.GSoffered = 'K-9'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT s.School AS school, f.\"Percent (%) Eligible FRPM (Ages 5-17)\" AS percent_eligible_frpm_ages_5_17 FROM schools s JOIN frpm f ON f.CDSCode = s.CDSCode WHERE s.County = 'Los Angeles' AND s.GSoffered = 'K-9'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"county name\" = 'Los Angeles'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 107,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"county name\" = 'Los Angeles'",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "County Name": "",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"low grade\" = 'K'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 119,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"high grade\" = '9'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 127,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"schools\".\"school\"` versus `\"frpm\".\"school name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 314,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "School Name": "3",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "A",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"frpm\".\"percent (%) eligible frpm (ages 5-17)\"` versus `1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 137,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Enrollment (Ages 5-17)": -1.0,
+       "FRPM Count (Ages 5-17)": 0.0,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 1.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"` versus `SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 265,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 11.3
+ },
+ "no_confirm": {
+  "sql": "SELECT \"frpm\".\"school name\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"county name\" = 'Los Angeles'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 107,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"county name\" = 'Los Angeles'",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "County Name": null,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"low grade\" = 'K'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 126,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"high grade\" = '9'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 122,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"schools\".\"school\"` versus `\"frpm\".\"school name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 186,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "School Name": "D",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": null,
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"schools\" AS \"schools\" AND \"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9' AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"frpm\" AS \"frpm\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "01611190130609",
+       "Academic Year": "2014-2015",
+       "County Code": "01",
+       "District Code": 61119,
+       "School Code": "0130609",
+       "County Name": "Alameda",
+       "District Name": "Alameda Unified",
+       "School Name": "Alameda Community Learning Center",
+       "District Type": "Unified School District",
+       "School Type": "High Schools (Public)",
+       "Educational Option Type": "Traditional",
+       "NSLP Provision Status": null,
+       "Charter School (Y/N)": 1,
+       "Charter School Number": "0352",
+       "Charter Funding Type": "Directly funded",
+       "IRC": 1,
+       "Low Grade": "6",
+       "High Grade": "12",
+       "Enrollment (K-12)": 376.0,
+       "Free Meal Count (K-12)": 35.0,
+       "Percent (%) Eligible Free (K-12)": 0.0930851063829787,
+       "FRPM Count (K-12)": 47.0,
+       "Percent (%) Eligible FRPM (K-12)": 0.125,
+       "Enrollment (Ages 5-17)": 374.0,
+       "Free Meal Count (Ages 5-17)": 33.0,
+       "Percent (%) Eligible Free (Ages 5-17)": 0.0882352941176471,
+       "FRPM Count (Ages 5-17)": 45.0,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.120320855614973,
+       "2013-14 CALPADS Fall 1 Certification Status": 1
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "01611190130609",
+       "NCESDist": "0601770",
+       "NCESSchool": "08673",
+       "StatusType": "Active",
+       "County": "Alameda",
+       "District": "Alameda Unified",
+       "School": "Alameda Community Learning Center",
+       "Street": "1900 Third Street",
+       "StreetAbr": "1900 Third St.",
+       "City": "Alameda",
+       "Zip": "94501-1851",
+       "State": "CA",
+       "MailStreet": "1900 Third Street",
+       "MailStrAbr": "1900 Third St.",
+       "MailCity": "Alameda",
+       "MailZip": "94501-1851",
+       "MailState": "CA",
+       "Phone": "(510) 995-4300",
+       "Ext": null,
+       "Website": "www.alamedaclc.org",
+       "OpenDate": "2001-08-30",
+       "ClosedDate": null,
+       "Charter": 1,
+       "CharterNum": "0352",
+       "FundingType": "Directly funded",
+       "DOC": "54",
+       "DOCType": "Unified School District",
+       "SOC": "65",
+       "SOCType": "K-12 Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "ELEMHIGH",
+       "EILName": "Elementary-High Combination",
+       "GSoffered": "6-12",
+       "GSserved": "6-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 37.779051,
+       "Longitude": -122.28703,
+       "AdmFName1": "Patti",
+       "AdmLName1": "Wilczek",
+       "AdmEmail1": "patti.wilczek@clcschools.org",
+       "AdmFName2": "David",
+       "AdmLName2": "Hoopes",
+       "AdmEmail2": "david.hoopes@alamedaclc.org",
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2016-04-19"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"frpm\".\"percent (%) eligible frpm (ages 5-17)\"` versus `1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 138,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"frpm\".\"school name\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "School Name": "A",
+       "Enrollment (Ages 5-17)": -1.0,
+       "FRPM Count (Ages 5-17)": 0.0,
+       "Percent (%) Eligible FRPM (Ages 5-17)": null
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"` versus `",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 237,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 4.4
+ },
+ "pair": {
+  "sql": "SELECT \"frpm\".\"school name\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"frpm\" AS \"frpm\" WHERE \"frpm\".\"county name\" = 'Los Angeles' AND \"frpm\".\"low grade\" = 'K' AND \"frpm\".\"high grade\" = '9'",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"` versus `SELECT \"frpm\".\"school name\", 1.0 ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 298,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"frpm\".\"school name\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"frpm\" AS \"frpm\" WHERE \"frpm\".\"county name\" = 'Los Angeles' AND \"frpm\".\"low grade\" = 'K' AND \"frpm\".\"high grade\" = '9'",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "County Name": "\"q3",
+       "School Name": "",
+       "Low Grade": "W",
+       "High Grade": "H",
+       "Enrollment (Ages 5-17)": -1.0,
+       "FRPM Count (Ages 5-17)": 0.0,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 12.4
+ },
+ "no_site": {
+  "sql": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"county name\" = 'Los Angeles'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 109,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"county name\" = 'Los Angeles'",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "County Name": "_",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"low grade\" = 'K'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 115,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"high grade\" = '9'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 228,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"schools\".\"school\"` versus `\"frpm\".\"school name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 314,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "School Name": "o",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"frpm\".\"percent (%) eligible frpm (ages 5-17)\"` versus `1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 105,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Enrollment (Ages 5-17)": 0.0,
+       "FRPM Count (Ages 5-17)": 25314.0,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "/",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"` versus `SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 275,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 13.0
+ },
+ "no_witness": {
+  "sql": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"high grade\" = '9'",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"county name\" = 'Los Angeles'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"county name\" = 'Los Angeles'",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"low grade\" = 'K'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"low grade\" = 'K'",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"high grade\" = '9'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"high grade\" = '9'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"schools\".\"school\"` versus `\"frpm\".\"school name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"high grade\" = '9'",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"high grade\" = '9'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"frpm\".\"percent (%) eligible frpm (ages 5-17)\"` versus `1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"high grade\" = '9'",
+    "new": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"high grade\" = '9'",
+    "witness": null
+   }
+  ],
+  "calls": 7,
+  "seconds": 5.9
+ },
+ "no_smt": {
+  "sql": "SELECT s.School AS school, f.\"Percent (%) Eligible FRPM (Ages 5-17)\" AS percent_eligible_frpm_ages_5_17 FROM schools s JOIN frpm f ON f.CDSCode = s.CDSCode WHERE s.County = 'Los Angeles' AND s.GSoffered = 'K-9'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"county name\" = 'Los Angeles'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"low grade\" = 'K'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"high grade\" = '9'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"schools\".\"school\"` versus `\"frpm\".\"school name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"frpm\".\"percent (%) eligible frpm (ages 5-17)\"` versus `1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"` versus `SELECT \"frpm\".\"school name\", 1.0 ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"county name\" = 'Los Angeles'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 112,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"county name\" = 'Los Angeles'",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "County Name": null,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "A",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"low grade\" = 'K'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 142,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"high grade\" = '9'`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 124,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"schools\".\"school\"` versus `\"frpm\".\"school name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 320,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "?",
+       "School Name": null,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "?",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"frpm\".\"percent (%) eligible frpm (ages 5-17)\"` versus `1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 113,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Enrollment (Ages 5-17)": 0.0,
+       "FRPM Count (Ages 5-17)": 31581.0,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"` versus `SE",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 313,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 10.7
+ },
+ "no_regression": {
+  "sql": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"county name\" = 'Los Angeles'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 113,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"county name\" = 'Los Angeles'",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "County Name": "",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"low grade\" = 'K'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 180,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"low grade\" = 'K'",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "C",
+       "Low Grade": "!",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "C",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"frpm\".\"high grade\" = '9'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 162,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE ((\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\") AND \"frpm\".\"high grade\" = '9'",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "High Grade": "3",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"schools\".\"school\"` versus `\"frpm\".\"school name\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 218,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "\"",
+       "School Name": "D",
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "\"",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": null,
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `\"frpm\".\"percent (%) eligible frpm (ages 5-17)\"` versus `1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 134,
+    "cur": "SELECT \"schools\".\"school\", \"frpm\".\"percent (%) eligible frpm (ages 5-17)\" FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "new": "SELECT \"schools\".\"school\", 1.0 * \"frpm\".\"frpm count (ages 5-17)\" / \"frpm\".\"enrollment (ages 5-17)\" * 100 FROM \"schools\" AS \"schools\" CROSS JOIN \"frpm\" AS \"frpm\" WHERE (\"schools\".\"county\" = 'Los Angeles' AND \"schools\".\"gsoffered\" = 'K-9') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\"",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Enrollment (Ages 5-17)": -0.5,
+       "FRPM Count (Ages 5-17)": 0.0,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.5
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "Los Angeles",
+       "District": "",
+       "School": "",
+       "DOC": "",
+       "DOCType": "",
+       "GSoffered": "K-9",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 7,
+  "seconds": 24.1
+ }
+}

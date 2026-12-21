@@ -1,0 +1,650 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "SELECT COUNT(*) FROM trans WHERE (k_symbol IS NULL OR TRIM(k_symbol) = '') AND account_id IN (SELECT d.account_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976);",
+  "SELECT COUNT(*) FROM trans t WHERE (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') AND t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(strftime('%Y', c.birth_date) AS INTEGER) BETWEEN 1974 AND 1976)",
+  "SELECT COUNT(*) FROM trans t WHERE (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '') AND t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND c.birth_date BETWEEN '1974-01-01' AND '1976-12-31')",
+  "SELECT COUNT(*) AS no_purpose_transaction_count FROM trans WHERE account_id IN (SELECT d.account_id FROM disp d JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'M' AND CAST(strftime('%Y', c.birth_date) AS INTEGER) BETWEEN 1974 AND 1976) AND (k_symbol IS NULL OR TRIM(k_symbol) = '')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 276,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12874,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12902,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `\"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12848,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12884,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12887,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 65.1
+ },
+ "no_confirm": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 290,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12866,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12924,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `\"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12868,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12858,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12904,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 65.1
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 296,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12894,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12882,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12890,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 39.3
+ },
+ "no_site": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 293,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12896,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12924,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `\"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12883,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12910,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12894,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 65.2
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "new": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "new": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "new": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `\"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "new": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND \"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31') AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "new": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\")) AND \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND \"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31') AND \"client\".\"client_id\" = \"disp\".\"client_id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "new": "SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976) AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND (\"trans\".\"k_symbol\" IS NULL OR '' = TRIM(\"trans\".\"k_symbol\"))",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.4
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 121,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 103,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 123,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `\"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 102,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 123,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 101,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.0
+ },
+ "no_d0": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 275,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12864,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12877,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `\"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12831,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12890,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12885,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 65.0
+ },
+ "no_regression": {
+  "sql": "SELECT COUNT(*) FROM trans t WHERE t.account_id IN (SELECT d.account_id FROM disp d JOIN client c ON d.client_id = c.client_id WHERE c.gender = 'M' AND CAST(substr(c.birth_date, 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND (t.k_symbol IS NULL OR TRIM(t.k_symbol) = '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 279,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `CAST(STRFTIME('%Y', \"client\".\"birth_date\") AS INTEGER) BETWEEN 1974 AND 1976`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12882,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12893,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: `CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976` versus `\"client\".\"birth_date\" BETWEEN '1974-01-01' AND '1976-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12836,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12857,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"trans\" AS \"trans\" WHERE \"trans\".\"account_id\" IN (SELECT \"disp\".\"account_id\" AS \"account_id\" FROM \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'M' AND CAST(SUBSTRING(\"client\".\"birth_date\", 1, 4) AS INTEGER) BETWEEN 1974 AND 1976) AND \"clien",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12875,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 65.1
+ }
+}

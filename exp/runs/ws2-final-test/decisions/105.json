@@ -1,0 +1,526 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(s.cnt * 1.0), 2) FROM (SELECT st_sets.code AS code, (SELECT COUNT(DISTINCT t.language) FROM set_translations t WHERE t.setCode = st_sets.code) AS cnt FROM sets st_sets WHERE st_sets.releaseDate >= '2016-01-01' AND st_sets.releaseDate < '2017-01-01') AS s",
+  "SELECT ROUND(AVG(t.cnt * 1.0), 2) AS average_languages FROM (SELECT s.code, (SELECT COUNT(DISTINCT st.language) FROM set_translations st WHERE st.setCode = s.code) AS cnt FROM sets s WHERE s.releaseDate >= '2016-01-01' AND s.releaseDate < '2017-01-01') AS t",
+  "SELECT ROUND(AVG(cnt), 2) AS avg_languages FROM (SELECT s.code, COUNT(DISTINCT st.language) AS cnt FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code AND st.translation IS NOT NULL WHERE s.releaseDate >= '2016-01-01' AND s.releaseDate < '2017-01-01' GROUP BY s.code)",
+  "SELECT ROUND(AVG(t.cnt), 2) AS avg_languages_per_set FROM (SELECT s.code, COUNT(DISTINCT st.language) AS cnt FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code AND st.translation IS NOT NULL WHERE strftime('%Y', s.releaseDate) = '2016' GROUP BY s.code) t;",
+  "SELECT ROUND(AVG(t.cnt * 1.0), 2) AS avg_languages FROM (SELECT s.code, (SELECT COUNT(DISTINCT st.language) FROM set_translations st WHERE st.setCode = s.code) AS cnt FROM sets s WHERE s.releaseDate >= '2016-01-01' AND s.releaseDate < '2017-01-01') AS t;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(s.cnt * 1.0), 2) FROM (SELECT st_sets.code AS code, (SELECT COUNT(DISTINCT t.language) FROM set_translations t WHERE t.setCode = st_sets.code) AS cnt FROM sets st_sets WHERE st_sets.releaseDate >= '2016-01-01' AND st_sets.releaseDate < '2017-01-01') AS s",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(cnt), 2) AS avg_languages FROM (SELECT s.code, COUNT(DISTINCT st.language) AS cnt FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code AND st.translation IS NOT NULL WHERE s.releaseDate >= '2016-01-01' AND s.releaseDate < '2017-01-01' GROUP BY s.code)",
+  "index": 2
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(cnt), 2) AS avg_languages FROM (SELECT s.code, COUNT(DISTINCT st.language) AS cnt FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code AND st.translation IS NOT NULL WHERE s.releaseDate >= '2016-01-01' AND s.releaseDate < '2017-01-01' GROUP BY s.code)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"sets\".\"code\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 18,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01') AS \"d1\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 1190,
+       "language": "Spanish",
+       "setCode": "V16",
+       "translation": "From The Vault: Lore"
+      }
+     ],
+     "sets": [
+      {
+       "id": 529,
+       "baseSetSize": 16,
+       "block": null,
+       "booster": null,
+       "code": "V16",
+       "isFoilOnly": 1,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 0,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "V16",
+       "mcmId": 1703,
+       "mcmIdExtras": null,
+       "mcmName": "From the Vault: Lore",
+       "mtgoCode": "V16",
+       "name": "From the Vault: Lore",
+       "parentCode": null,
+       "releaseDate": "2016-08-19",
+       "tcgplayerGroupId": 1821,
+       "totalSetSize": 16,
+       "type": "from_the_vault"
+      },
+      {
+       "id": 533,
+       "baseSetSize": 16,
+       "block": null,
+       "booster": null,
+       "code": "W16",
+       "isFoilOnly": 0,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 1,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "W16",
+       "mcmId": 1710,
+       "mcmIdExtras": null,
+       "mcmName": "Welcome Deck 2016",
+       "mtgoCode": "W16",
+       "name": "Welcome Deck 2016",
+       "parentCode": null,
+       "releaseDate": "2016-04-08",
+       "tcgplayerGroupId": 1765,
+       "totalSetSize": 16,
+       "type": "starter"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query src: `COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\"` versus `(SELECT COUNT(DISTINCT \"set_translations\".\"language\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 3536,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", (SELECT COUNT(DISTINCT \"set_translations\".\"language\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "language": "Italian",
+       "setCode": "WTH",
+       "translation": null
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "code": "WTH",
+       "releaseDate": "2016-01-01"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"d1\".\"c2\"), 2)` versus `ROUND(AVG(\"d1\".\"c2\" * 1.0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 695,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 2519,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: only one version has `\"sets\".\"releasedate\" >= '2016-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 6,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "witness": {
+     "sets": [
+      {
+       "id": 7,
+       "baseSetSize": 165,
+       "block": "Mirrodin",
+       "booster": "{'default': {'boosters': [{'contents': {'common': 11, 'rare': 1, 'uncommon': 3}, 'weight': 272757}, {'contents': {'common': 10, 'foilCommon': 1, 'rare': 1, 'uncommon': 3}, 'weight': 50853}, {'contents': {'common': 11, 'foilUncommon': 1, 'rare': 1, 'uncomm",
+       "code": "5DN",
+       "isFoilOnly": 0,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 0,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "5DN",
+       "mcmId": 47,
+       "mcmIdExtras": null,
+       "mcmName": "Fifth Dawn",
+       "mtgoCode": "5DN",
+       "name": "Fifth Dawn",
+       "parentCode": null,
+       "releaseDate": "2004-06-04",
+       "tcgplayerGroupId": 43,
+       "totalSetSize": 165,
+       "type": "expansion"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"sets\".\"releasedate\" < '2017-01-01'` versus `'2016' = STRFTIME('%Y', \"sets\".\"releasedate\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 217726,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 115963,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 347.7
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(cnt), 2) AS avg_languages FROM (SELECT s.code, COUNT(DISTINCT st.language) AS cnt FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code AND st.translation IS NOT NULL WHERE s.releaseDate >= '2016-01-01' AND s.releaseDate < '2017-01-01' GROUP BY s.code)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 2553,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\" * 1.0), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", (SELECT COUNT(DISTINCT \"set_translations\".\"language\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\") AS \"c2\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01') AS \"d1\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "language": "Korean",
+       "setCode": "WTH",
+       "translation": null
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "code": "WTH",
+       "releaseDate": "2016-01-01"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 115290,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 120.0
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(cnt), 2) AS avg_languages FROM (SELECT s.code, COUNT(DISTINCT st.language) AS cnt FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code AND st.translation IS NOT NULL WHERE s.releaseDate >= '2016-01-01' AND s.releaseDate < '2017-01-01' GROUP BY s.code)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"sets\".\"code\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01') AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query src: `COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\"` versus `(SELECT COUNT(DISTINCT \"set_translations\".\"language\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", (SELECT COUNT(DISTINCT \"set_translations\".\"language\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"d1\".\"c2\"), 2)` versus `ROUND(AVG(\"d1\".\"c2\" * 1.0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\" * 1.0), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\" * 1.0), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", (SELECT COUNT(DISTINCT \"set_translations\".\"language\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\") AS \"c2\" FROM \"sets\" AS \"sets\" WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01') AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: only one version has `\"sets\".\"releasedate\" >= '2016-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"sets\".\"releasedate\" < '2017-01-01'` versus `'2016' = STRFTIME('%Y', \"sets\".\"releasedate\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND '2016' = STRFTIME('%Y', \"sets\".\"releasedate\") GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.7
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(cnt), 2) AS avg_languages FROM (SELECT s.code, COUNT(DISTINCT st.language) AS cnt FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code AND st.translation IS NOT NULL WHERE s.releaseDate >= '2016-01-01' AND s.releaseDate < '2017-01-01' GROUP BY s.code)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "GROUP BY of the nested query src: only one version has `\"sets\".\"code\"`",
+    "slot": "group",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 15,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01') AS \"d1\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 1190,
+       "language": "Spanish",
+       "setCode": "V16",
+       "translation": "From The Vault: Lore"
+      }
+     ],
+     "sets": [
+      {
+       "id": 529,
+       "baseSetSize": 16,
+       "block": null,
+       "booster": null,
+       "code": "V16",
+       "isFoilOnly": 1,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 0,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "V16",
+       "mcmId": 1703,
+       "mcmIdExtras": null,
+       "mcmName": "From the Vault: Lore",
+       "mtgoCode": "V16",
+       "name": "From the Vault: Lore",
+       "parentCode": null,
+       "releaseDate": "2016-08-19",
+       "tcgplayerGroupId": 1821,
+       "totalSetSize": 16,
+       "type": "from_the_vault"
+      },
+      {
+       "id": 533,
+       "baseSetSize": 16,
+       "block": null,
+       "booster": null,
+       "code": "W16",
+       "isFoilOnly": 0,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 1,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "W16",
+       "mcmId": 1710,
+       "mcmIdExtras": null,
+       "mcmName": "Welcome Deck 2016",
+       "mtgoCode": "W16",
+       "name": "Welcome Deck 2016",
+       "parentCode": null,
+       "releaseDate": "2016-04-08",
+       "tcgplayerGroupId": 1765,
+       "totalSetSize": 16,
+       "type": "starter"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query src: `COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\"` versus `(SELECT COUNT(DISTINCT \"set_translations\".\"language\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"d1\".\"c2\"), 2)` versus `ROUND(AVG(\"d1\".\"c2\" * 1.0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query src: only one version has `\"sets\".\"releasedate\" >= '2016-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 13,
+    "cur": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" >= '2016-01-01' AND \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "new": "SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL WHERE \"sets\".\"releasedate\" < '2017-01-01' GROUP BY \"sets\".\"code\") AS \"d1\"",
+    "witness": {
+     "sets": [
+      {
+       "id": 7,
+       "baseSetSize": 165,
+       "block": "Mirrodin",
+       "booster": "{'default': {'boosters': [{'contents': {'common': 11, 'rare': 1, 'uncommon': 3}, 'weight': 272757}, {'contents': {'common': 10, 'foilCommon': 1, 'rare': 1, 'uncommon': 3}, 'weight': 50853}, {'contents': {'common': 11, 'foilUncommon': 1, 'rare': 1, 'uncomm",
+       "code": "5DN",
+       "isFoilOnly": 0,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 0,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "5DN",
+       "mcmId": 47,
+       "mcmIdExtras": null,
+       "mcmName": "Fifth Dawn",
+       "mtgoCode": "5DN",
+       "name": "Fifth Dawn",
+       "parentCode": null,
+       "releaseDate": "2004-06-04",
+       "tcgplayerGroupId": 43,
+       "totalSetSize": 165,
+       "type": "expansion"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query src: `\"sets\".\"releasedate\" < '2017-01-01'` versus `'2016' = STRFTIME('%Y', \"sets\".\"releasedate\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"d1\".\"c2\"), 2) FROM (SELECT \"sets\".\"code\" AS \"c1\", COUNT(DISTINCT \"set_translations\".\"language\") AS \"c2\" FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.1
+ }
+}

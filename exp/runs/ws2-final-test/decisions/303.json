@@ -1,0 +1,290 @@
+{
+ "candidates": [
+  "WITH hss AS (SELECT major_id, department FROM major WHERE college = 'College of Humanities and Social Sciences'), mm AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT h.department AS department, COUNT(DISTINCT h.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN m.n > 0 THEN h.major_id END) AS majors_held, ROUND(CAST(SUM(COALESCE(m.n, 0)) AS REAL) / COUNT(DISTINCT h.major_id), 2) AS avg_members_per_major FROM hss h LEFT JOIN mm m ON m.major_id = h.major_id GROUP BY h.department;",
+  "WITH dept_majors AS (SELECT major_id, department FROM major WHERE college = 'College of Humanities and Social Sciences'), member_counts AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT dm.department, COUNT(DISTINCT dm.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN mc.n > 0 THEN dm.major_id END) AS majors_held, ROUND(1.0 * COALESCE(SUM(mc.n), 0) / COUNT(DISTINCT dm.major_id), 2) AS avg_members_per_major FROM dept_majors dm LEFT JOIN member_counts mc ON mc.major_id = dm.major_id GROUP BY dm.department;",
+  "WITH mc AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT m.department AS department_name, COUNT(DISTINCT m.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN mc.n > 0 THEN m.major_id END) AS majors_held_by_members, ROUND(1.0 * COALESCE(SUM(mc.n), 0) / COUNT(DISTINCT m.major_id), 2) AS avg_members_per_major FROM major m LEFT JOIN mc ON mc.major_id = m.major_id WHERE m.department IN (SELECT department FROM major WHERE college = 'College of Humanities and Social Sciences') GROUP BY m.department;",
+  "WITH college_depts AS (SELECT DISTINCT department FROM major WHERE college = 'College of Humanities and Social Sciences'), dept_majors AS (SELECT m.department, m.major_id FROM major m JOIN college_depts cd ON cd.department = m.department), member_counts AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT dm.department AS department, COUNT(*) AS majors_offered, SUM(CASE WHEN COALESCE(mc.n, 0) > 0 THEN 1 ELSE 0 END) AS majors_held, ROUND(SUM(COALESCE(mc.n, 0)) * 1.0 / COUNT(*), 2) AS avg_members_per_major FROM dept_majors dm LEFT JOIN member_counts mc ON mc.major_id = dm.major_id GROUP BY dm.department ORDER BY dm.department;",
+  "SELECT d.department AS department_name, COUNT(DISTINCT d.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN m.member_id IS NOT NULL THEN d.major_id END) AS majors_held_by_members, ROUND(CAST(COUNT(m.member_id) AS REAL) / COUNT(DISTINCT d.major_id), 2) AS avg_members_per_major FROM major d LEFT JOIN member m ON m.link_to_major = d.major_id WHERE d.department IN (SELECT department FROM major WHERE college = 'College of Humanities and Social Sciences') GROUP BY d.department;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH hss AS (SELECT major_id, department FROM major WHERE college = 'College of Humanities and Social Sciences'), mm AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT h.department AS department, COUNT(DISTINCT h.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN m.n > 0 THEN h.major_id END) AS majors_held, ROUND(CAST(SUM(COALESCE(m.n, 0)) AS REAL) / COUNT(DISTINCT h.major_id), 2) AS avg_members_per_major FROM hss h LEFT JOIN mm m ON m.major_id = h.major_id GROUP BY h.department;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH hss AS (SELECT major_id, department FROM major WHERE college = 'College of Humanities and Social Sciences'), mm AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT h.department AS department, COUNT(DISTINCT h.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN m.n > 0 THEN h.major_id END) AS majors_held, ROUND(CAST(SUM(COALESCE(m.n, 0)) AS REAL) / COUNT(DISTINCT h.major_id), 2) AS avg_members_per_major FROM hss h LEFT JOIN mm m ON m.major_id = h.major_id GROUP BY h.department;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH hss AS (SELECT major_id, department FROM major WHERE college = 'College of Humanities and Social Sciences'), mm AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT h.department AS department, COUNT(DISTINCT h.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN m.n > 0 THEN h.major_id END) AS majors_held, ROUND(CAST(SUM(COALESCE(m.n, 0)) AS REAL) / COUNT(DISTINCT h.major_id), 2) AS avg_members_per_major FROM hss h LEFT JOIN mm m ON m.major_id = h.major_id GROUP BY h.department;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"cte2\".\"c2\", 0)) AS REAL) / COUNT(DISTINCT \"cte1\".\"c1\"), 2)` versus `ROUND(1.0 * COALESCE(SUM(\"cte2\".\"c2\"), 0) / COUNT(DISTINCT \"cte1\".\"c1\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1556,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1578,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1439,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2220,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1403,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 8.3
+ },
+ "pair": {
+  "sql": "WITH hss AS (SELECT major_id, department FROM major WHERE college = 'College of Humanities and Social Sciences'), mm AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT h.department AS department, COUNT(DISTINCT h.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN m.n > 0 THEN h.major_id END) AS majors_held, ROUND(CAST(SUM(COALESCE(m.n, 0)) AS REAL) / COUNT(DISTINCT h.major_id), 2) AS avg_members_per_major FROM hss h LEFT JOIN mm m ON m.major_id = h.major_id GROUP BY h.department;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1578,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1418,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2416,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1622,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 7.1
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"major\".\"department\", COUNT(DISTINCT \"major\".\"major_id\"), COUNT(DISTINCT CASE WHEN \"cte1\".\"c2\" > 0 THEN \"major\".\"major_id\" END), ROUND(1.0 * COALESCE(SUM(\"cte1\".\"c2\"), 0) / COUNT(DISTINCT \"major\".\"major_id\"), 2) FROM \"major\" AS \"major\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"major\".\"major_id\" WHERE \"major\".\"department\" IN (SELECT \"major_2\".\"department\" AS \"department\" FROM \"major\" AS \"major_2\" WHERE \"major_2\".\"college\" = 'College of Humanities and Social Sciences') GROUP BY \"major\".\"department\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"cte2\".\"c2\", 0)) AS REAL) / COUNT(DISTINCT \"cte1\".\"c1\"), 2)` versus `ROUND(1.0 * COALESCE(SUM(\"cte2\".\"c2\"), 0) / COUNT(DISTINCT \"cte1\".\"c1\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"cte1\".\"c2\", COUNT(DISTINCT \"cte1\".\"c1\"), COUNT(DISTINCT CASE WHEN \"cte2\".\"c2\" > 0 THEN \"cte1\".\"c1\" END), ROUND(CAST(SUM(COALESCE(\"cte2\".\"c2\", 0)) AS REAL) / COUNT(DISTINCT \"cte1\".\"c1\"), 2) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" GROUP BY \"cte1\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"cte1\".\"c2\", COUNT(DISTINCT \"cte1\".\"c1\"), COUNT(DISTINCT CASE WHEN \"cte2\".\"c2\" > 0 THEN \"cte1\".\"c1\" END), ROUND(1.0 * COALESCE(SUM(\"cte2\".\"c2\"), 0) / COUNT(DISTINCT \"cte1\".\"c1\"), 2) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" GROUP BY \"cte1\".\"c2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"cte1\".\"c2\", COUNT(DISTINCT \"cte1\".\"c1\"), COUNT(DISTINCT CASE WHEN \"cte2\".\"c2\" > 0 THEN \"cte1\".\"c1\" END), ROUND(CAST(SUM(COALESCE(\"cte2\".\"c2\", 0)) AS REAL) / COUNT(DISTINCT \"cte1\".\"c1\"), 2) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" GROUP BY \"cte1\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"cte1\".\"c2\", COUNT(DISTINCT \"cte1\".\"c1\"), COUNT(DISTINCT CASE WHEN \"cte2\".\"c2\" > 0 THEN \"cte1\".\"c1\" END), ROUND(1.0 * COALESCE(SUM(\"cte2\".\"c2\"), 0) / COUNT(DISTINCT \"cte1\".\"c1\"), 2) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" GROUP BY \"cte1\".\"c2\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"cte1\".\"c2\", COUNT(DISTINCT \"cte1\".\"c1\"), COUNT(DISTINCT CASE WHEN \"cte2\".\"c2\" > 0 THEN \"cte1\".\"c1\" END), ROUND(CAST(SUM(COALESCE(\"cte2\".\"c2\", 0)) AS REAL) / COUNT(DISTINCT \"cte1\".\"c1\"), 2) FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte2\" AS \"cte2\" ON \"cte1\".\"c1\" = \"cte2\".\"c1\" GROUP BY \"cte1\".\"c2\"",
+    "new": "WITH \"cte1\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"major\".\"department\", COUNT(DISTINCT \"major\".\"major_id\"), COUNT(DISTINCT CASE WHEN \"cte1\".\"c2\" > 0 THEN \"major\".\"major_id\" END), ROUND(1.0 * COALESCE(SUM(\"cte1\".\"c2\"), 0) / COUNT(DISTINCT \"major\".\"major_id\"), 2) FROM \"major\" AS \"major\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"major\".\"major_id\" WHERE \"major\".\"department\" IN (SELECT \"major_2\".\"department\" AS \"department\" FROM \"major\" AS \"major_2\" WHERE \"major_2\".\"college\" = 'College of Humanities and Social Sciences') GROUP BY \"major\".\"department\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"major\".\"department\", COUNT(DISTINCT \"major\".\"major_id\"), COUNT(DISTINCT CASE WHEN \"cte1\".\"c2\" > 0 THEN \"ma",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"major\".\"department\", COUNT(DISTINCT \"major\".\"major_id\"), COUNT(DISTINCT CASE WHEN \"cte1\".\"c2\" > 0 THEN \"major\".\"major_id\" END), ROUND(1.0 * COALESCE(SUM(\"cte1\".\"c2\"), 0) / COUNT(DISTINCT \"major\".\"major_id\"), 2) FROM \"major\" AS \"major\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"major\".\"major_id\" WHERE \"major\".\"department\" IN (SELECT \"major_2\".\"department\" AS \"department\" FROM \"major\" AS \"major_2\" WHERE \"major_2\".\"college\" = 'College of Humanities and Social Sciences') GROUP BY \"major\".\"department\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"major\".\"department\" AS \"c1\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"major\".\"department\" AS \"c1\", \"major\".\"major_id\" AS \"c2\" FROM \"major\" AS \"major\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c1\" = \"major\".\"department\"), \"cte3\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"cte2\".\"c1\", COUNT(*), SUM(CASE WHEN COALESCE(\"cte3\".\"c2\", 0) > 0 THEN 1 ELSE 0 END), ROUND(SUM(COALESCE(\"cte3\".\"c2\", 0)) * 1.0 / COUNT(*), 2) FROM \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte2\".\"c2\" = \"cte3\".\"c1\" GROUP BY \"cte2\".\"c1\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"major\".\"department\", COUNT(DISTINCT \"major\".\"major_id\"), COUNT(DISTINCT CASE WHEN \"cte1\".\"c2\" > 0 THEN \"ma",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"link_to_major\" IS NULL GROUP BY \"member\".\"link_to_major\") SELECT \"major\".\"department\", COUNT(DISTINCT \"major\".\"major_id\"), COUNT(DISTINCT CASE WHEN \"cte1\".\"c2\" > 0 THEN \"major\".\"major_id\" END), ROUND(1.0 * COALESCE(SUM(\"cte1\".\"c2\"), 0) / COUNT(DISTINCT \"major\".\"major_id\"), 2) FROM \"major\" AS \"major\" LEFT JOIN \"cte1\" AS \"cte1\" ON \"cte1\".\"c1\" = \"major\".\"major_id\" WHERE \"major\".\"department\" IN (SELECT \"major_2\".\"department\" AS \"department\" FROM \"major\" AS \"major_2\" WHERE \"major_2\".\"college\" = 'College of Humanities and Social Sciences') GROUP BY \"major\".\"department\"",
+    "new": "SELECT \"major\".\"department\", COUNT(DISTINCT \"major\".\"major_id\"), COUNT(DISTINCT CASE WHEN NOT \"member\".\"member_id\" IS NULL THEN \"major\".\"major_id\" END), ROUND(CAST(COUNT(\"member\".\"member_id\") AS REAL) / COUNT(DISTINCT \"major\".\"major_id\"), 2) FROM \"major\" AS \"major\" LEFT JOIN \"member\" AS \"member\" ON \"major\".\"major_id\" = \"member\".\"link_to_major\" WHERE \"major\".\"department\" IN (SELECT \"major_2\".\"department\" AS \"department\" FROM \"major\" AS \"major_2\" WHERE \"major_2\".\"college\" = 'College of Humanities and Social Sciences') GROUP BY \"major\".\"department\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 16.9
+ },
+ "no_smt": {
+  "sql": "WITH hss AS (SELECT major_id, department FROM major WHERE college = 'College of Humanities and Social Sciences'), mm AS (SELECT link_to_major AS major_id, COUNT(*) AS n FROM member WHERE link_to_major IS NOT NULL GROUP BY link_to_major) SELECT h.department AS department, COUNT(DISTINCT h.major_id) AS majors_offered, COUNT(DISTINCT CASE WHEN m.n > 0 THEN h.major_id END) AS majors_held, ROUND(CAST(SUM(COALESCE(m.n, 0)) AS REAL) / COUNT(DISTINCT h.major_id), 2) AS avg_members_per_major FROM hss h LEFT JOIN mm m ON m.major_id = h.major_id GROUP BY h.department;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"cte2\".\"c2\", 0)) AS REAL) / COUNT(DISTINCT \"cte1\".\"c1\"), 2)` versus `ROUND(1.0 * COALESCE(SUM(\"cte2\".\"c2\"), 0) / COUNT(DISTINCT \"cte1\".\"c1\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 54,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"major\".\"major_id\" AS \"c1\", \"major\".\"department\" AS \"c2\" FROM \"major\" AS \"major\" WHERE \"major\".\"college\" = 'College of Humanities and Social Sciences'), \"cte2\" AS (SELECT \"member\".\"link_to_major\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"member\" AS \"member\" WHERE NOT \"member\".\"l",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

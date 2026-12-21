@@ -1,0 +1,810 @@
+{
+ "candidates": [
+  "SELECT ROUND(AVG(s.weight_kg), 0) AS avg_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "SELECT ROUND(AVG(s.weight_kg)) AS average_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id JOIN hero_power hp ON hp.hero_id = s.id JOIN superpower p ON p.id = hp.power_id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND p.power_name = 'Flight' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;",
+  "SELECT ROUND(AVG(s.weight_kg), 0) AS average_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "SELECT ROUND(AVG(s.weight_kg)) AS average_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "SELECT ROUND(AVG(s.weight_kg), 0) AS average_weight_kg FROM superhero s JOIN colour sc ON s.skin_colour_id = sc.id JOIN alignment a ON s.alignment_id = a.id WHERE sc.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg IS NOT NULL AND s.weight_kg <> -99 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower p ON hp.power_id = p.id WHERE hp.hero_id = s.id AND p.power_name = 'Flight');"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3
+  ],
+  [
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg), 0) AS avg_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg), 0) AS avg_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg), 0) AS avg_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 150,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE (((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 23,
+       "colour": "Red"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 41,
+       "race": "Metahuman"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 399,
+       "superhero_name": "Killer Croc",
+       "full_name": "Waylon Jones",
+       "gender_id": 1,
+       "eye_colour_id": 23,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 41,
+       "publisher_id": 4,
+       "alignment_id": 2,
+       "height_cm": 244,
+       "weight_kg": 356
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"hero_power\" AS \"hero_power\" AND \"hero_power\".\"hero_id\" = \"superhero\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 261,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"hero_power\" AS \"hero_power\" WHERE (((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"hero_power\".\"hero_id\" = \"superhero\".\"id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 4,
+       "colour": "Black"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 23,
+       "colour": "Red"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_power": [
+      {
+       "hero_id": 139,
+       "power_id": 9
+      },
+      {
+       "hero_id": 254,
+       "power_id": 9
+      },
+      {
+       "hero_id": 254,
+       "power_id": 119
+      }
+     ],
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      },
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 2,
+       "race": "Alien"
+      },
+      {
+       "id": 5,
+       "race": "Android"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 139,
+       "superhero_name": "Brainiac",
+       "full_name": "Vril Dox",
+       "gender_id": 1,
+       "eye_colour_id": 14,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 5,
+       "publisher_id": 4,
+       "alignment_id": 2,
+       "height_cm": 198,
+       "weight_kg": 135
+      },
+      {
+       "id": 254,
+       "superhero_name": "Evilhawk",
+       "full_name": "Dargin Bokk",
+       "gender_id": 1,
+       "eye_colour_id": 23,
+       "hair_colour_id": 4,
+       "skin_colour_id": 14,
+       "race_id": 2,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 191,
+       "weight_kg": 106
+      }
+     ],
+     "superpower": [
+      {
+       "id": 9,
+       "power_name": "Flight"
+      },
+      {
+       "id": 119,
+       "power_name": "Vision - Telescopic"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"superpower\" AS \"superpower\" AND \"superpower\".\"power_name\" = 'Flight'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 31704,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19894,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\"), 0)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 832,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13982,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21362,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 975,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"superhero\".\"weight_kg\" > 0` versus `\"superhero\".\"weight_kg\" <> -99`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 536,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" <> -99) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 10,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 9,
+       "colour": "Green"
+      }
+     ],
+     "hero_power": [
+      {
+       "hero_id": 8,
+       "power_id": 7
+      }
+     ],
+     "superhero": [
+      {
+       "id": 8,
+       "skin_colour_id": 9,
+       "alignment_id": 10,
+       "weight_kg": -1
+      }
+     ],
+     "superpower": [
+      {
+       "id": 7,
+       "power_name": "Flight"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 452,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 100.1
+ },
+ "pair": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg), 0) AS avg_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16804,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21991,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 833,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 403,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE (((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" <> -99) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 10,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 9,
+       "colour": "Green"
+      }
+     ],
+     "hero_power": [
+      {
+       "hero_id": 8,
+       "power_id": 7
+      }
+     ],
+     "superhero": [
+      {
+       "id": 8,
+       "skin_colour_id": 9,
+       "alignment_id": 10,
+       "weight_kg": -1
+      }
+     ],
+     "superpower": [
+      {
+       "id": 7,
+       "power_name": "Flight"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 44.5
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg), 0) AS avg_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE (((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"hero_power\" AS \"hero_power\" AND \"hero_power\".\"hero_id\" = \"superhero\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"hero_power\" AS \"hero_power\" WHERE (((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"hero_power\".\"hero_id\" = \"superhero\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"superpower\" AS \"superpower\" AND \"superpower\".\"power_name\" = 'Flight'`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE (((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"superpower\".\"power_name\" = 'Flight'",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE (((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND NOT \"superhero\".\"weight_kg\" IS NULL",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\"), 0)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\")) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\")) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"hero_power\" AS \"hero_power\" CROSS JOIN \"superpower\" AS \"superpower\" WHERE (((((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superpower\".\"power_name\" = 'Flight') AND NOT \"superhero\".\"weight_kg\" IS NULL) AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"hero_power\".\"hero_id\" = \"superhero\".\"id\") AND \"hero_power\".\"power_id\" = \"superpower\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 14.5
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(AVG(s.weight_kg), 0) AS avg_weight_kg FROM superhero s JOIN colour c ON s.skin_colour_id = c.id JOIN alignment a ON s.alignment_id = a.id WHERE c.colour = 'Green' AND a.alignment = 'Bad' AND s.weight_kg > 0 AND EXISTS (SELECT 1 FROM hero_power hp JOIN superpower sp ON hp.power_id = sp.id WHERE hp.hero_id = s.id AND sp.power_name = 'Flight');",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 130,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE (((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 23,
+       "colour": "Red"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 41,
+       "race": "Metahuman"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 399,
+       "superhero_name": "Killer Croc",
+       "full_name": "Waylon Jones",
+       "gender_id": 1,
+       "eye_colour_id": 23,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 41,
+       "publisher_id": 4,
+       "alignment_id": 2,
+       "height_cm": 244,
+       "weight_kg": 356
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"hero_power\" AS \"hero_power\" AND \"hero_power\".\"hero_id\" = \"superhero\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 268,
+    "cur": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\"",
+    "new": "SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" CROSS JOIN \"hero_power\" AS \"hero_power\" WHERE (((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"hero_power\" AS \"hero_power\" JOIN \"superpower\" AS \"superpower\" ON \"hero_power\".\"power_id\" = \"superpower\".\"id\" WHERE \"hero_power\".\"hero_id\" = \"superhero\".\"id\" AND \"superpower\".\"power_name\" = 'Flight')) AND \"colour\".\"id\" = \"superhero\".\"skin_colour_id\") AND \"alignment\".\"id\" = \"superhero\".\"alignment_id\") AND \"hero_power\".\"hero_id\" = \"superhero\".\"id\"",
+    "witness": {
+     "alignment": [
+      {
+       "id": 2,
+       "alignment": "Bad"
+      }
+     ],
+     "colour": [
+      {
+       "id": 1,
+       "colour": "No Colour"
+      },
+      {
+       "id": 4,
+       "colour": "Black"
+      },
+      {
+       "id": 14,
+       "colour": "Green"
+      },
+      {
+       "id": 23,
+       "colour": "Red"
+      }
+     ],
+     "gender": [
+      {
+       "id": 1,
+       "gender": "Male"
+      }
+     ],
+     "hero_power": [
+      {
+       "hero_id": 139,
+       "power_id": 9
+      },
+      {
+       "hero_id": 254,
+       "power_id": 9
+      },
+      {
+       "hero_id": 254,
+       "power_id": 119
+      }
+     ],
+     "publisher": [
+      {
+       "id": 4,
+       "publisher_name": "DC Comics"
+      },
+      {
+       "id": 13,
+       "publisher_name": "Marvel Comics"
+      }
+     ],
+     "race": [
+      {
+       "id": 2,
+       "race": "Alien"
+      },
+      {
+       "id": 5,
+       "race": "Android"
+      }
+     ],
+     "superhero": [
+      {
+       "id": 139,
+       "superhero_name": "Brainiac",
+       "full_name": "Vril Dox",
+       "gender_id": 1,
+       "eye_colour_id": 14,
+       "hair_colour_id": 1,
+       "skin_colour_id": 14,
+       "race_id": 5,
+       "publisher_id": 4,
+       "alignment_id": 2,
+       "height_cm": 198,
+       "weight_kg": 135
+      },
+      {
+       "id": 254,
+       "superhero_name": "Evilhawk",
+       "full_name": "Dargin Bokk",
+       "gender_id": 1,
+       "eye_colour_id": 23,
+       "hair_colour_id": 4,
+       "skin_colour_id": 14,
+       "race_id": 2,
+       "publisher_id": 13,
+       "alignment_id": 2,
+       "height_cm": 191,
+       "weight_kg": 106
+      }
+     ],
+     "superpower": [
+      {
+       "id": 9,
+       "power_name": "Flight"
+      },
+      {
+       "id": 119,
+       "power_name": "Vision - Telescopic"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"superpower\" AS \"superpower\" AND \"superpower\".\"power_name\" = 'Flight'`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 320,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 330,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(AVG(\"superhero\".\"weight_kg\"), 0)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 236,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 160,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 283,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 217,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"superhero\".\"weight_kg\" > 0` versus `\"superhero\".\"weight_kg\" <> -99`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 408,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(AVG(\"superhero\".\"weight_kg\"), 0) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"colour\" AS \"colour\" CROSS JOIN \"alignment\" AS \"alignment\" WHERE ((((\"colour\".\"colour\" = 'Green' AND \"alignment\".\"alignment\" = 'Bad') AND \"superhero\".\"weight_kg\" > 0) AND EXISTS(SELECT 1 AS \"1\" FROM \"her",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 354,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 3.3
+ }
+}

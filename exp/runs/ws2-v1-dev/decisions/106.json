@@ -1,0 +1,898 @@
+{
+ "candidates": [
+  "SELECT s.block AS block, COUNT(DISTINCT CASE WHEN st.setCode IS NOT NULL THEN s.code END) AS translated_sets, SUM(s.baseSetSize) AS total_base_set_size FROM sets s LEFT JOIN (SELECT DISTINCT setCode FROM set_translations) st ON st.setCode = s.code WHERE s.block IN ('Masques', 'Mirage') GROUP BY s.block;",
+  "SELECT s.block AS block_name, (SELECT COUNT(*) FROM sets s2 WHERE s2.block = s.block AND EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s2.code AND t.translation IS NOT NULL)) AS translated_sets, SUM(s.baseSetSize) AS total_base_set_size FROM sets s WHERE s.block IN ('Masques', 'Mirage') GROUP BY s.block",
+  "SELECT s.block AS block_name, (SELECT COUNT(DISTINCT st.setCode) FROM set_translations st JOIN sets s2 ON s2.code = st.setCode WHERE s2.block = s.block AND st.translation IS NOT NULL AND st.translation <> '') AS localized_sets, SUM(s.baseSetSize) AS total_base_set_size FROM sets s WHERE s.block IN ('Masques', 'Mirage') GROUP BY s.block;",
+  "SELECT s.block AS block, (SELECT COUNT(*) FROM sets s2 WHERE s2.block = s.block AND EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s2.code AND t.translation IS NOT NULL AND t.translation <> '')) AS localized_set_count, SUM(s.baseSetSize) AS total_base_set_cards FROM sets s WHERE s.block IN ('Masques', 'Mirage') GROUP BY s.block;",
+  "SELECT s.block AS block, SUM(CASE WHEN EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.translation IS NOT NULL AND t.translation <> '') THEN 1 ELSE 0 END) AS localized_sets, SUM(s.baseSetSize) AS total_base_set_size FROM sets s WHERE s.block IN ('Masques', 'Mirage') GROUP BY s.block;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT s.block AS block, COUNT(DISTINCT CASE WHEN st.setCode IS NOT NULL THEN s.code END) AS translated_sets, SUM(s.baseSetSize) AS total_base_set_size FROM sets s LEFT JOIN (SELECT DISTINCT setCode FROM set_translations) st ON st.setCode = s.code WHERE s.block IN ('Masques', 'Mirage') GROUP BY s.block;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT s.block AS block, COUNT(DISTINCT CASE WHEN st.setCode IS NOT NULL THEN s.code END) AS translated_sets, SUM(s.baseSetSize) AS total_base_set_size FROM sets s LEFT JOIN (SELECT DISTINCT setCode FROM set_translations) st ON st.setCode = s.code WHERE s.block IN ('Masques', 'Mirage') GROUP BY s.block;",
+  "index": 0
+ },
+ "no_smt": {
+  "sql": "SELECT s.block AS block, COUNT(DISTINCT CASE WHEN st.setCode IS NOT NULL THEN s.code END) AS translated_sets, SUM(s.baseSetSize) AS total_base_set_size FROM sets s LEFT JOIN (SELECT DISTINCT setCode FROM set_translations) st ON st.setCode = s.code WHERE s.block IN ('Masques', 'Mirage') GROUP BY s.block;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_d0": {
+  "sql": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)) AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 60
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"set_translations\" AS \"set_translations\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '' AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 107
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1687
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(*) AS \"_col_0\"` versus `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 607
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_t",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1972
+   },
+   {
+    "delta": "WHERE of the nested query in/in: only one version has `\"set_translations\".\"translation\" <> ''`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2671
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"` versus `COUNT(*) AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 1339
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_t",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1795
+   },
+   {
+    "delta": "SELECT: `(SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\"",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1707
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_t",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1828
+   }
+  ],
+  "calls": 3,
+  "seconds": 21.7
+ },
+ "no_regression": {
+  "sql": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 64
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"set_translations\" AS \"set_translations\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '' AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 139
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(*) AS \"_col_0\"` versus `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 114
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1383
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"` versus `COUNT(*) AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1308
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1511
+   },
+   {
+    "delta": "SELECT: `(SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_trans",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1399
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2232
+   }
+  ],
+  "calls": 5,
+  "seconds": 21.9
+ },
+ "dr": {
+  "sql": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 115,
+    "cur": "SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "setCode": "WTH",
+       "translation": null
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "baseSetSize": 15,
+       "block": "Masques",
+       "code": "WTH"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"set_translations\" AS \"set_translations\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '' AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 220,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)) AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "setCode": "",
+       "translation": ""
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "baseSetSize": 0,
+       "block": "Mirage",
+       "code": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 17,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(*) AS \"_col_0\"` versus `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 177,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in/in: only one version has `\"set_translations\".\"translation\" <> ''`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 232,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 193,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `(SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))` versus `SUM(CASE WHE",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 208,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 64,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 8.1
+ },
+ "dr_sc": {
+  "sql": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 126,
+    "cur": "SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "setCode": "WTH",
+       "translation": null
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "baseSetSize": 249,
+       "block": "Mirage",
+       "code": "WTH"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"set_translations\" AS \"set_translations\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '' AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 163,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)) AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "setCode": "",
+       "translation": ""
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "baseSetSize": 0,
+       "block": "Masques",
+       "code": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 3,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(*) AS \"_col_0\"` versus `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 197,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in/in: only one version has `\"set_translations\".\"translation\" <> ''`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 80,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 83,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `(SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))` versus `SUM(CASE WHE",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 155,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 152,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 2.7
+ },
+ "pair": {
+  "sql": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 205,
+    "cur": "SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "setCode": "WTH",
+       "translation": null
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "baseSetSize": 1,
+       "block": "Mirage",
+       "code": "WTH"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 161,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "setCode": "",
+       "translation": ""
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "baseSetSize": 0,
+       "block": "Mirage",
+       "code": ""
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1465,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 2788,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 7.1
+ },
+ "no_site": {
+  "sql": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 107,
+    "cur": "SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "setCode": "WTH",
+       "translation": null
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "baseSetSize": 2,
+       "block": "Mirage",
+       "code": "WTH"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"set_translations\" AS \"set_translations\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '' AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 167,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)) AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "setCode": "J",
+       "translation": ""
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "baseSetSize": 0,
+       "block": "Masques",
+       "code": "J"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 4,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(*) AS \"_col_0\"` versus `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 221,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in/in: only one version has `\"set_translations\".\"translation\" <> ''`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 138,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 149,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `(SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))` versus `SUM(CASE WHE",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 199,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 140,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 7.1
+ },
+ "no_witness": {
+  "sql": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" W",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"block\", COUNT(DISTINCT CASE WHEN NOT \"d1\".\"c1\" IS NULL THEN \"sets\".\"code\" END), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" LEFT JOIN (SELECT DISTINCT \"set_translations\".\"setcode\" AS \"c1\" FROM \"set_translations\" AS \"set_translations\") AS \"d1\" ON \"d1\".\"c1\" = \"sets\".\"code\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query in: only one version has `\"set_translations\" AS \"set_translations\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '' AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" CROSS JOIN \"set_translations\" AS \"set_translations\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)) AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(*) AS \"_col_0\"` versus `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL))",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"sets\" AS \"sets_2\" WHERE \"sets\".\"block\" = \"sets_2\".\"block\" AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL)), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE (((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\") AND EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets_2\".\"code\" AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '')), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query in: `COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\"` versus `COUNT(*) AS \"_col_0\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"block\", (SELECT COUNT(DISTINCT \"set_translations\".\"setcode\") AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "new": "SELECT \"sets\".\"block\", (SELECT COUNT(*) AS \"_col_0\" FROM \"set_translations\" AS \"set_translations\" CROSS JOIN \"sets\" AS \"sets_2\" WHERE ((\"sets\".\"block\" = \"sets_2\".\"block\" AND NOT \"set_translations\".\"translation\" IS NULL) AND \"set_translations\".\"translation\" <> '') AND \"set_translations\".\"setcode\" = \"sets_2\".\"code\"), SUM(\"sets\".\"basesetsize\") FROM \"sets\" AS \"sets\" WHERE \"sets\".\"block\" IN ('Masques', 'Mirage') GROUP BY \"sets\".\"block\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.1
+ }
+}

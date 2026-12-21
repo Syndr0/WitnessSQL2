@@ -1,0 +1,33 @@
+25/50 decided, 0 errors
+50/50 decided, 0 errors
+decided 50 errors 0
+split=dev n=50  Pass@N=40 (80.0%)
+arm              EX    EX%      vs mcs          95% CI      +/-      p   SC-right SC-wrong
+sc               33   66.0        -8.0 [-18.0, +0.0]    +1/-5  0.219     33/33     0/17 
+mcs              37   74.0        +0.0 [ +0.0, +0.0]    +0/-0  1.000     32/33     5/17 
+dr               38   76.0        +2.0 [ -6.0,+10.0]    +3/-2  1.000     32/33     6/17 
+no_confirm       37   74.0        +0.0 [-10.0,+10.0]    +3/-3  1.000     31/33     6/17 
+pair             38   76.0        +2.0 [ -6.0,+10.0]    +3/-2  1.000     32/33     6/17 
+no_site          39   78.0        +4.0 [ -4.0,+12.0]    +3/-1  0.625     33/33     6/17 
+no_witness       37   74.0        +0.0 [ -8.0, +8.0]    +2/-2  1.000     32/33     5/17 
+no_smt           38   76.0        +2.0 [ -6.0,+10.0]    +3/-2  1.000     32/33     6/17 
+no_d0            37   74.0        +0.0 [ -6.0, +6.0]    +1/-1  1.000     32/33     5/17 
+no_regression    38   76.0        +2.0 [ -6.0,+10.0]    +3/-2  1.000     32/33     6/17 
+
+repair statistics (changed = final differs from the starting choice; hybrid = not one of the candidates)
+  dr             {'calls': 93, 'changed': 12, 'hybrid': 3, 'fixed': 3, 'broke': 2, 'hybrid_correct': 1, 'pool': 9}
+                 steps {'dangling': 13, 'equivalent': 27, 'invalid': 14, 'judged:cur': 51, 'judged:either': 6, 'judged:new': 15, 'none': 123, 'regression': 31, 'source:d0': 59, 'source:smt': 44}
+  no_confirm     {'calls': 72, 'changed': 15, 'hybrid': 6, 'fixed': 3, 'broke': 3, 'hybrid_correct': 3, 'pool': 9}
+                 steps {'dangling': 13, 'equivalent': 29, 'invalid': 14, 'judged:cur': 49, 'judged:new': 23, 'none': 124, 'regression': 41, 'source:d0': 66, 'source:smt': 47}
+  pair           {'calls': 51, 'changed': 14, 'pool': 14, 'fixed': 3, 'broke': 2}
+                 steps {'equivalent': 15, 'judged:cur': 15, 'judged:either': 3, 'judged:new': 15, 'none': 66, 'regression': 12, 'source:d0': 24, 'source:smt': 21}
+  no_site        {'calls': 92, 'changed': 12, 'hybrid': 6, 'fixed': 3, 'broke': 1, 'hybrid_correct': 3, 'pool': 6}
+                 steps {'dangling': 12, 'equivalent': 27, 'invalid': 14, 'judged:cur': 54, 'judged:either': 3, 'judged:new': 16, 'none': 123, 'regression': 30, 'source:d0': 62, 'source:smt': 41}
+  no_witness     {'calls': 220, 'changed': 10, 'hybrid': 4, 'fixed': 2, 'broke': 2, 'hybrid_correct': 2, 'pool': 6}
+                 steps {'dangling': 8, 'invalid': 9, 'judged:cur': 80, 'judged:either': 106, 'judged:new': 15}
+  no_smt         {'calls': 54, 'changed': 5, 'hybrid': 2, 'fixed': 3, 'broke': 2, 'hybrid_correct': 1, 'pool': 3}
+                 steps {'dangling': 11, 'invalid': 14, 'judged:cur': 40, 'judged:either': 2, 'judged:new': 5, 'none': 195, 'regression': 16, 'source:d0': 63}
+  no_d0          {'calls': 63, 'changed': 10, 'hybrid': 2, 'fixed': 1, 'broke': 1, 'hybrid_correct': 1, 'pool': 8}
+                 steps {'dangling': 13, 'equivalent': 35, 'invalid': 14, 'judged:cur': 36, 'judged:either': 3, 'judged:new': 11, 'none': 133, 'regression': 40, 'source:smt': 90}
+  no_regression  {'calls': 119, 'changed': 14, 'hybrid': 6, 'fixed': 3, 'broke': 2, 'hybrid_correct': 4, 'pool': 8}
+                 steps {'dangling': 13, 'equivalent': 30, 'invalid': 14, 'judged:cur': 73, 'judged:either': 6, 'judged:new': 17, 'none': 116, 'source:d0': 57, 'source:smt': 39}

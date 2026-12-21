@@ -1,0 +1,146 @@
+{
+ "candidates": [
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "SELECT ROUND(CAST(SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1);",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "SELECT ROUND(100.0 * SUM(CASE WHEN Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts WHERE OwnerUserId = (SELECT Id FROM users ORDER BY Reputation DESC LIMIT 1);"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 162,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"posts\" AS \"posts\" WHERE \"posts\".\"owneruserid\" = (SELECT \"users\".\"id\" AS \"id\" FROM \"users\" AS \"users\" ORDER BY \"users\".\"reputation\" DESC LIMIT 1)` versus `SELECT ROUND(CAST(SUM(CASE WHEN \"posts\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 174,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.4
+ },
+ "pair": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"posts\" AS \"posts\" WHERE \"posts\".\"owneruserid\" = (SELECT \"users\".\"id\" AS \"id\" FROM \"users\" AS \"users\" ORDER BY \"users\".\"reputation\" DESC LIMIT 1)` versus `SELECT ROUND(CAST(SUM(CASE WHEN \"posts\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 166,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"posts\" AS \"posts\" WHERE \"posts\".\"owneruserid\" = (SELECT \"users\".\"id\" AS \"id\" FROM \"users\" AS \"users\" ORDER BY \"users\".\"reputation\" DESC LIMIT 1)",
+    "new": "SELECT ROUND(CAST(SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"posts\" AS \"posts\" WHERE \"posts\".\"owneruserid\" = (SELECT \"users\".\"id\" AS \"id\" FROM \"users\" AS \"users\" ORDER BY \"users\".\"reputation\" DESC LIMIT 1)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"posts\" AS \"posts\" WHERE \"posts\".\"owneruserid\" = (SELECT \"users\".\"id\" AS \"id\" FROM \"users\" AS \"users\" ORDER BY \"users\".\"reputation\" DESC LIMIT 1)` versus `SELECT ROUND(CAST(SUM(CASE WHEN \"posts\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"posts\" AS \"posts\" WHERE \"posts\".\"owneruserid\" = (SELECT \"users\".\"id\" AS \"id\" FROM \"users\" AS \"users\" ORDER BY \"users\".\"reputation\" DESC LIMIT 1)",
+    "new": "SELECT ROUND(CAST(SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2) FROM \"posts\" AS \"posts\" WHERE \"posts\".\"owneruserid\" = (SELECT \"users\".\"id\" AS \"id\" FROM \"users\" AS \"users\" ORDER BY \"users\".\"reputation\" DESC LIMIT 1)",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 1.8
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN p.Score > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) AS percentage FROM posts AS p WHERE p.OwnerUserId = (SELECT u.Id FROM users AS u ORDER BY u.Reputation DESC LIMIT 1)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2)` versus `ROUND(CAST(SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) AS REAL) * 100.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 107,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(100.0 * SUM(CASE WHEN \"posts\".\"score\" > 50 THEN 1 ELSE 0 END) / COUNT(*), 2) FROM \"posts\" AS \"posts\" WHERE \"posts\".\"owneruserid\" = (SELECT \"users\".\"id\" AS \"id\" FROM \"users\" AS \"users\" ORDER BY \"users\".\"reputation\" DESC LIMIT 1)` versus `SELECT ROUND(CAST(SUM(CASE WHEN \"posts\".\"s",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 104,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ }
+}

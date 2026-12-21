@@ -1,0 +1,379 @@
+{
+ "candidates": [
+  "SELECT (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.type = 'Student_Club' AND strftime('%Y', e.event_date) = '2019') - (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE strftime('%Y', e.event_date) = '2020') AS difference",
+  "SELECT (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.event_date LIKE '2019%') - (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.event_date LIKE '2020%') AS spent_difference_2019_minus_2020",
+  "SELECT (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE substr(e.event_date, 1, 4) = '2019') - (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE substr(e.event_date, 1, 4) = '2020') AS spent_difference",
+  "SELECT (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.type = 'Student Club' AND substr(e.event_date, 1, 4) = '2019') - (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE substr(e.event_date, 1, 4) = '2020') AS difference",
+  "SELECT (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE strftime('%Y', e.event_date) = '2019') - (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE strftime('%Y', e.event_date) = '2020') AS spent_difference_2019_minus_2020"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   4
+  ],
+  [
+   0,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.event_date LIKE '2019%') - (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.event_date LIKE '2020%') AS spent_difference_2019_minus_2020",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.event_date LIKE '2019%') - (SELECT SUM(b.spent) FROM budget b JOIN event e ON b.link_to_event = e.event_id WHERE e.event_date LIKE '2020%') AS spent_difference_2019_minus_2020",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 23536,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 446,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 17,
+    "cur": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2020%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "new": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recl41vHHNtegoZFY",
+       "category": "Parking",
+       "spent": 0.0,
+       "remaining": 10.0,
+       "amount": 10,
+       "event_status": "Open",
+       "link_to_event": "recHaMmaKyfktt5fW"
+      },
+      {
+       "budget_id": "recr60T1tLsfdICV8",
+       "category": "Food",
+       "spent": 154.34,
+       "remaining": 0.659999999999997,
+       "amount": 155,
+       "event_status": "Closed",
+       "link_to_event": "recEVTik3MlqbvLFi"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recEVTik3MlqbvLFi",
+       "event_name": "October Speaker",
+       "event_date": "2019-10-22T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recHaMmaKyfktt5fW",
+       "event_name": "February Speaker",
+       "event_date": "2020-02-26T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Open"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2902,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 34.2
+ },
+ "pair": {
+  "sql": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26989,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 440,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 17,
+    "cur": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2020%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "new": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recl41vHHNtegoZFY",
+       "category": "Parking",
+       "spent": 0.0,
+       "remaining": 10.0,
+       "amount": 10,
+       "event_status": "Open",
+       "link_to_event": "recHaMmaKyfktt5fW"
+      },
+      {
+       "budget_id": "recr60T1tLsfdICV8",
+       "category": "Food",
+       "spent": 154.34,
+       "remaining": 0.659999999999997,
+       "amount": 155,
+       "event_status": "Closed",
+       "link_to_event": "recEVTik3MlqbvLFi"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recEVTik3MlqbvLFi",
+       "event_name": "October Speaker",
+       "event_date": "2019-10-22T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recHaMmaKyfktt5fW",
+       "event_name": "February Speaker",
+       "event_date": "2020-02-26T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Open"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2982,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 30.5
+ },
+ "no_witness": {
+  "sql": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student Club' AND '2019' = SUBSTRING(\"event\".\"event_date\", 1, 4)) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = SUBSTRING(\"event\".\"event_date\", 1, 4) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2020%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "new": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2019' = SUBSTRING(\"event\".\"event_date\", 1, 4) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = SUBSTRING(\"event\".\"event_date\", 1, 4) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2020%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "new": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2019' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2020%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "new": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2020%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "new": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student Club' AND '2019' = SUBSTRING(\"event\".\"event_date\", 1, 4)) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = SUBSTRING(\"event\".\"event_date\", 1, 4) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 17.3
+ },
+ "no_smt": {
+  "sql": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"eve",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 12,
+    "cur": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2019%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE \"event\".\"event_date\" LIKE '2020%' AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "new": "SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE '2020' = STRFTIME('%Y', \"event\".\"event_date\") AND \"budget\".\"link_to_event\" = \"event\".\"event_id\")",
+    "witness": {
+     "budget": [
+      {
+       "budget_id": "recl41vHHNtegoZFY",
+       "category": "Parking",
+       "spent": 0.0,
+       "remaining": 10.0,
+       "amount": 10,
+       "event_status": "Open",
+       "link_to_event": "recHaMmaKyfktt5fW"
+      },
+      {
+       "budget_id": "recr60T1tLsfdICV8",
+       "category": "Food",
+       "spent": 154.34,
+       "remaining": 0.659999999999997,
+       "amount": 155,
+       "event_status": "Closed",
+       "link_to_event": "recEVTik3MlqbvLFi"
+      }
+     ],
+     "event": [
+      {
+       "event_id": "recEVTik3MlqbvLFi",
+       "event_name": "October Speaker",
+       "event_date": "2019-10-22T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Closed"
+      },
+      {
+       "event_id": "recHaMmaKyfktt5fW",
+       "event_name": "February Speaker",
+       "event_date": "2020-02-26T12:00:00",
+       "type": "Guest Speaker",
+       "notes": null,
+       "location": "MU 215",
+       "status": "Open"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FROM \"budget\" AS \"budget\" CROSS JOIN \"event\" AS \"event\" WHERE (\"event\".\"type\" = 'Student_Club' AND '2019' = STRFTIME('%Y', \"event\".\"event_date\")) AND \"budget\".\"link_to_event\" = \"event\".\"event_id\") - (SELECT SUM(\"budget\".\"spent\") AS \"_col_0\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.1
+ }
+}

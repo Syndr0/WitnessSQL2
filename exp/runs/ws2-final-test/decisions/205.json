@@ -1,0 +1,685 @@
+{
+ "candidates": [
+  "WITH top5 AS (SELECT district_id, A2 AS district_name FROM district ORDER BY CAST(A4 AS INTEGER) DESC LIMIT 5), acct_counts AS (SELECT a.district_id, COUNT(*) AS n_acc FROM account a JOIN top5 t ON a.district_id = t.district_id GROUP BY a.district_id), loan_sums AS (SELECT a.district_id, SUM(l.amount) AS total_active FROM loan l JOIN account a ON l.account_id = a.account_id JOIN top5 t ON a.district_id = t.district_id WHERE l.status IN ('C', 'D') GROUP BY a.district_id) SELECT t.district_name, CAST(ROUND(COALESCE(ls.total_active, 0) * 1.0 / ac.n_acc) AS INTEGER) AS avg_active_loan FROM top5 t JOIN acct_counts ac ON ac.district_id = t.district_id LEFT JOIN loan_sums ls ON ls.district_id = t.district_id ORDER BY avg_active_loan DESC",
+  "WITH top5 AS (SELECT district_id, A2, CAST(A4 AS INTEGER) AS pop FROM district ORDER BY pop DESC LIMIT 5), acct AS (SELECT a.account_id, a.district_id FROM account a JOIN top5 t ON a.district_id = t.district_id), loans AS (SELECT ac.district_id, SUM(l.amount) AS active_amt FROM loan l JOIN acct ac ON l.account_id = ac.account_id WHERE l.status IN ('C', 'D') GROUP BY ac.district_id), per AS (SELECT t.A2 AS name, ROUND(COALESCE(l.active_amt, 0) * 1.0 / (SELECT COUNT(*) FROM acct x WHERE x.district_id = t.district_id), 0) AS avg_active FROM top5 t LEFT JOIN loans l ON l.district_id = t.district_id) SELECT name, avg_active FROM per ORDER BY avg_active DESC",
+  "WITH top5 AS (SELECT district_id, A2 FROM district ORDER BY CAST(A4 AS INTEGER) DESC LIMIT 5), acc AS (SELECT a.district_id, COUNT(*) AS n FROM account a WHERE a.district_id IN (SELECT district_id FROM top5) GROUP BY a.district_id), ln AS (SELECT a.district_id, SUM(l.amount) AS s FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.status IN ('C', 'D') GROUP BY a.district_id), res AS (SELECT t.A2 AS name, COALESCE(ln.s, 0) * 1.0 / acc.n AS avg_loan FROM top5 t JOIN acc ON acc.district_id = t.district_id LEFT JOIN ln ON ln.district_id = t.district_id) SELECT name, ROUND(avg_loan, 0) AS avg_active_loan_per_account FROM res WHERE avg_loan = (SELECT MAX(avg_loan) FROM res)",
+  "WITH top5 AS (SELECT district_id, A2 AS name, CAST(A4 AS INTEGER) AS pop FROM district ORDER BY pop DESC LIMIT 5), acc AS (SELECT a.district_id, COUNT(*) AS n FROM account a WHERE a.district_id IN (SELECT district_id FROM top5) GROUP BY a.district_id), act AS (SELECT a.district_id, SUM(l.amount) AS s FROM loan l JOIN account a ON l.account_id = a.account_id WHERE l.status IN ('C', 'D') AND a.district_id IN (SELECT district_id FROM top5) GROUP BY a.district_id), avg_loans AS (SELECT t.name AS name, ROUND(COALESCE(act.s, 0) * 1.0 / acc.n) AS avg_loan FROM top5 t JOIN acc ON acc.district_id = t.district_id LEFT JOIN act ON act.district_id = t.district_id) SELECT name, avg_loan FROM avg_loans WHERE avg_loan = (SELECT MAX(avg_loan) FROM avg_loans)",
+  "WITH top5 AS (SELECT district_id, A2 FROM district ORDER BY CAST(A4 AS INTEGER) DESC LIMIT 5), acc AS (SELECT a.district_id, COUNT(*) AS n FROM account a JOIN top5 t ON a.district_id = t.district_id GROUP BY a.district_id), act AS (SELECT a.district_id, SUM(l.amount) AS s FROM loan l JOIN account a ON l.account_id = a.account_id JOIN top5 t ON a.district_id = t.district_id WHERE l.status IN ('C', 'D') GROUP BY a.district_id) SELECT t.A2 AS district_name, CAST(ROUND(COALESCE(act.s, 0) * 1.0 / acc.n) AS INTEGER) AS avg_active_loan_per_account FROM top5 t JOIN acc ON acc.district_id = t.district_id LEFT JOIN act ON act.district_id = t.district_id ORDER BY avg_active_loan_per_account DESC"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   4
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "sc": {
+  "sql": "WITH top5 AS (SELECT district_id, A2 AS district_name FROM district ORDER BY CAST(A4 AS INTEGER) DESC LIMIT 5), acct_counts AS (SELECT a.district_id, COUNT(*) AS n_acc FROM account a JOIN top5 t ON a.district_id = t.district_id GROUP BY a.district_id), loan_sums AS (SELECT a.district_id, SUM(l.amount) AS total_active FROM loan l JOIN account a ON l.account_id = a.account_id JOIN top5 t ON a.district_id = t.district_id WHERE l.status IN ('C', 'D') GROUP BY a.district_id) SELECT t.district_name, CAST(ROUND(COALESCE(ls.total_active, 0) * 1.0 / ac.n_acc) AS INTEGER) AS avg_active_loan FROM top5 t JOIN acct_counts ac ON ac.district_id = t.district_id LEFT JOIN loan_sums ls ON ls.district_id = t.district_id ORDER BY avg_active_loan DESC",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH top5 AS (SELECT district_id, A2 AS district_name FROM district ORDER BY CAST(A4 AS INTEGER) DESC LIMIT 5), acct_counts AS (SELECT a.district_id, COUNT(*) AS n_acc FROM account a JOIN top5 t ON a.district_id = t.district_id GROUP BY a.district_id), loan_sums AS (SELECT a.district_id, SUM(l.amount) AS total_active FROM loan l JOIN account a ON l.account_id = a.account_id JOIN top5 t ON a.district_id = t.district_id WHERE l.status IN ('C', 'D') GROUP BY a.district_id) SELECT t.district_name, CAST(ROUND(COALESCE(ls.total_active, 0) * 1.0 / ac.n_acc) AS INTEGER) AS avg_active_loan FROM top5 t JOIN acct_counts ac ON ac.district_id = t.district_id LEFT JOIN loan_sums ls ON ls.district_id = t.district_id ORDER BY avg_active_loan DESC",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 33,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"account\".\"district_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (\"loan\".\"status\" IN ('C', 'D') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\") SELECT \"cte1\".\"c2\", CAST(ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS INTEGER) FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "witness": {
+     "district": [
+      {
+       "district_id": 20,
+       "A2": "Strakonice",
+       "A3": "south Bohemia",
+       "A4": "70646",
+       "A5": "94",
+       "A6": "14",
+       "A7": "3",
+       "A8": 1,
+       "A9": 4,
+       "A10": 58.4,
+       "A11": 8547,
+       "A12": 2.6,
+       "A13": 3.64,
+       "A14": 120,
+       "A15": 1563,
+       "A16": 1542
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte2\" AS \"cte2\" AND \"cte1\".\"c1\" = \"cte2\".\"c1\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 55,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"account\".\"district_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1041,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 6,
+       "district_id": 5,
+       "frequency": "",
+       "date": 0.0
+      },
+      {
+       "account_id": 3,
+       "district_id": 5,
+       "frequency": "",
+       "date": 0.0
+      }
+     ],
+     "district": [
+      {
+       "district_id": 5,
+       "A2": "V",
+       "A3": "",
+       "A4": "",
+       "A5": "",
+       "A6": "",
+       "A7": "",
+       "A8": 0,
+       "A9": 0,
+       "A10": 0.0,
+       "A11": 0,
+       "A13": 0.0,
+       "A14": 0,
+       "A16": 0
+      }
+     ],
+     "loan": [
+      {
+       "loan_id": 0,
+       "account_id": 6,
+       "date": 0.0,
+       "amount": -1,
+       "duration": 0,
+       "payments": 0.0,
+       "status": "C"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte2\".\"c2\"` versus `\"account\".\"district_id\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\"` versus `\"account\".\"district_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "smt",
+    "verdict": null,
+    "ms": 141,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"district_id\" AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 93,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 37,
+       "district_id": 20,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1997-08-18"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 20,
+       "A2": "Strakonice",
+       "A3": "south Bohemia",
+       "A4": "70646",
+       "A5": "94",
+       "A6": "14",
+       "A7": "3",
+       "A8": 1,
+       "A9": 4,
+       "A10": 58.4,
+       "A11": 8547,
+       "A12": 2.6,
+       "A13": 3.64,
+       "A14": 120,
+       "A15": 1563,
+       "A16": 1542
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte2\".\"c2\" AS \"c1\"` versus `\"account\".\"district_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\"` versus `COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte4\".\"c2\" = (SELECT MAX(\"cte4_2\".\"c2\") AS \"_col_0\" FROM \"cte4\" AS \"cte4_2\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 47,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"loan\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2926,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 63333,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\"` versus `\"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4916,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"account\".\"district_id\" = \"cte1\".\"c1\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 52023,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte4\".\"c2\"` versus `ROUND(\"cte4\".\"c2\", 0)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4730,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 106,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\"` versus `ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 145.0
+ },
+ "pair": {
+  "sql": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 50,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"account\".\"district_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (\"loan\".\"status\" IN ('C', 'D') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\") SELECT \"cte1\".\"c2\", CAST(ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS INTEGER) FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "witness": {
+     "district": [
+      {
+       "district_id": 20,
+       "A2": "Strakonice",
+       "A3": "south Bohemia",
+       "A4": "70646",
+       "A5": "94",
+       "A6": "14",
+       "A7": "3",
+       "A8": 1,
+       "A9": 4,
+       "A10": 58.4,
+       "A11": 8547,
+       "A12": 2.6,
+       "A13": 3.64,
+       "A14": 120,
+       "A15": 1563,
+       "A16": 1542
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 96,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 77,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.3
+ },
+ "no_witness": {
+  "sql": "WITH top5 AS (SELECT district_id, A2 AS district_name FROM district ORDER BY CAST(A4 AS INTEGER) DESC LIMIT 5), acct_counts AS (SELECT a.district_id, COUNT(*) AS n_acc FROM account a JOIN top5 t ON a.district_id = t.district_id GROUP BY a.district_id), loan_sums AS (SELECT a.district_id, SUM(l.amount) AS total_active FROM loan l JOIN account a ON l.account_id = a.account_id JOIN top5 t ON a.district_id = t.district_id WHERE l.status IN ('C', 'D') GROUP BY a.district_id) SELECT t.district_name, CAST(ROUND(COALESCE(ls.total_active, 0) * 1.0 / ac.n_acc) AS INTEGER) AS avg_active_loan FROM top5 t JOIN acct_counts ac ON ac.district_id = t.district_id LEFT JOIN loan_sums ls ON ls.district_id = t.district_id ORDER BY avg_active_loan DESC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"account\".\"district_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (\"loan\".\"status\" IN ('C', 'D') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\") SELECT \"cte1\".\"c2\", CAST(ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS INTEGER) FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"account\".\"district_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (\"loan\".\"status\" IN ('C', 'D') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\") SELECT \"cte1\".\"c2\", CAST(ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS INTEGER) FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\") GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"account\".\"district_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"account\".\"account_id\" = \"loan\".\"account_id\" GROUP BY \"account\".\"district_id\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\" AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\") SELECT \"cte4\".\"c1\", ROUND(\"cte4\".\"c2\", 0) FROM \"cte4\" AS \"cte4\" WHERE \"cte4\".\"c2\" = (SELECT MAX(\"cte4_2\".\"c2\") AS \"_col_0\" FROM \"cte4\" AS \"cte4_2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"account\".\"district_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (\"loan\".\"status\" IN ('C', 'D') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\") SELECT \"cte1\".\"c2\", CAST(ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS INTEGER) FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" WHERE \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\") GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"account\".\"district_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" WHERE (\"loan\".\"status\" IN ('C', 'D') AND \"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\")) AND \"account\".\"account_id\" = \"loan\".\"account_id\" GROUP BY \"account\".\"district_id\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS \"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\" WHERE \"cte4\".\"c2\" = (SELECT MAX(\"cte4_2\".\"c2\") AS \"_col_0\" FROM \"cte4\" AS \"cte4_2\")",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 16.3
+ },
+ "no_smt": {
+  "sql": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 39,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"district_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\"), \"cte3\" AS (SELECT \"account\".\"district_id\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE (\"loan\".\"status\" IN ('C', 'D') AND \"account\".\"account_id\" = \"loan\".\"account_id\") AND \"account\".\"district_id\" = \"cte1\".\"c1\" GROUP BY \"account\".\"district_id\") SELECT \"cte1\".\"c2\", CAST(ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS INTEGER) FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c1\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "witness": {
+     "district": [
+      {
+       "district_id": 20,
+       "A2": "Strakonice",
+       "A3": "south Bohemia",
+       "A4": "70646",
+       "A5": "94",
+       "A6": "14",
+       "A7": "3",
+       "A8": 1,
+       "A9": 4,
+       "A10": 58.4,
+       "A11": 8547,
+       "A12": 2.6,
+       "A13": 3.64,
+       "A14": 120,
+       "A15": 1563,
+       "A16": 1542
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte2\" AS \"cte2\" AND \"cte1\".\"c1\" = \"cte2\".\"c1\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 42,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: only one version has `\"account\".\"district_id\"`",
+    "slot": "group",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 77,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"cte2\".\"c2\"` versus `\"account\".\"district_id\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\"` versus `\"account\".\"district_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 58,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"district_id\" AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 89,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"account\" AS \"account\" CROSS JOIN \"cte1\" AS \"cte1\" WHERE \"account\".\"district_id\" = \"cte1\".\"c1\"), \"cte3\" AS (SELECT \"cte2\".\"c2\" AS \"c1\", SUM(\"loan\".\"amount\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"loan\".\"status\" IN ('C', 'D') AND \"cte2\".\"c1\" = \"loan\".\"account_id\" GROUP BY \"cte2\".\"c2\"), \"cte4\" AS (SELECT \"cte1\".\"c2\" AS \"c1\", ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\" FROM \"cte1\" AS \"cte1\" LEFT JOIN \"cte3\" AS \"cte3\" ON \"cte1\".\"c1\" = \"cte3\".\"c1\") SELECT \"cte4\".\"c1\", \"cte4\".\"c2\" FROM \"cte4\" AS \"cte4\"",
+    "witness": {
+     "account": [
+      {
+       "account_id": 37,
+       "district_id": 20,
+       "frequency": "POPLATEK MESICNE",
+       "date": "1997-08-18"
+      }
+     ],
+     "district": [
+      {
+       "district_id": 20,
+       "A2": "Strakonice",
+       "A3": "south Bohemia",
+       "A4": "70646",
+       "A5": "94",
+       "A6": "14",
+       "A7": "3",
+       "A8": 1,
+       "A9": 4,
+       "A10": 58.4,
+       "A11": 8547,
+       "A12": 2.6,
+       "A13": 3.64,
+       "A14": 120,
+       "A15": 1563,
+       "A16": 1542
+      }
+     ]
+    }
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte2\".\"c2\" AS \"c1\"` versus `\"account\".\"district_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\"` versus `COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte4\".\"c2\" = (SELECT MAX(\"cte4_2\".\"c2\") AS \"_col_0\" FROM \"cte4\" AS \"cte4_2\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 58,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"loan\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 68,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE of the nested query cte: only one version has `\"account\".\"district_id\" IN (SELECT \"cte1\".\"c1\" AS \"district_id\" FROM \"cte1\" AS \"cte1\")`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 80,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\"` versus `\"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 62,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"cte1\" AS \"cte1\" AND \"account\".\"district_id\" = \"cte1\".\"c1\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 109,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte4\".\"c2\"` versus `ROUND(\"cte4\".\"c2\", 0)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 57,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"district_id\" AS \"c1\", \"district\".\"a2\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC LIMIT 5), \"cte2\" AS (SELECT \"account\".\"account_id\" AS \"c1\", \"account\".\"district_id\" AS \"c2\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 113,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / (SELECT COUNT(*) AS \"_col_0\" FROM \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c1\" = \"cte2\".\"c2\"), 0) AS \"c2\"` versus `ROUND(COALESCE(\"cte3\".\"c2\", 0) * 1.0 / \"cte2\".\"c2\") AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "dangling",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 3,
+  "seconds": 1.2
+ }
+}

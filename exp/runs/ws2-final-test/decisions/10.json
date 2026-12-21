@@ -1,0 +1,374 @@
+{
+ "candidates": [
+  "SELECT ROUND(CAST(SUM(COALESCE(s.NumTstTakr, 0)) AS REAL) / COUNT(*), 2) AS avg_sat_test_takers FROM schools sc LEFT JOIN satscores s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego'",
+  "SELECT ROUND(SUM(COALESCE(s.NumTstTakr, 0)) * 1.0 / COUNT(*), 2) AS avg_sat_test_takers FROM schools sc LEFT JOIN satscores s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego';",
+  "SELECT ROUND(CAST(SUM(COALESCE(sat.NumTstTakr, 0)) AS REAL) / COUNT(sch.CDSCode), 2) AS avg_sat_test_takers_per_school FROM schools AS sch LEFT JOIN satscores AS sat ON sat.cds = sch.CDSCode WHERE sch.CharterNum = '756' AND sch.MailCity = 'San Diego';",
+  "SELECT ROUND(AVG(CAST(COALESCE(s.NumTstTakr, 0) AS REAL)), 2) AS avg_sat_test_takers FROM schools AS sc LEFT JOIN satscores AS s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego';",
+  "SELECT ROUND(AVG(COALESCE(sat.NumTstTakr, 0) * 1.0), 2) AS avg_sat_test_takers FROM schools s LEFT JOIN satscores sat ON sat.cds = s.CDSCode WHERE s.CharterNum = '756' AND s.MailCity = 'San Diego'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ROUND(CAST(SUM(COALESCE(s.NumTstTakr, 0)) AS REAL) / COUNT(*), 2) AS avg_sat_test_takers FROM schools sc LEFT JOIN satscores s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT ROUND(CAST(SUM(COALESCE(s.NumTstTakr, 0)) AS REAL) / COUNT(*), 2) AS avg_sat_test_takers FROM schools sc LEFT JOIN satscores s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT ROUND(CAST(SUM(COALESCE(s.NumTstTakr, 0)) AS REAL) / COUNT(*), 2) AS avg_sat_test_takers FROM schools sc LEFT JOIN satscores s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) * 1.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 144,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 122,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(\"schools\".\"cdscode\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 132,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 123,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(AVG(CAST(COALESCE(\"satscores\".\"numtsttakr\", 0) AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1537,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1222,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(AVG(COALESCE(\"satscores\".\"numtsttakr\", 0) * 1.0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1337,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1222,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 5.9
+ },
+ "pair": {
+  "sql": "SELECT ROUND(CAST(SUM(COALESCE(s.NumTstTakr, 0)) AS REAL) / COUNT(*), 2) AS avg_sat_test_takers FROM schools sc LEFT JOIN satscores s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 57,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 61,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1379,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1350,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.9
+ },
+ "no_witness": {
+  "sql": "SELECT ROUND(CAST(SUM(COALESCE(s.NumTstTakr, 0)) AS REAL) / COUNT(*), 2) AS avg_sat_test_takers FROM schools sc LEFT JOIN satscores s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) * 1.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "new": "SELECT ROUND(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) * 1.0 / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(S",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "new": "SELECT ROUND(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) * 1.0 / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(\"schools\".\"cdscode\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "new": "SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(\"schools\".\"cdscode\"), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "new": "SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(\"schools\".\"cdscode\"), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(AVG(CAST(COALESCE(\"satscores\".\"numtsttakr\", 0) AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "new": "SELECT ROUND(AVG(CAST(COALESCE(\"satscores\".\"numtsttakr\", 0) AS REAL)), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(A",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "new": "SELECT ROUND(AVG(CAST(COALESCE(\"satscores\".\"numtsttakr\", 0) AS REAL)), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 9.2
+ },
+ "no_smt": {
+  "sql": "SELECT ROUND(CAST(SUM(COALESCE(s.NumTstTakr, 0)) AS REAL) / COUNT(*), 2) AS avg_sat_test_takers FROM schools sc LEFT JOIN satscores s ON s.cds = sc.CDSCode WHERE sc.CharterNum = '756' AND sc.MailCity = 'San Diego'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) * 1.0 / COUNT(*), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(S",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(\"schools\".\"cdscode\"), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(AVG(CAST(COALESCE(\"satscores\".\"numtsttakr\", 0) AS REAL)), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2)` versus `ROUND(AVG(COALESCE(\"satscores\".\"numtsttakr\", 0) * 1.0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT ROUND(CAST(SUM(COALESCE(\"satscores\".\"numtsttakr\", 0)) AS REAL) / COUNT(*), 2) FROM \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"satscores\".\"cds\" = \"schools\".\"cdscode\" WHERE \"schools\".\"charternum\" = '756' AND \"schools\".\"mailcity\" = 'San Diego'` versus `SELECT ROUND(A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.2
+ }
+}

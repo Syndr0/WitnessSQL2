@@ -1,0 +1,613 @@
+{
+ "candidates": [
+  "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q1 IS NOT NULL AND q.q1 <> '' AND q.q2 IS NULL ORDER BY (CAST(substr(q.q1, 1, instr(q.q1, ':') - 1) AS REAL) * 60 + CAST(substr(q.q1, instr(q.q1, ':') + 1) AS REAL)) DESC, q.driverId ASC",
+  "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q1 IS NOT NULL AND q.q1 <> '' AND (q.q2 IS NULL OR q.q2 = '') ORDER BY (CAST(substr(q.q1, 1, instr(q.q1, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(q.q1, instr(q.q1, ':') + 1) AS REAL) * 1000) AS INTEGER)) DESC, q.driverId ASC",
+  "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q1 IS NOT NULL AND TRIM(q.q1) <> '' AND (q.q2 IS NULL OR TRIM(q.q2) = '') ORDER BY (CAST(SUBSTR(q.q1, 1, INSTR(q.q1, ':') - 1) AS INTEGER) * 60000 + CAST(SUBSTR(q.q1, INSTR(q.q1, ':') + 1) AS REAL) * 1000) DESC, d.driverId ASC",
+  "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q1 IS NOT NULL AND q.q1 <> '' AND (q.q2 IS NULL OR q.q2 = '') ORDER BY (CAST(substr(q.q1, 1, instr(q.q1, ':') - 1) AS INTEGER) * 60000 + CAST(substr(q.q1, instr(q.q1, ':') + 1) AS REAL) * 1000) DESC, q.driverId ASC",
+  "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q2 IS NULL ORDER BY q.q1 DESC, q.driverId ASC"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   0,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q1 IS NOT NULL AND q.q1 <> '' AND (q.q2 IS NULL OR q.q2 = '') ORDER BY (CAST(substr(q.q1, 1, instr(q.q1, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(q.q1, instr(q.q1, ':') + 1) AS REAL) * 1000) AS INTEGER)) DESC, q.driverId ASC",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q1 IS NOT NULL AND q.q1 <> '' AND q.q2 IS NULL ORDER BY (CAST(substr(q.q1, 1, instr(q.q1, ':') - 1) AS REAL) * 60 + CAST(substr(q.q1, instr(q.q1, ':') + 1) AS REAL)) DESC, q.driverId ASC",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = '')) AND \"qualifying\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL` versus `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 17
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 432
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q1\" <> ''` versus `'' <> TRIM(\"qualifying\".\"q1\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 410
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 416
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 17
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"qualifying\".\"q1\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 394
+   },
+   {
+    "delta": "WHERE: only one version has `\"qualifying\".\"q1\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 408
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 20
+   }
+  ],
+  "calls": 1,
+  "seconds": 4.0
+ },
+ "dr_sc": {
+  "sql": "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q1 IS NOT NULL AND q.q1 <> '' AND (q.q2 IS NULL OR q.q2 = '') ORDER BY (CAST(substr(q.q1, 1, instr(q.q1, ':') - 1) AS INTEGER) * 60000 + CAST(ROUND(CAST(substr(q.q1, instr(q.q1, ':') + 1) AS REAL) * 1000) AS INTEGER)) DESC, q.driverId ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 416
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q1\" <> ''` versus `'' <> TRIM(\"qualifying\".\"q1\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 417
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 436
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 17
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 20
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"qualifying\".\"q1\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 392
+   },
+   {
+    "delta": "WHERE: only one version has `\"qualifying\".\"q1\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 400
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 19
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.2
+ },
+ "pair": {
+  "sql": "SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = '')) AND \"qualifying\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND \"qualifying\".\"q2\" IS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 20
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 421
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 31
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.4
+ },
+ "no_site": {
+  "sql": "SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = '')) AND \"qualifying\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL` versus `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 16
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 418
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q1\" <> ''` versus `'' <> TRIM(\"qualifying\".\"q1\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 418
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 409
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 17
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"qualifying\".\"q1\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 391
+   },
+   {
+    "delta": "WHERE: only one version has `\"qualifying\".\"q1\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 416
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 20
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.8
+ },
+ "no_witness": {
+  "sql": "SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND '' <> TRIM(\"qualifying\".\"q1\")) AND (\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\"))) AND \"qualifying\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL` versus `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q1\" <> ''` versus `'' <> TRIM(\"qualifying\".\"q1\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\")` versus `\"qualifying\".\"q2\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"qualifying\".\"q1\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `'' <> TRIM(\"qualifying\".\"q1\")`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 15.6
+ },
+ "no_smt": {
+  "sql": "SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = '')) AND \"qualifying\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL` versus `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 17
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q1\" <> ''` versus `'' <> TRIM(\"qualifying\".\"q1\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 16
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"qualifying\".\"q1\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10
+   },
+   {
+    "delta": "WHERE: only one version has `\"qualifying\".\"q1\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 20
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT d.driverRef FROM qualifying q JOIN races r ON q.raceId = r.raceId JOIN drivers d ON d.driverId = q.driverId WHERE r.year = 2017 AND r.name = 'Italian Grand Prix' AND q.q1 IS NOT NULL AND q.q1 <> '' AND q.q2 IS NULL ORDER BY (CAST(substr(q.q1, 1, instr(q.q1, ':') - 1) AS REAL) * 60 + CAST(substr(q.q1, instr(q.q1, ':') + 1) AS REAL)) DESC, q.driverId ASC",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL` versus `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 402
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND \"qualifying\".\"q2\" IS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 393
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q1\" <> ''` versus `'' <> TRIM(\"qualifying\".\"q1\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 392
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL` versus `\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 402
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND \"qualifying\".\"q2\" IS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 393
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"qualifying\".\"q1\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 364
+   },
+   {
+    "delta": "WHERE: only one version has `\"qualifying\".\"q1\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 381
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND \"qualifying\".\"q2\" IS ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 378
+   }
+  ],
+  "calls": 0,
+  "seconds": 3.2
+ },
+ "no_regression": {
+  "sql": "SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = '')) AND \"qualifying\".\"raceid\" = \"races\".\"raceid\") AND \"drivers\".\"driverid\" = \"qualifying\".\"driverid\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL` versus `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "new",
+    "ms": 17
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL OR '' = TRIM(\"qualifying\".\"q2\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 415
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q1\" <> ''` versus `'' <> TRIM(\"qualifying\".\"q1\")`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 412
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 411
+   },
+   {
+    "delta": "WHERE: `\"qualifying\".\"q2\" IS NULL OR \"qualifying\".\"q2\" = ''` versus `\"qualifying\".\"q2\" IS NULL`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 16
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"qualifying\".\"q1\" IS NULL`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 388
+   },
+   {
+    "delta": "WHERE: only one version has `\"qualifying\".\"q1\" <> ''`",
+    "slot": "where",
+    "op": "drop",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 400
+   },
+   {
+    "delta": "query: `SELECT \"drivers\".\"driverref\" FROM \"qualifying\" AS \"qualifying\" CROSS JOIN \"races\" AS \"races\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"year\" = 2017 AND \"races\".\"name\" = 'Italian Grand Prix') AND NOT \"qualifying\".\"q1\" IS NULL) AND \"qualifying\".\"q1\" <> '') AND (\"qualifying\".\"q2\" IS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 20
+   }
+  ],
+  "calls": 3,
+  "seconds": 4.2
+ }
+}

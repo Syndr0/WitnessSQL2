@@ -1,0 +1,433 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Examination AS e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday BETWEEN '1945-01-01' AND '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday BETWEEN '1945-01-01' AND '1989-12-31' AND e.`ANA Pattern` = 'P'",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Examination AS e ON p.ID = e.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday BETWEEN '1945-01-01' AND '1989-12-31' AND e.`ANA Pattern` = 'P'",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient AS p JOIN Examination AS e ON p.ID = e.ID WHERE p.SEX = 'F' AND p.Admission = '+' AND p.Birthday BETWEEN '1945-01-01' AND '1989-12-31' AND e.`ANA Pattern` = 'P'"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3
+  ],
+  [
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1989-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1945-01-01' AND '1989-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 576
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1945-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 183
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 634
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 5
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.4
+ },
+ "dr_sc": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1989-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1945-01-01' AND '1989-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 605
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1945-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 140
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 645
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 5
+   }
+  ],
+  "calls": 2,
+  "seconds": 3.7
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 606
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 7
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.5
+ },
+ "no_site": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1989-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1945-01-01' AND '1989-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 711
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1945-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 411
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 742
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 6
+   }
+  ],
+  "calls": 2,
+  "seconds": 6.0
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1989-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1945-01-01' AND '1989-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1945-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   }
+  ],
+  "calls": 5,
+  "seconds": 12.6
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1989-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1945-01-01' AND '1989-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1945-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 5
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.0
+ },
+ "no_d0": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1989-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1945-01-01' AND '1989-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 536
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1945-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 818
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 749
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10033
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 901
+   }
+  ],
+  "calls": 2,
+  "seconds": 17.5
+ },
+ "no_regression": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) AS count FROM Patient p JOIN Examination e ON e.ID = p.ID WHERE p.SEX = 'F' AND p.Admission LIKE '+%' AND p.Birthday >= '1945-01-01' AND p.Birthday <= '1989-12-31' AND e.\"ANA Pattern\" = 'P'",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"patient\".\"birthday\" <= '1989-12-31'` versus `\"patient\".\"birthday\" BETWEEN '1945-01-01' AND '1989-12-31'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 780
+   },
+   {
+    "delta": "WHERE: only one version has `\"patient\".\"birthday\" >= '1945-01-01'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 173
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 665
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"admission\" LIKE '+%'` versus `\"patient\".\"admission\" = '+'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 5
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"examination\" AS \"examination\" WHERE ((((\"patient\".\"sex\" = 'F' AND \"patient\".\"admission\" LIKE '+%') AND \"patient\".\"birthday\" >= '1945-01-01') AND \"patient\".\"birthday\" <= '1989-12-31') AND \"examination\".\"ana pattern\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 5
+   }
+  ],
+  "calls": 3,
+  "seconds": 3.6
+ }
+}

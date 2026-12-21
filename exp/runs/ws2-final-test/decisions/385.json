@@ -1,0 +1,410 @@
+{
+ "candidates": [
+  "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - CASE WHEN strftime('%m-%d', '2026-10-09') < strftime('%m-%d', p.Birthday) THEN 1 ELSE 0 END) AS age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.\"T-CHO\" < 250);",
+  "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER)) - (CASE WHEN strftime('%m-%d', p.Birthday) > '10-09' THEN 1 ELSE 0 END) AS Age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.[T-CHO] < 250);",
+  "SELECT p.ID, p.SEX, CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - CASE WHEN strftime('%m-%d', p.Birthday) > '10-09' THEN 1 ELSE 0 END AS Age FROM Patient AS p WHERE EXISTS (SELECT 1 FROM Laboratory AS l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.\"T-CHO\" < 250)",
+  "SELECT DISTINCT p.ID, p.SEX, CAST(strftime('%Y', '2026-10-09') - strftime('%Y', p.Birthday) - (strftime('%m-%d', p.Birthday) > '10-09') AS INTEGER) AS Age FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.GLU >= 180 AND l.\"T-CHO\" < 250",
+  "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER)) - (CASE WHEN strftime('%m-%d', p.Birthday) > '10-09' THEN 1 ELSE 0 END) AS Age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.`T-CHO` < 250)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - CASE WHEN strftime('%m-%d', '2026-10-09') < strftime('%m-%d', p.Birthday) THEN 1 ELSE 0 END) AS age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.\"T-CHO\" < 250);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - CASE WHEN strftime('%m-%d', '2026-10-09') < strftime('%m-%d', p.Birthday) THEN 1 ELSE 0 END) AS age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.\"T-CHO\" < 250);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - CASE WHEN strftime('%m-%d', '2026-10-09') < strftime('%m-%d', p.Birthday) THEN 1 ELSE 0 END) AS age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.\"T-CHO\" < 250);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END)` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"pati",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 112219,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 99430,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END)` versus `CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patie",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 103676,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 122118,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 10,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 125619,
+       "SEX": "F",
+       "Birthday": "1917-04-18",
+       "Description": "1996-11-01",
+       "First Date": "1986-11-06",
+       "Admission": "+",
+       "Diagnosis": "SJS"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250 AND \"laboratory\".\"id\" = \"patient\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 229,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END)` versus `CAST(STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"patient\".\"birthday\") -",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 68957,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 147,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 36689,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 545.9
+ },
+ "pair": {
+  "sql": "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - CASE WHEN strftime('%m-%d', '2026-10-09') < strftime('%m-%d', p.Birthday) THEN 1 ELSE 0 END) AS age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.\"T-CHO\" < 250);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 90787,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 73295,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22680,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 186.8
+ },
+ "no_witness": {
+  "sql": "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - CASE WHEN strftime('%m-%d', '2026-10-09') < strftime('%m-%d', p.Birthday) THEN 1 ELSE 0 END) AS age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.\"T-CHO\" < 250);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END)` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"pati",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER)) - (CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END)` versus `CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patie",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', \"patient\".\"birthday\") > '10-09' THEN 1 ELSE 0 END FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\"",
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250 AND \"laboratory\".\"id\" = \"patient\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250) AND \"laboratory\".\"glu\" >= 180) AND \"laboratory\".\"t-cho\" < 250) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 13.1
+ },
+ "no_smt": {
+  "sql": "SELECT p.ID, p.SEX, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', p.Birthday) AS INTEGER) - CASE WHEN strftime('%m-%d', '2026-10-09') < strftime('%m-%d', p.Birthday) THEN 1 ELSE 0 END) AS age FROM Patient p WHERE EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.GLU >= 180 AND l.\"T-CHO\" < 250);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END)` versus `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"pati",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END)` versus `CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patie",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 6,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250)",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\"",
+    "witness": {
+     "patient": [
+      {
+       "ID": 125619,
+       "SEX": "F",
+       "Birthday": "1917-04-18",
+       "Description": "1996-11-01",
+       "First Date": "1986-11-06",
+       "Admission": "+",
+       "Diagnosis": "SJS"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory\" AND \"laboratory\".\"glu\" >= 180 AND \"laboratory\".\"t-cho\" < 250 AND \"laboratory\".\"id\" = \"patient\".\"id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `(CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END)` versus `CAST(STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"patient\".\"birthday\") -",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", (CAST(STRFTIME('%Y', '2026-10-09') AS INTEGER) - CAST(STRFTIME('%Y', \"patient\".\"birthday\") AS INTEGER) - CASE WHEN STRFTIME('%m-%d', '2026-10-09') < STRFTIME('%m-%d', \"patient\".\"birthday\") THEN 1 ELSE 0 END) FROM \"patient\" AS \"patient\" WHERE EXISTS(SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

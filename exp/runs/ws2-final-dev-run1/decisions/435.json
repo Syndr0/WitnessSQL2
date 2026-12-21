@@ -1,0 +1,290 @@
+{
+ "candidates": [
+  "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "SELECT p.ID, p.SEX, l.Date, l.`U-PRO` FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.`U-PRO` IS NOT NULL AND TRIM(l.`U-PRO`) <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.`U-PRO` IS NOT NULL AND TRIM(l2.`U-PRO`) <> '')",
+  "WITH ranked AS (SELECT l.ID, l.Date, l.\"U-PRO\" AS proteinuria_level, ROW_NUMBER() OVER (PARTITION BY l.ID ORDER BY l.Date DESC) AS rn FROM Laboratory l WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '') SELECT r.ID, p.SEX, r.Date, r.proteinuria_level FROM ranked r JOIN Patient p ON p.ID = r.ID WHERE r.rn = 1;",
+  "SELECT p.ID, p.SEX, l.Date, l.`U-PRO` FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.`U-PRO` IS NOT NULL AND TRIM(l.`U-PRO`) <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.`U-PRO` IS NOT NULL AND TRIM(l2.`U-PRO`) <> '')",
+  "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 233,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_confirm": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 230,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "pair": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 36,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 229,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_site": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 37,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 227,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_witness": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory_2\" WHERE \"laboratory\".\"id\" = \"laboratory_2\".\"id\" AND NOT \"laboratory_2\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory_2\".\"u-pro\"))) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "WITH \"cte1\" AS (SELECT \"laboratory\".\"id\" AS \"c1\", \"laboratory\".\"date\" AS \"c2\", \"laboratory\".\"u-pro\" AS \"c3\", ROW_NUMBER() OVER (PARTITION BY \"laboratory\".\"id\" ORDER BY \"laboratory\".\"date\" DESC) AS \"c4\" FROM \"laboratory\" AS \"laboratory\" WHERE NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) SELECT \"cte1\".\"c1\", \"patient\".\"sex\", \"cte1\".\"c2\", \"cte1\".\"c3\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"patient\" AS \"patient\" WHERE \"cte1\".\"c4\" = 1 AND \"cte1\".\"c1\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory_2\" WHERE \"laboratory\".\"id\" = \"laboratory_2\".\"id\" AND NOT \"laboratory_2\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory_2\".\"u-pro\"))) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS \"_col_0\" FROM \"laboratory\" AS \"laboratory_2\" WHERE \"laboratory\".\"id\" = \"laboratory_2\".\"id\" AND NOT \"laboratory_2\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory_2\".\"u-pro\"))) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 33,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ },
+ "no_d0": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 206,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ },
+ "no_regression": {
+  "sql": "SELECT p.ID, p.SEX, l.Date, l.\"U-PRO\" FROM Laboratory l JOIN Patient p ON p.ID = l.ID WHERE l.\"U-PRO\" IS NOT NULL AND TRIM(l.\"U-PRO\") <> '' AND l.Date = (SELECT MAX(l2.Date) FROM Laboratory l2 WHERE l2.ID = l.ID AND l2.\"U-PRO\" IS NOT NULL AND TRIM(l2.\"U-PRO\") <> '')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 36,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"patient\".\"id\", \"patient\".\"sex\", \"laboratory\".\"date\", \"laboratory\".\"u-pro\" FROM \"laboratory\" AS \"laboratory\" CROSS JOIN \"patient\" AS \"patient\" WHERE ((NOT \"laboratory\".\"u-pro\" IS NULL AND '' <> TRIM(\"laboratory\".\"u-pro\")) AND \"laboratory\".\"date\" = (SELECT MAX(\"laboratory_2\".\"date\") AS",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 229,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.3
+ }
+}

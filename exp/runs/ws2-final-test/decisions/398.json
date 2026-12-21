@@ -1,0 +1,278 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND CAST(l2.RNP AS REAL) > 16)",
+  "SELECT COUNT(*) FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.HCT IS NOT NULL AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND CAST(l2.RNP AS REAL) > 16)",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) > 16)",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND l.HCT IS NOT NULL AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) > 16)",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND CAST(l.RNP AS REAL) > 16)"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND CAST(l2.RNP AS REAL) > 16)",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND CAST(l2.RNP AS REAL) > 16)",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND CAST(l2.RNP AS REAL) > 16)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"laboratory\".\"hct\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 774,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 223,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"patient\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 150,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 169,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1001,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 2.4
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND CAST(l2.RNP AS REAL) > 16)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 255,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 174,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 1027,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.5
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND CAST(l2.RNP AS REAL) > 16)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"laboratory\".\"hct\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "new": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND NOT \"laboratory\".\"hct\" IS NULL) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "new": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"hct\" IS NULL AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"patient\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND NOT \"laboratory\".\"hct\" IS NULL AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND CAST(\"laboratory\".\"rnp\" AS REAL) > 16)",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 10.6
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) AS patient_count FROM Patient p WHERE p.Admission = '-' AND EXISTS (SELECT 1 FROM Laboratory l WHERE l.ID = p.ID AND (l.HCT <= 29 OR l.HCT >= 52)) AND EXISTS (SELECT 1 FROM Laboratory l2 WHERE l2.ID = p.ID AND CAST(l2.RNP AS REAL) > 16)",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE of the nested query in: only one version has `NOT \"laboratory\".\"hct\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 13,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"patient\".\"id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"patient\" AS \"patient\" WHERE \"patient\".\"admission\" = '-' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND (\"laboratory\".\"hct\" <= 29 OR \"laboratory\".\"hct\" >= 52)) AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"lab",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.1
+ }
+}

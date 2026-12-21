@@ -1,0 +1,512 @@
+{
+ "candidates": [
+  "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"T-BIL\" >= 1.2 AND p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' ORDER BY p.SEX, p.ID;",
+  "SELECT DISTINCT P.ID, P.SEX FROM Patient P WHERE P.Diagnosis LIKE '%SLE%' AND P.Diagnosis NOT LIKE '%SLE susp%' AND EXISTS (SELECT 1 FROM Laboratory L WHERE L.ID = P.ID AND L.\"T-BIL\" >= 1.2) ORDER BY P.SEX, P.ID",
+  "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"T-BIL\" >= 1.2 AND p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' ORDER BY p.SEX, p.ID;",
+  "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' AND l.\"T-BIL\" >= 1.2 ORDER BY p.SEX, p.ID;",
+  "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.`T-BIL` >= 1.2 AND (',' || REPLACE(p.Diagnosis, ' ', '') || ',') LIKE '%,SLE,%' ORDER BY p.SEX, p.ID;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"T-BIL\" >= 1.2 AND p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' ORDER BY p.SEX, p.ID;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"T-BIL\" >= 1.2 AND p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' ORDER BY p.SEX, p.ID;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"T-BIL\" >= 1.2 AND p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' ORDER BY p.SEX, p.ID;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory\" AND \"laboratory\".\"t-bil\" >= 1.2 AND \"laboratory\".\"id\" = \"patient\".\"id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 4,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%SLE%' AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%'",
+    "witness": {
+     "patient": [
+      {
+       "ID": 2307640,
+       "SEX": "M",
+       "Birthday": "1953-04-06",
+       "Description": "1994-02-22",
+       "First Date": "1981-03-20",
+       "Admission": "-",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"t-bil\" >= 1.2)`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 262,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 203,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 181,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 6,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 1137040,
+       "Date": "1992-06-26",
+       "GOT": 707,
+       "GPT": 515,
+       "LDH": 1506,
+       "ALP": 254,
+       "TP": 7.7,
+       "ALB": 4.7,
+       "UA": 4.0,
+       "UN": 7,
+       "CRE": 0.9,
+       "T-BIL": 2.6,
+       "T-CHO": 176,
+       "TG": 193,
+       "CPK": 58,
+       "GLU": 107,
+       "WBC": 5.3,
+       "RBC": 5.2,
+       "HGB": 16.2,
+       "HCT": 47.5,
+       "PLT": 293,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "-",
+       "IGG": null,
+       "IGA": null,
+       "IGM": null,
+       "CRP": null,
+       "RA": null,
+       "RF": null,
+       "C3": null,
+       "C4": null,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 1137040,
+       "SEX": "M",
+       "Birthday": "1966-12-01",
+       "Description": "1998-07-28",
+       "First Date": "1998-07-01",
+       "Admission": "+",
+       "Diagnosis": "SLE susp"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"diagnosis\" LIKE '%SLE%'` versus `(',' || REPLACE(\"patient\".\"diagnosis\", ' ', '') || ',') LIKE '%,SLE,%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 663,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1128,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"t-bil\" >= 1.2 AND (',' || REPLACE(\"patient\".\"diagnosis\", ' ', '') || ',') LIKE '%,SLE,%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 10,
+       "Date": "C",
+       "T-BIL": 2.2
+      }
+     ],
+     "patient": [
+      {
+       "ID": 10,
+       "SEX": "",
+       "Diagnosis": ";`SLE"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 13.1
+ },
+ "pair": {
+  "sql": "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"T-BIL\" >= 1.2 AND p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' ORDER BY p.SEX, p.ID;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 208,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 177,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 1113,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"t-bil\" >= 1.2 AND (',' || REPLACE(\"patient\".\"diagnosis\", ' ', '') || ',') LIKE '%,SLE,%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 10,
+       "Date": "C",
+       "T-BIL": 2.2
+      }
+     ],
+     "patient": [
+      {
+       "ID": 10,
+       "SEX": "",
+       "Diagnosis": ";`SLE"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 1.5
+ },
+ "no_witness": {
+  "sql": "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"T-BIL\" >= 1.2 AND p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' ORDER BY p.SEX, p.ID;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory\" AND \"laboratory\".\"t-bil\" >= 1.2 AND \"laboratory\".\"id\" = \"patient\".\"id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%SLE%' AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%'",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"t-bil\" >= 1.2)`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\") AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"t-bil\" >= 1.2)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%SLE%' AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%' AND EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"t-bil\" >= 1.2)",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"diagnosis\" LIKE '%SLE%' AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"t-bil\" >= 1.2) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"diagnosis\" LIKE '%SLE%'` versus `(',' || REPLACE(\"patient\".\"diagnosis\", ' ', '') || ',') LIKE '%,SLE,%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND (',' || REPLACE(\"patient\".\"diagnosis\", ' ', '') || ',') LIKE '%,SLE,%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 7,
+  "seconds": 21.9
+ },
+ "no_smt": {
+  "sql": "SELECT DISTINCT p.ID, p.SEX FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE l.\"T-BIL\" >= 1.2 AND p.Diagnosis LIKE '%SLE%' AND p.Diagnosis NOT LIKE '%SLE susp%' ORDER BY p.SEX, p.ID;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "FROM: only one version has `\"laboratory\" AS \"laboratory\" AND \"laboratory\".\"t-bil\" >= 1.2 AND \"laboratory\".\"id\" = \"patient\".\"id\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 9,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" WHERE \"patient\".\"diagnosis\" LIKE '%SLE%' AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%'",
+    "witness": {
+     "patient": [
+      {
+       "ID": 2307640,
+       "SEX": "M",
+       "Birthday": "1953-04-06",
+       "Description": "1994-02-22",
+       "First Date": "1981-03-20",
+       "Admission": "-",
+       "Diagnosis": "SLE"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"laboratory\" AS \"laboratory\" WHERE \"laboratory\".\"id\" = \"patient\".\"id\" AND \"laboratory\".\"t-bil\" >= 1.2)`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 18,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 5,
+    "cur": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE (\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "laboratory": [
+      {
+       "ID": 1137040,
+       "Date": "1992-06-26",
+       "GOT": 707,
+       "GPT": 515,
+       "LDH": 1506,
+       "ALP": 254,
+       "TP": 7.7,
+       "ALB": 4.7,
+       "UA": 4.0,
+       "UN": 7,
+       "CRE": 0.9,
+       "T-BIL": 2.6,
+       "T-CHO": 176,
+       "TG": 193,
+       "CPK": 58,
+       "GLU": 107,
+       "WBC": 5.3,
+       "RBC": 5.2,
+       "HGB": 16.2,
+       "HCT": 47.5,
+       "PLT": 293,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": "-",
+       "IGG": null,
+       "IGA": null,
+       "IGM": null,
+       "CRP": null,
+       "RA": null,
+       "RF": null,
+       "C3": null,
+       "C4": null,
+       "RNP": null,
+       "SM": null,
+       "SC170": null,
+       "SSA": null,
+       "SSB": null,
+       "CENTROMEA": null,
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 1137040,
+       "SEX": "M",
+       "Birthday": "1966-12-01",
+       "Description": "1998-07-28",
+       "First Date": "1998-07-01",
+       "Admission": "+",
+       "Diagnosis": "SLE susp"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: `\"patient\".\"diagnosis\" LIKE '%SLE%'` versus `(',' || REPLACE(\"patient\".\"diagnosis\", ' ', '') || ',') LIKE '%,SLE,%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 16,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"patient\".\"id\", \"patient\".\"sex\" FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"laboratory\".\"t-bil\" >= 1.2 AND \"patient\".\"diagnosis\" LIKE '%SLE%') AND NOT \"patient\".\"diagnosis\" LIKE '%SLE susp%') AND \"laboratory\".\"id\" = \"patient\".\"id\"` versus `SEL",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 15,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 0.1
+ }
+}

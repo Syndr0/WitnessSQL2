@@ -1,0 +1,280 @@
+{
+ "candidates": [
+  "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON ta.team_api_id = t.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10';",
+  "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' AND (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id));",
+  "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND ta.team_api_id IN (SELECT m.home_team_api_id FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' UNION SELECT m.away_team_api_id FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England');",
+  "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' AND (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id));",
+  "SELECT ta.buildUpPlayDribblingClass FROM Team t JOIN Team_Attributes ta ON ta.team_api_id = t.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id) AND c.name = 'England');"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   0
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' AND (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id));",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' AND (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id));",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' AND (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_tea",
+    "slot": "where",
+    "op": "replace",
+    "status": "synth error: IntegrityError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: IntegrityError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: OperationalError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\"",
+    "slot": "where",
+    "op": "drop",
+    "status": "synth error: OperationalError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: OperationalError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.8
+ },
+ "pair": {
+  "sql": "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' AND (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: IntegrityError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: OperationalError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: OperationalError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.4
+ },
+ "no_witness": {
+  "sql": "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' AND (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_tea",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\"))) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "new": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND \"team_attributes\".\"team_api_id\" IN (SELECT \"match\".\"home_team_api_id\" AS \"home_team_api_id\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' UNION SELECT \"match\".\"away_team_api_id\" AS \"away_team_api_id\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England')) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\"))) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "new": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND \"team_attributes\".\"team_api_id\" IN (SELECT \"match\".\"home_team_api_id\" AS \"home_team_api_id\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' UNION SELECT \"match\".\"away_team_api_id\" AS \"away_team_api_id\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England')) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\"))) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "new": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team\" AS \"team\" CROSS JOIN \"team_attributes\" AS \"team_attributes\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\") AND \"country\".\"name\" = 'England')) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\"",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\"))) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "new": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE (\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_team_api_id\" = \"team\".\"team_api_id\"))) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "new": "SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE (\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND \"team\".\"team_api_id\" = \"team_attributes\".\"team_api_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 5,
+  "seconds": 11.8
+ },
+ "no_smt": {
+  "sql": "SELECT ta.buildUpPlayDribblingClass FROM Team_Attributes ta JOIN Team t ON t.team_api_id = ta.team_api_id WHERE t.team_short_name = 'POR' AND substr(ta.date, 1, 10) = '2015-09-10' AND EXISTS (SELECT 1 FROM Match m JOIN League l ON l.id = m.league_id JOIN Country c ON c.id = l.country_id WHERE c.name = 'England' AND (m.home_team_api_id = t.team_api_id OR m.away_team_api_id = t.team_api_id));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\" OR \"match\".\"away_tea",
+    "slot": "where",
+    "op": "replace",
+    "status": "synth error: IntegrityError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: IntegrityError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: OperationalError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league\" AS \"league\" ON \"league\".\"id\" = \"match\".\"league_id\" JOIN \"country\" AS \"country\" ON \"country\".\"id\" = \"league\".\"country_id\" WHERE \"country\".\"name\" = 'England' AND (\"match\".\"home_team_api_id\" = \"team\".\"team_api_id\"",
+    "slot": "where",
+    "op": "drop",
+    "status": "synth error: OperationalError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"team_attributes\".\"buildupplaydribblingclass\" FROM \"team_attributes\" AS \"team_attributes\" CROSS JOIN \"team\" AS \"team\" WHERE ((\"team\".\"team_short_name\" = 'POR' AND '2015-09-10' = SUBSTRING(\"team_attributes\".\"date\", 1, 10)) AND EXISTS(SELECT 1 AS \"1\" FROM \"match\" AS \"match\" JOIN \"league",
+    "slot": "block",
+    "op": "replace",
+    "status": "synth error: OperationalError",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.5
+ }
+}

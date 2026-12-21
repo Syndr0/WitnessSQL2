@@ -1,0 +1,794 @@
+{
+ "candidates": [
+  "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "SELECT COUNT(DISTINCT a.account_id) FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A3 = 'north Bohemia' AND a.date <= '1995-12-31' AND a.account_id IN (SELECT t.account_id FROM trans t WHERE t.bank = 'AB')",
+  "SELECT COUNT(DISTINCT a.account_id) FROM account a JOIN district d ON a.district_id = d.district_id WHERE lower(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND a.account_id IN (SELECT t.account_id FROM trans t WHERE t.bank = 'AB')",
+  "SELECT COUNT(DISTINCT a.account_id) AS account_count FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A3 LIKE 'north Bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "SELECT COUNT(DISTINCT a.account_id) FROM account a JOIN district d ON a.district_id = d.district_id WHERE d.A3 = 'north Bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" = 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7381,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')` versus `\"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6580,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 313,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12128,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 568,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" LIKE 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12347,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8314,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6235,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 54.4
+ },
+ "no_confirm": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" = 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6720,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')` versus `\"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6520,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 346,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6700,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 555,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" LIKE 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11889,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12555,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4988,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 50.7
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 9160,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 595,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11734,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8951,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 30.8
+ },
+ "no_site": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" = 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7765,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')` versus `\"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6521,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 299,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5475,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 607,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" LIKE 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12009,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10798,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6359,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 50.2
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" = 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "new": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"district\".\"a3\" = 'north Bohemia' AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')` versus `\"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "new": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND \"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "new": "SELECT COUNT(DISTINCT \"account\".\"account_id\") FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "new": "SELECT COUNT(DISTINCT \"account\".\"account_id\") FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"district\".\"a3\" = 'north Bohemia' AND \"account\".\"date\" <= '1995-12-31') AND \"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "new": "SELECT COUNT(DISTINCT \"account\".\"account_id\") FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND \"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" LIKE 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "new": "SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE ((\"district\".\"a3\" LIKE 'north Bohemia' AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')) AND \"account\".\"district_id\" = \"district\".\"district_id\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 0.3
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" = 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 262,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')` versus `\"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6242,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 165,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 244,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 241,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" LIKE 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 243,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 247,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 259,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 8.3
+ },
+ "no_d0": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" = 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5172,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')` versus `\"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 457,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 223,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6444,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 403,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" LIKE 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 10536,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 12441,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4382,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 40.6
+ },
+ "no_regression": {
+  "sql": "SELECT COUNT(*) FROM account a JOIN district d ON a.district_id = d.district_id WHERE LOWER(d.A3) = 'north bohemia' AND a.date <= '1995-12-31' AND EXISTS (SELECT 1 FROM trans t WHERE t.account_id = a.account_id AND t.bank = 'AB')",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" = 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 8134,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = 'AB')` versus `\"account\".\"account_id\" IN (SELECT \"trans\".\"account_id\" AS \"account_id\" FROM \"trans\" AS \"trans\" WHERE \"trans\".\"bank\" = 'AB')`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6653,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(*)` versus `COUNT(DISTINCT \"account\".\"account_id\")`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 362,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4810,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 506,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `'north bohemia' = LOWER(\"district\".\"a3\")` versus `\"district\".\"a3\" LIKE 'north Bohemia'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11175,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11815,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(*) FROM \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE (('north bohemia' = LOWER(\"district\".\"a3\") AND \"account\".\"date\" <= '1995-12-31') AND EXISTS(SELECT 1 AS \"1\" FROM \"trans\" AS \"trans\" WHERE \"account\".\"account_id\" = \"trans\".\"account_id\" AND \"trans\".\"bank\" = '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5876,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 49.8
+ }
+}

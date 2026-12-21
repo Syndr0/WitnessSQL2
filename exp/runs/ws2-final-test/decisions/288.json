@@ -1,0 +1,562 @@
+{
+ "candidates": [
+  "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.position = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year",
+  "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND r.time IS NOT NULL AND r.time <= '17:00:00' AND res.position = 1 ORDER BY r.year;",
+  "SELECT ra.year, d.forename, d.surname, r.time FROM races ra JOIN results r ON r.raceId = ra.raceId AND r.positionOrder = 1 JOIN drivers d ON d.driverId = r.driverId WHERE ra.name = 'Canadian Grand Prix' AND ra.year BETWEEN 2007 AND 2017 AND time(ra.time, '-4 hours') <= '17:00:00' ORDER BY ra.year",
+  "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.position = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND r.time IS NOT NULL AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year",
+  "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.positionOrder = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year;"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.position = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.position = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.position = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"results\".\"position\" = 1` versus `\"results\".\"positionorder\" = 1`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1184,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1107,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"races\".\"time\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1060,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1020,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TIME(\"races\".\"time\", '-4 hours') <= '17:00:00'` versus `\"races\".\"time\" <= '17:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 57,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND \"races\".\"time\" <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 7,
+       "circuitRef": "villeneuve",
+       "name": "Circuit Gilles Villeneuve",
+       "location": "Montreal",
+       "country": "Canada",
+       "lat": 45.5,
+       "lng": -73.5228,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Circuit_Gilles_Villeneuve"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 131,
+       "constructorRef": "mercedes",
+       "name": "Mercedes",
+       "nationality": "German",
+       "url": "http://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 1,
+       "driverRef": "hamilton",
+       "number": 44,
+       "code": "HAM",
+       "forename": "Lewis",
+       "surname": "Hamilton",
+       "dob": "1985-01-07",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/Lewis_Hamilton"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 975,
+       "year": 2017,
+       "round": 7,
+       "circuitId": 7,
+       "name": "Canadian Grand Prix",
+       "date": "2017-06-11",
+       "time": "18:00:00",
+       "url": "https://en.wikipedia.org/wiki/2017_Canadian_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 23499,
+       "raceId": 975,
+       "driverId": 1,
+       "constructorId": 131,
+       "number": 44,
+       "grid": 1,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 25.0,
+       "laps": 70,
+       "time": "1:33:05.154",
+       "milliseconds": 5585154,
+       "fastestLap": 64,
+       "rank": 1,
+       "fastestLapTime": "1:14.551",
+       "fastestLapSpeed": "210.588",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2017,
+       "url": "https://en.wikipedia.org/wiki/2017_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 69,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 7.5
+ },
+ "pair": {
+  "sql": "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.position = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1049,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 998,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 56,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND NOT \"races\".\"time\" IS NULL) AND \"races\".\"time\" <= '17:00:00') AND \"results\".\"position\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 7,
+       "circuitRef": "villeneuve",
+       "name": "Circuit Gilles Villeneuve",
+       "location": "Montreal",
+       "country": "Canada",
+       "lat": 45.5,
+       "lng": -73.5228,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Circuit_Gilles_Villeneuve"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 9,
+       "constructorRef": "red_bull",
+       "name": "Red Bull",
+       "nationality": "Austrian",
+       "url": "http://en.wikipedia.org/wiki/Red_Bull_Racing"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 20,
+       "driverRef": "vettel",
+       "number": 5,
+       "code": "VET",
+       "forename": "Sebastian",
+       "surname": "Vettel",
+       "dob": "1987-07-03",
+       "nationality": "German",
+       "url": "http://en.wikipedia.org/wiki/Sebastian_Vettel"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 886,
+       "year": 2013,
+       "round": 7,
+       "circuitId": 7,
+       "name": "Canadian Grand Prix",
+       "date": "2013-06-09",
+       "time": "18:00:00",
+       "url": "http://en.wikipedia.org/wiki/2013_Canadian_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 21844,
+       "raceId": 886,
+       "driverId": 20,
+       "constructorId": 9,
+       "number": 1,
+       "grid": 1,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 25.0,
+       "laps": 70,
+       "time": "1:32:09.143",
+       "milliseconds": 5529143,
+       "fastestLap": 55,
+       "rank": 5,
+       "fastestLapTime": "1:16.561",
+       "fastestLapSpeed": "205.060",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2013,
+       "url": "http://en.wikipedia.org/wiki/2013_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 5.3
+ },
+ "no_witness": {
+  "sql": "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.position = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"results\".\"position\" = 1` versus `\"results\".\"positionorder\" = 1`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"positionorder\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"positionorder\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"races\".\"time\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\") AND NOT \"races\".\"time\" IS NULL",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND NOT \"races\".\"time\" IS NULL) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TIME(\"races\".\"time\", '-4 hours') <= '17:00:00'` versus `\"races\".\"time\" <= '17:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND \"races\".\"time\" <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE (((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND NOT \"races\".\"time\" IS NULL) AND \"races\".\"time\" <= '17:00:00') AND \"results\".\"position\" = 1) AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.2
+ },
+ "no_smt": {
+  "sql": "SELECT r.year, d.forename, d.surname, res.time FROM races r JOIN results res ON res.raceId = r.raceId AND res.position = 1 JOIN drivers d ON d.driverId = res.driverId WHERE r.name = 'Canadian Grand Prix' AND r.year BETWEEN 2007 AND 2017 AND time(r.time, '-4 hours') <= '17:00:00' ORDER BY r.year",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"results\".\"position\" = 1` versus `\"results\".\"positionorder\" = 1`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"races\".\"time\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 20,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 19,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `TIME(\"races\".\"time\", '-4 hours') <= '17:00:00'` versus `\"races\".\"time\" <= '17:00:00'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 54,
+    "cur": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '-4 hours') <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "new": "SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND \"races\".\"time\" <= '17:00:00') AND \"races\".\"raceid\" = \"results\".\"raceid\") AND \"results\".\"position\" = 1) AND \"drivers\".\"driverid\" = \"results\".\"driverid\"",
+    "witness": {
+     "circuits": [
+      {
+       "circuitId": 7,
+       "circuitRef": "villeneuve",
+       "name": "Circuit Gilles Villeneuve",
+       "location": "Montreal",
+       "country": "Canada",
+       "lat": 45.5,
+       "lng": -73.5228,
+       "alt": null,
+       "url": "http://en.wikipedia.org/wiki/Circuit_Gilles_Villeneuve"
+      }
+     ],
+     "constructors": [
+      {
+       "constructorId": 131,
+       "constructorRef": "mercedes",
+       "name": "Mercedes",
+       "nationality": "German",
+       "url": "http://en.wikipedia.org/wiki/Mercedes-Benz_in_Formula_One"
+      }
+     ],
+     "drivers": [
+      {
+       "driverId": 1,
+       "driverRef": "hamilton",
+       "number": 44,
+       "code": "HAM",
+       "forename": "Lewis",
+       "surname": "Hamilton",
+       "dob": "1985-01-07",
+       "nationality": "British",
+       "url": "http://en.wikipedia.org/wiki/Lewis_Hamilton"
+      }
+     ],
+     "races": [
+      {
+       "raceId": 975,
+       "year": 2017,
+       "round": 7,
+       "circuitId": 7,
+       "name": "Canadian Grand Prix",
+       "date": "2017-06-11",
+       "time": "18:00:00",
+       "url": "https://en.wikipedia.org/wiki/2017_Canadian_Grand_Prix"
+      }
+     ],
+     "results": [
+      {
+       "resultId": 23499,
+       "raceId": 975,
+       "driverId": 1,
+       "constructorId": 131,
+       "number": 44,
+       "grid": 1,
+       "position": 1,
+       "positionText": "1",
+       "positionOrder": 1,
+       "points": 25.0,
+       "laps": 70,
+       "time": "1:33:05.154",
+       "milliseconds": 5585154,
+       "fastestLap": 64,
+       "rank": 1,
+       "fastestLapTime": "1:14.551",
+       "fastestLapSpeed": "210.588",
+       "statusId": 1
+      }
+     ],
+     "seasons": [
+      {
+       "year": 2017,
+       "url": "https://en.wikipedia.org/wiki/2017_Formula_One_season"
+      }
+     ],
+     "status": [
+      {
+       "statusId": 1,
+       "status": "Finished"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"races\".\"year\", \"drivers\".\"forename\", \"drivers\".\"surname\", \"results\".\"time\" FROM \"races\" AS \"races\" CROSS JOIN \"results\" AS \"results\" CROSS JOIN \"drivers\" AS \"drivers\" WHERE ((((\"races\".\"name\" = 'Canadian Grand Prix' AND \"races\".\"year\" BETWEEN 2007 AND 2017) AND TIME(\"races\".\"time\", '",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 61,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.3
+ }
+}

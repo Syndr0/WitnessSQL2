@@ -1,0 +1,606 @@
+{
+ "candidates": [
+  "WITH female_loans AS (SELECT DISTINCT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date FROM loan l JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'F'), top_amounts AS (SELECT DISTINCT amount FROM female_loans ORDER BY amount DESC LIMIT 3), top_loans AS (SELECT f.* FROM female_loans f WHERE f.amount IN (SELECT amount FROM top_amounts)), profiled AS (SELECT t.loan_id, t.client_id, t.amount, t.duration, t.payments, t.status, t.birth_date, a.account_id, dist.district_id, dist.A3 AS region FROM top_loans t JOIN account a ON a.account_id = t.account_id JOIN district dist ON dist.district_id = a.district_id), metrics AS (SELECT p.*, (SELECT COUNT(*) FROM trans tr WHERE tr.account_id = p.account_id) AS txn_count, (SELECT COALESCE(SUM(tr.amount), 0) FROM trans tr WHERE tr.account_id = p.account_id AND tr.type = 'PRIJEM') AS total_deposits, (SELECT COUNT(*) FROM loan l2 JOIN account a2 ON a2.account_id = l2.account_id JOIN district d2 ON d2.district_id = a2.district_id WHERE d2.A3 = p.region) AS region_loan_count, (SELECT ROUND(AVG(di.A11), 2) FROM district di WHERE di.A3 = p.region) AS region_avg_salary FROM profiled p) SELECT m.client_id AS client_id, ROUND(m.amount, 2) AS loan_amount, m.duration AS duration_months, ROUND(m.payments * m.duration, 2) AS total_payments, ROUND(m.payments * m.duration - m.amount, 2) AS interest_paid, m.status AS loan_status, m.district_id AS district_id, m.region AS region, m.txn_count AS transaction_count, ROUND(m.total_deposits, 2) AS total_deposits, CASE WHEN m.total_deposits > 2 * m.amount THEN 'High Income' WHEN m.total_deposits > m.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, m.region_loan_count AS region_loan_count, m.region_avg_salary AS region_avg_salary, (2026 - CAST(strftime('%Y', m.birth_date) AS INTEGER)) - CASE WHEN strftime('%m-%d', m.birth_date) > '10-09' THEN 1 ELSE 0 END AS client_age FROM metrics m ORDER BY m.amount DESC, m.loan_id",
+  "WITH third AS (SELECT MIN(amount) AS cutoff FROM (SELECT DISTINCT amount FROM loan ORDER BY amount DESC LIMIT 3)), top_loans AS (SELECT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status FROM loan l, third t WHERE l.amount >= t.cutoff), female_loans AS (SELECT tl.loan_id, tl.account_id, tl.amount, tl.duration, tl.payments, tl.status, c.client_id, c.birth_date, a.district_id FROM top_loans tl JOIN disp dp ON dp.account_id = tl.account_id JOIN client c ON c.client_id = dp.client_id JOIN account a ON a.account_id = tl.account_id WHERE c.gender = 'F'), acct_tx AS (SELECT account_id, COUNT(*) AS tx_count, COALESCE(SUM(CASE WHEN type = 'PRIJEM' THEN amount END), 0) AS deposits FROM trans GROUP BY account_id), region_loans AS (SELECT d.A3 AS region, COUNT(l.loan_id) AS n FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district d ON d.district_id = a.district_id GROUP BY d.A3), region_sal AS (SELECT A3 AS region, AVG(CAST(A11 AS REAL)) AS avg_sal FROM district GROUP BY A3) SELECT fl.client_id, fl.amount, fl.duration, ROUND(fl.payments * fl.duration, 2) AS total_payments, ROUND(fl.payments * fl.duration - fl.amount, 2) AS interest_paid, fl.status, fl.district_id, d.A3 AS region, COALESCE(at.tx_count, 0) AS transaction_count, ROUND(COALESCE(at.deposits, 0), 2) AS total_deposits, CASE WHEN COALESCE(at.deposits, 0) > 2 * fl.amount THEN 'High Income' WHEN COALESCE(at.deposits, 0) > fl.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, COALESCE(rl.n, 0) AS region_loans, ROUND(rs.avg_sal, 2) AS region_avg_salary, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', fl.birth_date) AS INTEGER)) - (strftime('%m-%d', '2026-10-09') < strftime('%m-%d', fl.birth_date)) AS age FROM female_loans fl JOIN district d ON d.district_id = fl.district_id LEFT JOIN acct_tx at ON at.account_id = fl.account_id LEFT JOIN region_loans rl ON rl.region = d.A3 LEFT JOIN region_sal rs ON rs.region = d.A3 ORDER BY fl.amount DESC",
+  "WITH female_loans AS (SELECT DISTINCT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date FROM loan l JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'F'), top_loans AS (SELECT * FROM female_loans WHERE amount >= (SELECT amount FROM female_loans ORDER BY amount DESC LIMIT 1 OFFSET 2)), acct_stats AS (SELECT a.account_id, COUNT(tr.trans_id) AS txn_count, COALESCE(SUM(CASE WHEN tr.type = 'PRIJEM' THEN tr.amount ELSE 0 END), 0) AS deposits FROM account a LEFT JOIN trans tr ON tr.account_id = a.account_id GROUP BY a.account_id), region_loans AS (SELECT dist.A3 AS region, COUNT(l.loan_id) AS loan_cnt FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district dist ON dist.district_id = a.district_id GROUP BY dist.A3), region_salary AS (SELECT A3 AS region, ROUND(AVG(A11), 2) AS avg_sal FROM district GROUP BY A3) SELECT t.client_id, t.amount, t.duration, ROUND(t.payments * t.duration, 2) AS total_payments, ROUND(t.payments * t.duration - t.amount, 2) AS interest_paid, t.status, dist.A2 AS district, dist.A3 AS region, s.txn_count, ROUND(s.deposits, 2) AS total_deposits, CASE WHEN s.deposits > 2 * t.amount THEN 'High Income' WHEN s.deposits > t.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, rl.loan_cnt, rs.avg_sal, strftime('%Y', '2026-10-09') - strftime('%Y', t.birth_date) - (strftime('%m-%d', t.birth_date) > '10-09') AS age FROM top_loans t JOIN account a ON a.account_id = t.account_id JOIN district dist ON dist.district_id = a.district_id JOIN acct_stats s ON s.account_id = a.account_id JOIN region_loans rl ON rl.region = dist.A3 JOIN region_salary rs ON rs.region = dist.A3 ORDER BY t.amount DESC;",
+  "WITH fl AS (SELECT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date, a.district_id FROM loan l JOIN account a ON a.account_id = l.account_id JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'F'), top_loans AS (SELECT * FROM fl WHERE amount >= (SELECT MIN(amount) FROM (SELECT DISTINCT amount FROM fl ORDER BY amount DESC LIMIT 3))), acct_tx AS (SELECT account_id, COUNT(*) AS tx_count, COALESCE(SUM(CASE WHEN type = 'PRIJEM' THEN amount END), 0) AS deposits FROM trans GROUP BY account_id), region_loans AS (SELECT d.A3 AS region, COUNT(l.loan_id) AS loans_in_region FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district d ON d.district_id = a.district_id GROUP BY d.A3), region_sal AS (SELECT A3 AS region, ROUND(AVG(A11), 2) AS avg_salary FROM district GROUP BY A3) SELECT t.client_id, ROUND(t.amount, 2) AS loan_amount, t.duration AS duration_months, ROUND(t.payments * t.duration, 2) AS total_payments, ROUND(t.payments * t.duration - t.amount, 2) AS interest_paid, t.status AS loan_status, di.A2 AS district, di.A3 AS region, COALESCE(at.tx_count, 0) AS transaction_count, ROUND(COALESCE(at.deposits, 0), 2) AS total_deposits, CASE WHEN COALESCE(at.deposits, 0) > 2 * t.amount THEN 'High Income' WHEN COALESCE(at.deposits, 0) > t.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, rl.loans_in_region, rs.avg_salary AS region_avg_salary, (CAST(strftime('%Y', '2026-10-09') AS INTEGER) - CAST(strftime('%Y', t.birth_date) AS INTEGER)) - (CASE WHEN strftime('%m-%d', t.birth_date) > '10-09' THEN 1 ELSE 0 END) AS age FROM top_loans t JOIN district di ON di.district_id = t.district_id LEFT JOIN acct_tx at ON at.account_id = t.account_id JOIN region_loans rl ON rl.region = di.A3 JOIN region_sal rs ON rs.region = di.A3;",
+  "WITH fl AS (SELECT DISTINCT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date, a.district_id FROM loan l JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id JOIN account a ON a.account_id = l.account_id WHERE c.gender = 'F'), top AS (SELECT * FROM fl WHERE amount >= (SELECT MIN(amount) FROM (SELECT amount FROM fl ORDER BY amount DESC LIMIT 3))), tx AS (SELECT account_id, COUNT(*) AS cnt, SUM(CASE WHEN type = 'PRIJEM' THEN amount ELSE 0 END) AS dep FROM trans GROUP BY account_id), rl AS (SELECT d.A3 AS region, COUNT(l.loan_id) AS cnt FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district d ON d.district_id = a.district_id GROUP BY d.A3), rs AS (SELECT A3 AS region, AVG(A11) AS avg_sal FROM district GROUP BY A3) SELECT t.client_id, t.amount, t.duration, ROUND(t.payments * t.duration, 2) AS total_payments, ROUND(t.payments * t.duration - t.amount, 2) AS interest_paid, t.status, di.A2 AS district, di.A3 AS region, COALESCE(tx.cnt, 0) AS transaction_count, ROUND(COALESCE(tx.dep, 0), 2) AS total_deposits, CASE WHEN COALESCE(tx.dep, 0) > 2 * t.amount THEN 'High Income' WHEN COALESCE(tx.dep, 0) > t.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, rl.cnt AS region_loans, ROUND(rs.avg_sal, 2) AS region_avg_salary, (2026 - CAST(substr(t.birth_date, 1, 4) AS INTEGER)) - CASE WHEN substr(t.birth_date, 6, 5) > '10-09' THEN 1 ELSE 0 END AS age FROM top t JOIN district di ON di.district_id = t.district_id LEFT JOIN tx ON tx.account_id = t.account_id LEFT JOIN rl ON rl.region = di.A3 LEFT JOIN rs ON rs.region = di.A3 ORDER BY t.amount DESC"
+ ],
+ "clusters": [
+  [
+   2,
+   3,
+   4
+  ],
+  [
+   0
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "WITH female_loans AS (SELECT DISTINCT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date FROM loan l JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'F'), top_loans AS (SELECT * FROM female_loans WHERE amount >= (SELECT amount FROM female_loans ORDER BY amount DESC LIMIT 1 OFFSET 2)), acct_stats AS (SELECT a.account_id, COUNT(tr.trans_id) AS txn_count, COALESCE(SUM(CASE WHEN tr.type = 'PRIJEM' THEN tr.amount ELSE 0 END), 0) AS deposits FROM account a LEFT JOIN trans tr ON tr.account_id = a.account_id GROUP BY a.account_id), region_loans AS (SELECT dist.A3 AS region, COUNT(l.loan_id) AS loan_cnt FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district dist ON dist.district_id = a.district_id GROUP BY dist.A3), region_salary AS (SELECT A3 AS region, ROUND(AVG(A11), 2) AS avg_sal FROM district GROUP BY A3) SELECT t.client_id, t.amount, t.duration, ROUND(t.payments * t.duration, 2) AS total_payments, ROUND(t.payments * t.duration - t.amount, 2) AS interest_paid, t.status, dist.A2 AS district, dist.A3 AS region, s.txn_count, ROUND(s.deposits, 2) AS total_deposits, CASE WHEN s.deposits > 2 * t.amount THEN 'High Income' WHEN s.deposits > t.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, rl.loan_cnt, rs.avg_sal, strftime('%Y', '2026-10-09') - strftime('%Y', t.birth_date) - (strftime('%m-%d', t.birth_date) > '10-09') AS age FROM top_loans t JOIN account a ON a.account_id = t.account_id JOIN district dist ON dist.district_id = a.district_id JOIN acct_stats s ON s.account_id = a.account_id JOIN region_loans rl ON rl.region = dist.A3 JOIN region_salary rs ON rs.region = dist.A3 ORDER BY t.amount DESC;",
+  "index": 2
+ },
+ "mcs": {
+  "sql": "WITH female_loans AS (SELECT DISTINCT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date FROM loan l JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'F'), top_loans AS (SELECT * FROM female_loans WHERE amount >= (SELECT amount FROM female_loans ORDER BY amount DESC LIMIT 1 OFFSET 2)), acct_stats AS (SELECT a.account_id, COUNT(tr.trans_id) AS txn_count, COALESCE(SUM(CASE WHEN tr.type = 'PRIJEM' THEN tr.amount ELSE 0 END), 0) AS deposits FROM account a LEFT JOIN trans tr ON tr.account_id = a.account_id GROUP BY a.account_id), region_loans AS (SELECT dist.A3 AS region, COUNT(l.loan_id) AS loan_cnt FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district dist ON dist.district_id = a.district_id GROUP BY dist.A3), region_salary AS (SELECT A3 AS region, ROUND(AVG(A11), 2) AS avg_sal FROM district GROUP BY A3) SELECT t.client_id, t.amount, t.duration, ROUND(t.payments * t.duration, 2) AS total_payments, ROUND(t.payments * t.duration - t.amount, 2) AS interest_paid, t.status, dist.A2 AS district, dist.A3 AS region, s.txn_count, ROUND(s.deposits, 2) AS total_deposits, CASE WHEN s.deposits > 2 * t.amount THEN 'High Income' WHEN s.deposits > t.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, rl.loan_cnt, rs.avg_sal, strftime('%Y', '2026-10-09') - strftime('%Y', t.birth_date) - (strftime('%m-%d', t.birth_date) > '10-09') AS age FROM top_loans t JOIN account a ON a.account_id = t.account_id JOIN district dist ON dist.district_id = a.district_id JOIN acct_stats s ON s.account_id = a.account_id JOIN region_loans rl ON rl.region = dist.A3 JOIN region_salary rs ON rs.region = dist.A3 ORDER BY t.amount DESC;",
+  "index": 2
+ },
+ "dr": {
+  "sql": "WITH female_loans AS (SELECT DISTINCT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date FROM loan l JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'F'), top_loans AS (SELECT * FROM female_loans WHERE amount >= (SELECT amount FROM female_loans ORDER BY amount DESC LIMIT 1 OFFSET 2)), acct_stats AS (SELECT a.account_id, COUNT(tr.trans_id) AS txn_count, COALESCE(SUM(CASE WHEN tr.type = 'PRIJEM' THEN tr.amount ELSE 0 END), 0) AS deposits FROM account a LEFT JOIN trans tr ON tr.account_id = a.account_id GROUP BY a.account_id), region_loans AS (SELECT dist.A3 AS region, COUNT(l.loan_id) AS loan_cnt FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district dist ON dist.district_id = a.district_id GROUP BY dist.A3), region_salary AS (SELECT A3 AS region, ROUND(AVG(A11), 2) AS avg_sal FROM district GROUP BY A3) SELECT t.client_id, t.amount, t.duration, ROUND(t.payments * t.duration, 2) AS total_payments, ROUND(t.payments * t.duration - t.amount, 2) AS interest_paid, t.status, dist.A2 AS district, dist.A3 AS region, s.txn_count, ROUND(s.deposits, 2) AS total_deposits, CASE WHEN s.deposits > 2 * t.amount THEN 'High Income' WHEN s.deposits > t.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, rl.loan_cnt, rs.avg_sal, strftime('%Y', '2026-10-09') - strftime('%Y', t.birth_date) - (strftime('%m-%d', t.birth_date) > '10-09') AS age FROM top_loans t JOIN account a ON a.account_id = t.account_id JOIN district dist ON dist.district_id = a.district_id JOIN acct_stats s ON s.account_id = a.account_id JOIN region_loans rl ON rl.region = dist.A3 JOIN region_salary rs ON rs.region = dist.A3 ORDER BY t.amount DESC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT of the nested query cte: `\"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\"` versus `\"loan\".\"loan_id\" AS \"c1\", \"loan\".\"accou",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\"` versus `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte2\".\"c9\" = \"district\".\"district_id\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\" AND \"account\".\"account_id\" = \"cte3\".\"c1\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"loan\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2104,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query of the nested query cte/in: `SELECT \"cte1_2\".\"c3\" AS \"amount\" FROM \"cte1\" AS \"cte1_2\" ORDER BY \"amount\" DESC LIMIT 1 OFFSET 2` versus `SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2013,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"account\".\"account_id\"` versus `\"trans\".\"account_id\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2173,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\"` versus `\"trans\".\"account_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1843,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(\"trans\".\"trans_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1957,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\"` versus `COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2038,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1930,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: `INNER JOIN cte3` versus `LEFT JOIN cte3`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1468,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c3\"` versus `ROUND(\"cte2\".\"c3\", 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1529,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte3\".\"c2\"` versus `COALESCE(\"cte3\".\"c2\", 0)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1609,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(\"cte3\".\"c3\", 2)` versus `ROUND(COALESCE(\"cte3\".\"c3\", 0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1603,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END` versus `CASE WHEN COALESCE(\"cte3\".\"c3\", 0) > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN COALESCE(\"cte3\".\"c3\", 0) > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low In",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1635,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 31.8
+ },
+ "pair": {
+  "sql": "WITH female_loans AS (SELECT DISTINCT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date FROM loan l JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'F'), top_loans AS (SELECT * FROM female_loans WHERE amount >= (SELECT amount FROM female_loans ORDER BY amount DESC LIMIT 1 OFFSET 2)), acct_stats AS (SELECT a.account_id, COUNT(tr.trans_id) AS txn_count, COALESCE(SUM(CASE WHEN tr.type = 'PRIJEM' THEN tr.amount ELSE 0 END), 0) AS deposits FROM account a LEFT JOIN trans tr ON tr.account_id = a.account_id GROUP BY a.account_id), region_loans AS (SELECT dist.A3 AS region, COUNT(l.loan_id) AS loan_cnt FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district dist ON dist.district_id = a.district_id GROUP BY dist.A3), region_salary AS (SELECT A3 AS region, ROUND(AVG(A11), 2) AS avg_sal FROM district GROUP BY A3) SELECT t.client_id, t.amount, t.duration, ROUND(t.payments * t.duration, 2) AS total_payments, ROUND(t.payments * t.duration - t.amount, 2) AS interest_paid, t.status, dist.A2 AS district, dist.A3 AS region, s.txn_count, ROUND(s.deposits, 2) AS total_deposits, CASE WHEN s.deposits > 2 * t.amount THEN 'High Income' WHEN s.deposits > t.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, rl.loan_cnt, rs.avg_sal, strftime('%Y', '2026-10-09') - strftime('%Y', t.birth_date) - (strftime('%m-%d', t.birth_date) > '10-09') AS age FROM top_loans t JOIN account a ON a.account_id = t.account_id JOIN district dist ON dist.district_id = a.district_id JOIN acct_stats s ON s.account_id = a.account_id JOIN region_loans rl ON rl.region = dist.A3 JOIN region_salary rs ON rs.region = dist.A3 ORDER BY t.amount DESC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1365,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1315,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1407,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" A",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1118,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 7.1
+ },
+ "no_witness": {
+  "sql": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\")), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+  "changed": true,
+  "in_pool": false,
+  "steps": [
+   {
+    "delta": "SELECT of the nested query cte: `\"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\"` versus `\"loan\".\"loan_id\" AS \"c1\", \"loan\".\"accou",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\"` versus `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte2\".\"c9\" = \"district\".\"district_id\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\" AND \"account\".\"account_id\" = \"cte3\".\"c1\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"loan\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT \"cte1_2\".\"c3\" AS \"amount\" FROM \"cte1\" AS \"cte1_2\" ORDER BY \"amount\" DESC LIMIT 1 OFFSET 2)), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" CROSS JOIN \"account\" AS \"account\" WHERE ((\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\") AND \"account\".\"account_id\" = \"loan\".\"account_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT \"cte1_2\".\"c3\" AS \"amount\" FROM \"cte1\" AS \"cte1_2\" ORDER BY \"amount\" DESC LIMIT 1 OFFSET 2)), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "witness": null
+   },
+   {
+    "delta": "query of the nested query cte/in: `SELECT \"cte1_2\".\"c3\" AS \"amount\" FROM \"cte1\" AS \"cte1_2\" ORDER BY \"amount\" DESC LIMIT 1 OFFSET 2` versus `SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT \"cte1_2\".\"c3\" AS \"amount\" FROM \"cte1\" AS \"cte1_2\" ORDER BY \"amount\" DESC LIMIT 1 OFFSET 2)), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\")), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"account\".\"account_id\"` versus `\"trans\".\"account_id\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\")), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\")), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"trans\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\"` versus `\"trans\".\"account_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\")), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\")), \"cte3\" AS (SELECT \"trans\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(\"trans\".\"trans_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\")), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(\"trans\".\"trans_id\") AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "new": "WITH \"cte1\" AS (SELECT DISTINCT \"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\" FROM \"loan\" AS \"loan\" CROSS JOIN \"disp\" AS \"disp\" CROSS JOIN \"client\" AS \"client\" WHERE (\"client\".\"gender\" = 'F' AND \"disp\".\"account_id\" = \"loan\".\"account_id\") AND \"client\".\"client_id\" = \"disp\".\"client_id\"), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" >= (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\")), \"cte3\" AS (SELECT \"account\".\"account_id\" AS \"c1\", COUNT(*) AS \"c2\", COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\" FROM \"account\" AS \"account\" LEFT JOIN \"trans\" AS \"trans\" ON \"account\".\"account_id\" = \"trans\".\"account_id\" GROUP BY \"account\".\"account_id\"), \"cte4\" AS (SELECT \"district\".\"a3\" AS \"c1\", COUNT(\"loan\".\"loan_id\") AS \"c2\" FROM \"loan\" AS \"loan\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" WHERE \"account\".\"account_id\" = \"loan\".\"account_id\" AND \"account\".\"district_id\" = \"district\".\"district_id\" GROUP BY \"district\".\"a3\"), \"cte5\" AS (SELECT \"district\".\"a3\" AS \"c1\", ROUND(AVG(\"district\".\"a11\"), 2) AS \"c2\" FROM \"district\" AS \"district\" GROUP BY \"district\".\"a3\") SELECT \"cte2\".\"c7\", \"cte2\".\"c3\", \"cte2\".\"c4\", ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\", 2), ROUND(\"cte2\".\"c5\" * \"cte2\".\"c4\" - \"cte2\".\"c3\", 2), \"cte2\".\"c6\", \"district\".\"a2\", \"district\".\"a3\", \"cte3\".\"c2\", ROUND(\"cte3\".\"c3\", 2), CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END, \"cte4\".\"c2\", \"cte5\".\"c2\", STRFTIME('%Y', '2026-10-09') - STRFTIME('%Y', \"cte2\".\"c8\") - (STRFTIME('%m-%d', \"cte2\".\"c8\") > '10-09') FROM \"cte2\" AS \"cte2\" CROSS JOIN \"account\" AS \"account\" CROSS JOIN \"district\" AS \"district\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\" CROSS JOIN \"cte5\" AS \"cte5\" WHERE (((\"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\") AND \"account\".\"account_id\" = \"cte3\".\"c1\") AND \"cte4\".\"c1\" = \"district\".\"a3\") AND \"cte5\".\"c1\" = \"district\".\"a3\"",
+    "witness": null
+   }
+  ],
+  "calls": 6,
+  "seconds": 31.2
+ },
+ "no_smt": {
+  "sql": "WITH female_loans AS (SELECT DISTINCT l.loan_id, l.account_id, l.amount, l.duration, l.payments, l.status, c.client_id, c.birth_date FROM loan l JOIN disp d ON d.account_id = l.account_id JOIN client c ON c.client_id = d.client_id WHERE c.gender = 'F'), top_loans AS (SELECT * FROM female_loans WHERE amount >= (SELECT amount FROM female_loans ORDER BY amount DESC LIMIT 1 OFFSET 2)), acct_stats AS (SELECT a.account_id, COUNT(tr.trans_id) AS txn_count, COALESCE(SUM(CASE WHEN tr.type = 'PRIJEM' THEN tr.amount ELSE 0 END), 0) AS deposits FROM account a LEFT JOIN trans tr ON tr.account_id = a.account_id GROUP BY a.account_id), region_loans AS (SELECT dist.A3 AS region, COUNT(l.loan_id) AS loan_cnt FROM loan l JOIN account a ON a.account_id = l.account_id JOIN district dist ON dist.district_id = a.district_id GROUP BY dist.A3), region_salary AS (SELECT A3 AS region, ROUND(AVG(A11), 2) AS avg_sal FROM district GROUP BY A3) SELECT t.client_id, t.amount, t.duration, ROUND(t.payments * t.duration, 2) AS total_payments, ROUND(t.payments * t.duration - t.amount, 2) AS interest_paid, t.status, dist.A2 AS district, dist.A3 AS region, s.txn_count, ROUND(s.deposits, 2) AS total_deposits, CASE WHEN s.deposits > 2 * t.amount THEN 'High Income' WHEN s.deposits > t.amount THEN 'Medium Income' ELSE 'Low Income' END AS income_category, rl.loan_cnt, rs.avg_sal, strftime('%Y', '2026-10-09') - strftime('%Y', t.birth_date) - (strftime('%m-%d', t.birth_date) > '10-09') AS age FROM top_loans t JOIN account a ON a.account_id = t.account_id JOIN district dist ON dist.district_id = a.district_id JOIN acct_stats s ON s.account_id = a.account_id JOIN region_loans rl ON rl.region = dist.A3 JOIN region_salary rs ON rs.region = dist.A3 ORDER BY t.amount DESC;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT of the nested query cte: `\"loan\".\"loan_id\" AS \"c1\", \"loan\".\"account_id\" AS \"c2\", \"loan\".\"amount\" AS \"c3\", \"loan\".\"duration\" AS \"c4\", \"loan\".\"payments\" AS \"c5\", \"loan\".\"status\" AS \"c6\", \"client\".\"client_id\" AS \"c7\", \"client\".\"birth_date\" AS \"c8\"` versus `\"loan\".\"loan_id\" AS \"c1\", \"loan\".\"accou",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".\"c5\" AS \"c5\", \"cte1\".\"c6\" AS \"c6\", \"cte1\".\"c7\" AS \"c7\", \"cte1\".\"c8\" AS \"c8\"` versus `\"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\", \"cte1\".\"c4\" AS \"c4\", \"cte1\".",
+    "slot": "select",
+    "op": "replace",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"cte2\".\"c9\" = \"district\".\"district_id\"`",
+    "slot": "where",
+    "op": "add",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"cte2\".\"c2\" AND \"account\".\"district_id\" = \"district\".\"district_id\" AND \"account\".\"account_id\" = \"cte3\".\"c1\"`",
+    "slot": "from",
+    "op": "drop",
+    "status": "invalid",
+    "source": null,
+    "verdict": null,
+    "ms": 0,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM of the nested query cte: only one version has `\"account\" AS \"account\" AND \"account\".\"account_id\" = \"loan\".\"account_id\"`",
+    "slot": "from",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1859,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query of the nested query cte/in: `SELECT \"cte1_2\".\"c3\" AS \"amount\" FROM \"cte1\" AS \"cte1_2\" ORDER BY \"amount\" DESC LIMIT 1 OFFSET 2` versus `SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT DISTINCT \"cte1\".\"c3\" AS \"c1\" FROM \"cte1\" AS \"cte1\" ORDER BY \"cte1\".\"c3\" DESC LIMIT 3) AS \"d1\"`",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1955,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "GROUP BY of the nested query cte: `\"account\".\"account_id\"` versus `\"trans\".\"account_id\"`",
+    "slot": "group",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2139,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `\"account\".\"account_id\" AS \"c1\"` versus `\"trans\".\"account_id\" AS \"c1\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2024,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COUNT(\"trans\".\"trans_id\") AS \"c2\"` versus `COUNT(*) AS \"c2\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1953,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT of the nested query cte: `COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" ELSE 0 END), 0) AS \"c3\"` versus `COALESCE(SUM(CASE WHEN \"trans\".\"type\" = 'PRIJEM' THEN \"trans\".\"amount\" END), 0) AS \"c3\"`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2005,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "DISTINCT of the nested query cte: only one version has `DISTINCT`",
+    "slot": "distinct",
+    "op": "drop",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1903,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "FROM: `INNER JOIN cte3` versus `LEFT JOIN cte3`",
+    "slot": "from",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1423,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte2\".\"c3\"` versus `ROUND(\"cte2\".\"c3\", 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1488,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `\"cte3\".\"c2\"` versus `COALESCE(\"cte3\".\"c2\", 0)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1577,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `ROUND(\"cte3\".\"c3\", 2)` versus `ROUND(COALESCE(\"cte3\".\"c3\", 0), 2)`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1594,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `CASE WHEN \"cte3\".\"c3\" > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN \"cte3\".\"c3\" > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low Income' END` versus `CASE WHEN COALESCE(\"cte3\".\"c3\", 0) > 2 * \"cte2\".\"c3\" THEN 'High Income' WHEN COALESCE(\"cte3\".\"c3\", 0) > \"cte2\".\"c3\" THEN 'Medium Income' ELSE 'Low In",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 1536,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 30.2
+ }
+}

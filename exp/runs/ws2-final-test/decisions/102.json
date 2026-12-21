@@ -1,0 +1,158 @@
+{
+ "candidates": [
+  "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE c2.name = 'Aven Mindcensor' AND CAST(c2.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor'));",
+  "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(c2.frameVersion AS INTEGER)) FROM cards c2 WHERE c2.name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c3 JOIN sets s2 ON c3.setCode = s2.code WHERE c3.name = 'Aven Mindcensor' AND CAST(c3.frameVersion AS INTEGER) = (SELECT MAX(CAST(c4.frameVersion AS INTEGER)) FROM cards c4 WHERE c4.name = 'Aven Mindcensor'))",
+  "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE c2.name = 'Aven Mindcensor' AND CAST(c2.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor'))",
+  "WITH t AS (SELECT s.name AS name, s.releaseDate AS releaseDate FROM cards c JOIN sets s ON s.code = c.setCode WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor')) SELECT DISTINCT name, releaseDate FROM t WHERE releaseDate = (SELECT MAX(releaseDate) FROM t)",
+  "WITH printings AS (SELECT s.name AS set_name, s.releaseDate AS release_date, CAST(c.frameVersion AS INTEGER) AS frame_year FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor'), newest AS (SELECT MAX(frame_year) AS max_frame FROM printings), latest AS (SELECT MAX(p.release_date) AS max_date FROM printings p, newest n WHERE p.frame_year = n.max_frame) SELECT DISTINCT p.set_name AS name, p.release_date AS releaseDate FROM printings p, newest n, latest l WHERE p.frame_year = n.max_frame AND p.release_date = l.max_date;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE c2.name = 'Aven Mindcensor' AND CAST(c2.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor'));",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE c2.name = 'Aven Mindcensor' AND CAST(c2.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor'));",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE c2.name = 'Aven Mindcensor' AND CAST(c2.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 20189,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 149553,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 170.0
+ },
+ "pair": {
+  "sql": "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE c2.name = 'Aven Mindcensor' AND CAST(c2.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 24229,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 156598,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 181.2
+ },
+ "no_witness": {
+  "sql": "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE c2.name = 'Aven Mindcensor' AND CAST(c2.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CAST(\"cards\".\"frameversion\" AS INTEGER)) AND \"sets\".\"releasedate\" = (SELECT MAX(\"sets_2\".\"releasedate\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" JOIN \"sets\" AS \"sets_2\" ON \"cards_2\".\"setcode\" = \"sets_2\".\"code\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_3\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_3\" WHERE \"cards_3\".\"name\" = 'Aven Mindcensor') = CAST(\"cards_2\".\"frameversion\" AS INTEGER))) AND \"cards\".\"setcode\" = \"sets\".\"code\"",
+    "new": "WITH \"cte1\" AS (SELECT \"sets\".\"name\" AS \"c1\", \"sets\".\"releasedate\" AS \"c2\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE (\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CAST(\"cards\".\"frameversion\" AS INTEGER)) AND \"cards\".\"setcode\" = \"sets\".\"code\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MAX(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CAST(\"cards\".\"frameversion\" AS INTEGER)) AND \"sets\".\"releasedate\" = (SELECT MAX(\"sets_2\".\"releasedate\") AS \"_col_0\" FROM \"cards\" AS \"cards_2\" JOIN \"sets\" AS \"sets_2\" ON \"cards_2\".\"setcode\" = \"sets_2\".\"code\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_3\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_3\" WHERE \"cards_3\".\"name\" = 'Aven Mindcensor') = CAST(\"cards_2\".\"frameversion\" AS INTEGER))) AND \"cards\".\"setcode\" = \"sets\".\"code\"",
+    "new": "WITH \"cte1\" AS (SELECT \"sets\".\"name\" AS \"c1\", \"sets\".\"releasedate\" AS \"c2\", CAST(\"cards\".\"frameversion\" AS INTEGER) AS \"c3\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE \"cards\".\"name\" = 'Aven Mindcensor' AND \"cards\".\"setcode\" = \"sets\".\"code\"), \"cte2\" AS (SELECT MAX(\"cte1\".\"c3\") AS \"c1\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT MAX(\"cte1\".\"c2\") AS \"c1\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" WHERE \"cte1\".\"c3\" = \"cte2\".\"c1\") SELECT DISTINCT \"cte1\".\"c1\", \"cte1\".\"c2\" FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" WHERE \"cte1\".\"c3\" = \"cte2\".\"c1\" AND \"cte1\".\"c2\" = \"cte3\".\"c1\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 8.3
+ },
+ "no_smt": {
+  "sql": "SELECT DISTINCT s.name, s.releaseDate FROM cards c JOIN sets s ON c.setCode = s.code WHERE c.name = 'Aven Mindcensor' AND CAST(c.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor') AND s.releaseDate = (SELECT MAX(s2.releaseDate) FROM cards c2 JOIN sets s2 ON c2.setCode = s2.code WHERE c2.name = 'Aven Mindcensor' AND CAST(c2.frameVersion AS INTEGER) = (SELECT MAX(CAST(frameVersion AS INTEGER)) FROM cards WHERE name = 'Aven Mindcensor'));",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 674,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT DISTINCT \"sets\".\"name\", \"sets\".\"releasedate\" FROM \"cards\" AS \"cards\" CROSS JOIN \"sets\" AS \"sets\" WHERE ((\"cards\".\"name\" = 'Aven Mindcensor' AND (SELECT MAX(CAST(\"cards_2\".\"frameversion\" AS INTEGER)) AS \"_col_0\" FROM \"cards\" AS \"cards_2\" WHERE \"cards_2\".\"name\" = 'Aven Mindcensor') = CA",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 536,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 1.7
+ }
+}

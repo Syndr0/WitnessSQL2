@@ -1,0 +1,426 @@
+{
+ "candidates": [
+  "SELECT s.type AS expansion_type, COUNT(DISTINCT CASE WHEN st.language = 'Japanese' AND st.translation IS NOT NULL THEN s.code END) AS count FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code GROUP BY s.type ORDER BY s.type",
+  "SELECT s.type AS expansion_type, COUNT(CASE WHEN EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Japanese' AND t.translation IS NOT NULL) THEN s.id END) AS japanese_name_count FROM sets s GROUP BY s.type ORDER BY s.type",
+  "SELECT s.type AS type, COUNT(CASE WHEN EXISTS (SELECT 1 FROM set_translations t WHERE t.setCode = s.code AND t.language = 'Japanese' AND t.translation IS NOT NULL) THEN s.id END) AS count FROM sets s GROUP BY s.type ORDER BY s.type;",
+  "SELECT s.type AS expansion_type, SUM(CASE WHEN EXISTS (SELECT 1 FROM set_translations st WHERE st.setCode = s.code AND st.language = 'Japanese' AND st.translation IS NOT NULL) THEN 1 ELSE 0 END) AS count FROM sets s GROUP BY s.type ORDER BY s.type",
+  "SELECT s.type AS type, COUNT(CASE WHEN EXISTS (SELECT 1 FROM set_translations st WHERE st.setCode = s.code AND st.language = 'Japanese' AND st.translation IS NOT NULL AND st.translation <> '') THEN 1 END) AS count FROM sets s GROUP BY s.type ORDER BY s.type;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT s.type AS expansion_type, COUNT(DISTINCT CASE WHEN st.language = 'Japanese' AND st.translation IS NOT NULL THEN s.code END) AS count FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code GROUP BY s.type ORDER BY s.type",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT s.type AS expansion_type, COUNT(DISTINCT CASE WHEN st.language = 'Japanese' AND st.translation IS NOT NULL THEN s.code END) AS count FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code GROUP BY s.type ORDER BY s.type",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '') THEN 1 END) FROM \"sets\" AS \"sets\" GROUP BY \"sets\".\"type\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 56,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL) THEN \"sets\".\"id\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 6,
+       "language": "Japanese",
+       "setCode": "10E",
+       "translation": "\u7b2c10\u7248\u57fa\u672c\u30bb\u30c3\u30c8"
+      },
+      {
+       "id": 8,
+       "language": "Portuguese (Brazil)",
+       "setCode": "10E",
+       "translation": "Cole\u00e7\u00e3o B\u00e1sica D\u00e9cima Edi\u00e7\u00e3o"
+      }
+     ],
+     "sets": [
+      {
+       "id": 1,
+       "baseSetSize": 383,
+       "block": "Core Set",
+       "booster": "{'default': {'boosters': [{'contents': {'basic': 1, 'common': 10, 'rare': 1, 'uncommon': 3}, 'weight': 1913922}, {'contents': {'basic': 1, 'common': 9, 'foilCommon': 1, 'rare': 1, 'uncommon': 3}, 'weight': 318987}, {'contents': {'basic': 1, 'common': 10, ",
+       "code": "10E",
+       "isFoilOnly": 0,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 0,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "10E",
+       "mcmId": 74,
+       "mcmIdExtras": null,
+       "mcmName": "Tenth Edition",
+       "mtgoCode": "10E",
+       "name": "Tenth Edition",
+       "parentCode": null,
+       "releaseDate": "2007-07-13",
+       "tcgplayerGroupId": 1,
+       "totalSetSize": 508,
+       "type": "core"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 7997,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"se",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 59,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 9234,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 64,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 219,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '') THEN 1 END) FROM \"sets\" AS \"sets\" GROUP BY \"sets\".\"type\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "language": "Japanese",
+       "setCode": "Z",
+       "translation": ""
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "code": "Z",
+       "type": ""
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 25.2
+ },
+ "pair": {
+  "sql": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '') THEN 1 END) FROM \"sets\" AS \"sets\" GROUP BY \"sets\".\"type\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 9462,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 10592,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "new",
+    "ms": 195,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '') THEN 1 END) FROM \"sets\" AS \"sets\" GROUP BY \"sets\".\"type\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 0,
+       "language": "Japanese",
+       "setCode": "Z",
+       "translation": ""
+      }
+     ],
+     "sets": [
+      {
+       "id": 0,
+       "code": "Z",
+       "type": ""
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 2,
+  "seconds": 20.3
+ },
+ "no_witness": {
+  "sql": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '') THEN 1 END) FROM \"sets\" AS \"sets\" GROUP BY \"sets\".\"type\"",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL) THEN \"sets\".\"id\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL) THEN \"sets\".\"id\" END) FROM \"sets\" AS \"sets\" GROUP BY \"sets\".\"type\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"se",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL) THEN 1 ELSE 0 END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL) THEN 1 ELSE 0 END) FROM \"sets\" AS \"sets\" GROUP BY \"sets\".\"type\"",
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '') THEN 1 END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL AND \"set_translations\".\"translation\" <> '') THEN 1 END) FROM \"sets\" AS \"sets\" GROUP BY \"sets\".\"type\"",
+    "witness": null
+   }
+  ],
+  "calls": 7,
+  "seconds": 18.8
+ },
+ "no_smt": {
+  "sql": "SELECT s.type AS expansion_type, COUNT(DISTINCT CASE WHEN st.language = 'Japanese' AND st.translation IS NOT NULL THEN s.code END) AS count FROM sets s LEFT JOIN set_translations st ON st.setCode = s.code GROUP BY s.type ORDER BY s.type",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 64,
+    "cur": "SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "new": "SELECT \"sets\".\"type\", COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL) THEN \"sets\".\"id\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY \"sets\".\"type\"",
+    "witness": {
+     "set_translations": [
+      {
+       "id": 6,
+       "language": "Japanese",
+       "setCode": "10E",
+       "translation": "\u7b2c10\u7248\u57fa\u672c\u30bb\u30c3\u30c8"
+      },
+      {
+       "id": 8,
+       "language": "Portuguese (Brazil)",
+       "setCode": "10E",
+       "translation": "Cole\u00e7\u00e3o B\u00e1sica D\u00e9cima Edi\u00e7\u00e3o"
+      }
+     ],
+     "sets": [
+      {
+       "id": 1,
+       "baseSetSize": 383,
+       "block": "Core Set",
+       "booster": "{'default': {'boosters': [{'contents': {'basic': 1, 'common': 10, 'rare': 1, 'uncommon': 3}, 'weight': 1913922}, {'contents': {'basic': 1, 'common': 9, 'foilCommon': 1, 'rare': 1, 'uncommon': 3}, 'weight': 318987}, {'contents': {'basic': 1, 'common': 10, ",
+       "code": "10E",
+       "isFoilOnly": 0,
+       "isForeignOnly": 0,
+       "isNonFoilOnly": 0,
+       "isOnlineOnly": 0,
+       "isPartialPreview": 0,
+       "keyruneCode": "10E",
+       "mcmId": 74,
+       "mcmIdExtras": null,
+       "mcmName": "Tenth Edition",
+       "mtgoCode": "10E",
+       "name": "Tenth Edition",
+       "parentCode": null,
+       "releaseDate": "2007-07-13",
+       "tcgplayerGroupId": 1,
+       "totalSetSize": 508,
+       "type": "core"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 38,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `SUM(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"se",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 62,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "SELECT: `COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END)` versus `COUNT(CASE WHEN EXISTS(SELECT 1 AS \"1\" FROM \"set_translations\" AS \"set_translations\" WHERE \"set_translations\".\"setcode\" = \"sets\".\"code\" AND \"",
+    "slot": "select",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 55,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"sets\".\"type\", COUNT(DISTINCT CASE WHEN \"set_translations\".\"language\" = 'Japanese' AND NOT \"set_translations\".\"translation\" IS NULL THEN \"sets\".\"code\" END) FROM \"sets\" AS \"sets\" LEFT JOIN \"set_translations\" AS \"set_translations\" ON \"set_translations\".\"setcode\" = \"sets\".\"code\" GROUP BY",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 32,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.5
+ }
+}

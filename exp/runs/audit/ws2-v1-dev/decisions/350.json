@@ -1,0 +1,620 @@
+{
+ "candidates": [
+  "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Strength' AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero h2 ON h2.id = ha2.hero_id WHERE h2.superhero_name = 'Hulk' AND a2.attribute_name = 'Strength') AND s.weight_kg > 0;",
+  "SELECT ROUND(AVG(s.weight_kg)) AS average_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Strength' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0 AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero h2 ON h2.id = ha2.hero_id WHERE h2.superhero_name = 'Hulk' AND a2.attribute_name = 'Strength')",
+  "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS average_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Strength' AND s.weight_kg IS NOT NULL AND s.weight_kg > 0 AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk' AND a2.attribute_name = 'Strength')",
+  "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS average_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id WHERE a.attribute_name = 'Strength' AND ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id JOIN superhero h2 ON h2.id = ha2.hero_id WHERE h2.superhero_name = 'Hulk' AND a2.attribute_name = 'Strength') AND s.weight_kg IS NOT NULL AND s.weight_kg > 0;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "JOIN ... ON of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "on:attribute_2",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 129
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7038
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6807
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6522
+   },
+   {
+    "delta": "SELECT: `CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6472
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7918
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7042
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6682
+   }
+  ],
+  "calls": 1,
+  "seconds": 53.6
+ },
+ "dr_sc": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "JOIN ... ON of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "on:attribute_2",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 131
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7461
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7319
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7002
+   },
+   {
+    "delta": "SELECT: `CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 5962
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6125
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7246
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6713
+   }
+  ],
+  "calls": 1,
+  "seconds": 48.0
+ },
+ "pair": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7230
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7539
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7108
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6895
+   }
+  ],
+  "calls": 0,
+  "seconds": 28.8
+ },
+ "no_site": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "JOIN ... ON of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "on:attribute_2",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 132
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6781
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7435
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7159
+   },
+   {
+    "delta": "SELECT: `CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6863
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4819
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6898
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7111
+   }
+  ],
+  "calls": 1,
+  "seconds": 53.2
+ },
+ "no_witness": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "JOIN ... ON of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "on:attribute_2",
+    "op": "drop",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0
+   },
+   {
+    "delta": "SELECT: `CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0
+   }
+  ],
+  "calls": 6,
+  "seconds": 17.0
+ },
+ "no_smt": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "JOIN ... ON of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "on:attribute_2",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 137
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21
+   },
+   {
+    "delta": "SELECT: `CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 14
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 22
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 21
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.4
+ },
+ "no_d0": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "JOIN ... ON of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "on:attribute_2",
+    "op": "drop",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 843
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7401
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6527
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7016
+   },
+   {
+    "delta": "SELECT: `CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 2551
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 11454
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7584
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6609
+   }
+  ],
+  "calls": 1,
+  "seconds": 54.0
+ },
+ "no_regression": {
+  "sql": "SELECT CAST(ROUND(AVG(s.weight_kg)) AS INTEGER) AS avg_weight_kg FROM superhero s JOIN hero_attribute ha ON ha.hero_id = s.id JOIN attribute a ON a.id = ha.attribute_id AND a.attribute_name = 'Strength' WHERE ha.attribute_value = (SELECT ha2.attribute_value FROM hero_attribute ha2 JOIN attribute a2 ON a2.id = ha2.attribute_id AND a2.attribute_name = 'Strength' JOIN superhero h ON h.id = ha2.hero_id WHERE h.superhero_name = 'Hulk') AND s.weight_kg > 0;",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "JOIN ... ON of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "on:attribute_2",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 132
+   },
+   {
+    "delta": "WHERE of the nested query in: only one version has `\"attribute_2\".\"attribute_name\" = 'Strength'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7357
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7100
+   },
+   {
+    "delta": "WHERE: only one version has `NOT \"superhero\".\"weight_kg\" IS NULL`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7140
+   },
+   {
+    "delta": "SELECT: `CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER)` versus `ROUND(AVG(\"superhero\".\"weight_kg\"))`",
+    "slot": "select",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 4614
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7709
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 6648
+   },
+   {
+    "delta": "query: `SELECT CAST(ROUND(AVG(\"superhero\".\"weight_kg\")) AS INTEGER) FROM \"superhero\" AS \"superhero\" CROSS JOIN \"hero_attribute\" AS \"hero_attribute\" CROSS JOIN \"attribute\" AS \"attribute\" WHERE (((\"hero_attribute\".\"attribute_value\" = (SELECT \"hero_attribute_2\".\"attribute_value\" AS \"attribute_value\" FR",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 7385
+   }
+  ],
+  "calls": 1,
+  "seconds": 48.2
+ }
+}

@@ -1,0 +1,319 @@
+{
+ "candidates": [
+  "SELECT t.A2 AS district_name, t.A16 AS crimes_1996, ROUND(ta.avg3, 2) AS three_district_avg_crimes_1996, ROUND(o.avg_all, 2) AS overall_avg_crimes_1996, ROUND(ta.avg3 - o.avg_all, 2) AS difference FROM (SELECT A2, A16, A4 FROM district WHERE A3 = 'central Bohemia' ORDER BY CAST(A4 AS INTEGER) DESC, A2 ASC LIMIT 3) t CROSS JOIN (SELECT AVG(CAST(A16 AS REAL)) AS avg3 FROM (SELECT A16 FROM district WHERE A3 = 'central Bohemia' ORDER BY CAST(A4 AS INTEGER) DESC, A2 ASC LIMIT 3)) ta CROSS JOIN (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) o ORDER BY CAST(t.A4 AS INTEGER) DESC, t.A2 ASC;",
+  "WITH top3 AS (SELECT A2 AS name, CAST(A16 AS REAL) AS crimes, ROW_NUMBER() OVER (ORDER BY CAST(A4 AS INTEGER) DESC, A2 COLLATE NOCASE) AS rn FROM district WHERE A3 = 'central Bohemia'), overall AS (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) SELECT (SELECT name FROM top3 WHERE rn = 1) AS district_1, (SELECT crimes FROM top3 WHERE rn = 1) AS crimes_1, (SELECT name FROM top3 WHERE rn = 2) AS district_2, (SELECT crimes FROM top3 WHERE rn = 2) AS crimes_2, (SELECT name FROM top3 WHERE rn = 3) AS district_3, (SELECT crimes FROM top3 WHERE rn = 3) AS crimes_3, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3), 2) AS three_district_avg_crimes_1996, ROUND((SELECT avg_all FROM overall), 2) AS overall_avg_crimes_1996, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3) - (SELECT avg_all FROM overall), 2) AS difference",
+  "WITH ranked AS (SELECT A2 AS district_name, CAST(A16 AS REAL) AS crimes_1996, ROW_NUMBER() OVER (ORDER BY CAST(A4 AS INTEGER) DESC, A2 ASC) AS rn FROM district WHERE A3 = 'central Bohemia'), top3 AS (SELECT district_name, crimes_1996, rn FROM ranked WHERE rn <= 3), avg3 AS (SELECT AVG(crimes_1996) AS a FROM top3), avgall AS (SELECT AVG(CAST(A16 AS REAL)) AS a FROM district) SELECT top3.district_name, top3.crimes_1996, ROUND(avg3.a, 2), ROUND(avgall.a, 2), ROUND(avg3.a - avgall.a, 2) FROM top3, avg3, avgall ORDER BY top3.rn;",
+  "SELECT t.A2 AS district_name, t.A16 AS crimes_1996, ROUND(a.avg3, 2) AS three_district_avg_crimes_1996, ROUND(o.avg_all, 2) AS overall_avg_crimes_1996, ROUND(a.avg3 - o.avg_all, 2) AS difference FROM (SELECT A2, A16, CAST(A4 AS INTEGER) AS pop FROM district WHERE A3 = 'central Bohemia' ORDER BY pop DESC, A2 COLLATE NOCASE LIMIT 3) AS t CROSS JOIN (SELECT AVG(A16) AS avg3 FROM (SELECT A16 FROM district WHERE A3 = 'central Bohemia' ORDER BY CAST(A4 AS INTEGER) DESC, A2 COLLATE NOCASE LIMIT 3)) AS a CROSS JOIN (SELECT AVG(A16) AS avg_all FROM district) AS o ORDER BY t.pop DESC, t.A2 COLLATE NOCASE",
+  "WITH top3 AS (SELECT A2 AS district_name, CAST(A16 AS REAL) AS crimes_1996, CAST(A4 AS INTEGER) AS inhabitants FROM district WHERE A3 = 'central Bohemia' ORDER BY CAST(A4 AS INTEGER) DESC, A2 ASC LIMIT 3), tavg AS (SELECT AVG(crimes_1996) AS avg3 FROM top3), overall AS (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) SELECT top3.district_name, top3.crimes_1996, ROUND(tavg.avg3, 2) AS three_district_avg_crimes_1996, ROUND(overall.avg_all, 2) AS overall_avg_crimes_1996, ROUND(tavg.avg3 - overall.avg_all, 2) AS difference FROM top3 CROSS JOIN tavg CROSS JOIN overall ORDER BY top3.inhabitants DESC, top3.district_name ASC"
+ ],
+ "clusters": [
+  [
+   0,
+   2,
+   3,
+   4
+  ],
+  [
+   1
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT t.A2 AS district_name, t.A16 AS crimes_1996, ROUND(ta.avg3, 2) AS three_district_avg_crimes_1996, ROUND(o.avg_all, 2) AS overall_avg_crimes_1996, ROUND(ta.avg3 - o.avg_all, 2) AS difference FROM (SELECT A2, A16, A4 FROM district WHERE A3 = 'central Bohemia' ORDER BY CAST(A4 AS INTEGER) DESC, A2 ASC LIMIT 3) t CROSS JOIN (SELECT AVG(CAST(A16 AS REAL)) AS avg3 FROM (SELECT A16 FROM district WHERE A3 = 'central Bohemia' ORDER BY CAST(A4 AS INTEGER) DESC, A2 ASC LIMIT 3)) ta CROSS JOIN (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) o ORDER BY CAST(t.A4 AS INTEGER) DESC, t.A2 ASC;",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH top3 AS (SELECT A2 AS name, CAST(A16 AS REAL) AS crimes, ROW_NUMBER() OVER (ORDER BY CAST(A4 AS INTEGER) DESC, A2 COLLATE NOCASE) AS rn FROM district WHERE A3 = 'central Bohemia'), overall AS (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) SELECT (SELECT name FROM top3 WHERE rn = 1) AS district_1, (SELECT crimes FROM top3 WHERE rn = 1) AS crimes_1, (SELECT name FROM top3 WHERE rn = 2) AS district_2, (SELECT crimes FROM top3 WHERE rn = 2) AS crimes_2, (SELECT name FROM top3 WHERE rn = 3) AS district_3, (SELECT crimes FROM top3 WHERE rn = 3) AS crimes_3, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3), 2) AS three_district_avg_crimes_1996, ROUND((SELECT avg_all FROM overall), 2) AS overall_avg_crimes_1996, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3) - (SELECT avg_all FROM overall), 2) AS difference",
+  "index": 1
+ },
+ "dr": {
+  "sql": "WITH top3 AS (SELECT A2 AS name, CAST(A16 AS REAL) AS crimes, ROW_NUMBER() OVER (ORDER BY CAST(A4 AS INTEGER) DESC, A2 COLLATE NOCASE) AS rn FROM district WHERE A3 = 'central Bohemia'), overall AS (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) SELECT (SELECT name FROM top3 WHERE rn = 1) AS district_1, (SELECT crimes FROM top3 WHERE rn = 1) AS crimes_1, (SELECT name FROM top3 WHERE rn = 2) AS district_2, (SELECT crimes FROM top3 WHERE rn = 2) AS crimes_2, (SELECT name FROM top3 WHERE rn = 3) AS district_3, (SELECT crimes FROM top3 WHERE rn = 3) AS crimes_3, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3), 2) AS three_district_avg_crimes_1996, ROUND((SELECT avg_all FROM overall), 2) AS overall_avg_crimes_1996, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3) - (SELECT avg_all FROM overall), 2) AS difference",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 23,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3), 2), ROUND((SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3) - (SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2)",
+    "new": "SELECT \"d1\".\"c1\", \"d1\".\"c2\", ROUND(\"d2\".\"c1\", 2), ROUND(\"d3\".\"c1\", 2), ROUND(\"d2\".\"c1\" - \"d3\".\"c1\", 2) FROM (SELECT \"district\".\"a2\" AS \"c1\", \"district\".\"a16\" AS \"c2\", \"district\".\"a4\" AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3) AS \"d1\" CROSS JOIN (SELECT AVG(CAST(\"d1\".\"c1\" AS REAL)) AS \"c1\" FROM (SELECT \"district\".\"a16\" AS \"c1\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3) AS \"d1\") AS \"d2\" CROSS JOIN (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") AS \"d3\"",
+    "witness": {
+     "district": [
+      {
+       "district_id": 20,
+       "A2": "Strakonice",
+       "A3": "south Bohemia",
+       "A4": "70646",
+       "A5": "94",
+       "A6": "14",
+       "A7": "3",
+       "A8": 1,
+       "A9": 4,
+       "A10": 58.4,
+       "A11": 8547,
+       "A12": 2.6,
+       "A13": 3.64,
+       "A14": 120,
+       "A15": 1563,
+       "A16": 1542
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 31,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 25,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.0
+ },
+ "pair": {
+  "sql": "WITH top3 AS (SELECT A2 AS name, CAST(A16 AS REAL) AS crimes, ROW_NUMBER() OVER (ORDER BY CAST(A4 AS INTEGER) DESC, A2 COLLATE NOCASE) AS rn FROM district WHERE A3 = 'central Bohemia'), overall AS (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) SELECT (SELECT name FROM top3 WHERE rn = 1) AS district_1, (SELECT crimes FROM top3 WHERE rn = 1) AS crimes_1, (SELECT name FROM top3 WHERE rn = 2) AS district_2, (SELECT crimes FROM top3 WHERE rn = 2) AS crimes_2, (SELECT name FROM top3 WHERE rn = 3) AS district_3, (SELECT crimes FROM top3 WHERE rn = 3) AS crimes_3, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3), 2) AS three_district_avg_crimes_1996, ROUND((SELECT avg_all FROM overall), 2) AS overall_avg_crimes_1996, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3) - (SELECT avg_all FROM overall), 2) AS difference",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 23,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3), 2), ROUND((SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3) - (SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2)",
+    "new": "SELECT \"d1\".\"c1\", \"d1\".\"c2\", ROUND(\"d2\".\"c1\", 2), ROUND(\"d3\".\"c1\", 2), ROUND(\"d2\".\"c1\" - \"d3\".\"c1\", 2) FROM (SELECT \"district\".\"a2\" AS \"c1\", \"district\".\"a16\" AS \"c2\", \"district\".\"a4\" AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3) AS \"d1\" CROSS JOIN (SELECT AVG(CAST(\"d1\".\"c1\" AS REAL)) AS \"c1\" FROM (SELECT \"district\".\"a16\" AS \"c1\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3) AS \"d1\") AS \"d2\" CROSS JOIN (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") AS \"d3\"",
+    "witness": {
+     "district": [
+      {
+       "district_id": 20,
+       "A2": "Strakonice",
+       "A3": "south Bohemia",
+       "A4": "70646",
+       "A5": "94",
+       "A6": "14",
+       "A7": "3",
+       "A8": 1,
+       "A9": 4,
+       "A10": 58.4,
+       "A11": 8547,
+       "A12": 2.6,
+       "A13": 3.64,
+       "A14": 120,
+       "A15": 1563,
+       "A16": 1542
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 34,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 23,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 29,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ },
+ "no_witness": {
+  "sql": "WITH top3 AS (SELECT A2 AS name, CAST(A16 AS REAL) AS crimes, ROW_NUMBER() OVER (ORDER BY CAST(A4 AS INTEGER) DESC, A2 COLLATE NOCASE) AS rn FROM district WHERE A3 = 'central Bohemia'), overall AS (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) SELECT (SELECT name FROM top3 WHERE rn = 1) AS district_1, (SELECT crimes FROM top3 WHERE rn = 1) AS crimes_1, (SELECT name FROM top3 WHERE rn = 2) AS district_2, (SELECT crimes FROM top3 WHERE rn = 2) AS crimes_2, (SELECT name FROM top3 WHERE rn = 3) AS district_3, (SELECT crimes FROM top3 WHERE rn = 3) AS crimes_3, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3), 2) AS three_district_avg_crimes_1996, ROUND((SELECT avg_all FROM overall), 2) AS overall_avg_crimes_1996, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3) - (SELECT avg_all FROM overall), 2) AS difference",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3), 2), ROUND((SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3) - (SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2)",
+    "new": "SELECT \"d1\".\"c1\", \"d1\".\"c2\", ROUND(\"d2\".\"c1\", 2), ROUND(\"d3\".\"c1\", 2), ROUND(\"d2\".\"c1\" - \"d3\".\"c1\", 2) FROM (SELECT \"district\".\"a2\" AS \"c1\", \"district\".\"a16\" AS \"c2\", \"district\".\"a4\" AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3) AS \"d1\" CROSS JOIN (SELECT AVG(CAST(\"d1\".\"c1\" AS REAL)) AS \"c1\" FROM (SELECT \"district\".\"a16\" AS \"c1\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3) AS \"d1\") AS \"d2\" CROSS JOIN (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") AS \"d3\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3), 2), ROUND((SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3) - (SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2)",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT \"cte1\".\"c1\" AS \"c1\", \"cte1\".\"c2\" AS \"c2\", \"cte1\".\"c3\" AS \"c3\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3), \"cte3\" AS (SELECT AVG(\"cte2\".\"c2\") AS \"c1\" FROM \"cte2\" AS \"cte2\"), \"cte4\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT \"cte2\".\"c1\", \"cte2\".\"c2\", ROUND(\"cte3\".\"c1\", 2), ROUND(\"cte4\".\"c1\", 2), ROUND(\"cte3\".\"c1\" - \"cte4\".\"c1\", 2) FROM \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\" CROSS JOIN \"cte4\" AS \"cte4\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3), 2), ROUND((SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3) - (SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2)",
+    "new": "SELECT \"d1\".\"c1\", \"d1\".\"c2\", ROUND(\"d2\".\"c1\", 2), ROUND(\"d3\".\"c1\", 2), ROUND(\"d2\".\"c1\" - \"d3\".\"c1\", 2) FROM (SELECT \"district\".\"a2\" AS \"c1\", \"district\".\"a16\" AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE LIMIT 3) AS \"d1\" CROSS JOIN (SELECT AVG(\"d1\".\"c1\") AS \"c1\" FROM (SELECT \"district\".\"a16\" AS \"c1\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE LIMIT 3) AS \"d1\") AS \"d2\" CROSS JOIN (SELECT AVG(\"district\".\"a16\") AS \"c1\" FROM \"district\" AS \"district\") AS \"d3\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3), 2), ROUND((SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3) - (SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2)",
+    "new": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", CAST(\"district\".\"a4\" AS INTEGER) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3), \"cte2\" AS (SELECT AVG(\"cte1\".\"c2\") AS \"c1\" FROM \"cte1\" AS \"cte1\"), \"cte3\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT \"cte1\".\"c1\", \"cte1\".\"c2\", ROUND(\"cte2\".\"c1\", 2), ROUND(\"cte3\".\"c1\", 2), ROUND(\"cte2\".\"c1\" - \"cte3\".\"c1\", 2) FROM \"cte1\" AS \"cte1\" CROSS JOIN \"cte2\" AS \"cte2\" CROSS JOIN \"cte3\" AS \"cte3\"",
+    "witness": null
+   }
+  ],
+  "calls": 4,
+  "seconds": 21.6
+ },
+ "no_smt": {
+  "sql": "WITH top3 AS (SELECT A2 AS name, CAST(A16 AS REAL) AS crimes, ROW_NUMBER() OVER (ORDER BY CAST(A4 AS INTEGER) DESC, A2 COLLATE NOCASE) AS rn FROM district WHERE A3 = 'central Bohemia'), overall AS (SELECT AVG(CAST(A16 AS REAL)) AS avg_all FROM district) SELECT (SELECT name FROM top3 WHERE rn = 1) AS district_1, (SELECT crimes FROM top3 WHERE rn = 1) AS crimes_1, (SELECT name FROM top3 WHERE rn = 2) AS district_2, (SELECT crimes FROM top3 WHERE rn = 2) AS crimes_2, (SELECT name FROM top3 WHERE rn = 3) AS district_3, (SELECT crimes FROM top3 WHERE rn = 3) AS crimes_3, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3), 2) AS three_district_avg_crimes_1996, ROUND((SELECT avg_all FROM overall), 2) AS overall_avg_crimes_1996, ROUND((SELECT AVG(crimes) FROM top3 WHERE rn <= 3) - (SELECT avg_all FROM overall), 2) AS difference",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 21,
+    "cur": "WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") SELECT (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 1), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 2), (SELECT \"cte1\".\"c1\" AS \"name\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), (SELECT \"cte1\".\"c2\" AS \"crimes\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" = 3), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3), 2), ROUND((SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2), ROUND((SELECT AVG(\"cte1\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c3\" <= 3) - (SELECT \"cte2\".\"c1\" AS \"avg_all\" FROM \"cte2\" AS \"cte2\"), 2)",
+    "new": "SELECT \"d1\".\"c1\", \"d1\".\"c2\", ROUND(\"d2\".\"c1\", 2), ROUND(\"d3\".\"c1\", 2), ROUND(\"d2\".\"c1\" - \"d3\".\"c1\", 2) FROM (SELECT \"district\".\"a2\" AS \"c1\", \"district\".\"a16\" AS \"c2\", \"district\".\"a4\" AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3) AS \"d1\" CROSS JOIN (SELECT AVG(CAST(\"d1\".\"c1\" AS REAL)) AS \"c1\" FROM (SELECT \"district\".\"a16\" AS \"c1\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia' ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" ASC LIMIT 3) AS \"d1\") AS \"d2\" CROSS JOIN (SELECT AVG(CAST(\"district\".\"a16\" AS REAL)) AS \"c1\" FROM \"district\" AS \"district\") AS \"d3\"",
+    "witness": {
+     "district": [
+      {
+       "district_id": 20,
+       "A2": "Strakonice",
+       "A3": "south Bohemia",
+       "A4": "70646",
+       "A5": "94",
+       "A6": "14",
+       "A7": "3",
+       "A8": 1,
+       "A9": 4,
+       "A10": 58.4,
+       "A11": 8547,
+       "A12": 2.6,
+       "A13": 3.64,
+       "A14": 120,
+       "A15": 1563,
+       "A16": 1542
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 34,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"district\".\"a2\" AS \"c1\", CAST(\"district\".\"a16\" AS REAL) AS \"c2\", ROW_NUMBER() OVER (ORDER BY CAST(\"district\".\"a4\" AS INTEGER) DESC, \"district\".\"a2\" COLLATE NOCASE) AS \"c3\" FROM \"district\" AS \"district\" WHERE \"district\".\"a3\" = 'central Bohemia'), \"cte2\" AS (SELECT AVG(C",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.2
+ }
+}

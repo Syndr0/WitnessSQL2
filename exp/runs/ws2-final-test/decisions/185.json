@@ -1,0 +1,54 @@
+{
+ "candidates": [
+  "WITH latest AS (SELECT player_api_id, MAX(date) AS max_date FROM Player_Attributes GROUP BY player_api_id), pick AS (SELECT pa.* FROM Player_Attributes pa JOIN latest l ON pa.player_api_id = l.player_api_id AND pa.date = l.max_date WHERE pa.id = (SELECT MAX(p2.id) FROM Player_Attributes p2 WHERE p2.player_api_id = pa.player_api_id AND p2.date = pa.date)) SELECT COUNT(*) AS player_count FROM pick JOIN Player p ON p.player_api_id = pick.player_api_id WHERE p.height > 180 AND pick.volleys > 70",
+  "WITH latest AS (SELECT pa.player_api_id, pa.volleys FROM Player_Attributes pa WHERE pa.id = (SELECT pa2.id FROM Player_Attributes pa2 WHERE pa2.player_api_id = pa.player_api_id ORDER BY pa2.date DESC, pa2.id DESC LIMIT 1)) SELECT COUNT(*) FROM latest l JOIN Player p ON p.player_api_id = l.player_api_id WHERE p.height > 180 AND l.volleys > 70",
+  "SELECT COUNT(*) AS player_count FROM (SELECT pa.player_api_id, pa.volleys, p.height, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes AS pa JOIN Player AS p ON p.player_api_id = pa.player_api_id) AS latest WHERE rn = 1 AND height > 180 AND volleys > 70",
+  "WITH latest AS (SELECT pa.* FROM Player_Attributes pa WHERE pa.id = (SELECT pa2.id FROM Player_Attributes pa2 WHERE pa2.player_api_id = pa.player_api_id ORDER BY pa2.date DESC, pa2.id DESC LIMIT 1)) SELECT COUNT(*) FROM latest l JOIN Player p ON p.player_api_id = l.player_api_id WHERE p.height > 180 AND l.volleys > 70",
+  "SELECT COUNT(*) FROM Player_Attributes AS pa JOIN Player AS p ON p.player_api_id = pa.player_api_id WHERE pa.id = (SELECT p2.id FROM Player_Attributes AS p2 WHERE p2.player_api_id = pa.player_api_id ORDER BY p2.date DESC, p2.id DESC LIMIT 1) AND p.height > 180 AND pa.volleys > 70"
+ ],
+ "clusters": [
+  [
+   2
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(*) AS player_count FROM (SELECT pa.player_api_id, pa.volleys, p.height, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes AS pa JOIN Player AS p ON p.player_api_id = pa.player_api_id) AS latest WHERE rn = 1 AND height > 180 AND volleys > 70",
+  "index": 2
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(*) AS player_count FROM (SELECT pa.player_api_id, pa.volleys, p.height, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes AS pa JOIN Player AS p ON p.player_api_id = pa.player_api_id) AS latest WHERE rn = 1 AND height > 180 AND volleys > 70",
+  "index": 2
+ },
+ "dr": {
+  "sql": "SELECT COUNT(*) AS player_count FROM (SELECT pa.player_api_id, pa.volleys, p.height, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes AS pa JOIN Player AS p ON p.player_api_id = pa.player_api_id) AS latest WHERE rn = 1 AND height > 180 AND volleys > 70",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "pair": {
+  "sql": "SELECT COUNT(*) AS player_count FROM (SELECT pa.player_api_id, pa.volleys, p.height, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes AS pa JOIN Player AS p ON p.player_api_id = pa.player_api_id) AS latest WHERE rn = 1 AND height > 180 AND volleys > 70",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(*) AS player_count FROM (SELECT pa.player_api_id, pa.volleys, p.height, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes AS pa JOIN Player AS p ON p.player_api_id = pa.player_api_id) AS latest WHERE rn = 1 AND height > 180 AND volleys > 70",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(*) AS player_count FROM (SELECT pa.player_api_id, pa.volleys, p.height, ROW_NUMBER() OVER (PARTITION BY pa.player_api_id ORDER BY pa.date DESC, pa.id DESC) AS rn FROM Player_Attributes AS pa JOIN Player AS p ON p.player_api_id = pa.player_api_id) AS latest WHERE rn = 1 AND height > 180 AND volleys > 70",
+  "changed": false,
+  "in_pool": true,
+  "steps": [],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

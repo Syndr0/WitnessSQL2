@@ -1,0 +1,583 @@
+{
+ "candidates": [
+  "SELECT f.\"School Name\", f.\"Low Grade\", f.\"Enrollment (K-12)\", COALESCE(s.NumTstTakr, 0) AS NumTstTakr FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.DOCType = 'State Special Schools' AND f.\"Academic Year\" = '2014-2015' ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END DESC, f.\"Enrollment (K-12)\" DESC, f.\"School Name\" ASC LIMIT 1",
+  "SELECT f.`School Name`, f.`Low Grade`, f.`Enrollment (K-12)`, COALESCE(s.NumTstTakr, 0) AS sat_test_takers FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.SOCType = 'State Special Schools' AND f.`Academic Year` = '2014-2015' ORDER BY CASE WHEN f.`Low Grade` = 'P' THEN -1 WHEN f.`Low Grade` = 'K' THEN 0 ELSE CAST(f.`Low Grade` AS INTEGER) END DESC, f.`Enrollment (K-12)` DESC, f.`School Name` ASC LIMIT 1;",
+  "SELECT f.\"School Name\", f.\"Low Grade\", f.\"Enrollment (K-12)\", COALESCE(s.NumTstTakr, 0) AS sat_test_takers FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.DOCType = 'State Special Schools' AND f.\"Academic Year\" = '2014-2015' ORDER BY CASE f.\"Low Grade\" WHEN 'P' THEN -1 WHEN 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END DESC, f.\"Enrollment (K-12)\" DESC, f.\"School Name\" ASC LIMIT 1;",
+  "SELECT f.\"School Name\", f.\"Low Grade\", f.\"Enrollment (K-12)\", COALESCE(s.NumTstTakr, 0) AS sat_test_takers FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE (sc.DOCType LIKE '%State Special%' OR sc.SOCType LIKE '%State Special%') AND f.\"Academic Year\" = '2014-2015' ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END DESC, f.\"Enrollment (K-12)\" DESC, f.\"School Name\" ASC LIMIT 1;",
+  "SELECT f.`School Name`, f.`Low Grade`, f.`Enrollment (K-12)`, COALESCE(s.NumTstTakr, 0) AS NumTstTakr FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.SOCType LIKE '%State Special%' AND f.`Academic Year` = '2014-2015' ORDER BY CASE f.`Low Grade` WHEN 'P' THEN -1 WHEN 'K' THEN 0 ELSE CAST(f.`Low Grade` AS INTEGER) END DESC, f.`Enrollment (K-12)` DESC, f.`School Name` ASC LIMIT 1;"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT f.\"School Name\", f.\"Low Grade\", f.\"Enrollment (K-12)\", COALESCE(s.NumTstTakr, 0) AS NumTstTakr FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.DOCType = 'State Special Schools' AND f.\"Academic Year\" = '2014-2015' ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END DESC, f.\"Enrollment (K-12)\" DESC, f.\"School Name\" ASC LIMIT 1",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "SELECT f.\"School Name\", f.\"Low Grade\", f.\"Enrollment (K-12)\", COALESCE(s.NumTstTakr, 0) AS NumTstTakr FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.DOCType = 'State Special Schools' AND f.\"Academic Year\" = '2014-2015' ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END DESC, f.\"Enrollment (K-12)\" DESC, f.\"School Name\" ASC LIMIT 1",
+  "index": 0
+ },
+ "dr": {
+  "sql": "SELECT f.\"School Name\", f.\"Low Grade\", f.\"Enrollment (K-12)\", COALESCE(s.NumTstTakr, 0) AS NumTstTakr FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.DOCType = 'State Special Schools' AND f.\"Academic Year\" = '2014-2015' ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END DESC, f.\"Enrollment (K-12)\" DESC, f.\"School Name\" ASC LIMIT 1",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"doctype\" = 'State Special Schools'` versus `\"schools\".\"soctype\" = 'State Special Schools'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3869,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3348,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1` versus `ORDER BY CASE \"frpm\".\"low grade\" WHEN 'P' THEN -1 WHEN 'K' THEN 0 EL",
+    "slot": "order",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3173,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3176,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"doctype\" = 'State Special Schools'` versus `\"schools\".\"doctype\" LIKE '%State Special%' OR \"schools\".\"soctype\" LIKE '%State Special%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 610,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE ((\"schools\".\"doctype\" LIKE '%State Special%' OR \"schools\".\"soctype\" LIKE '%State Special%') AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Academic Year": "2014-2015",
+       "School Name": "w",
+       "Low Grade": "@#",
+       "Enrollment (K-12)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "STAtE SpEcIALE0G",
+       "SOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 718,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE ((\"schools\".\"doctype\" LIKE '%State Special%' OR \"schools\".\"soctype\" LIKE '%State Special%') AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Academic Year": "2014-2015",
+       "School Name": "w",
+       "Low Grade": "@#",
+       "Enrollment (K-12)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "STAtE SpEcIALE0G",
+       "SOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"doctype\" = 'State Special Schools'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 30,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"soctype\" LIKE '%State Special%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3364,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 412,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" LIKE '%State Special%' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE \"frpm\".\"low grade\" WHEN 'P' THEN -1 WHEN 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Academic Year": "2014-2015",
+       "School Name": "",
+       "Low Grade": "9",
+       "Enrollment (K-12)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "/E",
+       "SOCType": "State SPeCial",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 5,
+  "seconds": 40.0
+ },
+ "pair": {
+  "sql": "SELECT f.\"School Name\", f.\"Low Grade\", f.\"Enrollment (K-12)\", COALESCE(s.NumTstTakr, 0) AS NumTstTakr FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.DOCType = 'State Special Schools' AND f.\"Academic Year\" = '2014-2015' ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END DESC, f.\"Enrollment (K-12)\" DESC, f.\"School Name\" ASC LIMIT 1",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 3539,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 4190,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "cur",
+    "ms": 797,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE ((\"schools\".\"doctype\" LIKE '%State Special%' OR \"schools\".\"soctype\" LIKE '%State Special%') AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Academic Year": "2014-2015",
+       "School Name": "w",
+       "Low Grade": "@#",
+       "Enrollment (K-12)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "STAtE SpEcIALE0G",
+       "SOCType": "",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "smt",
+    "verdict": "either",
+    "ms": 540,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" LIKE '%State Special%' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE \"frpm\".\"low grade\" WHEN 'P' THEN -1 WHEN 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "",
+       "Academic Year": "2014-2015",
+       "School Name": "",
+       "Low Grade": "9",
+       "Enrollment (K-12)": 0.0
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "",
+       "StatusType": "",
+       "County": "",
+       "District": "",
+       "DOC": "",
+       "DOCType": "/E",
+       "SOCType": "State SPeCial",
+       "LastUpdate": 0.0
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 3,
+  "seconds": 9.1
+ },
+ "no_witness": {
+  "sql": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE ((\"schools\".\"doctype\" LIKE '%State Special%' OR \"schools\".\"soctype\" LIKE '%State Special%') AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+  "changed": true,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"doctype\" = 'State Special Schools'` versus `\"schools\".\"soctype\" = 'State Special Schools'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"soctype\" = 'State Special Schools'` versus `\"schools\".\"doctype\" = 'State Special Schools'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1` versus `ORDER BY CASE \"frpm\".\"low grade\" WHEN 'P' THEN -1 WHEN 'K' THEN 0 EL",
+    "slot": "order",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE \"frpm\".\"low grade\" WHEN 'P' THEN -1 WHEN 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE \"frpm\".\"low grade\" WHEN 'P' THEN -1 WHEN 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"soctype\" = 'State Special Schools'` versus `\"schools\".\"doctype\" LIKE '%State Special%' OR \"schools\".\"soctype\" LIKE '%State Special%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "new",
+    "ms": 0,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"soctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE ((\"schools\".\"doctype\" LIKE '%State Special%' OR \"schools\".\"soctype\" LIKE '%State Special%') AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": null
+   }
+  ],
+  "calls": 7,
+  "seconds": 16.1
+ },
+ "no_smt": {
+  "sql": "SELECT f.\"School Name\", f.\"Low Grade\", f.\"Enrollment (K-12)\", COALESCE(s.NumTstTakr, 0) AS NumTstTakr FROM frpm f JOIN schools sc ON sc.CDSCode = f.CDSCode LEFT JOIN satscores s ON s.cds = f.CDSCode WHERE sc.DOCType = 'State Special Schools' AND f.\"Academic Year\" = '2014-2015' ORDER BY CASE WHEN f.\"Low Grade\" = 'P' THEN -1 WHEN f.\"Low Grade\" = 'K' THEN 0 ELSE CAST(f.\"Low Grade\" AS INTEGER) END DESC, f.\"Enrollment (K-12)\" DESC, f.\"School Name\" ASC LIMIT 1",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `\"schools\".\"doctype\" = 'State Special Schools'` versus `\"schools\".\"soctype\" = 'State Special Schools'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 49,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 41,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "ORDER BY/LIMIT: `ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1` versus `ORDER BY CASE \"frpm\".\"low grade\" WHEN 'P' THEN -1 WHEN 'K' THEN 0 EL",
+    "slot": "order",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 26,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 35,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: `\"schools\".\"doctype\" = 'State Special Schools'` versus `\"schools\".\"doctype\" LIKE '%State Special%' OR \"schools\".\"soctype\" LIKE '%State Special%'`",
+    "slot": "where",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 48,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 43,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"doctype\" = 'State Special Schools'`",
+    "slot": "where",
+    "op": "drop",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 86,
+    "cur": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special Schools' AND \"frpm\".\"academic year\" = '2014-2015') AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "new": "SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE \"frpm\".\"academic year\" = '2014-2015' AND \"frpm\".\"cdscode\" = \"schools\".\"cdscode\" ORDER BY CASE WHEN \"frpm\".\"low grade\" = 'P' THEN -1 WHEN \"frpm\".\"low grade\" = 'K' THEN 0 ELSE CAST(\"frpm\".\"low grade\" AS INTEGER) END DESC, \"frpm\".\"enrollment (k-12)\" DESC, \"frpm\".\"school name\" ASC LIMIT 1",
+    "witness": {
+     "frpm": [
+      {
+       "CDSCode": "01611190132878",
+       "Academic Year": "2014-2015",
+       "County Code": "01",
+       "District Code": 61119,
+       "School Code": "0132878",
+       "County Name": "Alameda",
+       "District Name": "Alameda Unified",
+       "School Name": "Encinal High",
+       "District Type": "Unified School District",
+       "School Type": "High Schools (Public)",
+       "Educational Option Type": "Traditional",
+       "NSLP Provision Status": null,
+       "Charter School (Y/N)": 0,
+       "Charter School Number": null,
+       "Charter Funding Type": null,
+       "IRC": 0,
+       "Low Grade": "9",
+       "High Grade": "12",
+       "Enrollment (K-12)": 1052.0,
+       "Free Meal Count (K-12)": 371.0,
+       "Percent (%) Eligible Free (K-12)": 0.352661596958175,
+       "FRPM Count (K-12)": 447.0,
+       "Percent (%) Eligible FRPM (K-12)": 0.424904942965779,
+       "Enrollment (Ages 5-17)": 1003.0,
+       "Free Meal Count (Ages 5-17)": 349.0,
+       "Percent (%) Eligible Free (Ages 5-17)": 0.347956131605184,
+       "FRPM Count (Ages 5-17)": 422.0,
+       "Percent (%) Eligible FRPM (Ages 5-17)": 0.42073778664008,
+       "2013-14 CALPADS Fall 1 Certification Status": 1
+      }
+     ],
+     "schools": [
+      {
+       "CDSCode": "01611190132878",
+       "NCESDist": "0601770",
+       "NCESSchool": "00045",
+       "StatusType": "Closed",
+       "County": "Alameda",
+       "District": "Alameda Unified",
+       "School": "Encinal High",
+       "Street": "210 Central Avenue",
+       "StreetAbr": "210 Central Ave.",
+       "City": "Alameda",
+       "Zip": "94501-3278",
+       "State": "CA",
+       "MailStreet": "210 Central Avenue",
+       "MailStrAbr": "210 Central Ave.",
+       "MailCity": "Alameda",
+       "MailZip": "94501-3278",
+       "MailState": "CA",
+       "Phone": null,
+       "Ext": null,
+       "Website": "http://ehs.alamedausd.ca.schoolloop.com",
+       "OpenDate": "1980-07-01",
+       "ClosedDate": "2015-06-30",
+       "Charter": 0,
+       "CharterNum": null,
+       "FundingType": null,
+       "DOC": "54",
+       "DOCType": "Unified School District",
+       "SOC": "66",
+       "SOCType": "High Schools (Public)",
+       "EdOpsCode": "TRAD",
+       "EdOpsName": "Traditional",
+       "EILCode": "HS",
+       "EILName": "High School",
+       "GSoffered": "9-12",
+       "GSserved": "9-12",
+       "Virtual": "N",
+       "Magnet": 0,
+       "Latitude": 37.773616,
+       "Longitude": -122.29027,
+       "AdmFName1": null,
+       "AdmLName1": null,
+       "AdmEmail1": null,
+       "AdmFName2": null,
+       "AdmLName2": null,
+       "AdmEmail2": null,
+       "AdmFName3": null,
+       "AdmLName3": null,
+       "AdmEmail3": null,
+       "LastUpdate": "2015-06-30"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "WHERE: only one version has `\"schools\".\"soctype\" LIKE '%State Special%'`",
+    "slot": "where",
+    "op": "add",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 48,
+    "cur": null,
+    "new": null,
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT \"frpm\".\"school name\", \"frpm\".\"low grade\", \"frpm\".\"enrollment (k-12)\", COALESCE(\"satscores\".\"numtsttakr\", 0) FROM \"frpm\" AS \"frpm\" CROSS JOIN \"schools\" AS \"schools\" LEFT JOIN \"satscores\" AS \"satscores\" ON \"frpm\".\"cdscode\" = \"satscores\".\"cds\" WHERE (\"schools\".\"doctype\" = 'State Special ",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 44,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.3
+ }
+}

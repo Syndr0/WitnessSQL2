@@ -1,0 +1,110 @@
+{
+ "candidates": [
+  "WITH counts AS (SELECT a.element AS element, COUNT(*) AS cnt FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element) SELECT element FROM counts WHERE cnt = (SELECT MIN(cnt) FROM counts);",
+  "SELECT a.element FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element HAVING COUNT(*) = (SELECT MIN(cnt) FROM (SELECT COUNT(*) AS cnt FROM atom a2 JOIN molecule m2 ON a2.molecule_id = m2.molecule_id WHERE m2.label = '-' GROUP BY a2.element))",
+  "SELECT a.element FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element HAVING COUNT(*) = (SELECT MIN(cnt) FROM (SELECT COUNT(*) AS cnt FROM atom a2 JOIN molecule m2 ON a2.molecule_id = m2.molecule_id WHERE m2.label = '-' GROUP BY a2.element))",
+  "SELECT a.element FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element HAVING COUNT(*) = (SELECT MIN(cnt) FROM (SELECT COUNT(*) AS cnt FROM atom a2 JOIN molecule m2 ON a2.molecule_id = m2.molecule_id WHERE m2.label = '-' GROUP BY a2.element))",
+  "SELECT a.element FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element HAVING COUNT(*) = (SELECT MIN(cnt) FROM (SELECT COUNT(*) AS cnt FROM atom a2 JOIN molecule m2 ON a2.molecule_id = m2.molecule_id WHERE m2.label = '-' GROUP BY a2.element))"
+ ],
+ "clusters": [
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ ],
+ "sc": {
+  "sql": "WITH counts AS (SELECT a.element AS element, COUNT(*) AS cnt FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element) SELECT element FROM counts WHERE cnt = (SELECT MIN(cnt) FROM counts);",
+  "index": 0
+ },
+ "mcs": {
+  "sql": "WITH counts AS (SELECT a.element AS element, COUNT(*) AS cnt FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element) SELECT element FROM counts WHERE cnt = (SELECT MIN(cnt) FROM counts);",
+  "index": 0
+ },
+ "dr": {
+  "sql": "WITH counts AS (SELECT a.element AS element, COUNT(*) AS cnt FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element) SELECT element FROM counts WHERE cnt = (SELECT MIN(cnt) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"atom\".\"element\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '-' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"atom\".\"element\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 432,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.5
+ },
+ "pair": {
+  "sql": "WITH counts AS (SELECT a.element AS element, COUNT(*) AS cnt FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element) SELECT element FROM counts WHERE cnt = (SELECT MIN(cnt) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"atom\".\"element\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '-' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"atom\".\"element\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "equivalent",
+    "source": null,
+    "verdict": null,
+    "ms": 433,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.5
+ },
+ "no_witness": {
+  "sql": "WITH counts AS (SELECT a.element AS element, COUNT(*) AS cnt FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element) SELECT element FROM counts WHERE cnt = (SELECT MIN(cnt) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"atom\".\"element\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '-' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"atom\".\"element\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "either",
+    "ms": 0,
+    "cur": "WITH \"cte1\" AS (SELECT \"atom\".\"element\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '-' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"atom\".\"element\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\" = (SELECT MIN(\"cte1_2\".\"c2\") AS \"_col_0\" FROM \"cte1\" AS \"cte1_2\")",
+    "new": "SELECT \"atom\".\"element\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '-' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"atom\".\"element\" HAVING (SELECT MIN(\"d1\".\"c1\") AS \"_col_0\" FROM (SELECT COUNT(*) AS \"c1\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '-' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"atom\".\"element\") AS \"d1\") = COUNT(*)",
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.5
+ },
+ "no_smt": {
+  "sql": "WITH counts AS (SELECT a.element AS element, COUNT(*) AS cnt FROM atom a JOIN molecule m ON a.molecule_id = m.molecule_id WHERE m.label = '-' GROUP BY a.element) SELECT element FROM counts WHERE cnt = (SELECT MIN(cnt) FROM counts);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `WITH \"cte1\" AS (SELECT \"atom\".\"element\" AS \"c1\", COUNT(*) AS \"c2\" FROM \"atom\" AS \"atom\" CROSS JOIN \"molecule\" AS \"molecule\" WHERE \"molecule\".\"label\" = '-' AND \"atom\".\"molecule_id\" = \"molecule\".\"molecule_id\" GROUP BY \"atom\".\"element\") SELECT \"cte1\".\"c1\" FROM \"cte1\" AS \"cte1\" WHERE \"cte1\".\"c2\"",
+    "slot": "block",
+    "op": "replace",
+    "status": "none",
+    "source": null,
+    "verdict": null,
+    "ms": 24,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 0,
+  "seconds": 0.0
+ }
+}

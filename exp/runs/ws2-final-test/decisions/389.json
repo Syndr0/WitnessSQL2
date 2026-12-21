@@ -1,0 +1,379 @@
+{
+ "candidates": [
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND p.ID NOT IN (SELECT e.ID FROM Examination e WHERE e.Symptoms IS NOT NULL)",
+  "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);",
+  "SELECT COUNT(DISTINCT p.ID) AS patient_count FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL)",
+  "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON p.ID = l.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);"
+ ],
+ "clusters": [
+  [
+   1,
+   2,
+   3,
+   4
+  ],
+  [
+   0
+  ]
+ ],
+ "sc": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);",
+  "index": 1
+ },
+ "mcs": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);",
+  "index": 1
+ },
+ "dr": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND NOT \"examination\".\"symptoms\" IS NULL)` versus `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"symptoms\" IS NULL)",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 33,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "examination": [
+      {
+       "ID": null,
+       "Examination Date": null,
+       "aCL IgG": 0.0,
+       "aCL IgM": 19.8,
+       "ANA": 4096,
+       "ANA Pattern": "S",
+       "aCL IgA": 0,
+       "Diagnosis": "SLE+PH",
+       "KCT": null,
+       "RVVT": null,
+       "LAC": null,
+       "Symptoms": "PH",
+       "Thrombosis": 1
+      }
+     ],
+     "laboratory": [
+      {
+       "ID": 944797,
+       "Date": "1993-09-02",
+       "GOT": 52,
+       "GPT": 14,
+       "LDH": 1469,
+       "ALP": 209,
+       "TP": 6.9,
+       "ALB": 2.8,
+       "UA": 3.5,
+       "UN": 10,
+       "CRE": 0.6,
+       "T-BIL": 0.3,
+       "T-CHO": 234,
+       "TG": 231,
+       "CPK": null,
+       "GLU": null,
+       "WBC": 17.0,
+       "RBC": 3.4,
+       "HGB": 9.1,
+       "HCT": 27.7,
+       "PLT": 191,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": null,
+       "IGG": 2352,
+       "IGA": 505,
+       "IGM": 368,
+       "CRP": "4.9",
+       "RA": "-",
+       "RF": "<18.8",
+       "C3": 58,
+       "C4": 12,
+       "RNP": "0",
+       "SM": "0",
+       "SC170": "0",
+       "SSA": "16",
+       "SSB": "0",
+       "CENTROMEA": "0",
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 944797,
+       "SEX": "F",
+       "Birthday": "1975-01-31",
+       "Description": "1997-03-28",
+       "First Date": "1993-08-05",
+       "Admission": "+",
+       "Diagnosis": "RA,SJS"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 28,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 2.5
+ },
+ "pair": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 33,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "examination": [
+      {
+       "ID": null,
+       "Examination Date": null,
+       "aCL IgG": 0.0,
+       "aCL IgM": 19.8,
+       "ANA": 4096,
+       "ANA Pattern": "S",
+       "aCL IgA": 0,
+       "Diagnosis": "SLE+PH",
+       "KCT": null,
+       "RVVT": null,
+       "LAC": null,
+       "Symptoms": "PH",
+       "Thrombosis": 1
+      }
+     ],
+     "laboratory": [
+      {
+       "ID": 944797,
+       "Date": "1993-09-02",
+       "GOT": 52,
+       "GPT": 14,
+       "LDH": 1469,
+       "ALP": 209,
+       "TP": 6.9,
+       "ALB": 2.8,
+       "UA": 3.5,
+       "UN": 10,
+       "CRE": 0.6,
+       "T-BIL": 0.3,
+       "T-CHO": 234,
+       "TG": 231,
+       "CPK": null,
+       "GLU": null,
+       "WBC": 17.0,
+       "RBC": 3.4,
+       "HGB": 9.1,
+       "HCT": 27.7,
+       "PLT": 191,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": null,
+       "IGG": 2352,
+       "IGA": 505,
+       "IGM": 368,
+       "CRP": "4.9",
+       "RA": "-",
+       "RF": "<18.8",
+       "C3": 58,
+       "C4": 12,
+       "RNP": "0",
+       "SM": "0",
+       "SC170": "0",
+       "SSA": "16",
+       "SSB": "0",
+       "CENTROMEA": "0",
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 944797,
+       "SEX": "F",
+       "Birthday": "1975-01-31",
+       "Description": "1997-03-28",
+       "First Date": "1993-08-05",
+       "Admission": "+",
+       "Diagnosis": "RA,SJS"
+      }
+     ]
+    }
+   }
+  ],
+  "calls": 1,
+  "seconds": 3.0
+ },
+ "no_witness": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND NOT \"examination\".\"symptoms\" IS NULL)` versus `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"symptoms\" IS NULL)",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "judged",
+    "source": null,
+    "verdict": "cur",
+    "ms": 0,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": null
+   }
+  ],
+  "calls": 2,
+  "seconds": 5.8
+ },
+ "no_smt": {
+  "sql": "SELECT COUNT(DISTINCT p.ID) FROM Patient p JOIN Laboratory l ON l.ID = p.ID WHERE p.SEX = 'F' AND l.SC170 IN ('negative', '0') AND NOT EXISTS (SELECT 1 FROM Examination e WHERE e.ID = p.ID AND e.Symptoms IS NOT NULL);",
+  "changed": false,
+  "in_pool": true,
+  "steps": [
+   {
+    "delta": "WHERE: `NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND NOT \"examination\".\"symptoms\" IS NULL)` versus `NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"symptoms\" IS NULL)",
+    "slot": "where",
+    "op": "replace",
+    "status": "judged",
+    "source": "d0",
+    "verdict": "cur",
+    "ms": 41,
+    "cur": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" AND NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "new": "SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT \"patient\".\"id\" IN (SELECT \"examination\".\"id\" AS \"id\" FROM \"examination\" AS \"examination\" WHERE NOT \"examination\".\"symptoms\" IS NULL)) AND \"laboratory\".\"id\" = \"patient\".\"id\"",
+    "witness": {
+     "examination": [
+      {
+       "ID": null,
+       "Examination Date": null,
+       "aCL IgG": 0.0,
+       "aCL IgM": 19.8,
+       "ANA": 4096,
+       "ANA Pattern": "S",
+       "aCL IgA": 0,
+       "Diagnosis": "SLE+PH",
+       "KCT": null,
+       "RVVT": null,
+       "LAC": null,
+       "Symptoms": "PH",
+       "Thrombosis": 1
+      }
+     ],
+     "laboratory": [
+      {
+       "ID": 944797,
+       "Date": "1993-09-02",
+       "GOT": 52,
+       "GPT": 14,
+       "LDH": 1469,
+       "ALP": 209,
+       "TP": 6.9,
+       "ALB": 2.8,
+       "UA": 3.5,
+       "UN": 10,
+       "CRE": 0.6,
+       "T-BIL": 0.3,
+       "T-CHO": 234,
+       "TG": 231,
+       "CPK": null,
+       "GLU": null,
+       "WBC": 17.0,
+       "RBC": 3.4,
+       "HGB": 9.1,
+       "HCT": 27.7,
+       "PLT": 191,
+       "PT": null,
+       "APTT": null,
+       "FG": null,
+       "PIC": null,
+       "TAT": null,
+       "TAT2": null,
+       "U-PRO": null,
+       "IGG": 2352,
+       "IGA": 505,
+       "IGM": 368,
+       "CRP": "4.9",
+       "RA": "-",
+       "RF": "<18.8",
+       "C3": 58,
+       "C4": 12,
+       "RNP": "0",
+       "SM": "0",
+       "SC170": "0",
+       "SSA": "16",
+       "SSB": "0",
+       "CENTROMEA": "0",
+       "DNA": null,
+       "DNA-II": null
+      }
+     ],
+     "patient": [
+      {
+       "ID": 944797,
+       "SEX": "F",
+       "Birthday": "1975-01-31",
+       "Description": "1997-03-28",
+       "First Date": "1993-08-05",
+       "Admission": "+",
+       "Diagnosis": "RA,SJS"
+      }
+     ]
+    }
+   },
+   {
+    "delta": "query: `SELECT COUNT(DISTINCT \"patient\".\"id\") FROM \"patient\" AS \"patient\" CROSS JOIN \"laboratory\" AS \"laboratory\" WHERE ((\"patient\".\"sex\" = 'F' AND \"laboratory\".\"sc170\" IN ('negative', '0')) AND NOT EXISTS(SELECT 1 AS \"1\" FROM \"examination\" AS \"examination\" WHERE \"examination\".\"id\" = \"patient\".\"id\" ",
+    "slot": "block",
+    "op": "replace",
+    "status": "regression",
+    "source": "d0",
+    "verdict": null,
+    "ms": 27,
+    "cur": null,
+    "new": null,
+    "witness": null
+   }
+  ],
+  "calls": 1,
+  "seconds": 0.1
+ }
+}
